@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Invoices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="invoices" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Invoices</h1>
+<span style="font-size: 14px; color: #6E7580;">Billed in EUR, ALL or MKD. Totals are shown in EUR.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+<button type="button" style="height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer;">+ New invoice</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #E6E8EC; border-radius: 12px;">
+<span style="font-size: 13px; color: #6E7580;">{{k.l}}</span>
+<span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: {{k.c}};">{{k.v}}</span>
+<span style="font-size: 12px; color: #6E7580;">{{k.d}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<div role="group" aria-label="Status" style="display: inline-flex; padding: 3px; border-radius: 10px; background: #EFF1F3;">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: {{f.bg}}; color: {{f.color}}; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">{{f.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 14px; color: #6E7580;">{{count}}</span>
+</div>
+
+<div style="border: 1px solid #E6E8EC; border-radius: 12px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px;">
+<thead><tr style="text-align: left; color: #6E7580; font-size: 12px; background: #FAFAFB;"><th style="padding: 10px 20px; font-weight: 500;">Number</th><th style="padding: 10px 8px; font-weight: 500;">Client</th><th style="padding: 10px 8px; font-weight: 500;">Due</th><th style="padding: 10px 8px; font-weight: 500; text-align: right;">Amount</th><th style="padding: 10px 8px; font-weight: 500; text-align: right;">≈ EUR</th><th style="padding: 10px 8px; font-weight: 500;">Status</th><th style="padding: 10px 20px; font-weight: 500; text-align: right;">Action</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #EFF1F3;">
+<td style="padding: 12px 20px; font-variant-numeric: tabular-nums; color: #6E7580;">{{r.no}}</td>
+<td style="padding: 12px 8px; font-weight: 500;">{{r.client}}</td>
+<td style="padding: 12px 8px; color: #6E7580;">{{r.due}}</td>
+<td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums;">{{r.amt}}</td>
+<td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums; color: #6E7580;">{{r.eur}}</td>
+<td style="padding: 12px 8px;"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: {{r.sc}}; background: {{r.sb}};">{{r.status}}</span></td>
+<td style="padding: 8px 20px; text-align: right;">
+<sc-if value="{{r.open}}" hint-placeholder-val="{{true}}">
+<span style="display: inline-flex; gap: 6px;">
+<button type="button" onClick="{{r.remind}}" style="height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid #D9DCE1; background: #FFFFFF; color: #111318; font: 500 13px Inter, system-ui, sans-serif; cursor: pointer;">{{r.remindLabel}}</button>
+<button type="button" onClick="{{r.pay}}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: #EDF2FF; color: #2458B3; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">Mark paid</button>
+</span>
+</sc-if>
+<sc-if value="{{r.paid}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #6E7580;">{{r.paidOn}}</span></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 24px 20px; font-size: 14px; color: #6E7580;">No invoices with this status.</p></sc-if>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6E7580;">Rates used for ≈ EUR: 1 € = 98 L, 1 € = 61.5 ден. Invoice numbers follow KRJ-year-sequence.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      f: 'all',
+      reminded: [],
+      inv: [
+        ['KRJ-2026-0018', 'Studio Ela', '30 Nov', 515, 'EUR', 'Sent'],
+        ['KRJ-2026-0017', 'Apartamentet Deti', '15 Nov', 29000, 'ALL', 'Paid'],
+        ['KRJ-2026-0016', 'Kafe Rruga', '10 Nov', 27100, 'MKD', 'Paid'],
+        ['KRJ-2026-0015', 'Furra e Gjyshes', '8 Nov', 19000, 'ALL', 'Overdue'],
+        ['KRJ-2026-0014', 'Restorant Liqeni', '28 Nov', 19600, 'MKD', 'Sent'],
+        ['KRJ-2026-0013', 'AutoPro Servis', '1 Nov', 120, 'EUR', 'Paid'],
+        ['KRJ-2026-0012', 'Vita Dental', '5 Nov', 108, 'EUR', 'Overdue']
+      ].map(([no, client, due, amount, cur, status]) => ({ no, client, due, amount, cur, status }))
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const rate = { EUR: 1, ALL: 98, MKD: 61.5 };
+    const toEur = (i) => Math.round(i.amount / rate[i.cur]);
+    const n = (v) => v.toLocaleString('de-DE');
+    const fmt = (i) => (i.cur === 'EUR' ? '€' + n(i.amount) : i.cur === 'ALL' ? n(i.amount) + ' L' : n(i.amount) + ' ден');
+    const sum = (s) => st.inv.filter((i) => i.status === s).reduce((a, i) => a + toEur(i), 0);
+    const cnt = (s) => st.inv.filter((i) => i.status === s).length;
+    const pill = { Sent: ['#2458B3', '#EDF2FF'], Paid: ['#17784F', '#E1F4EA'], Overdue: ['#B3261E', '#FBE7E5'] };
+    const list = st.inv.filter((i) => st.f === 'all' || i.status === st.f);
+    return {
+      kpis: [
+        { l: 'Paid this month', v: '€' + n(sum('Paid')), d: cnt('Paid') + ' invoices', c: '#17784F' },
+        { l: 'Outstanding', v: '€' + n(sum('Sent')), d: cnt('Sent') + ' sent, not yet due', c: '#111318' },
+        { l: 'Overdue', v: '€' + n(sum('Overdue')), d: cnt('Overdue') + ' need a reminder', c: '#B3261E' }
+      ],
+      filters: [['all', 'All'], ['Sent', 'Sent'], ['Overdue', 'Overdue'], ['Paid', 'Paid']].map(([k, label]) => ({
+        label, on: k === st.f ? 'true' : 'false', bg: k === st.f ? '#FFFFFF' : 'transparent', color: k === st.f ? '#0B2A5C' : '#6E7580',
+        pick: () => this.setState({ f: k })
+      })),
+      count: list.length + ' invoices',
+      empty: list.length === 0,
+      rows: list.map((i) => ({
+        ...i, amt: fmt(i), eur: '€' + n(toEur(i)), sc: pill[i.status][0], sb: pill[i.status][1],
+        open: i.status !== 'Paid', paid: i.status === 'Paid', paidOn: i.paidNow ? 'Paid today' : 'Paid',
+        remindLabel: st.reminded.includes(i.no) ? 'Reminder sent' : 'Send reminder',
+        remind: () => { if (!st.reminded.includes(i.no)) this.setState({ reminded: st.reminded.concat(i.no) }); },
+        pay: () => this.setState({ inv: st.inv.map((x) => (x.no === i.no ? { ...x, status: 'Paid', paidNow: true } : x)) })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

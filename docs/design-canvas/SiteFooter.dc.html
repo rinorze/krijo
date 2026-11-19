@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.kf{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased;width:100%}
+.kf a{color:inherit;text-decoration:none}
+.kf input,.kf button{font-family:inherit}
+.kf-a{font-size:13px;font-weight:500;color:#4A5059 !important;line-height:28px}
+.kf-a:hover{color:#111318 !important}
+.kf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.kf-btn:hover{background:#081F47}
+.kf-btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.kf-btn.w:hover{background:#F4F5F7}
+.kf-s{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;color:#6E7580 !important}
+.kf-s:hover{background:#F4F5F7;color:#111318 !important}
+@media (max-width:760px){.kf-wrap{border:0 !important}.kf-pad{padding-left:20px !important;padding-right:20px !important}}
+</style>
+</helmet>
+<footer class="kf">
+<sc-if value="{{showBand}}" hint-placeholder-val="{{true}}">
+<section style="background: #F4F5F7; border-top: 1px solid #E6E8EC;">
+<div class="kf-wrap kf-pad" style="max-width: 1200px; margin: 0 auto; border-left: 1px solid #E6E8EC; border-right: 1px solid #E6E8EC; padding: 120px 48px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;">
+<svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B2A5C"></rect><circle cx="11" cy="16" r="4.4" fill="#FFFFFF"></circle><circle cx="21" cy="16" r="4.4" fill="#FFFFFF"></circle><rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF"></rect></svg>
+<h2 style="margin: 0; max-width: 760px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; font-weight: 600; letter-spacing: -0.045em;">Gati për më shumë klientë? <span style="color: #878E99;">Auditimi është falas.</span></h2>
+<p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #6E7580;">Na tregoni për biznesin tuaj. Brenda 24 orësh merrni një raport të shkurtër dhe një çmim fiks.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;"><a class="kf-btn" href="Contact.dc.html">Kërko auditim falas</a><a class="kf-btn w" href="Pricing.dc.html">Llogarit çmimin</a></div>
+<span style="font-size: 13px; color: #8A919C;">Pa detyrim · Përgjigje brenda 24 orësh · Shqip, English, Македонски</span>
+</div>
+</section>
+</sc-if>
+<div style="border-top: 1px solid #E6E8EC;">
+<div class="kf-wrap kf-pad" style="max-width: 1200px; margin: 0 auto; border-left: 1px solid #E6E8EC; border-right: 1px solid #E6E8EC; padding: 64px 48px 28px; display: flex; flex-direction: column; gap: 56px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 24px;">
+<div style="grid-column: span 2; min-width: 260px; display: flex; flex-direction: column; gap: 16px;">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em;"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B2A5C"></rect><circle cx="11" cy="16" r="4.4" fill="#FFFFFF"></circle><circle cx="21" cy="16" r="4.4" fill="#FFFFFF"></circle><rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF"></rect></svg>Krijo Studio</a>
+<span style="font-size: 13px; line-height: 1.6; color: #6E7580; max-width: 300px;">Uebsajte, brend dhe AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Nga Prishtina.</span>
+<sc-if value="{{notJoined}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{join}}" style="display: flex; gap: 6px; max-width: 320px;">
+<input type="email" required placeholder="Emaili juaj" aria-label="Emaili për buletinin" style="flex: 1; min-width: 0; height: 36px; padding: 0 12px; border: 1px solid #D9DCE1; border-radius: 8px; font-size: 13px; outline: none;">
+<button type="submit" style="height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #F1F2F4; color: #111318; font-size: 13px; font-weight: 600; cursor: pointer;">Abonohu</button>
+</form>
+</sc-if>
+<sc-if value="{{joined}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #1F9D61; font-weight: 500;">Faleminderit! Demo: asgjë nuk u dërgua.</span></sc-if>
+<div style="display: flex; gap: 2px; margin-left: -6px;">
+<sc-for list="{{socials}}" as="s" hint-placeholder-count="4"><a class="kf-s" href="#" aria-label="{{s.n}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.i}}"></path></svg></a></sc-for>
+</div>
+</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column;">
+<span style="font-size: 12px; font-weight: 500; color: #8A919C; margin-bottom: 8px;">{{c.t}}</span>
+<sc-for list="{{c.l}}" as="l" hint-placeholder-count="5"><a class="kf-a" href="{{l.h}}">{{l.n}}</a></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-top: 22px; border-top: 1px solid #EFF1F3; font-size: 12px; color: #8A919C;">
+<span>© 2026 Krijo Studio · NRB [NUMRI I BIZNESIT] · Prishtinë</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;">
+<a class="kf-a" href="#" style="font-size: 12px; line-height: 20px;">Privatësia</a><a class="kf-a" href="#" style="font-size: 12px; line-height: 20px;">Kushtet</a><a class="kf-a" href="#" style="font-size: 12px; line-height: 20px;">Cookies</a>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: #F1F2F4; color: #4A5059; font-weight: 500;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Shqip · EUR</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"band":{"editor":"enum","options":["yes","no"],"default":"yes"},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { joined: false }; }
+  renderVals() {
+    const L = (arr) => arr.map(([n, h]) => ({ n, h }));
+    return {
+      showBand: (this.props.band ?? 'yes') !== 'no',
+      notJoined: !this.state.joined, joined: this.state.joined,
+      join: (e) => { e.preventDefault(); this.setState({ joined: true }); },
+      socials: [
+        { n: 'Instagram', i: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.5 6.5h.01' },
+        { n: 'Facebook', i: 'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7a1 1 0 0 1 1-1h2z' },
+        { n: 'LinkedIn', i: 'M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v2a4 4 0 0 1 7 2v7h-4v-6a2 2 0 0 0-4 0v6h-3z' },
+        { n: 'TikTok', i: 'M14 3v11a4 4 0 1 1-4-4M14 3c.5 2.5 2.5 4.5 5 5' }
+      ],
+      cols: [
+        { t: 'Shërbimet', l: L([['Uebsajt', 'Services.dc.html'], ['Dyqan online', 'Services.dc.html'], ['Logo dhe brend', 'Services.dc.html'], ['Rrjete sociale', 'Services.dc.html'], ['AI Chatbot', 'Ai.dc.html'], ['Google dhe SEO', 'Services.dc.html']]) },
+        { t: 'Studio', l: L([['Rreth nesh', 'About.dc.html'], ['Punët', 'Work.dc.html'], ['Rast studimi', 'Case.dc.html'], ['Çmimet', 'Pricing.dc.html'], ['Kontakt', 'Contact.dc.html']]) },
+        { t: 'Burime', l: L([['Blogu', 'Journal.dc.html'], ['Sa kushton një uebsajt?', 'Post.dc.html'], ['Auditim falas', 'Main.dc.html'], ['Llogaritësi i çmimit', 'Pricing.dc.html'], ['Hyr në panel', 'AdminLogin.dc.html']]) },
+        { t: 'Kontakt', l: L([['hello@krijo.studio', 'mailto:hello@krijo.studio'], ['[NUMRI I TELEFONIT]', '#'], ['WhatsApp · Viber', '#'], ['Prishtinë, Kosovë', '#'], ['E hënë–e premte, 09–18', '#']]) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

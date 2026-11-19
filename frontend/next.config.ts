@@ -1,0 +1,36 @@
+import type { NextConfig } from "next";
+
+// Locally, Next.js proxies /api/* to the FastAPI dev server. On Vercel, vercel.json routes /api/* to the backend service
+// before requests reach Next.js, so this rewrite is only used in development.
+const apiOrigin = process.env.API_ORIGIN;
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  poweredByHeader: false,
+  async rewrites() {
+    return apiOrigin ? [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }] : [];
+  },
+  async redirects() {
+    return [
+      // the booking link shared from the admin Bookings screen
+      { source: "/bisede", destination: "/kontakt#rezervo", permanent: false },
+      { source: "/rezervo", destination: "/kontakt#rezervo", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      { source: "/(admin|portal)/:path*", headers: [{ key: "X-Frame-Options", value: "DENY" }, { key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
+};
+
+export default nextConfig;

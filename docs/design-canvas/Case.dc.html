@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Vita Dental</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.kon{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;background:#EFF1F3;color:#4A5059;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.vb{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:8px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#1F2A2A;font-size:12.5px;font-weight:600;cursor:pointer}
+.vb[aria-pressed="true"]{background:#0F766E;box-shadow:none;color:#FFFFFF}
+.vb[aria-disabled="true"]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.vb.go[aria-disabled="true"]{text-decoration:none}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+@media (max-width:900px){.tl{grid-template-columns:1fr 1fr}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="work" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 72px 48px 48px; display: flex; flex-direction: column; gap: 22px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <a href="Work.dc.html">Punët</a> / <span style="color: #111318;">Vita Dental</span></nav>
+<div style="display: flex; gap: 8px; align-items: center;"><span class="kon">Koncept</span><span class="tag">Rast studimi</span></div>
+<h1 class="h1" style="max-width: 1000px;">Vita Dental.<br><span class="g">Më pak telefonata, më shumë pacientë.</span></h1>
+<p class="lead" style="max-width: 660px;">Si do ta ndërtonim prezencën online të një klinike dentare në Prishtinë që sot merr pothuajse çdo termin me telefon, nga ora 9 deri në 5.</p>
+<div class="rule" style="grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px;">
+<sc-for list="{{meta}}" as="m" hint-placeholder-count="4"><div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px;"><span class="xs">{{m.k}}</span><span style="font-size: 15px; font-weight: 600;">{{m.v}}</span></div></sc-for>
+</div>
+</section>
+
+<section style="padding: 0 48px 96px;">
+<div style="border-radius: 16px; padding: 24px; background: #E6F2F0; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+<div class="seg" role="group" aria-label="Faqja" style="background: rgba(255,255,255,.6);"><sc-for list="{{pages}}" as="p" hint-placeholder-count="4"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.l}}</button></sc-for></div>
+<div class="seg" role="group" aria-label="Pajisja" style="background: rgba(255,255,255,.6);"><sc-for list="{{devs}}" as="d" hint-placeholder-count="2"><button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.l}}</button></sc-for></div>
+</div>
+<div style="display: flex; justify-content: center;">
+<div class="sheet" style="width: {{v.w}}; border-radius: {{v.r}}; overflow: hidden; display: flex; flex-direction: column; height: 620px; transition: width .25s ease;">
+<sc-if value="{{v.desk}}" hint-placeholder-val="{{true}}"><div style="height: 34px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #EFF1F3;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="margin-left: 10px; font-size: 11px; color: #8A919C; padding: 3px 10px; border-radius: 6px; background: #F4F5F7;">vitadental-ks.com{{v.path}}</span></div></sc-if>
+<div style="flex: none; display: flex; justify-content: space-between; align-items: center; padding: {{v.navPad}}; border-bottom: 1px solid #EFF1F3;">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0F766E;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0F766E"></rect><path d="M8 7c-2 0-3 2-2.5 4.5.4 2 1 6 2.3 6 1 0 1.2-3 2.2-3s1.2 3 2.2 3c1.3 0 1.9-4 2.3-6C17 9 16 7 14 7c-1.2 0-1.6.7-3 .7S9.2 7 8 7z" fill="#FFFFFF"></path></svg>Vita Dental</span>
+<sc-if value="{{v.desk}}" hint-placeholder-val="{{true}}"><span style="display: flex; gap: 20px; font-size: 13px; color: #4B5A59;"><span>Shërbimet</span><span>Ekipi</span><span>Çmimet</span><span>Kontakt</span></span></sc-if>
+<span style="display: flex; gap: 8px; align-items: center;"><span style="padding: 7px 12px; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-size: 12px; font-weight: 600;">Rezervo</span><sc-if value="{{v.mob}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; flex-direction: column; gap: 4px; padding: 8px;"><span style="width: 16px; height: 2px; background: #1F2A2A;"></span><span style="width: 16px; height: 2px; background: #1F2A2A;"></span></span></sc-if></span>
+</div>
+<div style="flex: 1; overflow-y: auto; scrollbar-width: none; background: #FFFFFF; color: #1F2A2A;">
+
+<sc-if value="{{pg.home}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: {{v.hero}}; gap: 28px; padding: {{v.pad}};">
+<div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #E6F2F0; color: #0F766E; font-size: 12px; font-weight: 600;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #1F9D61;"></span>Hapur sot 08:00–20:00</span>
+<span style="font-size: {{v.hl}}; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em;">Buzëqeshje e shëndetshme, pa pritje.</span>
+<span style="font-size: 15px; line-height: 1.55; color: #5B6B6A;">Rezervoni online brenda 30 sekondash. Çmime publike, pa surpriza. Flasim shqip, English dhe Deutsch.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="padding: 11px 16px; border-radius: 9px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 600;">Rezervo termin</span><span style="padding: 11px 16px; border-radius: 9px; box-shadow: inset 0 0 0 1px #CBD5D4; font-size: 14px; font-weight: 600;">Shiko çmimet</span></span>
+</div>
+<div style="min-height: {{v.imgH}}; border-radius: 14px; background: linear-gradient(160deg, #0F766E 0%, #5EB8AA 100%); position: relative;"><span style="position: absolute; left: 16px; bottom: 16px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(17,19,24,.14); font-size: 12px; line-height: 1.4;"><b style="display: block; font-size: 13px;">E mërkurë, 10:30</b>Termini juaj u rezervua</span></div>
+</div>
+<div style="display: grid; grid-template-columns: {{v.cols3}}; gap: 12px; padding: 0 {{v.padX}} 24px;">
+<sc-for list="{{svcCards}}" as="s" hint-placeholder-count="3"><div style="padding: 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E3EAE9; display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; font-weight: 600;">{{s.n}}</span><span style="font-size: 13px; color: #5B6B6A;">{{s.d}}</span><span style="font-size: 13px; font-weight: 600; color: #0F766E;">{{s.p}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 18px {{v.padX}}; border-top: 1px solid #EFF1F3; font-size: 13px; color: #5B6B6A;"><span>✓ Parking falas</span><span>✓ Pagesë me kartë</span><span>✓ Hyrje pa shkallë</span><span>✓ Kujtues me SMS</span></div>
+</sc-if>
+
+<sc-if value="{{pg.book}}" hint-placeholder-val="{{false}}">
+<div style="padding: {{v.pad}}; display: flex; flex-direction: column; gap: 22px; max-width: 640px;">
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em;">Rezervo një termin</span>
+<sc-if value="{{notBooked}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 600; color: #5B6B6A;">1 · Shërbimi</span><div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{bSvc}}" as="s" hint-placeholder-count="4"><button type="button" class="vb" aria-pressed="{{s.on}}" onClick="{{s.pick}}">{{s.l}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 600; color: #5B6B6A;">2 · Dita</span><div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{bDays}}" as="d" hint-placeholder-count="5"><button type="button" class="vb" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.l}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 600; color: #5B6B6A;">3 · Ora</span><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;"><sc-for list="{{bSlots}}" as="s" hint-placeholder-count="8"><button type="button" class="vb" aria-pressed="{{s.on}}" aria-disabled="{{s.offA}}" onClick="{{s.pick}}">{{s.l}}</button></sc-for></div></div>
+<button type="button" class="vb go" aria-pressed="true" aria-disabled="{{noSlot}}" onClick="{{book}}" style="height: 44px; font-size: 14px;">{{bLabel}}</button>
+</sc-if>
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}">
+<div style="padding: 22px; border-radius: 14px; background: #E6F2F0; display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 18px; font-weight: 700;">U rezervua ✓</span><span style="font-size: 14px; color: #2F4443;">{{bSummary}}</span><span style="font-size: 13px; color: #5B6B6A;">Konfirmimi dhe kujtuesi 24 orë para vijnë me SMS. Demo: asgjë nuk u dërgua.</span><button type="button" class="vb" onClick="{{rebook}}" style="align-self: flex-start; margin-top: 6px;">Rezervo sërish</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{pg.prices}}" hint-placeholder-val="{{false}}">
+<div style="padding: {{v.pad}}; display: flex; flex-direction: column; gap: 16px;">
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em;">Çmimet</span>
+<span style="font-size: 14px; color: #5B6B6A;">Çmime të plota, me TVSH. Çmimi final konfirmohet pas kontrollit.</span>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{priceList}}" as="r" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid #EFF1F3; font-size: 14px;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-weight: 600;">{{r.n}}</span><span style="font-size: 12px; color: #8A9998;">{{r.t}}</span></span><span style="font-weight: 600; color: #0F766E; white-space: nowrap;">{{r.p}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pg.chat}}" hint-placeholder-val="{{false}}">
+<div style="padding: {{v.pad}}; display: flex; flex-direction: column; gap: 10px; background: #F6F8F8; min-height: 100%;">
+<span style="align-self: center; font-size: 11px; color: #8A9998;">Sot · 22:14</span>
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="5"><div style="align-self: {{m.al}}; max-width: 78%; padding: 10px 13px; border-radius: {{m.br}}; background: {{m.bg}}; color: {{m.fg}}; box-shadow: {{m.sh}}; font-size: 13.5px; line-height: 1.45;">{{m.t}}</div></sc-for>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+<span class="xs" style="text-align: center; color: #4B6B68;">Koncept interaktiv. Provoni rezervimin dhe ndërroni pajisjen. Emrat dhe çmimet e klinikës janë shembuj.</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span class="tag" style="align-self: flex-start;">Problemi</span>
+<h2 class="h2" style="font-size: 40px;">Para dhe pas. <span class="g">Në një shikim.</span></h2>
+<p class="p">Situata tipike që gjejmë te klinikat në Kosovë, dhe çfarë ndryshon me një faqe të ndërtuar për pacientët.</p>
+<div class="seg" role="group" aria-label="Para ose pas" style="align-self: flex-start; margin-top: 6px;"><sc-for list="{{baTabs}}" as="b" hint-placeholder-count="2"><button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}">{{b.l}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<sc-if value="{{isBefore}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 14px; background: #F4F5F7; padding: 24px 24px 0; display: flex;"><div class="sheet" style="flex: 1; border-radius: 10px 10px 0 0; padding: 18px 22px 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; min-height: 260px;">
+<span style="width: 100%; height: 54px; border-radius: 4px; background: repeating-linear-gradient(45deg, #DDE3EA, #DDE3EA 8px, #E9EDF2 8px, #E9EDF2 16px);"></span>
+<span style="font-size: 18px; font-weight: 700; color: #1D4ED8;">MIRË SE VINI NË FAQEN TONË ZYRTARE</span>
+<span style="font-size: 11px; color: #6B7280; max-width: 420px; line-height: 1.6;">Klinika jonë ofron shërbime të ndryshme stomatologjike me staf profesional dhe pajisje moderne. Për më shumë informata na kontaktoni.</span>
+<span style="font-size: 22px; font-weight: 700; color: #111318;">Tel: 038 [NUMRI]</span>
+<span style="font-size: 11px; color: #1D4ED8; text-decoration: underline;">Galeria · Rreth nesh · Lajme 2019</span>
+</div></div>
+<div class="rule" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><sc-for list="{{before}}" as="x" hint-placeholder-count="4"><div style="padding: 16px 18px;"><span class="ck no">{{x.t}}</span></div></sc-for></div>
+</sc-if>
+<sc-if value="{{isAfter}}" hint-placeholder-val="{{true}}">
+<div style="border-radius: 14px; background: #E6F2F0; padding: 24px 24px 0; display: flex;"><div class="sheet" style="flex: 1; border-radius: 10px 10px 0 0; padding: 26px 28px 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; min-height: 260px; color: #1F2A2A;">
+<div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;"><span style="font-size: 26px; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em;">Buzëqeshje e shëndetshme, pa pritje.</span><span style="font-size: 12px; color: #5B6B6A; line-height: 1.5;">Rezervoni online brenda 30 sekondash.</span><span style="align-self: flex-start; padding: 8px 12px; border-radius: 7px; background: #0F766E; color: #FFFFFF; font-size: 12px; font-weight: 600;">Rezervo termin</span></div>
+<div style="border-radius: 10px; background: linear-gradient(160deg, #0F766E 0%, #5EB8AA 100%);"></div>
+</div></div>
+<div class="rule" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><sc-for list="{{after}}" as="x" hint-placeholder-count="4"><div style="padding: 16px 18px;"><span class="ck">{{x.t}}</span></div></sc-for></div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 44px;">
+<span class="tag" style="align-self: flex-start;">Vendimet</span>
+<h2 class="h2">Tre vendime <span class="g">që bëjnë diferencën.</span></h2>
+</div>
+<div class="rule two" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="3"><div style="padding: 30px 26px; display: flex; flex-direction: column; gap: 12px;"><span style="font-size: 13px; font-weight: 600; color: #2458B3;">{{d.n}}</span><span style="font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">{{d.h}}</span><span class="sm">{{d.p}}</span></div></sc-for>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 44px;">
+<span class="tag" style="align-self: flex-start;">Procesi</span>
+<h2 class="h2">Nga biseda te lansimi <span class="g">për 14 ditë pune.</span></h2>
+</div>
+<div class="tl">
+<sc-for list="{{tl}}" as="t" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 18px 0 0;"><div style="display: flex; align-items: center; gap: 0;"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: {{t.dot}}; box-shadow: 0 0 0 4px {{t.ring}};"></span><span style="flex: 1; height: 1px; background: #E6E8EC; margin-left: 8px;"></span></div><span class="xs" style="font-weight: 600; color: #2458B3; margin-top: 8px;">{{t.d}}</span><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em;">{{t.h}}</span><span class="sm">{{t.p}}</span></div></sc-for>
+</div>
+</section>
+
+<section class="sec" style="background: #07122A; color: #FFFFFF; border-top-color: #1A2640;">
+<div class="two" style="display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span class="tag" style="align-self: flex-start; background: rgba(120,155,255,.14); color: #A9C1FF;">Synimet</span>
+<h2 class="h2" style="font-size: 40px;">Çfarë do të matnim <span style="color: #7D8AA6;">pas 90 ditësh.</span></h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #9AA6BF;">Ky është koncept. Shifrat janë synimet që vendosim me klientin në fillim, jo rezultate të matura.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #1A2640; border: 1px solid #1A2640; border-radius: 14px; overflow: hidden;">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="4"><div style="background: #07122A; padding: 28px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 2px 0 0 #386BE5;"><span style="font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">{{g.v}}</span><span style="font-size: 15px; font-weight: 600;">{{g.h}}</span><span style="font-size: 14px; line-height: 1.55; color: #9AA6BF;">{{g.p}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px;"><span class="h2" style="font-size: 36px;">Keni klinikë ose sallon? <span class="g">Ju tregojmë si do dukej e juaja.</span></span></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;"><a class="btn lg" href="Contact.dc.html">Kërko auditim falas</a><a class="btn w lg" href="Work.dc.html">Shiko konceptet e tjera</a></div>
+</section>
+
+</div>
+<dc-import name="SiteFooter" band="no" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pg: 'home', dev: 'desk', svc: 'Pastrim', day: 2, slot: null, booked: false, ba: 'after' };
+  }
+  renderVals() {
+    const st = this.state;
+    const desk = st.dev === 'desk';
+    const PG = [['home', 'Ballina', ''], ['book', 'Rezervimi', '/rezervo'], ['prices', 'Çmimet', '/cmimet'], ['chat', 'Asistenti', '/chat']];
+    const days = ['Hën 23', 'Mar 24', 'Mër 25', 'Enj 26', 'Pre 27'];
+    const slots = ['08:30', '09:15', '10:30', '11:15', '13:00', '14:30', '16:00', '17:15'];
+    const bubble = (w, t) => (w === 'u'
+      ? { t, al: 'flex-end', br: '14px 14px 4px 14px', bg: '#0F766E', fg: '#FFFFFF', sh: 'none' }
+      : { t, al: 'flex-start', br: '14px 14px 14px 4px', bg: '#FFFFFF', fg: '#1F2A2A', sh: '0 0 0 1px rgba(17,19,24,.07)' });
+    const F = (a) => a.map((t) => ({ t }));
+    return {
+      meta: [{ k: 'Klienti', v: 'Klinikë dentare, Prishtinë' }, { k: 'Shërbimet', v: 'Uebsajt · Rezervime · AI' }, { k: 'Afati', v: '14 ditë pune' }, { k: 'Paketa', v: 'Biznes + AI Rezervime' }],
+      pages: PG.map(([k, l]) => ({ l, on: st.pg === k ? 'true' : 'false', pick: () => this.setState({ pg: k }) })),
+      devs: [['desk', 'Desktop'], ['mob', 'Celular']].map(([k, l]) => ({ l, on: st.dev === k ? 'true' : 'false', pick: () => this.setState({ dev: k }) })),
+      v: {
+        desk, mob: !desk, w: desk ? '100%' : '380px', r: desk ? '12px' : '32px',
+        path: PG.find((p) => p[0] === st.pg)[2], navPad: desk ? '14px 32px' : '14px 18px',
+        hero: desk ? '1.1fr 1fr' : '1fr', pad: desk ? '40px 32px' : '22px 18px', padX: desk ? '32px' : '18px',
+        hl: desk ? '46px' : '30px', imgH: desk ? '300px' : '180px', cols3: desk ? 'repeat(3, minmax(0, 1fr))' : '1fr'
+      },
+      pg: { home: st.pg === 'home', book: st.pg === 'book', prices: st.pg === 'prices', chat: st.pg === 'chat' },
+      svcCards: [{ n: 'Kontroll dhe pastrim', d: 'Kontroll, pastrim dhe këshilla, 45 min', p: 'nga €35' }, { n: 'Mbushje', d: 'Material estetik në ngjyrën e dhëmbit', p: 'nga €30' }, { n: 'Zbardhim', d: 'Në klinikë, rreth 60 minuta', p: 'nga €120' }],
+      bSvc: ['Kontroll', 'Pastrim', 'Mbushje', 'Zbardhim'].map((l) => ({ l, on: st.svc === l ? 'true' : 'false', pick: () => this.setState({ svc: l }) })),
+      bDays: days.map((l, i) => ({ l, on: st.day === i ? 'true' : 'false', pick: () => this.setState({ day: i, slot: null }) })),
+      bSlots: slots.map((l, i) => { const off = (i + st.day) % 3 === 0; return { l, offA: off ? 'true' : 'false', on: st.slot === l ? 'true' : 'false', pick: () => { if (!off) this.setState({ slot: l }); } }; }),
+      noSlot: st.slot ? 'false' : 'true',
+      bLabel: st.slot ? 'Konfirmo: ' + st.svc + ', ' + days[st.day] + ', ' + st.slot : 'Zgjidhni një orë',
+      book: () => { if (st.slot) this.setState({ booked: true }); },
+      notBooked: !st.booked, booked: st.booked,
+      bSummary: st.svc + ' · ' + days[st.day] + ' nëntor · ora ' + (st.slot || ''),
+      rebook: () => this.setState({ booked: false, slot: null }),
+      priceList: [['Kontroll i përgjithshëm', '20 min', '€15'], ['Kontroll dhe pastrim', '45 min', '€35'], ['Mbushje estetike', '30–60 min', '€30–50'], ['Trajtim i kanalit', '2 vizita', 'nga €90'], ['Nxjerrje dhëmbi', '30 min', 'nga €25'], ['Zbardhim në klinikë', '60 min', '€120'], ['Kurorë qeramike', '2–3 vizita', 'nga €220'], ['Implant', 'Sipas planit', 'nga €550']].map(([n, t, p]) => ({ n, t, p })),
+      chat: [bubble('u', 'A punoni të shtunën?'), bubble('b', 'Po, të shtunën jemi hapur 09:00–14:00. Dëshironi të rezervoni një termin?'), bubble('u', 'Po, për pastrim. Kam frikë pak nga dentisti 😅'), bubble('b', 'E kuptoj plotësisht, ndodh shpesh. Pastrimi nuk dhemb dhe doktori ju shpjegon çdo hap. Kam të lirë të shtunën 10:30 ose 12:00. Cila ju përshtatet?'), bubble('u', '10:30')],
+      baTabs: [['before', 'Para'], ['after', 'Pas']].map(([k, l]) => ({ l, on: st.ba === k ? 'true' : 'false', pick: () => this.setState({ ba: k }) })),
+      isBefore: st.ba === 'before', isAfter: st.ba === 'after',
+      before: F(['Faqe e vjetër që hapet keq në celular', 'Termine vetëm me telefon, 09–17', 'Asnjë çmim i shfaqur askund', 'Mesazhet pas orarit mbeten pa përgjigje']),
+      after: F(['Ballina hapet për nën 2 sekonda', 'Rezervim online në 30 sekonda, 24/7', 'Lista e plotë e çmimeve, publike', 'Asistent që përgjigjet natën në 3 gjuhë']),
+      decisions: [
+        { n: '01', h: 'Butoni “Rezervo” nuk zhduket kurrë', p: 'Në celular qëndron poshtë ekranit gjatë gjithë faqes. Pacienti nuk duhet ta kërkojë.' },
+        { n: '02', h: 'Çmimet publike, me intervale', p: 'Frika nga kostoja është arsyeja kryesore pse njerëzit e shtyjnë vizitën. Çmimet e qarta e ulin këtë frikë.' },
+        { n: '03', h: 'Ngjyrë e qetë, jo e bardha klinike', p: 'Jeshile e thellë dhe fotografi të ngrohta, që faqja të ndihet si vend i sigurt, jo si spital.' }
+      ],
+      tl: [['Ditët 1–2', 'Auditim dhe bisedë', 'Pyetjet e pacientëve, çmimet, oraret dhe konkurrenca.'], ['Ditët 3–5', 'Struktura dhe tekstet', 'Faqet, rruga e rezervimit dhe tekstet në 3 gjuhë.'], ['Ditët 6–8', 'Dizajni', 'Ballina dhe rezervimi, në desktop dhe celular.'], ['Ditët 9–11', 'Ndërtimi', 'Faqja, kalendari, SMS dhe asistenti.'], ['Dita 12–13', 'Testimi', 'Shpejtësia, celularët e vjetër dhe 50 pyetje për asistentin.'], ['Dita 14', 'Lansimi', 'Google Business, Analytics dhe trajnim për recepsionin.']].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? '#0B2A5C' : '#FFFFFF', ring: i === 5 ? '#EDF2FF' : '#D9DCE1' })),
+      goals: [
+        { v: '−40%', h: 'Telefonata për termine', p: 'Pjesa e rezervimeve që kalon online ose te asistenti.' },
+        { v: '+25%', h: 'Rezervime pas orarit', p: 'Termine që sot humbasin sepse askush nuk përgjigjet.' },
+        { v: '−30%', h: 'Mungesa në termine', p: 'Me kujtues automatik me SMS 24 orë para.' },
+        { v: 'Top 3', h: 'Në Google Maps lokalisht', p: 'Për “dentist Prishtinë” brenda 90 ditëve.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

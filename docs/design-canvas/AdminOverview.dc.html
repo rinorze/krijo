@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="overview" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Good evening</h1>
+<span style="font-size: 14px; color: #6E7580;">Thursday, 19 November</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+<a href="AdminLeads.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none;">+ New lead</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #E6E8EC; border-radius: 12px;">
+<span style="font-size: 13px; color: #6E7580;">{{k.l}}</span>
+<span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">{{k.v}}</span>
+<span style="font-size: 12px; color: {{k.dc}};">{{k.d}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<section style="flex: 2 1 420px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; gap: 8px;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Monthly recurring revenue (€)</h2><span style="font-size: 13px; color: #6E7580;">Last 6 months</span></div>
+<div style="display: flex; align-items: flex-end; gap: 14px; height: 220px; padding-top: 20px; border-bottom: 1px solid #E6E8EC;" role="img" aria-label="MRR grew from €190 in June to €1.014 in November">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%;">
+<span style="font-size: 12px; font-weight: 600; color: {{b.lc}};">{{b.label}}</span>
+<div style="width: 100%; max-width: 56px; height: {{b.h}}; border-radius: 6px 6px 0 0; background: {{b.c}};"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 14px;">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6"><span style="flex: 1; text-align: center; font-size: 12px; color: #6E7580;">{{b.m}}</span></sc-for>
+</div>
+</section>
+<section style="flex: 1 1 280px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600;">Pipeline by stage</h2>
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 24px; align-items: center; gap: 10px; font-size: 14px;">
+<span>{{s.n}}</span>
+<span style="height: 8px; border-radius: 4px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{s.w}}; background: #0B2A5C; border-radius: 4px;"></span></span>
+<b style="font-weight: 600; text-align: right;">{{s.c}}</b>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #6E7580; margin-top: 4px;">Open value €12.230 · won this month €1.620</span>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<section style="flex: 2 1 420px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; padding: 16px 20px;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Recent leads</h2><a href="AdminLeads.dc.html" style="font-size: 13px; text-decoration: none;">All leads</a></div>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px;">
+<thead><tr style="text-align: left; color: #6E7580; font-size: 12px;"><th style="padding: 8px 20px; font-weight: 500;">Business</th><th style="padding: 8px; font-weight: 500;">Service</th><th style="padding: 8px; font-weight: 500;">Source</th><th style="padding: 8px 20px; font-weight: 500; text-align: right;">Value</th></tr></thead>
+<tbody>
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #EFF1F3;"><td style="padding: 12px 20px;"><span style="font-size: 11px; font-weight: 600; color: #6E7580; margin-right: 8px;">{{r.cc}}</span><b style="font-weight: 500;">{{r.b}}</b></td><td style="padding: 12px 8px;"><span style="font-size: 12px; font-weight: 500; color: #2458B3; background: #EDF2FF; padding: 3px 8px; border-radius: 6px;">{{r.s}}</span></td><td style="padding: 12px 8px; color: #6E7580;">{{r.src}}</td><td style="padding: 12px 20px; text-align: right; font-variant-numeric: tabular-nums;">{{r.v}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex: 1 1 280px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Today</h2><span style="font-size: 13px; color: #6E7580;">{{doneText}}</span></div>
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="5">
+<label style="display: flex; gap: 10px; align-items: flex-start; min-height: 36px; padding: 6px 0; font-size: 14px; line-height: 1.4; cursor: pointer;"><input type="checkbox" checked="{{t.done}}" onChange="{{t.toggle}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #0B2A5C; flex: none;"><span style="color: {{t.color}}; text-decoration: {{t.deco}};">{{t.t}}</span></label>
+</sc-for>
+<h2 style="margin: 12px 0 0; font-size: 16px; font-weight: 600;">Next deadlines</h2>
+<sc-for list="{{deadlines}}" as="d" hint-placeholder-count="3">
+<a href="AdminProjects.dc.html" style="display: flex; justify-content: space-between; gap: 8px; min-height: 36px; align-items: center; font-size: 14px; color: #111318; text-decoration: none;"><span>{{d.n}}</span><span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 3px 8px; border-radius: 6px; white-space: nowrap;">{{d.d}}</span></a>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: [false, false, true, false, false] }; }
+  renderVals() {
+    const months = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    const vals = [190, 338, 497, 576, 916, 1014];
+    const todoText = ['Send audit to Farmacia Shëndeti', 'Call Kontabiliteti Pro about the proposal', 'Approve December posts for Kafe Rruga', 'Reply to unread chats, Restorant Liqeni', 'Publish blog post: Sa kushton një uebsajt?'];
+    const d = this.state.done;
+    return {
+      kpis: [
+        { l: 'New leads', v: '5', d: '+3 vs last week', dc: '#17784F' },
+        { l: 'Open pipeline', v: '€12.230', d: '14 open leads', dc: '#6E7580' },
+        { l: 'Active projects', v: '6', d: '2 waiting on client', dc: '#6E7580' },
+        { l: 'Unpaid invoices', v: '€1.136', d: '2 overdue', dc: '#B3261E' },
+        { l: 'MRR', v: '€1.014', d: '+€98 vs October', dc: '#17784F' }
+      ],
+      bars: vals.map((v, i) => ({
+        m: months[i], h: Math.round(v / 1200 * 180) + 'px',
+        c: i === vals.length - 1 ? '#0B2A5C' : '#C9D6EC',
+        label: i === vals.length - 1 ? '€' + v.toLocaleString('de-DE') : '',
+        lc: '#0B2A5C'
+      })),
+      stages: [['New', 5], ['Contacted', 4], ['Audit sent', 3], ['Proposal', 2], ['Won', 2]].map(([n, c]) => ({ n, c, w: (c / 5 * 100) + '%' })),
+      recent: [
+        { cc: 'AL', b: 'Hotel Kroni', s: 'Chatbot', src: 'Instagram', v: '€590' },
+        { cc: 'KS', b: 'Farmacia Shëndeti', s: 'Website', src: 'Website form', v: '€790' },
+        { cc: 'MK', b: 'Ëmbëlsira Ana', s: 'Brand + Social', src: 'Referral', v: '€730' },
+        { cc: 'AL', b: 'Klinika Fizio+', s: 'Website', src: 'Google', v: '€790' },
+        { cc: 'KS', b: 'Agro Dukagjini', s: 'Online store', src: 'LinkedIn', v: '€1.490' }
+      ],
+      doneText: d.filter(Boolean).length + ' of ' + d.length + ' done',
+      todos: todoText.map((t, i) => ({
+        t, done: d[i], color: d[i] ? '#6E7580' : '#111318', deco: d[i] ? 'line-through' : 'none',
+        toggle: () => { const n = d.slice(); n[i] = !n[i]; this.setState({ done: n }); }
+      })),
+      deadlines: [
+        { n: 'AutoPro Servis · Google Business', d: '19 Nov' },
+        { n: 'Furra e Gjyshes · Website Start', d: '21 Nov' },
+        { n: 'Apartamentet Deti · Chatbot', d: '25 Nov' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

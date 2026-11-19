@@ -1,0 +1,139 @@
+# How Western Balkan web, branding and digital agencies present themselves visually, and where the gaps are
+
+Method note (read first): 39 agency homepages were loaded in a headless Chromium on 18 Nov 2026 at 1440x900. For each one I took a hero screenshot and read the computed fonts, colours, language and page text, then grepped the text for prices (€/EUR/çmim/цена) and AI or chatbot offers. Visual descriptions below come from those screenshots and computed styles. They are not claims taken from the agencies' own copy. The screenshots and text dumps are in the session scratchpad (`.../scratchpad/shots`, `shots2`, `txt`), which is temporary. "Unreachable" means the domain did not load or was parked on that date.
+
+**Previously reviewed in this project (not new findings):** Kutia, Zebra Agency, Vatra, uebkos, hostinkos, BeeDynamic and Solarity were already covered in the earlier strategy and moodboard rounds. 3pika and Skica are known anti-references. All of these appear below only briefly, and they are labelled.
+
+## Which agencies lead in Kosovo, Albania and North Macedonia, and what do their sites look like?
+
+### Takeaway
+No studio in the three markets has a site that matches the regional benchmarks. Most local sites are English-first and dark-mode, built from a generic grotesk with a neon or purple accent and a client-logo strip. They read as SaaS or Framer templates. The clear exceptions are Karrota (Gheg-Albanian voice with an AI product line), Trembelat (archival Albanian typography) and, at a smaller scale, Unikan (the only trilingual SQ/MK/EN site) and Strani.mk (Macedonian-first, with stated delivery times).
+
+### Cited Findings
+
+**Kosovo**
+- **Karrota**, https://karrota.wtf (Prishtina and Tirana; the old karrota.com domain is parked or for sale). Light grey page with an orange accent, a hand-drawn rabbit mascot and intentionally wobbly lines. All copy is in colloquial Gheg Albanian, for example "Sjemi prefekt. Por këto gbime janë me qëllim." It calls itself an "AI-fluent" agency that has lasted 22 years, and the cookie consent runs as a chat widget. It sells its own products: Toong (toong.ai), an AI assistant that answers customers 24/7 on Messenger, Instagram, WhatsApp, Telegram, email and web; Hopinion.ai; and a free open dictionary of new Albanian words, Shqiptarisht.com. No prices are shown. Languages: SQ and EN. Quality: high, and the most distinctive site in the region. — [karrota.wtf](https://karrota.wtf); Clutch says Karrota is the only Kosovo or Albania agency to win a Cannes Gold Lion (NEWBORN monument, 2008) — [Clutch](https://clutch.co/profile/karrota)
+- **Koperativa**, https://koperativa.com/en (Prishtina). White page set in PP Neue Montreal, Whyte and PT Serif. The hero is a full-bleed photo of the agency's own work (a "Green & Digital Week" poster). Languages: EN and AL. No prices or AI offer. Quality: clean, conventional ad agency. — [koperativa.com](https://koperativa.com/en); described as "award-winning" — [Clutch](https://clutch.co/go-to-review/koperativa/445729)
+- **Trembelat**, https://trembelat.com (Prishtina). A newspaper-style grid of archival material: old maps of Prishtina, handwritten letters, and the book cover "Tipografia shqiptare 1555–1912" set in historic Albanian letterforms. Projects include the digital archive "Prishtina në histori". Language: Albanian. The only price is €5 for an e-book. No AI offer. Quality: editorial and rooted in culture rather than commercial. — [trembelat.com](https://trembelat.com); type designer Yll Rugova is part of the TrembeLat team — [Luc Devroye](https://luc.devroye.org/kosovo.html)
+- **Eris Agency**, https://eris.agency (Prishtina). Black page with a neon-green radial glow and a huge wide grotesk ("Monument") spelling "GROWTH", with Inter for body text. Albanian is the default, with EN available. No prices or AI offer. Quality: polished, but a common template look. — [eris.agency](https://eris.agency)
+- **DETAY Studio**, https://detay.tech/detay-studio/ (Prishtina and Switzerland; detay.studio redirects here). Near-black page set in Funnel Display and Inter. The hero shows a glassy 3D isometric "UX" icon card, a stock SaaS motif. It offers AI and automation, and the page text mentions chatbots. English only. No prices. — [detay.tech](https://detay.tech/detay-studio/)
+- **Vorbulla**, https://vorbulla.com (Gjakova). White page with Space Grotesk at 100px and an abstract 3D scribble object. It offers "AI Automation & Agents". Languages: EN, SQ, DE. No prices. — [vorbulla.com](https://vorbulla.com)
+- **TENTON**, https://tenton.co (Prishtina, with a Prizren office per Clutch). White page in Proxima, with line illustrations and ISO 27001/9001 badges in the hero. The title positions it as a "Custom Software Development & AI Company". English only. — [tenton.co](https://tenton.co); Prizren office — [Clutch](https://clutch.co/xk/web-designers)
+- **Kaiyro**, https://kaiyro.com (Prishtina, built on Framer). White page in Manrope, with a purple #9e00ff pill CTA and colourful rounded project cards. English only. — [kaiyro.com](https://kaiyro.com)
+- **HOX Media**, https://hoxmedia.net (Prishtina). Black and yellow (#ffcc33), set in Montserrat, Anton and Caveat. The hero has a dark stock-style office-building photo, a "4.8 stars" rating and "Join 97+ other loving customers" with avatars. English only. Quality: a template cliché. — [hoxmedia.net](https://hoxmedia.net)
+- **Talenko Agency**, https://talenkoagency.com (Prishtina). Dark #1e1e1e page in Clash Display, with red full stops. It is German-first and aimed at DACH outsourcing. — [talenkoagency.com](https://talenkoagency.com)
+- **New Born Media**, https://newborn.media (Prishtina and Tirana). Black page with Mabry Pro at 120px, a faded-then-solid headline and a pill nav. English only. — [newborn.media](https://newborn.media)
+- **Polar Bear Agency**, https://polarbearagency.com (Prishtina). The headless browser failed with an HTTP/2 protocol error; curl returned a 200 status. The static HTML shows Arial and a nav that mixes Albanian ("BALLINA") with English. Treat it as partly unreachable. — [polarbearagency.com](https://polarbearagency.com)
+- **Qream** (listed on Clutch as a Kosovo design agency): qream.com is parked, and Webflow ties the name to a Ukraine-based agency. Unverified and unreachable. — [Webflow profile](https://webflow.com/@qream-design-agency)
+- **Kutia** (previously reviewed), https://kutia.net. Light page with a grotesk headline, a green highlight bar and an "Ask Kutia" chatbot button. It now positions itself as custom software and "AI in Production". — [kutia.net](https://kutia.net)
+- **3pika** (anti-reference), https://3pika.com. Cream background with lime highlighter, Montserrat at 96px plus Caveat handwritten notes and a live "Jemi në studio 17:17" clock. It is Albanian-first and promises a "çmim fiks" (fixed price) offer, and it shows product prices (€4.99 Windows app). — [3pika.com](https://3pika.com)
+- **Skica** (anti-reference), https://skica.studio. Dark navy glow, Inter, a "next-gen digital agency" pill and a logo strip. English only. — [skica.studio](https://skica.studio)
+
+**Albania (Tirana)**
+- **BoldCrest**, https://www.boldcrest.com (Tirana, founded 2019). Black page with Metropolis Bold at 112px ("Go bold or go unseen.") above a grid of case studies. Languages: IT, FR, EN, with no Albanian. No prices or AI. Quality: solid branding portfolio. — [boldcrest.com](https://www.boldcrest.com); founding — [Clutch](https://clutch.co/profile/boldcrest)
+- **Gheg Digital**, https://ghegdigital.com (ghegstudio.com redirects here). Black page with an orange radial glow, a centred system-font hero ("Creativity has no borders") and a cross-sell for "Plug eSim". English only. — [ghegdigital.com](https://ghegdigital.com)
+- **Blank Agency**, https://blank.al. A purple (#6b04ff) gradient hero with Plus Jakarta Sans ExtraBold, a green pill CTA, Freepik assets in the markup and a client-logo strip. Albanian-first with EN. Its nav has a "Çmimet" (Prices) page. — [blank.al](https://blank.al)
+- **Sfida.PRO**, https://sfida.pro (Tirana, WordPress since 2000). Navy #0a1a26 page with Poppins ExtraBold at 84px, blue gradient key words and stat counters. It publishes prices: sites "from €1,500" and managed WordPress "from €33/mo". English only. — [sfida.pro](https://sfida.pro)
+- **Vatra** (previously reviewed), https://vatra.al. Established in 2003. — [Sortlist](https://www.sortlist.co.uk/agency/vatra-agency)
+- **Dots**, https://dots.al: "Coming Soon" page with a purple #667eea→#764ba2 gradient and a 🚀 emoji. Effectively unreachable as an agency site. — [dots.al](https://dots.al)
+- Unreachable on 18 Nov 2026: blerus.studio / blerusstudio.com (Blerus Studio) and pammstudio.com (PAMM Studio). Both studios are listed on directories. — [Clutch Blerus](https://clutch.co/profile/blerus-studio), [DesignRush PAMM](https://www.designrush.com/agency/profile/pamm-studio)
+
+**North Macedonia (Skopje, Tetovo)**
+- **Unikan**, https://unikan.ch (Tetovo and Switzerland). Warm off-white and coral red (#da4453), Poppins Bold at 85px, and device mockups on a concrete plinth. Languages: EN, SQ, MK, which makes it the only trilingual site found. The homepage shows a €10,000 prize from the Innovative Applications for Urban Living hackathon (Feb 2025). — [unikan.ch](https://unikan.ch)
+- **atlanticWest**, https://atlanticwest.co (Tetovo, founded 2024). Dark navy page with Bricolage Grotesque Light at 115px, phone mockups and a floating dock nav. It says "Fixed pricing. You know the cost before we start" and has a per-page price configurator (values loaded by script and showed €0 headless). English only. — [atlanticwest.co](https://atlanticwest.co); founding — [Clutch](https://clutch.co/mk/agencies/branding)
+- **oLive Brandlab**, https://www.olivebl.com (Tetovo). WordPress with Yanone Kaffeesatz and Open Sans and a red-and-green sci-fi hero image. Looks dated. English only. — [olivebl.com](https://www.olivebl.com)
+- **Strani.mk**, https://strani.mk (Skopje, founded 2017). Black page with Unbounded ExtraBold, JetBrains Mono and a lime CTA. The hero shows a "0.8s / Lighthouse 100" performance widget and promises "1–2 недели" (1–2 weeks) delivery. Languages: MK, EN, SL. No prices. — [strani.mk](https://strani.mk)
+- **Inventive**, https://inventive.mk (listed on Clutch as "Shkupi"). Navy page with a glowing blue orb and lime Georgia italic ("креативност"). The site is in Macedonian only, with no Albanian despite the Clutch label. It lists three marketing-package tiers with deliverables (reels and posts per month) but no prices ("Побарај понуда", request an offer). — [inventive.mk](https://inventive.mk); [Clutch](https://clutch.co/mk/agencies/branding)
+- **Tehnika**, https://tehnika.mk (Skopje). Dark #0f1216 page with Rubik, a teal CTA (#2fd6a8) and a grid background. It offers "AI assistants and automations that route leads". Languages: EN, MK. — [tehnika.mk](https://tehnika.mk)
+- **Alphamark**, https://alphamark.design (Skopje). Black page with a giant pixel wordmark (DotGothic16), Inter Display, a yellow #ffff01 CTA and a "4.9 Clutch" badge. It is a B2B branding studio. English only. — [alphamark.design](https://alphamark.design)
+- **Fabricca**, https://fabricca.cc (Skopje, Munich, Vienna; since 2013). A flat pastel-pink (#ffe1e1) field with Sailec Regular ("Hey there! We are Fabricca.") and "international award-winning" copy without specifics. — [fabricca.cc](https://fabricca.cc)
+- **Identity Creative**, https://id.com.mk (Skopje). A solid red #d91f28 field and an interactive Mona Lisa with pixel sunglasses ("Click to add even more charm"), set in Space Grotesk. — [id.com.mk](https://id.com.mk)
+- **Pageland**, https://www.pageland.eu (Skopje and Dubai). White page with Actay Wide Bold uppercase ("A MARKETING AGENCY WITH A TWIST") and a beige accent. — [pageland.eu](https://www.pageland.eu)
+- **Archivo Studios**, https://archivostudios.framer.website (Skopje; on a Framer subdomain, no own domain). Cream page in DM Sans and Geist with a photo-card hero. — [archivostudios.framer.website](https://archivostudios.framer.website)
+- **Digital Present**, https://digitalpresent.io (Skopje, est. 2015). Black page with a purple glow and Humane condensed at about 370px ("UNFORGETTABLE"), with Geist Mono. Calls itself an "award-winning design & development studio". — [digitalpresent.io](https://digitalpresent.io)
+
+### Inferences
+- The Kosovo "leaders" by reputation (Karrota, Koperativa) are ad agencies, not web studios. The web-focused firms (TENTON, Vorbulla, DETAY, Kaiyro, HOX) mostly look like international SaaS templates. There is room for a web-and-AI studio with a strong local visual identity.
+- Albanian-speaking studios in North Macedonia (Tetovo: Unikan, atlanticWest, oLive) mostly present in English. Only Unikan offers Albanian and Macedonian side by side.
+
+### Gaps
+- Leadership was judged from directory presence, reputation claims and site quality. Neither Clutch nor any other source gives traffic or revenue data that would rank "leaders" objectively.
+- I found no web studio based in Prizren. TENTON's Prizren office is the only one found.
+- Kosovo 2.0, Prishtina Insight business coverage and Kreative Kosova were not searched in depth, because of the tool-call budget.
+
+## Which Balkan studios have won international awards (Awwwards, EDA, Red Dot, ADC*E) from 2023 to 2026, and what is their style?
+
+### Takeaway
+The award winners are concentrated in Croatia, with Serbia and Slovenia further behind. Two styles recur. One is a stark black or white page where the work leads (Studio Size, April). The other is a quiet white page tied to a real place (Tumpić/Prenc's live Rovinj weather widget). None of them uses glow gradients, mockups or growth headlines. No Kosovo, Albania or North Macedonia studio appears among the EDA 2025 winners.
+
+### Cited Findings
+- **EDA 2025 winners (festival in Ljubljana, 5–8 June 2025).** Studio Tumpić/Prenc (Croatia) won Silver in Food & Beverage Packaging for Famìa. Studio Size (Croatia) won Silver in Motion Graphics for Hot Type. Schrifteria Foundry (Serbia) won Bronze in Original Typeface – Text for SFT Schrifted Serif. Monoform (Slovenia) won Silver in Product Catalogue for Green Freedom. The article names no winners from BiH, Montenegro, North Macedonia, Albania or Kosovo. — [Media Marketing, 9 Jun 2025](https://www.media-marketing.com/en/news/european-design-festival-2025-concludes-in-ljubljana-designers-from-croatia-serbia-and-slovenia-among-the-award-winners/)
+- **Studio Size**, https://studio-size.com (Zagreb, 12 people). It appears in the EDA ranking of the top 20 design studios in Europe and is ranked first in Europe for packaging. It was nominated for Awwwards Site of the Year 2025 (the Exat font site for Hot Type) and won an Awwwards Site of the Day. — [Media Marketing, Mar 2026](https://www.media-marketing.com/en/news/from-zagreb-to-the-top-of-europe-studio-size-is-writing-a-new-chapter-in-croatian-design). The site has a black background, Neue Haas Grotesk Display at about 108px and a full-width grid of loud poster work (Vignelli), with 41 video elements on the homepage. Copy is a typographic list: "branding / strategy / packaging / motion / naming". — [studio-size.com](https://studio-size.com)
+- **Tumpić/Prenc**, https://www.tumpic-prenc.com (Rovinj). Besides the EDA 2025 Silver, Istriana was recognised at the Fedrigoni Top Awards. — [Media Marketing](https://www.media-marketing.com/en/news/two-new-international-awards-for-studio-tumpic-prenc/). An earlier EDA Best of Show predates 2023. — [Time Out Croatia](https://www.timeout.com/croatia/news/rovinj-based-studio-tumpic-prenc-wins-best-of-show-at-european-design-awards-050420). The site is white, with a bold Inter statement about process, a hand-drawn black wave and a live widget: "It's currently 12° and mostly cloudy in the coastal city of Rovinj." The menu is HR/EN. — [tumpic-prenc.com](https://www.tumpic-prenc.com)
+- **Schrifteria Foundry** (Belgrade). Besides the EDA 2025 Bronze, it won a Merit at the 2025 ADC Awards (One Club ADC, not ADC*E) for SFT Schrifted Serif. — [One Club ADC](https://www.oneclub.org/awards/adcawards/-award/57126/sft-schrifted-serif/). Its site was not checked.
+- **Le:mma Studio**, https://lemma.studio (New York and Belgrade). Nominated for Awwwards Studio of the Year in 2023. — [Codrops, May 2026](https://tympanus.net/codrops/2026/05/11/lemma-studio-building-the-feeling-behind-the-screen/). The Webflow site timed out on screenshot. Its text reads "A strategy-led studio shaping digital presence…" — [lemma.studio](https://lemma.studio)
+- **April Studio**, https://aprilstudio.rs (Belgrade). Has an Awwwards profile with a 2025 honourable mention. — [Awwwards](https://www.awwwards.com/AprilStudio/). The site is white with Akkurat Pro ("Strategy / Design / Development") and very little else. The work tiles show Cyrillic typographic identity ("Јутро"). Languages: EN, SR. — [aprilstudio.rs](https://aprilstudio.rs)
+- **Futura DDB**, https://www.futuraddb.com/en (Ljubljana). Creative director Žare Kerin and Futura DDB hold 14 Red Dot awards, including a Best of the Best (year not given in the source). — [Media Marketing](https://www.media-marketing.com/en/news/first-best-of-the-best-red-dot-brand-award-in-communication-design-in-slovenia-for-zare-kerin-and-futura-ddb/). The site has a black video hero, a pink #ed91da accent and Campton type.
+- **Bruketa&**, https://bruketa.com (Zagreb; bruketa-zinic.com redirects). A full-screen video hero set in Untitled Sans and Serif. — [bruketa.com](https://bruketa.com). I did not verify its 2023–26 award specifics.
+- **Bornfight**, https://www.bornfight.com (Osijek). Deep purple #23094e with PowerGrotesk uppercase. It has repositioned as a venture studio ("We build, scale, and invest in digital product startups"). — [bornfight.com](https://www.bornfight.com)
+- **Studio Sonda**, https://www.sonda.hr (Istria). The site blocked the automated request with a security page, so it is unreachable to bots. — [sonda.hr](https://www.sonda.hr)
+- **Bosnia**: Via Media (Sarajevo) won Bosnia's first Eurobest awards in 2025 (Bronze in PR and Glass for Bingo, an advertising award rather than design). — [Media Marketing](https://www.media-marketing.com/en/news/a-historic-first-for-bosnia-herzegovina-via-media-shines-at-eurobest-2025/). Its site viamedia.ba shows only "Coming Soon". — [viamedia.ba](https://viamedia.ba)
+- **Montenegro**: Bild Studio, https://www.bild-studio.com (Podgorica, product development). White page with Suisse Intl and a mint #1ee698 accent, pitching "AI-speed delivery". — [bild-studio.com](https://www.bild-studio.com); AMM award per its own press post — [Bild](https://www.bild-studio.com/en/?p=3179). Aquarius Group won best creative agency in the region at CIM Awards 2025 in Kotor. — [SEE Srpska](https://seesrpska.com/en/kvalitet/tri-priznanja-cim-awards-2025-za-aquarius-group-11-6-2025)
+
+### Inferences
+- The award-winning Balkan studios share three habits. Their hero copy names a discipline or a process rather than "growth". The work itself fills the screen. They run a single typeface family with no gradients. Their sites show no prices, which suits international branding clients and differs from Krijo's local SMB market.
+- Tumpić/Prenc's live Rovinj weather line is the clearest benchmark example of place identity in an award-level studio site.
+
+### Gaps
+- I could not filter Awwwards Site of the Day winners by country. Search tools return Awwwards listing pages without studio locations. I could not confirm any Awwwards award for a Kosovo, Albania or North Macedonia studio for 2023–2026.
+- I found no Red Dot or ADC*E 2023–2026 winners from Kosovo, Albania or North Macedonia, and no Serbian or Bosnian ADC*E entries.
+- The sites of Monoform (Slovenia) and Schrifteria were not visited.
+
+## What clichés recur across the region (stock photos, purple gradients, rocket icons, generic SaaS templates)?
+
+### Takeaway
+The dominant regional look is a dark page with a radial glow, a generic geometric grotesk, a neon-lime or purple accent and an English "growth/results" headline, followed by a client-logo strip and a star rating. Rockets are now rare. The current clichés are glow, lime, device mockups and Clutch badges.
+
+### Cited Findings
+- **Dark page with a coloured radial glow:** Eris (green), Gheg Digital (orange), Skica (navy), Digital Present (purple), atlanticWest, Tehnika, Inventive (blue orb), DETAY. — screenshots of [eris.agency](https://eris.agency), [ghegdigital.com](https://ghegdigital.com), [digitalpresent.io](https://digitalpresent.io), [inventive.mk](https://inventive.mk)
+- **Lime or neon-green accent:** Eris, 3pika (lime highlighter), Strani.mk (lime CTA), Inventive (lime italic), Blank (green pill), Tehnika (teal). — [strani.mk](https://strani.mk), [blank.al](https://blank.al)
+- **Purple:** Blank (#6b04ff gradient hero), Kaiyro (#9e00ff CTA), Digital Present (purple glow), Bornfight (#23094e), dots.al (#667eea→#764ba2, the default "AI startup" gradient). — [blank.al](https://blank.al), [kaiyro.com](https://kaiyro.com), [dots.al](https://dots.al)
+- **Rocket icon:** found only on the dots.al "Coming Soon" page (🚀). — [dots.al](https://dots.al)
+- **Stock imagery:** Freepik assets referenced in blank.al markup. HOX Media's hero uses a generic dark office-tower photo with avatar and star social proof. DETAY uses a glassy 3D icon card. — [blank.al](https://blank.al), [hoxmedia.net](https://hoxmedia.net), [detay.tech](https://detay.tech/detay-studio/)
+- **Generic fonts:** the computed families were Inter (Eris, Blank, DETAY, Skica, Sfida, Tumpić/Prenc), Manrope (Kaiyro, Inventive, Unikan), Poppins (Sfida, Unikan), Plus Jakarta Sans (Blank), Space Grotesk (Vorbulla, id.com.mk), Montserrat (HOX, 3pika), DM Sans (Archivo, atlanticWest). — computed styles from each site above
+- **Device mockups as the hero:** Unikan (laptops on a plinth), atlanticWest (phones), Strani.mk (dashboard widget), 3pika (phone/laptop triangle). — [unikan.ch](https://unikan.ch), [atlanticwest.co](https://atlanticwest.co)
+- **Social proof as decoration:** "4.9 Clutch" (Alphamark), "4.8 stars, 97+ customers" (HOX), ISO badges in the H1 (TENTON), client-logo strips (Blank, Skica, HOX, 3pika). Unspecified "award-winning" claims appear on Fabricca, Digital Present and Alphamark. — [alphamark.design](https://alphamark.design), [hoxmedia.net](https://hoxmedia.net), [tenton.co](https://tenton.co), [fabricca.cc](https://fabricca.cc)
+- **Growth headlines:** "GROWTH" (Eris), "Get noticed. Get results." (Kaiyro), "Growing is good, but Evolving is BETTER" (HOX), "Ideas that build real businesses" (Unikan), "Резултати и креативност" (Inventive), "We amplify brands, boost sales & optimize" (Sfida). — sites above
+- **Prices:** only a few sites publish any. Sfida (from €1,500; €33/mo), 3pika (fixed-price promise and product prices), atlanticWest (a "fixed pricing" configurator), Blank (a "Çmimet" nav page) and Inventive (package tiers without prices). The rest show none. — [sfida.pro](https://sfida.pro), [atlanticwest.co](https://atlanticwest.co), [inventive.mk](https://inventive.mk)
+- **AI offers:** Karrota (Toong 24/7 AI assistant across Messenger, Instagram, WhatsApp, Telegram, email and web), Kutia ("Ask Kutia" chatbot, "AI in Production"), Vorbulla ("AI Automation & Agents"), Tehnika ("AI workflows & automation"), DETAY ("AI & Automation"), TENTON ("AI Company"), Bild ("AI-speed delivery"). No site found shows a live chatbot demo in Albanian with a price. — [karrota.wtf](https://karrota.wtf), [kutia.net](https://kutia.net), [vorbulla.com](https://vorbulla.com), [tehnika.mk](https://tehnika.mk)
+
+### Inferences
+- A site with a light warm background, a serif or a distinctive local display face, no glow and no mockups would already stand apart from about 80% of the local field.
+- Several firms talk about AI, but only Karrota packages an AI assistant as a named product, and it shows no public price. A visible priced AI offer in Albanian is not taken.
+
+### Gaps
+- Stock-photo use was detected only by markup references and visual judgement. It is not a full audit of every image.
+
+## Is any agency using local identity (Albanian language pride, local type, regional imagery), and how?
+
+### Takeaway
+Very few do. Karrota uses Gheg Albanian voice and humour, plus an Albanian-language product (the Shqiptarisht.com dictionary). Trembelat uses archival Albanian typography and Prishtina history. Among the benchmarks, Tumpić/Prenc uses live place data and April uses Cyrillic type. Nobody combines local identity with a clear, priced, SMB-facing web and AI offer.
+
+### Cited Findings
+- **Karrota** writes in spoken Gheg ("Tash që e sqaruam…", "Dashni n'kaç t'parë" for Burger King) and makes its imperfection a feature ("Sjemi prefekt. Por këto gbime janë me qëllim."). It runs Shqiptarisht.com, an open dictionary where users propose and vote on new Albanian words. — [karrota.wtf](https://karrota.wtf)
+- **Trembelat** shows its work as archive. It publishes old maps of Prishtina, 1812 letters by a French diplomat ("Prishtina në histori", with Varg) and the book "Tipografia shqiptare 1555–1912". — [trembelat.com](https://trembelat.com)
+- **Albanian type heritage that a brand could draw on:** Edon Muhaxheri revived the lost Vithkuqi Albanian alphabet as a digital font family. — [AIGA Eye on Design](https://eyeondesign.aiga.org/vithkuqi-a-lost-albanian-alphabet-rescued-by-a-design-student/), [Design Week](https://www.designweek.co.uk/issues/18-24-september-2017/university-project-led-discovery-long-lost-albanian-alphabet/). Kosovo type designers include Yll Rugova (Shkarravina), Qendrim Uka (Gaia Condensed) and Erblin Ahmeti (Banderi, a free geometric sans, 2020). — [Luc Devroye, Kosovo](https://luc.devroye.org/kosovo.html). Kulturë Type, a Kosovo independent foundry, made Gin & Jüs. — [PRINT](https://www.printmag.com/?p=723088). Its kulturetype.com domain is parked, so the site is unreachable.
+- **Language as identity:** Albanian-first sites are 3pika, Eris, Blank and Karrota. Unikan is the only one with SQ, MK and EN together. Strani.mk and Inventive are Macedonian-first. BoldCrest (Tirana) offers IT, FR and EN but no Albanian. — sites above
+- **Benchmarks:** Tumpić/Prenc shows the live Rovinj weather in its header. — [tumpic-prenc.com](https://www.tumpic-prenc.com). April shows Cyrillic identity work. — [aprilstudio.rs](https://aprilstudio.rs)
+
+### Inferences
+- **Space nobody occupies, and so open to Krijo:**
+  1. A light, warm, print-like web studio that writes in Albanian first and offers Macedonian properly, for clinics, restaurants and guesthouses. Karrota is warm and Albanian but is an ad agency. The web studios are dark and English.
+  2. Real local imagery, such as Prishtina, Prizren, Tirana and Tetovo streets, shopfronts and signage, instead of glow, mockups or stock towers. Only Trembelat uses local material, and its material is archival.
+  3. Albanian type heritage (Vithkuqi, Elbasan or Shkarravina-style lettering) used as a brand accent by a commercial studio. Nobody does this.
+  4. Published prices shown openly, together with a live Albanian chatbot demo. Today these appear separately: Sfida and atlanticWest show prices, and Karrota and Kutia show AI.
+- Karrota is the one to watch. It combines Albanian voice with an AI assistant product (Toong), so Krijo's AI-chatbot pitch should not mimic its voice or mascot approach.
+
+### Gaps
+- Instagram and Behance presences were not reviewed for these studios. Local identity may be stronger in their social channels than on their websites.
+- I could not confirm whether any Tetovo studio uses Albanian visual heritage. Their sites are in English or are template-like.

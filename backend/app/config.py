@@ -1,0 +1,63 @@
+"""Runtime configuration, read from environment variables (and backend/.env files locally)."""
+
+from functools import lru_cache
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def normalize_db_url(url: str) -> str:
+    """Neon and Vercel hand out postgres:// URLs; SQLAlchemy needs the psycopg driver name."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=(".env.db", ".env"), extra="ignore")
+
+    database_url: str = "postgresql+psycopg://krijo@localhost:5433/krijo"
+    test_database_url: str | None = None
+
+    # "production" on Vercel (VERCEL_ENV=production), anything else is treated as non-production.
+    vercel_env: str | None = None
+    vercel: str | None = None
+
+    site_url: str = "http://localhost:3020"
+
+    resend_api_key: str | None = None
+    email_from: str = "Krijo Studio <hello@krijo.studio>"
+    # Where new-lead and booking notifications go. Falls back to the business email in Settings.
+    notify_email: str | None = None
+
+    anthropic_api_key: str | None = None
+    anthropic_model: str = "claude-haiku-5-5"
+
+    blob_read_write_token: str | None = None
+    upload_dir: str = "uploads"
+    max_upload_mb: int = 20
+
+    cron_secret: str | None = None
+    revalidate_secret: str | None = None
+
+    # Salt for hashing visitor IPs in rate limits and logs (we never store raw public IPs).
+    ip_salt: str = "krijo-dev-salt"
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def _db(cls, v: str | None) -> str | None:
+        return normalize_db_url(v) if v else v
+
+    @property
+    def on_vercel(self) -> bool:
+        return bool(self.vercel)
+
+    @property
+    def secure_cookies(self) -> bool:
+        return self.on_vercel or self.site_url.startswith("https://")
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

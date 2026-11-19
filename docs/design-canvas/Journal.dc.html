@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Blogu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+.post{display:flex;flex-direction:column;gap:14px}
+.post:hover .post-t{text-decoration:underline;text-underline-offset:3px}
+.cover{aspect-ratio:4/3;border-radius:12px;display:flex;align-items:flex-end;justify-content:space-between;padding:20px;overflow:hidden}
+.srch{display:flex;align-items:center;gap:8px;width:100%;max-width:440px;height:44px;padding:0 14px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#8A919C}
+.srch:focus-within{box-shadow:inset 0 0 0 1px #2458B3,0 0 0 3px #EDF2FF}
+.srch input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:15px;color:#111318}
+@media (max-width:1000px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.jgrid{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="journal" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 88px 48px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <span style="color: #111318;">Blogu</span></nav>
+<h1 class="h1" style="max-width: 940px;">Blogu.<br><span class="g">Udhëzime të thjeshta për biznese.</span></h1>
+<p class="lead" style="max-width: 580px;">Si të merrni më shumë klientë nga Google, Instagram dhe faqja juaj. Pa zhargon, me shembuj nga rajoni.</p>
+<label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Kërko artikuj, p.sh. “Google”" aria-label="Kërko në blog"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;" role="group" aria-label="Kategoritë"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.l}} <span>{{c.n}}</span></button></sc-for></div>
+</section>
+
+<sc-if value="{{showFeat}}" hint-placeholder-val="{{true}}">
+<section style="padding: 0 48px 72px;">
+<a href="Post.dc.html" class="card hov two" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); overflow: hidden;">
+<div style="min-height: 360px; background: radial-gradient(70% 90% at 50% 100%, #D6E0FA 0%, #EEF2FD 45%, #F7F8FC 75%); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 40px;">
+<span style="font-size: 13px; font-weight: 600; color: #2458B3; letter-spacing: .04em; text-transform: uppercase;">Kosovë · 2026</span>
+<span style="font-size: clamp(48px, 6vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: #0B2A5C;">€390–2.500</span>
+<span class="sheet" style="display: flex; gap: 18px; padding: 12px 16px; font-size: 12px; color: #4A5059;"><span><b style="color: #111318;">Start</b> €390</span><span><b style="color: #111318;">Biznes</b> €790</span><span><b style="color: #111318;">Dyqan</b> €1.490</span></span>
+</div>
+<div style="padding: 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+<div style="display: flex; gap: 8px; align-items: center;"><span class="tag">I zgjedhur</span><span class="xs">Çmime · 8 min lexim</span></div>
+<span class="h2 post-t" style="font-size: 34px;">Sa kushton një uebsajt në Kosovë në 2026?</span>
+<span class="p">Çfarë përcakton çmimin, cilat kosto harrohen dhe si t’i krahasoni ofertat pa u mashtruar nga numri i parë.</span>
+<span style="display: flex; align-items: center; gap: 10px; margin-top: 6px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #E6E8EC; color: #6E7580; font-size: 11px; font-weight: 600;">KS</span><span class="sm">[EMRI] · 12 nëntor 2026</span></span>
+</div>
+</a>
+</section>
+</sc-if>
+
+<section style="padding: 0 48px 112px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px;"><span style="font-size: 15px; font-weight: 600;">{{listTitle}}</span><span class="xs">{{countLabel}}</span></div>
+<sc-if value="{{hasPosts}}" hint-placeholder-val="{{true}}">
+<div class="jgrid">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="9">
+<a class="post" href="Post.dc.html">
+<div class="cover hov" style="background: {{p.bg}};"><span style="font-size: 12px; font-weight: 600; color: {{p.fg}}; opacity: .8;">{{p.cat}}</span><span style="font-size: 72px; line-height: .8; font-weight: 600; letter-spacing: -0.05em; color: {{p.fg}};">{{p.g}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span class="xs">{{p.cat}} · {{p.min}} min lexim · {{p.date}}</span>
+<span class="post-t" style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em;">{{p.t}}</span>
+<span class="sm">{{p.x}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noPosts}}" hint-placeholder-val="{{false}}">
+<div style="padding: 64px 24px; border-radius: 14px; background: #FAFAFB; box-shadow: inset 0 0 0 1px #E6E8EC; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;"><span style="font-size: 17px; font-weight: 600;">Asnjë artikull për “{{q}}”</span><span class="sm">Provoni një fjalë tjetër, ose na shkruani pyetjen. Mund të bëhet artikulli i radhës.</span><button type="button" class="btn w" onClick="{{clear}}">Pastro kërkimin</button></div>
+</sc-if>
+</section>
+
+<section class="sec" style="background: #F4F5F7;">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 12px;"><h2 class="h2" style="font-size: 40px;">Një email në muaj. <span class="g">Asgjë tjetër.</span></h2><p class="p">Artikulli i ri, një këshillë që mund ta zbatoni brenda 10 minutave dhe asnjë reklamë.</p></div>
+<div>
+<sc-if value="{{notJoined}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{join}}" style="display: flex; gap: 8px; flex-wrap: wrap;"><input class="fld" type="email" required placeholder="Emaili juaj" aria-label="Emaili për buletinin" style="flex: 1; min-width: 220px;"><button type="submit" class="btn" style="height: 44px;">Abonohu</button></form>
+<span class="xs" style="display: block; margin-top: 10px;">Çabonoheni me një klik. Emaili nuk ndahet me askënd.</span>
+</sc-if>
+<sc-if value="{{joined}}" hint-placeholder-val="{{false}}"><div style="padding: 16px 18px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E8EC; font-size: 14px;"><b style="color: #1F9D61;">Faleminderit!</b> Demo: asgjë nuk u dërgua.</div></sc-if>
+</div>
+</div>
+</section>
+
+</div>
+<dc-import name="SiteFooter" band="no" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', cat: 'all', joined: false }; }
+  renderVals() {
+    const st = this.state;
+    const C = { web: 'Uebsajte', seo: 'Google dhe SEO', ai: 'AI', soc: 'Rrjete sociale', price: 'Çmime' };
+    const COL = { web: ['#F4F5F7', '#0B2A5C'], seo: ['#F4F5F7', '#0B2A5C'], ai: ['#F4F5F7', '#0B2A5C'], soc: ['#F4F5F7', '#0B2A5C'], price: ['#F4F5F7', '#0B2A5C'] };
+    const P = [
+      ['seo', 'Google Business: 10 minuta që ju sjellin klientë', 'Profili falas që shfaqet në Maps. Si ta plotësoni që të dilni para konkurrencës.', 5, '5 nëntor 2026', 'G'],
+      ['ai', 'A ia vlen një chatbot për një klinikë të vogël?', 'Llogaritje e thjeshtë me numrin e mesazheve, kohën e recepsionit dhe mungesat.', 6, '29 tetor 2026', 'AI'],
+      ['soc', 'Instagram apo uebfaqe? Pse ju duhen të dyja', 'Instagram sjell vëmendje, faqja e kthen në klient. Si lidhen të dyja.', 4, '22 tetor 2026', '@'],
+      ['web', '7 gabime që e bëjnë faqen tuaj të ngadaltë', 'Fotot e mëdha, shtojcat e tepërta dhe hosting-u i lirë. Si t’i rregulloni sot.', 6, '15 tetor 2026', '7'],
+      ['web', 'Si të shkruani një faqe “Rreth nesh” që lexohet', 'Më pak “staf profesional”, më shumë njerëz dhe arsye pse t’ju zgjedhin.', 5, '8 tetor 2026', 'Aa'],
+      ['ai', 'Rezervime online: si t’i ulni mungesat në termine', 'Kujtuesit me SMS, kapari dhe anulimi me një klik. Çfarë funksionon realisht.', 5, '1 tetor 2026', '✓'],
+      ['seo', 'Fjalët që kërkojnë klientët tuaj në Prishtinë', 'Si të gjeni çfarë shkruajnë njerëzit në Google, falas, për 15 minuta.', 7, '24 shtator 2026', '#'],
+      ['web', 'Domain .com, .al apo .mk? Çfarë të zgjidhni', 'Kur ia vlen domain-i lokal, kur jo, dhe sa kushton secili në vit.', 4, '17 shtator 2026', '.al'],
+      ['price', 'Çmimet në faqe: t’i shfaqni apo jo?', 'Pse çmimet e qarta sjellin më shumë kontakte, edhe kur jeni më të shtrenjtë.', 5, '10 shtator 2026', '%']
+    ].map(([k, t, x, min, date, g]) => ({ k, t, x, min, date, g, cat: C[k], bg: COL[k][0], fg: COL[k][1] }));
+    const all = P.concat([{ k: 'price', t: 'Sa kushton një uebsajt në Kosovë në 2026?', x: '', feat: true }]);
+    const q = st.q.trim().toLowerCase();
+    const posts = P.filter((p) => (st.cat === 'all' || p.k === st.cat) && (!q || (p.t + ' ' + p.x).toLowerCase().includes(q)));
+    return {
+      q: st.q,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      clear: () => this.setState({ q: '', cat: 'all' }),
+      cats: ['all', 'web', 'seo', 'ai', 'soc', 'price'].map((k) => ({ l: k === 'all' ? 'Të gjitha' : C[k], n: k === 'all' ? all.length : all.filter((p) => p.k === k).length, on: st.cat === k ? 'true' : 'false', pick: () => this.setState({ cat: k }) })),
+      showFeat: !q && (st.cat === 'all' || st.cat === 'price'),
+      posts, hasPosts: posts.length > 0, noPosts: posts.length === 0,
+      listTitle: q ? 'Rezultatet për “' + st.q.trim() + '”' : st.cat === 'all' ? 'Të gjithë artikujt' : C[st.cat],
+      countLabel: posts.length === 1 ? '1 artikull' : posts.length + ' artikuj',
+      notJoined: !st.joined, joined: st.joined,
+      join: (e) => { e.preventDefault(); this.setState({ joined: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

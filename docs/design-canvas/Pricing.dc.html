@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Çmimet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+span.sw{display:inline-block}
+.offer{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 10px 0 10px;border:0;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#2A2E35;font-size:13px;font-weight:600;cursor:pointer}
+.offer[aria-checked="true"] .sw,.opt[aria-checked="true"] .sw{background:#0B2A5C}
+.offer[aria-checked="true"] .sw::after,.opt[aria-checked="true"] .sw::after{left:16px}
+.stp{display:flex;flex-direction:column;gap:14px;padding:24px 0;border-top:1px solid #EFF1F3}
+.stp:first-child{border-top:0}
+.stp-h{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#111318}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EFF1F3;color:#4A5059;font-size:12px;font-weight:600}
+.val{margin-left:auto;font-size:14px;font-weight:600;color:#2458B3}
+.typ{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:0;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8EC;color:#111318;text-align:left;cursor:pointer;font-size:14px;transition:box-shadow .15s,background .15s}
+.typ:hover{box-shadow:inset 0 0 0 1px #B8BEC7}
+.typ[aria-pressed="true"]{background:#F5F8FF;box-shadow:inset 0 0 0 1.5px #0B2A5C}
+.rng{width:100%;accent-color:#0B2A5C;margin:0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border:0;border-top:1px solid #EFF1F3;background:transparent;text-align:left;cursor:pointer}
+.opt:first-of-type{border-top:0}
+.cmp th{text-align:center;color:#111318;font-size:14px}
+.cmp td{text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td:first-child{color:#2A2E35;font-weight:500}
+.cmp td:nth-child(3),.cmp th:nth-child(3){background:#F5F8FF}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="pricing" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 88px 48px 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <span style="color: #111318;">Çmimet</span></nav>
+<h1 class="h1" style="max-width: 900px;">Çmime të qarta.<br><span class="g">Pa surpriza.</span></h1>
+<p class="lead" style="max-width: 600px;">Katër paketa me çmim fiks dhe një llogaritës për çdo gjë tjetër. E dini koston para se të flasim.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; justify-content: center; margin-top: 4px;">
+<div class="seg" role="group" aria-label="Monedha">
+<sc-for list="{{curs}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.l}}</button></sc-for>
+</div>
+<button type="button" class="offer" role="switch" aria-checked="{{offerOn}}" onClick="{{toggleOffer}}"><span class="sw" aria-hidden="true"></span>Oferta e themelimit<span class="tag" style="height: 22px; padding: 0 8px;">−20%</span></button>
+</div>
+<span class="xs">Pa TVSH · Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
+</section>
+
+<section style="padding: 0 48px 96px;">
+<div class="plans">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: 14px; background: {{p.bg}}; box-shadow: inset 0 0 0 1px {{p.edge}};">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 26px;"><span class="h3">{{p.n}}</span><sc-if value="{{p.hot}}" hint-placeholder-val="{{false}}"><span class="tag">Rekomandohet</span></sc-if></div>
+<p class="sm" style="margin: -10px 0 0; min-height: 44px;">{{p.d}}</p>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"><sc-if value="{{p.from}}" hint-placeholder-val="{{false}}"><span class="xs">nga</span></sc-if><span style="font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">{{p.price}}</span><sc-if value="{{p.showOld}}" hint-placeholder-val="{{false}}"><span style="font-size: 15px; color: #9AA0A9; text-decoration: line-through;">{{p.old}}</span></sc-if></div>
+<span class="xs">{{p.note}}</span>
+</div>
+<a class="{{p.btnc}}" href="{{p.href}}" style="width: 100%;">{{p.cta}}</a>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #E6E8EC;">
+<sc-for list="{{p.f}}" as="x" hint-placeholder-count="6"><span class="ck">{{x.t}}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="rule two" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px;">
+<sc-for list="{{trust}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 22px 24px;"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.i}}"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 15px; font-weight: 600;">{{t.h}}</span><span class="sm">{{t.p}}</span></span></div>
+</sc-for>
+</div>
+</section>
+
+<section id="llogaritesi" class="sec" style="background: #FAFAFB;">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 48px;">
+<span class="tag" style="align-self: flex-start;">Llogaritësi</span>
+<h2 class="h2">Ndërtoni projektin. <span class="g">Shihni çmimin menjëherë.</span></h2>
+<p class="p">Zgjidhni çfarë ju duhet. Vlerësimi ndryshon me çdo zgjedhje dhe mund ta dërgoni te ne me një klik.</p>
+</div>
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start;">
+<div class="sheet" style="padding: 4px 28px 8px;">
+<div class="stp">
+<div class="stp-h"><span class="num">1</span>Lloji i projektit</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button type="button" class="typ" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; font-weight: 600;"><span>{{t.n}}</span><span style="color: #4A5059;">{{t.p}}</span></span><span class="xs">{{t.d}}</span></button></sc-for>
+</div>
+</div>
+<div class="stp">
+<div class="stp-h"><span class="num">2</span>Numri i faqeve<span class="val">{{pages}} faqe</span></div>
+<input class="rng" type="range" min="1" max="30" step="1" value="{{pages}}" onInput="{{setPages}}" aria-label="Numri i faqeve">
+<span class="xs">{{pagesNote}}</span>
+</div>
+<div class="stp">
+<div class="stp-h"><span class="num">3</span>Gjuhë<span class="val">{{langs}}</span></div>
+<input class="rng" type="range" min="1" max="4" step="1" value="{{langs}}" onInput="{{setLangs}}" aria-label="Numri i gjuhëve">
+<span class="xs">{{langsNote}}</span>
+</div>
+<div class="stp" style="gap: 0;">
+<div class="stp-h" style="margin-bottom: 6px;"><span class="num">4</span>Shtesa</div>
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="7">
+<button type="button" class="opt" role="switch" aria-checked="{{o.on}}" onClick="{{o.tog}}"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600; color: #111318;">{{o.n}}</span><span class="xs">{{o.d}}</span></span><span style="font-size: 14px; font-weight: 600; color: #2A2E35; white-space: nowrap;">{{o.p}}</span><span class="sw" aria-hidden="true"></span></button>
+</sc-for>
+</div>
+<div class="stp" style="gap: 0;">
+<div class="stp-h" style="margin-bottom: 6px;"><span class="num">5</span>Afati</div>
+<button type="button" class="opt" role="switch" aria-checked="{{rushOn}}" onClick="{{toggleRush}}"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600; color: #111318;">Afat i shpejtë</span><span class="xs">Projekti merr përparësi dhe gati për gjysmën e kohës</span></span><span style="font-size: 14px; font-weight: 600; color: #2A2E35;">+30%</span><span class="sw" aria-hidden="true"></span></button>
+</div>
+</div>
+<aside class="sheet" style="position: sticky; top: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="h3">Vlerësimi juaj</span><span style="font-size: 12px; font-weight: 600; color: #6E7580; padding: 3px 8px; border-radius: 6px; background: #EFF1F3;">{{cur}}</span></div>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFF1F3; font-size: 14px;"><span style="color: #4A5059;">{{l.l}}</span><span style="font-weight: 600; color: {{l.c}}; white-space: nowrap;">{{l.t}}</span></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font-size: 14px; font-weight: 600;">Gjithsej, një herë</span><span style="font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -0.035em;">{{total}}</span></div>
+<sc-if value="{{hasMo}}" hint-placeholder-val="{{true}}"><div class="sm" style="display: flex; justify-content: space-between; margin-top: -6px;"><span>Pastaj, çdo muaj</span><span style="font-weight: 600; color: #111318;">{{monthly}}</span></div></sc-if>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F4F5F7; font-size: 13px; color: #2A2E35;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Gati për rreth <b>{{days}} ditë pune</b></span></div>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}"><button type="button" class="btn lg" style="width: 100%;" onClick="{{send}}">Dërgo këtë vlerësim</button></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div style="padding: 12px 14px; border-radius: 10px; background: #EAF6EF; color: #17704A; font-size: 13px; line-height: 1.5;">Faleminderit. Demo: asgjë nuk u dërgua. Në versionin real, kjo hap formularin e kontaktit me vlerësimin të plotësuar.</div></sc-if>
+<span class="xs">Çmim orientues, pa TVSH. Çmimin fiks e merrni me shkrim pas një bisede 20-minutëshe.</span>
+</aside>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 40px;">
+<span class="tag" style="align-self: flex-start;">Krahasimi</span>
+<h2 class="h2">Çfarë përfshin secila paketë. <span class="g">Rresht për rresht.</span></h2>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E6E8EC; border-radius: 14px;">
+<table class="tbl cmp" style="min-width: 760px;">
+<thead><tr><th style="width: 32%;"></th><th>Start<br><span style="font-weight: 500; color: #8A919C;">{{pStart}}</span></th><th>Biznes<br><span style="font-weight: 500; color: #8A919C;">{{pBiz}}</span></th><th>Dyqan<br><span style="font-weight: 500; color: #8A919C;">{{pShop}}</span></th><th>Me porosi<br><span style="font-weight: 500; color: #8A919C;">nga {{pCustom}}</span></th></tr></thead>
+<tbody>
+<sc-for list="{{cmp}}" as="r" hint-placeholder-count="12">
+<tr><td>{{r.l}}</td><td style="color: {{r.a.c}}; font-weight: {{r.a.w}};">{{r.a.t}}</td><td style="color: {{r.b.c}}; font-weight: {{r.b.w}};">{{r.b.t}}</td><td style="color: {{r.c.c}}; font-weight: {{r.c.w}};">{{r.c.t}}</td><td style="color: {{r.d.c}}; font-weight: {{r.d.w}};">{{r.d.t}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div class="rule two" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px;">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 24px;"><span class="xs" style="font-weight: 600; color: #2458B3; text-transform: uppercase; letter-spacing: .05em;">{{t.k}}</span><span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">{{t.h}}</span><span class="sm">{{t.p}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="sec">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 64px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span class="tag" style="align-self: flex-start;">Pyetje</span>
+<h2 class="h2" style="font-size: 40px;">Pyetje për çmimet</h2>
+<p class="p">Nuk e gjeni përgjigjen? Na shkruani në WhatsApp ose rezervoni një bisedë.</p>
+<a class="lnk" href="Contact.dc.html">Bisedë 20 minuta →</a>
+</div>
+<div style="border-bottom: 1px solid #EFF1F3;">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="6"><details class="faq"><summary>{{q.q}}</summary><p>{{q.a}}</p></details></sc-for>
+</div>
+</div>
+</section>
+
+</div>
+<dc-import name="SiteFooter" hint-size="100%,990px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cur: 'EUR', offer: false, type: 'biz', pages: 10, langs: 2, on: { care: true }, rush: false, sent: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const rate = { EUR: 1, ALL: 98, MKD: 61.5 };
+    const fmt = (eur) => {
+      let v = eur * rate[st.cur];
+      if (st.cur === 'ALL') { const s = eur >= 100 ? 500 : 100; v = Math.round(v / s) * s; }
+      else if (st.cur === 'MKD') { const s = eur >= 100 ? 100 : 10; v = Math.round(v / s) * s; }
+      else v = Math.round(v);
+      const n = v.toLocaleString('de-DE');
+      return st.cur === 'EUR' ? '€' + n : st.cur === 'ALL' ? n + ' L' : n + ' ден';
+    };
+    const disc = (p) => (st.offer ? Math.round(p * 0.8) : p);
+    const F = (arr) => arr.map((t) => ({ t }));
+
+    const plans = [
+      { n: 'Start', d: 'Prezencë e pastër online për bizneset e vogla, shpejt.', p: 390, note: 'Pagesë një herë · gati për rreth 7 ditë', cta: 'Zgjidh Start',
+        f: F(['Deri në 5 faqe', 'Model i përshtatur me ngjyrat tuaja', 'Formular, WhatsApp dhe hartë', 'SEO bazë dhe Google Business', 'Ndihmë me domain dhe hosting', '30 ditë mbështetje pas lansimit']) },
+      { n: 'Biznes', d: 'Për bizneset që duan të marrin klientë nga uebfaqja.', p: 790, hot: true, note: 'Mirëmbajtje opsionale nga ' + fmt(19) + ' / muaj', cta: 'Zgjidh Biznes',
+        f: F(['Deri në 10 faqe, 2 gjuhë', 'Dizajn unik për biznesin tuaj', 'Panel për të ndryshuar tekstet dhe fotot', 'Formular i avancuar me njoftime', 'Analytics dhe raport mujor', '60 ditë mbështetje pas lansimit']) },
+      { n: 'Dyqan', d: 'Shitje online me pagesa, porosi dhe dërgesa.', p: 1490, note: 'Pagesë një herë · gati për rreth 21 ditë', cta: 'Zgjidh Dyqan',
+        f: F(['Deri në 50 produkte të ngarkuara', 'Pagesë me kartë dhe para në dorë', 'Porosi, stok dhe dërgesa sipas qytetit', 'Email automatik për çdo porosi', 'Panel dhe trajnim 1 orë', '90 ditë mbështetje pas lansimit']) },
+      { n: 'Me porosi', d: 'Portale, sisteme rezervimi dhe projekte më të mëdha.', p: 2500, from: true, note: 'Ofertë fikse pas një takimi 30-minutësh', cta: 'Rezervo takim',
+        f: F(['Portal, platformë ose aplikacion ueb', 'Llogari përdoruesish dhe role', 'Integrime me POS, ERP ose API', 'Prototip UX para zhvillimit', 'Rezervime dhe AI chatbot të përfshira', 'Marrëveshje mirëmbajtjeje']) }
+    ].map((x) => ({
+      ...x, hot: !!x.hot, from: !!x.from,
+      price: fmt(disc(x.p)), old: fmt(x.p), showOld: st.offer,
+      bg: x.hot ? '#F5F8FF' : '#FFFFFF', edge: x.hot ? '#CFD9F8' : '#E6E8EC',
+      btnc: x.hot ? 'btn' : 'btn w', href: 'Contact.dc.html'
+    }));
+
+    const T = { start: ['Start', 390, 5, 7, 1, '5 faqe · 1 gjuhë'], biz: ['Biznes', 790, 10, 14, 2, '10 faqe · 2 gjuhë'], shop: ['Dyqan online', 1490, 20, 21, 2, '50 produkte · 2 gjuhë'], redo: ['Ridizajn', 490, 10, 10, 1, 'Faqja ekzistuese, e re'] };
+    const [tn, base, incl, d0, inclL] = T[st.type];
+    const pages = st.pages;
+    const xp = Math.max(0, pages - incl);
+    const xl = Math.max(0, st.langs - inclL);
+    let one = base, mo = 0, days = d0;
+    const lines = [{ l: tn + ' · ' + incl + ' faqe', t: fmt(base), c: '#111318' }];
+    if (xp) { lines.push({ l: xp + ' faqe shtesë × ' + fmt(40), t: fmt(xp * 40), c: '#111318' }); one += xp * 40; days += Math.ceil(xp / 4); }
+    if (xl) { lines.push({ l: xl + ' gjuhë shtesë × ' + fmt(90), t: fmt(xl * 90), c: '#111318' }); one += xl * 90; days += 2 * xl; }
+
+    const O = [
+      ['book', 'Rezervime online', 'Kalendar, konfirmim me email dhe kujtues', 150, 0, 2],
+      ['blog', 'Blog dhe lajme', 'Shkruani vetë nga paneli', 120, 0, 1],
+      ['ai', 'AI chatbot', 'Përgjigjet 24/7 në shqip, anglisht dhe maqedonisht', 290, 49, 3],
+      ['copy', 'Shkrim teksti', fmt(25) + ' për faqe, pas një bisede me ju', pages * 25, 0, 0],
+      ['photo', 'Fotografi profesionale', 'Gjysmë dite në lokalin tuaj', 150, 0, 1],
+      ['logo', 'Logo dhe identitet', 'Logo, ngjyra, fonte dhe udhëzues i shkurtër', 190, 0, 3],
+      ['care', 'Mirëmbajtje', 'Përditësime, kopje rezervë dhe ndryshime të vogla', 0, 49, 0]
+    ];
+    const opts = O.map(([k, n, d, a, m, dd]) => {
+      const on = !!st.on[k];
+      if (on) {
+        if (a) { lines.push({ l: n, t: fmt(a), c: '#111318' }); one += a; }
+        if (m) { mo += m; }
+        days += dd;
+      }
+      const p = a && m ? fmt(a) + ' + ' + fmt(m) + '/muaj' : m ? fmt(m) + '/muaj' : fmt(a);
+      return { n, d, p, on: on ? 'true' : 'false', tog: () => this.setState({ on: { ...st.on, [k]: !st.on[k] } }) };
+    });
+    if (st.rush) { const r = Math.round(one * 0.3); lines.push({ l: 'Afat i shpejtë +30%', t: '+' + fmt(r), c: '#B7791F' }); one += r; days = Math.ceil(days / 2); }
+    if (st.offer) { const o = Math.round(one * 0.2); lines.push({ l: 'Oferta e themelimit −20%', t: '−' + fmt(o), c: '#1F9D61' }); one -= o; }
+
+    const Y = { t: '✓', c: '#2458B3', w: 700 };
+    const N = { t: '—', c: '#C4C9D0', w: 400 };
+    const cell = (v) => (v === 'y' ? Y : v === 'n' ? N : { t: v, c: '#2A2E35', w: 500 });
+    const R = (l, a, b, c, d) => ({ l, a: cell(a), b: cell(b), c: cell(c), d: cell(d) });
+
+    return {
+      curs: ['EUR', 'ALL', 'MKD'].map((k) => ({ l: k, on: st.cur === k ? 'true' : 'false', pick: () => this.setState({ cur: k }) })),
+      cur: st.cur,
+      offerOn: st.offer ? 'true' : 'false',
+      toggleOffer: () => this.setState({ offer: !st.offer }),
+      plans,
+      trust: [
+        { h: 'Pa kontratë vjetore', p: 'Paguani projektin një herë. Mirëmbajtja është opsionale dhe ndalet kur të doni.', i: 'M5 12l5 5L19 7' },
+        { h: 'Gjithçka është e juaja', p: 'Kodi, domain-i, përmbajtja dhe llogaritë regjistrohen në emrin tuaj.', i: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
+        { h: 'Faturë zyrtare', p: 'Biznes i regjistruar, me faturë për çdo pagesë dhe marrëveshje me shkrim.', i: 'M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4' }
+      ],
+      types: Object.keys(T).map((k) => ({ n: T[k][0], p: fmt(disc(T[k][1])), d: T[k][5], on: st.type === k ? 'true' : 'false', pick: () => this.setState({ type: k, pages: T[k][2], langs: T[k][4] }) })),
+      pages,
+      pagesNote: xp ? incl + ' faqe përfshihen · ' + xp + ' shtesë nga ' + fmt(40) : incl + ' faqe përfshihen në paketë',
+      setPages: (e) => this.setState({ pages: Number(e.target.value) }),
+      langs: st.langs === 1 ? '1 gjuhë' : st.langs + ' gjuhë',
+      langsNote: xl ? inclL + ' përfshihen · çdo gjuhë shtesë ' + fmt(90) : inclL === 1 ? '1 gjuhë përfshihet · shqip, anglisht ose maqedonisht' : inclL + ' gjuhë përfshihen në paketë',
+      setLangs: (e) => this.setState({ langs: Number(e.target.value) }),
+      opts,
+      rushOn: st.rush ? 'true' : 'false',
+      toggleRush: () => this.setState({ rush: !st.rush }),
+      lines,
+      total: fmt(one),
+      hasMo: mo > 0,
+      monthly: fmt(mo) + ' / muaj',
+      days,
+      notSent: !st.sent, sent: st.sent,
+      send: () => this.setState({ sent: true }),
+      pStart: fmt(disc(390)), pBiz: fmt(disc(790)), pShop: fmt(disc(1490)), pCustom: fmt(disc(2500)),
+      cmp: [
+        R('Faqe të përfshira', '5', '10', '20 + produktet', 'Pa limit'),
+        R('Dizajn unik, jo model', 'n', 'y', 'y', 'y'),
+        R('Gjuhë të përfshira', '1', '2', '2', 'Pa limit'),
+        R('Formular, WhatsApp dhe hartë', 'y', 'y', 'y', 'y'),
+        R('Panel për ndryshime', 'n', 'y', 'y', 'y'),
+        R('SEO bazë dhe Google Business', 'y', 'y', 'y', 'y'),
+        R('Analytics dhe raport mujor', 'n', 'y', 'y', 'y'),
+        R('Dyqan, pagesa dhe porosi', 'n', 'n', 'y', 'y'),
+        R('Rezervime online', 'Shtesë', 'Shtesë', 'Shtesë', 'y'),
+        R('AI chatbot', 'Shtesë', 'Shtesë', 'Shtesë', 'y'),
+        R('Afati tipik', '7 ditë', '14 ditë', '21 ditë', 'Sipas planit'),
+        R('Mbështetje pas lansimit', '30 ditë', '60 ditë', '90 ditë', 'Me marrëveshje')
+      ],
+      terms: [
+        { k: 'Pagesa', h: '50% në fillim, 50% në lansim', p: 'Për projekte mbi ' + fmt(790) + ' mund të paguani në 3 këste pa kosto shtesë.' },
+        { k: 'TVSH', h: 'Çmimet janë pa TVSH', p: 'Kur aplikohet, shtohet sipas vendit: 18% Kosovë, 20% Shqipëri, 18% Maqedoni e Veriut.' },
+        { k: 'Garancia', h: 'Çmimi i pranuar është final', p: 'Çdo punë jashtë marrëveshjes ofertohet veçmas dhe fillon vetëm pas miratimit tuaj.' }
+      ],
+      faq: [
+        { q: 'Pse nuk keni paketë ' + fmt(99) + '?', a: 'Me atë buxhet merrni zakonisht një model të gatshëm pa strategji, tekst apo SEO. Paketa Start është më e vogla me të cilën mund të premtojmë rezultat: faqe të shpejtë që gjendet në Google dhe sjell kontakte.' },
+        { q: 'Çfarë kosto vjetore ka pas lansimit?', a: 'Domain-i kushton rreth ' + fmt(15) + ' në vit dhe hosting-u ' + fmt(60) + '–' + fmt(120) + ' në vit, sipas trafikut. I paguani direkt te ofruesi, në emrin tuaj. Mirëmbajtja jonë është opsionale.' },
+        { q: 'Si funksionon oferta e themelimit?', a: '10 klientët e parë marrin 20% zbritje në çdo paketë. Në këmbim kërkojmë lejen për ta treguar projektin në faqen tonë dhe një vlerësim të sinqertë pas lansimit.' },
+        { q: 'A mund të paguaj me këste?', a: 'Po. Për projekte mbi ' + fmt(790) + ', pagesa mund të ndahet në 3 këste: në fillim, në miratimin e dizajnit dhe në lansim.' },
+        { q: 'Sa kushtojnë ndryshimet pas lansimit?', a: 'Ndryshimet e vogla brenda periudhës së mbështetjes janë falas. Më pas kushtojnë ' + fmt(30) + ' në orë, ose përfshihen në planin e mirëmbajtjes.' },
+        { q: 'A keni zbritje për OJQ ose startup?', a: 'Po, 15% për organizata jofitimprurëse dhe startup-e në vitin e parë. Na tregoni për projektin kur na shkruani.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

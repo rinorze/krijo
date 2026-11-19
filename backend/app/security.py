@@ -1,0 +1,127 @@
+"""Passwords, tokens, TOTP, rate limits and request helpers."""
+
+import hashlib
+import hmac
+import secrets
+import time
+from datetime import timedelta
+
+import pyotp
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
+from fastapi import HTTPException, Request
+from sqlalchemy import delete, func, select
+from sqlalchemy.orm import Session
+
+from .config import get_settings
+from .db import utcnow
+from .models import AuditLog, RateHit
+
+_hasher = PasswordHasher()  # argon2id with the library's current recommended parameters
+
+
+def hash_password(password: str) -> str:
+    return _hasher.hash(password)
+
+
+def verify_password(password_hash: str, password: str) -> bool:
+    try:
+        return _hasher.verify(password_hash, password)
+    except (VerificationError, InvalidHashError):
+        return False
+
+
+def new_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def hash_code(email: str, code: str) -> str:
+    """One-time portal codes are short, so they are bound to the email and a server-side pepper."""
+    key = get_settings().ip_salt.encode()
+    return hmac.new(key, f"{email.lower()}:{code}".encode(), hashlib.sha256).hexdigest()
+
+
+def new_numeric_code(digits: int = 6) -> str:
+    return "".join(secrets.choice("0123456789") for _ in range(digits))
+
+
+# ---------------------------------------------------------------- TOTP
+
+
+def new_totp_secret() -> str:
+    return pyotp.random_base32()
+
+
+def totp_uri(secret: str, email: str) -> str:
+    return pyotp.TOTP(secret).provisioning_uri(name=email, issuer_name="Krijo Studio")
+
+
+def verify_totp(secret: str, code: str, last_counter: int | None) -> int | None:
+    """Return the matched time counter, or None. Rejects reuse of a code already accepted."""
+    code = "".join(ch for ch in code if ch.isdigit())
+    if len(code) != 6:
+        return None
+    totp = pyotp.TOTP(secret)
+    now = int(time.time())
+    for offset in (-1, 0, 1):
+        counter = now // 30 + offset
+        if hmac.compare_digest(totp.at(counter * 30), code):
+            if last_counter is not None and counter <= last_counter:
+                return None
+            return counter
+    return None
+
+
+def new_recovery_codes(n: int = 10) -> list[str]:
+    alphabet = "abcdefghjkmnpqrstuvwxyz23456789"
+    return ["".join(secrets.choice(alphabet) for _ in range(4)) + "-" + "".join(secrets.choice(alphabet) for _ in range(4)) for _ in range(n)]
+
+
+def hash_recovery(code: str) -> str:
+    return hashlib.sha256(code.strip().lower().encode()).hexdigest()
+
+
+# ---------------------------------------------------------------- request info
+
+
+def client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for") or request.headers.get("x-real-ip") or ""
+    if fwd:
+        return fwd.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def ip_hash(request: Request) -> str:
+    """Rate limits key on a salted hash, so raw visitor IPs are never stored for public forms."""
+    return hashlib.sha256((get_settings().ip_salt + client_ip(request)).encode()).hexdigest()[:32]
+
+
+def user_agent(request: Request) -> str:
+    return (request.headers.get("user-agent") or "")[:300]
+
+
+# ---------------------------------------------------------------- rate limits
+
+
+def rate_limit(db: Session, key: str, limit: int, window_seconds: int) -> None:
+    """Allow `limit` hits per window for a key. Stored in Postgres so it works across serverless instances."""
+    since = utcnow() - timedelta(seconds=window_seconds)
+    count = db.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since))
+    if count is not None and count >= limit:
+        raise HTTPException(429, "Too many requests. Please wait a few minutes and try again.")
+    db.add(RateHit(key=key))
+    # opportunistic cleanup of old rows
+    if secrets.randbelow(50) == 0:
+        db.execute(delete(RateHit).where(RateHit.at < utcnow() - timedelta(days=1)))
+    db.commit()
+
+
+# ---------------------------------------------------------------- audit
+
+
+def audit(db: Session, actor: str, action: str, detail: str = "", *, level: str = "info", ip: str | None = None) -> None:
+    db.add(AuditLog(actor=actor, action=action, detail=detail[:2000], level=level, ip=ip))

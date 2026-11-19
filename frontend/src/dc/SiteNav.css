@@ -1,0 +1,16 @@
+
+.pg-sitenav *,.pg-sitenav *::before,.pg-sitenav *::after{box-sizing:border-box}
+.pg-sitenav .kn{font-family:var(--font-inter),Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased;width:100%}
+.pg-sitenav .kn a{color:inherit;text-decoration:none}
+.pg-sitenav .kn button{font-family:inherit}
+.pg-sitenav .kn-l{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:8px;font-size:14px;font-weight:500;color:#4A5059 !important;transition:background .15s,color .15s}
+.pg-sitenav .kn-l:hover{background:#F4F5F7;color:#111318 !important}
+.pg-sitenav .kn-l[aria-current="page"]{background:#F1F2F4;color:#111318 !important;font-weight:600}
+.pg-sitenav .kn-g{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer}
+.pg-sitenav .kn-g:hover{background:#F4F5F7;color:#111318}
+.pg-sitenav .kn-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s}
+.pg-sitenav .kn-b:hover{background:#081F47}
+.pg-sitenav .kn-m{display:none !important}
+@media (max-width:1080px){.pg-sitenav .kn-links,.pg-sitenav .kn-in{display:none !important}
+.pg-sitenav .kn-m{display:inline-flex !important}
+}

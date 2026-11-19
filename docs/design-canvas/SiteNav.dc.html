@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Navbar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.kn{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased;width:100%}
+.kn a{color:inherit;text-decoration:none}
+.kn button{font-family:inherit}
+.kn-l{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:8px;font-size:14px;font-weight:500;color:#4A5059 !important;transition:background .15s,color .15s}
+.kn-l:hover{background:#F4F5F7;color:#111318 !important}
+.kn-l[aria-current="page"]{background:#F1F2F4;color:#111318 !important;font-weight:600}
+.kn-g{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer}
+.kn-g:hover{background:#F4F5F7;color:#111318}
+.kn-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s}
+.kn-b:hover{background:#081F47}
+.kn-m{display:none !important}
+@media (max-width:1080px){.kn-links,.kn-in{display:none !important}.kn-m{display:inline-flex !important}}
+</style>
+</helmet>
+<header class="kn">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{true}}">
+<div style="background: #0B2A5C; color: #FFFFFF;">
+<div style="max-width: 1200px; margin: 0 auto; height: 36px; padding: 0 48px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; position: relative;">
+<span style="color: #C9D6EC;">Ofertë themelimi</span>
+<span style="width: 3px; height: 3px; border-radius: 50%; background: #6F86AE;"></span>
+<span>20% zbritje për 10 klientët e parë</span>
+<a href="Pricing.dc.html" style="font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">Shiko paketat <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button type="button" onClick="{{hideBar}}" aria-label="Mbyll njoftimin" style="position: absolute; right: 12px; top: 4px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #C9D6EC; font-size: 18px; line-height: 1; cursor: pointer;">×</button>
+</div>
+</div>
+</sc-if>
+<div style="border-bottom: 1px solid #E6E8EC; background: rgba(255,255,255,0.92);">
+<nav aria-label="Navigimi kryesor" style="max-width: 1200px; margin: 0 auto; height: 60px; padding: 0 24px; display: flex; align-items: center; gap: 24px;">
+<a href="Main.dc.html" aria-label="Krijo Studio, ballina" style="display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; flex: none;">
+<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B2A5C"></rect><circle cx="11" cy="16" r="4.4" fill="#FFFFFF"></circle><circle cx="21" cy="16" r="4.4" fill="#FFFFFF"></circle><rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF"></rect></svg>
+Krijo Studio
+</a>
+<div class="kn-links" style="flex: 1; display: flex; justify-content: center; gap: 2px;">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="7">
+<a class="kn-l" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; margin-left: auto; position: relative;">
+<button class="kn-g" type="button" onClick="{{toggleLang}}" aria-expanded="{{langOpen}}" aria-label="Gjuha">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>{{langCode}}
+</button>
+<sc-if value="{{showLang}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 40px; left: 0; z-index: 5; min-width: 180px; padding: 4px; background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(17,19,24,0.08), 0 12px 32px rgba(17,19,24,0.12);">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="3">
+<button type="button" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}" style="display: flex; justify-content: space-between; align-items: center; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: {{g.bg}}; color: #111318; font-size: 13px; font-weight: 500; cursor: pointer;"><span>{{g.name}}</span><span style="color: #8A919C;">{{g.code}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<a class="kn-l kn-in" href="AdminLogin.dc.html">Hyr</a>
+<a class="kn-b" href="Contact.dc.html">Auditim falas</a>
+<button class="kn-m" type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menyja" style="align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: 4px; border: 0; border-radius: 8px; background: #F4F5F7; color: #111318; cursor: pointer;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{menuIcon}}"></path></svg>
+</button>
+</div>
+</nav>
+<sc-if value="{{showMenu}}" hint-placeholder-val="{{false}}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 16px 20px; display: flex; flex-direction: column;">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="7">
+<a href="{{l.href}}" aria-current="{{l.current}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px; border-bottom: 1px solid #EFF1F3; font-size: 17px; font-weight: 500;">{{l.label}}<span style="color: #9AA0A9;">→</span></a>
+</sc-for>
+<a href="AdminLogin.dc.html" style="display: flex; align-items: center; min-height: 48px; padding: 0 8px; font-size: 17px; font-weight: 500; color: #6E7580;">Hyr në panel</a>
+</div>
+</sc-if>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","services","ai","pricing","work","about","journal","contact"],"default":"home"},"$preview":{"width":1440,"height":96}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { bar: true, lang: 'sq', langOpen: false, menu: false }; }
+  renderVals() {
+    const cur = this.props.current ?? 'home';
+    const st = this.state;
+    const items = [
+      ['services', 'Shërbimet', 'Services.dc.html'],
+      ['ai', 'AI Chatbot', 'Ai.dc.html'],
+      ['pricing', 'Çmimet', 'Pricing.dc.html'],
+      ['work', 'Punët', 'Work.dc.html'],
+      ['about', 'Rreth nesh', 'About.dc.html'],
+      ['journal', 'Blogu', 'Journal.dc.html'],
+      ['contact', 'Kontakt', 'Contact.dc.html']
+    ];
+    const langs = [['sq', 'Shqip', 'SQ'], ['en', 'English', 'EN'], ['mk', 'Македонски', 'MK']];
+    return {
+      showBar: st.bar,
+      hideBar: () => this.setState({ bar: false }),
+      links: items.map(([id, label, href]) => ({ label, href, current: id === cur ? 'page' : 'false' })),
+      langCode: langs.find((l) => l[0] === st.lang)[2],
+      langOpen: st.langOpen ? 'true' : 'false',
+      showLang: st.langOpen,
+      toggleLang: () => this.setState({ langOpen: !st.langOpen }),
+      langs: langs.map(([k, name, code]) => ({ name, code, on: k === st.lang ? 'true' : 'false', bg: k === st.lang ? '#F1F2F4' : 'transparent', pick: () => this.setState({ lang: k, langOpen: false }) })),
+      menuOpen: st.menu ? 'true' : 'false',
+      showMenu: st.menu,
+      menuIcon: st.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16',
+      toggleMenu: () => this.setState({ menu: !st.menu })
+    };
+  }
+}
+</script>
+</body>
+</html>

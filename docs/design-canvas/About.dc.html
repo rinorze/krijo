@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Rreth nesh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.letter p{margin:0 0 20px;font-size:18px;line-height:1.7;color:#2A2E35;letter-spacing:-.005em}
+.cmp th{color:#111318;font-size:14px}
+.cmp td:first-child{color:#6E7580;font-weight:500;width:24%}
+.cmp td:nth-child(2),.cmp th:nth-child(2){background:#F5F8FF;color:#111318;font-weight:600}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.team{grid-template-columns:1fr}.letter p{font-size:16px}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="about" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 88px 48px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <span style="color: #111318;">Rreth nesh</span></nav>
+<h1 class="h1" style="max-width: 900px;">Studio e vogël.<br><span class="g">Me qëllim.</span></h1>
+<p class="lead" style="max-width: 640px;">Një ekip i vogël në Prishtinë që ndërton uebsajte, brende dhe asistentë AI për bizneset e rajonit. Pa ndërmjetës, pa menaxherë llogarish, pa prezantime 40 faqesh.</p>
+</section>
+
+<section style="padding: 0 48px 96px;">
+<div class="rule" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+<sc-for list="{{nums}}" as="n" hint-placeholder-count="4"><div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 2px 0 0 #386BE5;"><span style="font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">{{n.v}}</span><span class="sm">{{n.l}}</span></div></sc-for>
+</div>
+</section>
+
+<section class="sec" style="background: #FAFAFB;">
+<div style="max-width: 680px; margin: 0 auto;">
+<span class="tag">Pse e nisëm</span>
+<div class="letter" style="margin-top: 28px;">
+<p>Shumica e bizneseve që njohim në Prishtinë, Tiranë apo Shkup kanë një nga dy probleme. Ose nuk kanë fare uebfaqe, ose kanë një faqe që dikush e bëri para pesë vjetësh dhe që askush nuk di si ta ndryshojë.</p>
+<p>Në të dy rastet, klientët i gjejnë në Instagram, i pyesin në WhatsApp dhe presin. Shpesh presin deri të nesërmen. Shumë prej tyre nuk kthehen.</p>
+<p>E nisëm Krijo Studio për ta zgjidhur këtë në mënyrë të thjeshtë: faqe të shpejta që gjenden në Google, rezervime që punojnë natën dhe një asistent që përgjigjet kur ju flini. Me çmim fiks, të shkruar që në ditën e parë.</p>
+<p>Jemi të vegjël me qëllim. Kështu personi që takoni në fillim është i njëjti që e ndërton projektin, dhe i njëjti që ju përgjigjet kur diçka nuk shkon.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 24px; border-top: 1px solid #E6E8EC;">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #E6E8EC; color: #6E7580; font-size: 15px; font-weight: 600;">KS</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">[EMRI DHE MBIEMRI]</span><span class="sm">Themelues, Krijo Studio</span></span>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 44px;">
+<span class="tag" style="align-self: flex-start;">Ekipi</span>
+<h2 class="h2">Njerëzit që takoni <span class="g">janë njerëzit që ndërtojnë.</span></h2>
+</div>
+<div class="team">
+<sc-for list="{{team}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="aspect-ratio: 4 / 3; border-radius: 14px; background: {{t.bg}}; display: flex; align-items: flex-end; justify-content: space-between; padding: 18px;"><span style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em; color: rgba(17,19,24,.18);">{{t.i}}</span><span style="font-size: 11px; font-weight: 600; color: #6E7580; background: rgba(255,255,255,.8); padding: 4px 8px; border-radius: 6px;">Foto së shpejti</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.015em;">{{t.n}}</span><span style="font-size: 14px; font-weight: 500; color: #2458B3;">{{t.r}}</span><span class="sm" style="margin-top: 4px;">{{t.p}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 44px;">
+<span class="tag" style="align-self: flex-start;">Si punojmë</span>
+<h2 class="h2">Gjashtë rregulla <span class="g">që nuk i thyejmë.</span></h2>
+</div>
+<div class="rule two" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+<sc-for list="{{values}}" as="v" hint-placeholder-count="6"><div class="cell" style="padding: 30px 26px; display: flex; flex-direction: column; gap: 10px; min-height: 200px;"><span style="font-size: 13px; font-weight: 600; color: #2458B3;">{{v.n}}</span><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.015em;">{{v.h}}</span><span class="sm">{{v.p}}</span></div></sc-for>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 660px; margin-bottom: 40px;">
+<span class="tag" style="align-self: flex-start;">Krahasimi</span>
+<h2 class="h2">Ku qëndrojmë <span class="g">ne, krahasuar me të tjerët.</span></h2>
+<p class="p">Agjencitë e mëdha dhe freelancer-ët kanë vendin e tyre. Ja si ndryshojmë, pa fjalë të mëdha.</p>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E6E8EC; border-radius: 14px;">
+<table class="tbl cmp" style="min-width: 760px;">
+<thead><tr><th></th><th>Krijo Studio</th><th>Agjenci e madhe</th><th>Freelancer</th></tr></thead>
+<tbody>
+<sc-for list="{{cmp}}" as="r" hint-placeholder-count="6"><tr><td>{{r.k}}</td><td>{{r.a}}</td><td style="color: #4A5059;">{{r.b}}</td><td style="color: #4A5059;">{{r.c}}</td></tr></sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="sec">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span class="tag" style="align-self: flex-start;">Ku punojmë</span>
+<h2 class="h2" style="font-size: 40px;">Tre vende. <span class="g">Një gjuhë e përbashkët.</span></h2>
+<p class="p">Takime në zyrë në Prishtinë, online kudo tjetër. Kontrata dhe faturat sipas vendit tuaj.</p>
+</div>
+<div class="rule" style="grid-template-columns: 1fr;">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="3"><div class="cell" style="padding: 24px 26px; display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 20px; align-items: center;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.015em;">{{p.n}}</span><span class="xs">{{p.c}}</span></span><span class="sm">{{p.p}}</span><span style="font-size: 12px; font-weight: 600; color: #4A5059; padding: 4px 10px; border-radius: 999px; background: #EFF1F3; white-space: nowrap;">{{p.m}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<section style="border-top: 1px solid #E6E8EC; padding: 36px 48px; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; justify-content: center;">
+<span class="xs" style="font-weight: 500;">Mjetet tona</span>
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="7"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: #4A5059;">{{t.n}}</span></sc-for>
+</section>
+
+<section class="sec" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em;">Jeni dizajner, zhvillues ose shkrues?</span><span class="sm">Punojmë me bashkëpunëtorë të jashtëm për projekte më të mëdha. Na dërgoni punët tuaja.</span></div>
+<a class="btn w" href="Contact.dc.html">Na shkruani</a>
+</section>
+
+</div>
+<dc-import name="SiteFooter" hint-size="100%,990px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      nums: [{ v: '2026', l: 'Viti kur u themeluam' }, { v: '3', l: 'Gjuhë pune: shqip, anglisht, maqedonisht' }, { v: '10', l: 'Vende për klientët themelues' }, { v: '1', l: 'Person për projektin, nga fillimi në fund' }],
+      team: [
+        { n: '[EMRI DHE MBIEMRI]', r: 'Themelues · Strategji dhe dizajn', p: 'Flet me çdo klient në fillim dhe vendos si duhet të duket e të punojë faqja.', i: 'A', bg: '#F4F5F7' },
+        { n: '[EMRI DHE MBIEMRI]', r: 'Zhvillim ueb dhe AI', p: 'Ndërton faqet, rezervimet dhe asistentët, dhe kujdeset që gjithçka të jetë e shpejtë.', i: 'B', bg: '#F4F5F7' },
+        { n: '[EMRI DHE MBIEMRI]', r: 'Tekst dhe SEO', p: 'Shkruan tekstet në tre gjuhë dhe kujdeset që klientët t’ju gjejnë në Google.', i: 'C', bg: '#F4F5F7' }
+      ],
+      values: [
+        { n: '01', h: 'Çmim fiks, me shkrim', p: 'Para se të fillojmë, e dini çmimin final. Nëse ndryshon diçka, e miratoni ju para se të ndodhë.' },
+        { n: '02', h: 'Përgjigje brenda 24 orësh', p: 'Në ditë pune, çdo mesazh merr përgjigje brenda një dite. Zakonisht shumë më shpejt.' },
+        { n: '03', h: 'Ju jeni pronari', p: 'Domain-i, kodi, përmbajtja dhe llogaritë janë në emrin tuaj. Mund të largoheni kur të doni.' },
+        { n: '04', h: 'Nuk premtojmë pa matur', p: 'Nuk themi “do dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh.' },
+        { n: '05', h: 'Shqip i mirë, jo i përkthyer', p: 'Tekstet shkruhen nga njerëz që e flasin gjuhën çdo ditë, jo nga një përkthyes automatik.' },
+        { n: '06', h: 'Thjesht para se të bukur', p: 'Një faqe e bukur që askush nuk e kupton nuk sjell klientë. Fillojmë nga qartësia.' }
+      ],
+      cmp: [
+        { k: 'Çmimi', a: 'Fiks, me shkrim, nga €390', b: 'I lartë, shpesh me orë', c: 'I ulët, shpesh i paqartë' },
+        { k: 'Kush punon', a: 'Ekipi që takoni', b: 'Ekip junior pas shitjes', c: 'Një person për gjithçka' },
+        { k: 'Afati', a: '7–21 ditë pune', b: '6–12 javë', c: 'Varet nga ngarkesa' },
+        { k: 'Pas lansimit', a: '30–90 ditë mbështetje falas', b: 'Me kontratë mirëmbajtjeje', c: 'Rrallë' },
+        { k: 'Pronësia', a: 'Gjithçka në emrin tuaj', b: 'Ndonjëherë e agjencisë', c: 'Varet nga marrëveshja' },
+        { k: 'Gjuhë', a: 'Shqip, anglisht, maqedonisht', b: 'Zakonisht 1–2', c: 'Zakonisht 1' }
+      ],
+      places: [
+        { n: 'Kosovë', c: 'Prishtinë, Prizren, Pejë', p: 'Takime në zyrë në Prishtinë. Faturë me NRB dhe TVSH 18% kur aplikohet.', m: 'Në zyrë · Online' },
+        { n: 'Shqipëri', c: 'Tiranë, Durrës, Sarandë', p: 'Takime online dhe vizita për projekte më të mëdha. Çmime edhe në lekë.', m: 'Online · Vizita' },
+        { n: 'Maqedoni e Veriut', c: 'Shkup, Tetovë, Ohër', p: 'Faqe dygjuhëshe shqip dhe maqedonisht. Çmime edhe në denarë.', m: 'Online · Vizita' }
+      ],
+      tools: ['Figma', 'Next.js', 'WordPress', 'WooCommerce', 'Cloudflare', 'Google Business', 'WhatsApp Business'].map((n) => ({ n }))
+    };
+  }
+}
+</script>
+</body>
+</html>

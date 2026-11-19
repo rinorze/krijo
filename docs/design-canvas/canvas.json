@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v":1,"at":"2026-11-18T19:00:00Z"},
+  "title": "Krijo Studio",
+  "launch": {"view":"canvas","page":"site"},
+  "pages": [{"id":"site","name":"Uebfaqja"},{"id":"admin","name":"Paneli"}],
+  "boards": {
+    "Main.dc.html": {"x":0,"y":0,"w":1440,"h":8300,"title":"Ballina","page":"site","expand":"fill","is_interactive":true},
+    "Services.dc.html": {"x":1520,"y":0,"w":1440,"h":5240,"title":"Shërbimet","page":"site","expand":"fill","is_interactive":true},
+    "Ai.dc.html": {"x":3040,"y":0,"w":1440,"h":6940,"title":"AI Chatbot","page":"site","expand":"fill","is_interactive":true},
+    "Pricing.dc.html": {"x":4560,"y":0,"w":1440,"h":6000,"title":"Çmimet","page":"site","expand":"fill","is_interactive":true},
+    "Work.dc.html": {"x":0,"y":8420,"w":1440,"h":4780,"title":"Punët","page":"site","expand":"fill","is_interactive":true},
+    "Case.dc.html": {"x":1520,"y":8420,"w":1440,"h":4690,"title":"Rast studimi","page":"site","expand":"fill","is_interactive":true},
+    "About.dc.html": {"x":3040,"y":8420,"w":1440,"h":5830,"title":"Rreth nesh","page":"site","expand":"fill","is_interactive":true},
+    "Contact.dc.html": {"x":4560,"y":8420,"w":1440,"h":2920,"title":"Kontakt","page":"site","expand":"fill","is_interactive":true},
+    "Journal.dc.html": {"x":0,"y":14650,"w":1440,"h":3390,"title":"Blogu","page":"site","expand":"fill","is_interactive":true},
+    "Post.dc.html": {"x":1520,"y":14650,"w":1440,"h":4800,"title":"Artikull","page":"site","expand":"fill","is_interactive":true},
+    "SiteNav.dc.html": {"x":3040,"y":14650,"w":1440,"h":100,"title":"Navbar","page":"site"},
+    "SiteFooter.dc.html": {"x":3040,"y":14870,"w":1440,"h":1000,"title":"Footer","page":"site"},
+    "AdminLogin.dc.html": {"x":0,"y":0,"w":1440,"h":900,"title":"Sign in","page":"admin","expand":"fill","is_interactive":true},
+    "AdminOverview.dc.html": {"x":1520,"y":0,"w":1440,"h":1180,"title":"Overview","page":"admin","expand":"fill","is_interactive":true},
+    "AdminLeads.dc.html": {"x":3040,"y":0,"w":1440,"h":900,"title":"Leads","page":"admin","expand":"fill","is_interactive":true},
+    "AdminClients.dc.html": {"x":4560,"y":0,"w":1440,"h":900,"title":"Clients","page":"admin","expand":"fill","is_interactive":true},
+    "AdminProjects.dc.html": {"x":0,"y":1300,"w":1440,"h":900,"title":"Projects","page":"admin","expand":"fill","is_interactive":true},
+    "AdminInvoices.dc.html": {"x":1520,"y":1300,"w":1440,"h":900,"title":"Invoices","page":"admin","expand":"fill","is_interactive":true},
+    "AdminContent.dc.html": {"x":3040,"y":1300,"w":1440,"h":910,"title":"Content","page":"admin","expand":"fill","is_interactive":true},
+    "AdminTemplates.dc.html": {"x":4560,"y":1300,"w":1440,"h":900,"title":"Templates","page":"admin","expand":"fill","is_interactive":true},
+    "AdminBookings.dc.html": {"x":0,"y":2330,"w":1440,"h":1120,"title":"Bookings","page":"admin","expand":"fill","is_interactive":true},
+    "AdminPortal.dc.html": {"x":1520,"y":2330,"w":1440,"h":1300,"title":"Client portal","page":"admin","expand":"fill","is_interactive":true},
+    "AdminSettings.dc.html": {"x":3040,"y":2330,"w":1440,"h":900,"title":"Settings","page":"admin","expand":"fill","is_interactive":true},
+    "AdminSecurity.dc.html": {"x":4560,"y":2330,"w":1440,"h":1450,"title":"Security","page":"admin","expand":"fill","is_interactive":true},
+    "AdminSide.dc.html": {"x":0,"y":4180,"w":248,"h":900,"title":"Admin sidebar","page":"admin"}
+  },
+  "order": ["SiteNav.dc.html","SiteFooter.dc.html","Main.dc.html","Services.dc.html","Ai.dc.html","Pricing.dc.html","Work.dc.html","Case.dc.html","About.dc.html","Contact.dc.html","Journal.dc.html","Post.dc.html","AdminLogin.dc.html","AdminOverview.dc.html","AdminLeads.dc.html","AdminClients.dc.html","AdminProjects.dc.html","AdminInvoices.dc.html","AdminContent.dc.html","AdminTemplates.dc.html","AdminBookings.dc.html","AdminPortal.dc.html","AdminSettings.dc.html","AdminSecurity.dc.html","AdminSide.dc.html"],
+  "notes": {
+    "siteTitle": {"x":0,"y":-300,"text":"Uebfaqja · 10 faqe","kind":"title1","maxW":6000,"page":"site"},
+    "partsTitle": {"x":3040,"y":14400,"text":"Pjesë të përbashkëta","kind":"title1","maxW":2960,"page":"site"},
+    "adminTitle": {"x":0,"y":-300,"text":"Paneli i administrimit · 12 ekrane","kind":"title1","maxW":6000,"page":"admin"},
+    "adminParts": {"x":0,"y":3930,"text":"Shared parts","kind":"title1","maxW":1440,"page":"admin"}
+  },
+  "designSystems": []
+}

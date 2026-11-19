@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E8EC}
+.tabs button{height:40px;padding:0 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:#6E7580;font-size:14px;font-weight:500;cursor:pointer}
+.tabs button:hover{color:#111318}
+.tabs button[aria-pressed="true"]{border-bottom-color:#0B2A5C;color:#111318;font-weight:600}
+.blk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid #EFF1F3}
+.blk:first-child{border-top:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #EFF1F3}
+.line:first-child{border-top:0}
+.st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+@media (max-width:1000px){.blk{grid-template-columns:1fr;gap:14px}}
+</style>
+</helmet>
+<div class="k" style="display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;"><dc-import current="settings" name="AdminSide" hint-size="248px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 1100px;">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Settings</h1><span class="sm">Business details, team, notifications, connected apps and invoice defaults.</span></div>
+<div style="display: flex; gap: 8px; align-items: center;"><sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><span class="st" style="background: #EAF6EF; color: #17704A;">Saved · demo</span></sc-if><button type="button" class="btn" onClick="{{save}}">Save changes</button></div>
+</div>
+
+<div class="tabs" role="tablist"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></div>
+
+<sc-if value="{{tab.biz}}" hint-placeholder-val="{{true}}">
+<div>
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Business profile</span><span class="sm">Shown on invoices, the client portal and the website footer.</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+<label class="lbl">Business name<input class="fld" type="text" value="Krijo Studio"></label>
+<label class="lbl">Business number (NRB)<input class="fld" type="text" value="[NUMRI I BIZNESIT]"></label>
+<label class="lbl">Public email<input class="fld" type="email" value="hello@krijo.studio"></label>
+<label class="lbl">Phone<input class="fld" type="tel" value="[NUMRI I TELEFONIT]"></label>
+<label class="lbl" style="grid-column: 1 / -1;">Address<input class="fld" type="text" value="[ADRESA], Prishtinë, Kosovë"></label>
+</div></div>
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Language and money</span><span class="sm">Defaults for new clients, offers and the price calculator.</span></div>
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 500;">Default language</span><span class="seg"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button type="button" aria-pressed="{{l.on}}" onClick="{{l.pick}}">{{l.l}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 500;">Currencies on the website</span><span style="display: flex; gap: 6px;"><sc-for list="{{curs}}" as="c" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.tog}}">{{c.l}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 500;">Time zone</span><span style="font-size: 14px; color: #4A5059;">Europe/Belgrade (CET, UTC+1)</span></div>
+</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{tab.team}}" hint-placeholder-val="{{false}}">
+<div>
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Team</span><span class="sm">Owners see everything. Members see projects and clients, not invoices or security.</span></div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div class="card" style="padding: 4px 18px;">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3"><div class="line"><span style="display: flex; align-items: center; gap: 12px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #EDF2FF; color: #0B2A5C; font-size: 12px; font-weight: 600;">{{m.i}}</span><span style="display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{m.n}}</span><span class="xs">{{m.e}}</span></span></span><span style="display: flex; align-items: center; gap: 10px;"><span class="st" style="background: {{m.sbg}}; color: {{m.sfg}};">{{m.s}}</span><span class="seg"><sc-for list="{{m.roles}}" as="r" hint-placeholder-count="2"><button type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.l}}</button></sc-for></span></span></div></sc-for>
+</div>
+<form onSubmit="{{invite}}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><input class="fld" type="email" value="{{inviteEmail}}" onInput="{{setInvite}}" placeholder="name@krijo.studio" aria-label="Email to invite" style="flex: 1; min-width: 220px; height: 40px;"><button type="submit" class="btn">Invite member</button></form>
+<sc-if value="{{hasInviteErr}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E;">{{inviteErr}}</span></sc-if>
+</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{tab.notif}}" hint-placeholder-val="{{false}}">
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Notifications</span><span class="sm">Where you hear about new leads, bookings and payments.</span></div>
+<div class="card" style="overflow-x: auto;">
+<table class="tbl" style="min-width: 520px;"><thead><tr><th>Event</th><th style="text-align: center;">Email</th><th style="text-align: center;">WhatsApp</th><th style="text-align: center;">Push</th></tr></thead>
+<tbody><sc-for list="{{notif}}" as="n" hint-placeholder-count="6"><tr><td><span style="font-weight: 500;">{{n.l}}</span><br><span class="xs">{{n.d}}</span></td><td style="text-align: center;"><button type="button" class="sw" role="switch" aria-checked="{{n.e}}" aria-label="Email" onClick="{{n.te}}"></button></td><td style="text-align: center;"><button type="button" class="sw" role="switch" aria-checked="{{n.w}}" aria-label="WhatsApp" onClick="{{n.tw}}"></button></td><td style="text-align: center;"><button type="button" class="sw" role="switch" aria-checked="{{n.p}}" aria-label="Push" onClick="{{n.tp}}"></button></td></tr></sc-for></tbody>
+</table>
+</div></div>
+</sc-if>
+
+<sc-if value="{{tab.apps}}" hint-placeholder-val="{{false}}">
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Connected apps</span><span class="sm">Bookings, messages and stats flow into the panel from these.</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{apps}}" as="a" hint-placeholder-count="6"><div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; background: {{a.bg}}; color: {{a.fg}}; font-size: 13px; font-weight: 700;">{{a.i}}</span><span style="font-size: 15px; font-weight: 600;">{{a.n}}</span></span><span class="st" style="background: {{a.sbg}}; color: {{a.sfg}};">{{a.s}}</span></div><span class="sm">{{a.d}}</span><button type="button" class="{{a.btnc}}" style="align-self: flex-start; height: 34px; font-size: 13px;" onClick="{{a.tog}}">{{a.cta}}</button></div></sc-for>
+</div></div>
+</sc-if>
+
+<sc-if value="{{tab.bill}}" hint-placeholder-val="{{false}}">
+<div>
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">Invoices</span><span class="sm">Defaults for every new invoice. You can change them per client.</span></div>
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;"><label class="lbl">Number prefix<input class="fld" type="text" value="KRJ-2026-"></label><label class="lbl">Next number<input class="fld" type="text" value="0020"></label></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 500;">Payment terms</span><span class="seg"><sc-for list="{{terms}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 500;">Deposit before work starts</span><span class="seg"><sc-for list="{{deps}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 500;">Founding offer −20%</span><span class="xs">{{offerNote}}</span></span><button type="button" class="sw" role="switch" aria-checked="{{offerOn}}" aria-label="Founding offer" onClick="{{toggleOffer}}"></button></div>
+</div></div>
+<div class="blk"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600;">VAT by country</span><span class="sm">Applied when the client is VAT-registered or when the law requires it. Check with your accountant.</span></div>
+<div class="card" style="padding: 4px 18px;"><sc-for list="{{vat}}" as="v" hint-placeholder-count="3"><div class="line"><span style="display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{v.n}}</span><span class="xs">{{v.c}}</span></span><span style="display: flex; align-items: center; gap: 14px;"><span style="font-size: 15px; font-weight: 600;">{{v.r}}</span><button type="button" class="sw" role="switch" aria-checked="{{v.on}}" aria-label="Apply VAT" onClick="{{v.tog}}"></button></span></div></sc-for></div>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'biz', saved: false, lang: 'Shqip', curs: { EUR: true, ALL: true, MKD: true }, roles: { m2: 'Member', m3: 'Member' }, extraTeam: [], inviteEmail: '', inviteErr: '',
+      notif: {}, apps: { gcal: true, wa: true, ga: true, ig: false, pay: false, mail: false }, terms: '14 days', dep: '50%', offer: true, vat: { ks: true, al: true, mk: true } };
+  }
+  renderVals() {
+    const st = this.state;
+    const T = [['biz', 'Business'], ['team', 'Team'], ['notif', 'Notifications'], ['apps', 'Integrations'], ['bill', 'Billing']];
+    const touch = (patch) => this.setState({ ...patch, saved: false });
+    const N = [['lead', 'New lead', 'Form, AI assistant or WhatsApp', [1, 1, 1]], ['book', 'New booking', 'Someone booked a call', [1, 1, 1]], ['paid', 'Invoice paid', 'Money arrived', [1, 0, 1]], ['appr', 'Client approval', 'Approved or asked for changes', [1, 0, 1]], ['noshow', 'No-show', 'A booked call was missed', [0, 1, 0]], ['week', 'Weekly report', 'Monday 08:00', [1, 0, 0]]];
+    const nv = (id, ch, def) => (st.notif[id + ch] === undefined ? !!def : st.notif[id + ch]);
+    const tn = (id, ch, def) => () => touch({ notif: { ...st.notif, [id + ch]: !nv(id, ch, def) } });
+    const A = [['gcal', 'Google Calendar', 'G', '#EAF1FD', '#1A56C4', 'Bookings appear in your calendar and block busy times.'], ['wa', 'WhatsApp Business', 'W', '#EAF6EF', '#17704A', 'Messages and the AI assistant on your business number.'], ['ga', 'Google Analytics', 'A', '#FBF3E4', '#8A5A12', 'Visitors and conversions on the Overview page.'], ['ig', 'Instagram', 'I', '#FBEFF6', '#A3266E', 'Answer DMs with the AI assistant and log leads.'], ['pay', 'Card payments', '€', '#EDF2FF', '#0B2A5C', 'Clients pay deposits and invoices by card.'], ['mail', 'Newsletter', 'N', '#F1F2F4', '#4A5059', 'Send the monthly blog email to subscribers.']];
+    const team = [['m1', 'You', 'owner@krijo.studio', 'KS', 'Owner', 'Active'], ['m2', '[EMRI DHE MBIEMRI]', 'dev@krijo.studio', 'D', null, 'Active'], ['m3', '[EMRI DHE MBIEMRI]', 'content@krijo.studio', 'C', null, 'Active']].concat(st.extraTeam);
+    return {
+      tabs: T.map(([k, l]) => ({ l, on: st.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) })),
+      tab: { biz: st.tab === 'biz', team: st.tab === 'team', notif: st.tab === 'notif', apps: st.tab === 'apps', bill: st.tab === 'bill' },
+      saved: st.saved, save: () => this.setState({ saved: true }),
+      langs: ['Shqip', 'English', 'Македонски'].map((l) => ({ l, on: st.lang === l ? 'true' : 'false', pick: () => touch({ lang: l }) })),
+      curs: Object.keys(st.curs).map((l) => ({ l, on: st.curs[l] ? 'true' : 'false', tog: () => { if (l === 'EUR') return; touch({ curs: { ...st.curs, [l]: !st.curs[l] } }); } })),
+      team: team.map(([id, n, e, i, fixed, s]) => {
+        const role = fixed || st.roles[id] || 'Member';
+        const pending = s === 'Invited';
+        return { n, e, i, s: pending ? 'Invited' : role === 'Owner' ? 'Owner' : 'Active', sbg: pending ? '#FBF3E4' : '#EFF1F3', sfg: pending ? '#8A5A12' : '#4A5059',
+          roles: fixed ? [{ l: 'Owner', on: 'true', pick: () => {} }] : ['Member', 'Admin'].map((l) => ({ l, on: role === l ? 'true' : 'false', pick: () => touch({ roles: { ...st.roles, [id]: l } }) })) };
+      }),
+      inviteEmail: st.inviteEmail,
+      setInvite: (e) => this.setState({ inviteEmail: e.target.value, inviteErr: '' }),
+      invite: (e) => { e.preventDefault(); const v = st.inviteEmail.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return this.setState({ inviteErr: 'Enter a valid email address.' }); const id = 'x' + st.extraTeam.length; this.setState({ inviteEmail: '', inviteErr: '', extraTeam: st.extraTeam.concat([[id, v.split('@')[0], v + ' · demo, nothing was sent', v[0].toUpperCase(), null, 'Invited']]) }); },
+      hasInviteErr: !!st.inviteErr, inviteErr: st.inviteErr,
+      notif: N.map(([id, l, d, def]) => ({ l, d, e: nv(id, 'e', def[0]) ? 'true' : 'false', w: nv(id, 'w', def[1]) ? 'true' : 'false', p: nv(id, 'p', def[2]) ? 'true' : 'false', te: tn(id, 'e', def[0]), tw: tn(id, 'w', def[1]), tp: tn(id, 'p', def[2]) })),
+      apps: A.map(([id, n, i, bg, fg, d]) => { const on = st.apps[id]; return { n, i, bg, fg, d, s: on ? 'Connected' : 'Not connected', sbg: on ? '#EAF6EF' : '#EFF1F3', sfg: on ? '#17704A' : '#6E7580', cta: on ? 'Disconnect' : 'Connect', btnc: on ? 'btn w' : 'btn', tog: () => touch({ apps: { ...st.apps, [id]: !on } }) }; }),
+      terms: ['7 days', '14 days', '30 days'].map((l) => ({ l, on: st.terms === l ? 'true' : 'false', pick: () => touch({ terms: l }) })),
+      deps: ['30%', '50%', '100%'].map((l) => ({ l, on: st.dep === l ? 'true' : 'false', pick: () => touch({ dep: l }) })),
+      offerOn: st.offer ? 'true' : 'false', toggleOffer: () => touch({ offer: !st.offer }),
+      offerNote: st.offer ? 'On · 3 of 10 founding spots used' : 'Off · the banner and prices on the site go back to normal',
+      vat: [['ks', 'Kosovë', 'Invoices in EUR', '18%'], ['al', 'Shqipëri', 'Invoices in EUR or ALL', '20%'], ['mk', 'Maqedoni e Veriut', 'Invoices in EUR or MKD', '18%']].map(([k, n, c, r]) => ({ n, c, r, on: st.vat[k] ? 'true' : 'false', tog: () => touch({ vat: { ...st.vat, [k]: !st.vat[k] } }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

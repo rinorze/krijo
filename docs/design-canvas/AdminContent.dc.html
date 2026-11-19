@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+input,textarea{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="content" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Content</h1>
+<span style="font-size: 14px; color: #6E7580;">Edit the website in Albanian, English and Macedonian. Nothing goes live until you publish.</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<nav aria-label="Pages" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; border: 1px solid #E6E8EC; border-radius: 12px; padding: 8px;">
+<span style="padding: 6px 10px 8px; font-size: 12px; font-weight: 600; color: #6E7580;">Pages</span>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="8">
+<button type="button" onClick="{{p.pick}}" aria-current="{{p.cur}}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; padding: 0 10px; border: 0; border-radius: 8px; background: {{p.bg}}; color: {{p.color}}; font: 500 14px Inter, system-ui, sans-serif; text-align: left; cursor: pointer;"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{p.name}}</span><span style="width: 7px; height: 7px; border-radius: 50%; background: {{p.dot}}; flex: none;"></span></button>
+</sc-for>
+<span style="padding: 10px 10px 4px; font-size: 12px; line-height: 1.5; color: #6E7580;">Blue dot: unpublished changes</span>
+</nav>
+
+<section style="flex: 3 1 420px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">{{cur.name}}</h2>
+<span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: {{status.c}}; background: {{status.b}};">{{status.t}}</span>
+</div>
+<div style="display: flex; gap: 8px;">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9DCE1; color: #111318; font-size: 14px; font-weight: 600; text-decoration: none;">Preview</a>
+<button type="button" onClick="{{publish}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: {{pubBg}}; color: #FFFFFF; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer;">{{pubLabel}}</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<div role="tablist" aria-label="Language" style="display: inline-flex; padding: 3px; border-radius: 10px; background: #EFF1F3;">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+<button type="button" role="tab" onClick="{{l.pick}}" aria-selected="{{l.on}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: {{l.bg}}; color: {{l.color}}; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">{{l.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: {{tr.c}};">{{tr.t}}</span>
+<sc-if value="{{canCopy}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{copySq}}" style="height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #D9DCE1; background: #FFFFFF; color: #111318; font: 500 13px Inter, system-ui, sans-serif; cursor: pointer;">Copy from Shqip</button>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 10px; background: #FAFAFB;">
+<span style="font-size: 12px; font-weight: 600; color: #6E7580;">BLOCK 1 · HERO</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Headline
+<input type="text" value="{{f.h}}" onInput="{{on.h}}" placeholder="{{ph}}" style="height: 46px; padding: 0 14px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 17px; font-weight: 600;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Intro text
+<textarea rows="3" value="{{f.sub}}" onInput="{{on.sub}}" placeholder="{{ph}}" style="padding: 12px 14px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 15px; line-height: 1.5; resize: vertical;"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; max-width: 320px;">Button label
+<input type="text" value="{{f.cta}}" onInput="{{on.cta}}" placeholder="{{ph}}" style="height: 42px; padding: 0 14px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 14px;"></label>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px;">
+<span style="font-size: 13px; font-weight: 600;">Other blocks on this page</span>
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #E6E8EC; border-radius: 10px; font-size: 14px;"><span><span style="color: #6E7580; margin-right: 8px;">{{b.n}}</span>{{b.t}}</span><span style="font-size: 13px; color: #0B2A5C;">Edit</span></div>
+</sc-for>
+</div>
+</section>
+
+<aside style="flex: 1 1 280px; min-width: 0; max-width: 360px; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600;">SEO</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;"><span style="display: flex; justify-content: space-between;"><span>Page title</span><span style="font-weight: 500; color: {{tc}};">{{tl}} / 60</span></span>
+<input type="text" value="{{f.seoT}}" onInput="{{on.seoT}}" placeholder="{{ph}}" style="height: 42px; padding: 0 12px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 14px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;"><span style="display: flex; justify-content: space-between;"><span>Description</span><span style="font-weight: 500; color: {{dc}};">{{dl}} / 160</span></span>
+<textarea rows="4" value="{{f.seoD}}" onInput="{{on.seoD}}" placeholder="{{ph}}" style="padding: 10px 12px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 14px; line-height: 1.5; resize: vertical;"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 10px; background: #FAFAFB;">
+<span style="font-size: 12px; font-weight: 600; color: #6E7580; margin-bottom: 4px;">Google preview</span>
+<span style="font-size: 12px; color: #3C4A5C;">{{url}}</span>
+<span style="font-size: 17px; line-height: 1.3; color: #1A0DAB;">{{gT}}</span>
+<span style="font-size: 13px; line-height: 1.5; color: #4D5156;">{{gD}}</span>
+</div>
+<span style="font-size: 12px; line-height: 1.5; color: #6E7580;">Each language gets its own URL and hreflang tag: /sq, /en, /mk.</span>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { page: 'home', lang: 'sq', vals: {}, dirty: {}, pub: {} }; }
+  renderVals() {
+    const st = this.state;
+    const pages = [
+      ['home', 'Ballina', '', 'Published'], ['services', 'Shërbimet', 'sherbimet', 'Published'], ['ai', 'AI Chatbot', 'ai-chatbot', 'Published'],
+      ['pricing', 'Çmimet', 'cmimet', 'Published'], ['work', 'Punët', 'punet', 'Published'], ['about', 'Rreth nesh', 'rreth-nesh', 'Published'],
+      ['contact', 'Kontakt', 'kontakt', 'Published'], ['post', 'Blog: Sa kushton një uebsajt?', 'blog/sa-kushton-nje-uebsajt', 'Draft']
+    ].map(([id, name, slug, status]) => ({ id, name, slug, status }));
+    const home = {
+      sq: { h: 'Faqe, brend dhe AI që punojnë për ju.', sub: 'Ndërtojmë uebfaqe, identitet dhe chatbot AI për biznese në Kosovë, Shqipëri dhe Maqedoni të Veriut.', cta: 'Auditim falas', seoT: 'Krijo Studio · Uebfaqe dhe AI për biznese', seoD: 'Uebfaqe, brend dhe chatbot AI për biznese në Kosovë, Shqipëri dhe Maqedoni të Veriut. Gati në 14 ditë, me çmime të qarta.' },
+      en: { h: 'Websites, brand and AI that work for you.', sub: 'We build websites, brand identity and AI chatbots for businesses in Kosovo, Albania and North Macedonia.', cta: 'Free audit', seoT: 'Krijo Studio · Websites and AI for business', seoD: 'Websites, brand and AI chatbots for businesses in Kosovo, Albania and North Macedonia. Live in 14 days, with clear prices.' },
+      mk: { h: 'Веб-страници, бренд и AI што работат за вас.', sub: 'Градиме веб-страници, бренд и AI чет-ботови за бизниси во Косово, Албанија и Северна Македонија.', cta: 'Бесплатна ревизија', seoT: 'Krijo Studio · Веб-страници и AI за бизниси', seoD: 'Веб-страници, бренд и AI чет-ботови за бизниси во Косово, Албанија и Северна Македонија. Готово за 14 дена.' }
+    };
+    const cur = pages.find((p) => p.id === st.page);
+    const base = (lang, k) => {
+      if (cur.id === 'home') return home[lang][k];
+      if (lang !== 'sq') return '';
+      return { h: cur.name, sub: 'Teksti hyrës për faqen ' + cur.name + '.', cta: 'Auditim falas', seoT: cur.name + ' · Krijo Studio', seoD: 'Lexoni më shumë për ' + cur.name.toLowerCase() + ' te Krijo Studio, studio për uebfaqe dhe AI në Prishtinë.' }[k];
+    };
+    const get = (lang, k) => { const key = st.page + '.' + lang + '.' + k; return key in st.vals ? st.vals[key] : base(lang, k); };
+    const fields = ['h', 'sub', 'cta', 'seoT', 'seoD'];
+    const f = {}; const on = {};
+    fields.forEach((k) => {
+      f[k] = get(st.lang, k);
+      on[k] = (e) => this.setState({ vals: { ...st.vals, [st.page + '.' + st.lang + '.' + k]: e.target.value }, dirty: { ...st.dirty, [st.page]: true } });
+    });
+    const missing = st.lang !== 'sq' && fields.every((k) => !get(st.lang, k));
+    const isDirty = !!st.dirty[st.page];
+    const trMap = {
+      sq: { t: 'Main language', c: '#6E7580' },
+      en: cur.id === 'home' ? { t: 'Translated · reviewed', c: '#17784F' } : { t: 'Not translated yet', c: '#B3261E' },
+      mk: cur.id === 'home' ? { t: 'Machine draft · needs a native check', c: '#9A5D06' } : { t: 'Not translated yet', c: '#B3261E' }
+    };
+    const status = isDirty ? { t: 'Draft changes', c: '#9A5D06', b: '#FCEFD6' }
+      : st.pub[st.page] ? { t: 'Published just now', c: '#17784F', b: '#E1F4EA' }
+      : cur.status === 'Draft' ? { t: 'Draft', c: '#6E7580', b: '#EFF1F3' } : { t: 'Published', c: '#17784F', b: '#E1F4EA' };
+    const tl = f.seoT.length; const dl = f.seoD.length;
+    const prefix = st.lang === 'sq' ? '' : ' › ' + st.lang;
+    return {
+      pages: pages.map((p) => ({
+        name: p.name, cur: p.id === st.page ? 'page' : 'false',
+        bg: p.id === st.page ? '#EDF2FF' : 'transparent', color: p.id === st.page ? '#2458B3' : '#111318',
+        dot: st.dirty[p.id] ? '#0B2A5C' : 'transparent',
+        pick: () => this.setState({ page: p.id })
+      })),
+      cur, status, f, on, tl, dl,
+      tc: tl > 60 ? '#B3261E' : '#6E7580', dc: dl > 160 ? '#B3261E' : '#6E7580',
+      ph: missing ? 'Not translated yet' : '',
+      langs: [['sq', 'Shqip'], ['en', 'English'], ['mk', 'Македонски']].map(([k, label]) => ({
+        label, on: k === st.lang ? 'true' : 'false', bg: k === st.lang ? '#FFFFFF' : 'transparent', color: k === st.lang ? '#0B2A5C' : '#6E7580',
+        pick: () => this.setState({ lang: k })
+      })),
+      tr: trMap[st.lang],
+      canCopy: missing,
+      copySq: () => {
+        const v = { ...st.vals };
+        fields.forEach((k) => { v[st.page + '.' + st.lang + '.' + k] = get('sq', k); });
+        this.setState({ vals: v, dirty: { ...st.dirty, [st.page]: true } });
+      },
+      pubLabel: isDirty ? 'Publish changes' : 'Published',
+      pubBg: isDirty ? '#0B2A5C' : '#9AABC6',
+      publish: () => { if (isDirty) this.setState({ dirty: { ...st.dirty, [st.page]: false }, pub: { ...st.pub, [st.page]: true } }); },
+      blocks: [['2', 'Services, 6 cards'], ['3', 'How it works, 4 steps'], ['4', 'Numbers, 4 stats'], ['5', 'Call to action']].map(([n, t]) => ({ n, t })),
+      url: 'krijo.studio' + prefix + (cur.slug ? ' › ' + cur.slug.split('/').join(' › ') : ''),
+      gT: f.seoT ? (tl > 60 ? f.seoT.slice(0, 57) + '…' : f.seoT) : 'Page title',
+      gD: f.seoD ? (dl > 160 ? f.seoD.slice(0, 157) + '…' : f.seoD) : 'Add a description so Google shows the right text.'
+    };
+  }
+}
+</script>
+</body>
+</html>
