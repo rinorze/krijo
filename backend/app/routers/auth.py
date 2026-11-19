@@ -10,6 +10,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .. import notify
 from ..db import get_db, utcnow
 from ..deps import (
     ADMIN_COOKIE,
@@ -48,6 +49,10 @@ LOCK = timedelta(minutes=15)
 # Authenticator codes across every pending session of one account. Each new password sign-in gets a fresh
 # session, so a per-session limit alone would let someone who knows the password guess codes forever.
 CODE_TRIES_PER_USER = 10
+# Wrong passwords for one account from all networks together. Past this, only networks the owner has
+# fully signed in from before may try; everyone else waits. The owner gets one email when it trips.
+ACCOUNT_FAILS = 30
+ACCOUNT_WINDOW = timedelta(hours=1)
 CODE_WINDOW = timedelta(minutes=15)
 
 # A real hash so a missing account takes as long to reject as a wrong password.
@@ -74,6 +79,12 @@ def _new_session(db: Session, request: Request, response: Response, user: AdminU
     set_cookie(response, ADMIN_COOKIE, token, ADMIN_MAX if mfa else ADMIN_PENDING)
 
 
+def _known_network(db: Session, user: AdminUser, ip: str) -> bool:
+    """True if the owner has completed a full sign-in (password + code) from this address before."""
+    q = select(AdminSession.id).where(AdminSession.user_id == user.id, AdminSession.mfa.is_(True), AdminSession.ip == ip[:64]).limit(1)
+    return db.scalar(q) is not None
+
+
 @router.post("/login")
 def login(body: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
     source = ip_hash(request)
@@ -83,24 +94,50 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
     ip = client_ip(request)
     # Wrong passwords lock out the network they come from, not the account, so a stranger who knows the
     # owner's email can't keep the owner out. Getting in still needs the authenticator code after this.
-    fails_key = f"pwfail:{user.id if user else 'none'}:{source}"
-    if user and recent_hits(db, fails_key, int(LOCK.total_seconds())) >= MAX_FAILS:
-        audit(db, f"admin:{user.id}", "login.locked", "Sign-in attempt from a locked network", level="warn", ip=ip)
+    lock_s, acct_s = int(LOCK.total_seconds()), int(ACCOUNT_WINDOW.total_seconds())
+    hits: list = []
+    net_key = acct_key = ""
+    if user:
+        net_key, acct_key = f"pwfail:{user.id}:{source}", f"pwfail:{user.id}"
+        locked = HTTPException(423, f"Too many attempts. Try again in {lock_s // 60} minutes.")
+        if recent_hits(db, net_key, lock_s) >= MAX_FAILS:
+            audit(db, f"admin:{user.id}", "login.locked", "Sign-in attempt from a locked network", level="warn", ip=ip)
+            db.commit()
+            raise locked
+        if recent_hits(db, acct_key, acct_s) >= ACCOUNT_FAILS and not _known_network(db, user, ip):
+            audit(db, f"admin:{user.id}", "login.paused", "Sign-in from a new network refused while the account is under attack", level="warn", ip=ip)
+            db.commit()
+            raise HTTPException(429, "Sign-in is paused for new networks for a while. Try again later or from a network you used before.")
+        # Count the attempt before checking the password, so parallel requests can't slip past the limits.
+        hits = [record_hit(db, net_key), record_hit(db, acct_key)]
         db.commit()
-        raise HTTPException(423, f"Too many attempts. Try again in {int(LOCK.total_seconds() // 60)} minutes.")
+        if recent_hits(db, net_key, lock_s) > MAX_FAILS:
+            raise locked
     ok = verify_password(user.password_hash if user else _DUMMY_HASH, body.password)
     if not ok or user is None:
         if user:
-            record_hit(db, fails_key)
-            if recent_hits(db, fails_key, int(LOCK.total_seconds())) >= MAX_FAILS:
+            if recent_hits(db, net_key, lock_s) >= MAX_FAILS:
                 audit(db, f"admin:{user.id}", "login.lock", "Network locked for 15 minutes after 5 failed sign-ins", level="warn", ip=ip)
             else:
                 audit(db, f"admin:{user.id}", "login.fail", "Wrong password", level="warn", ip=ip)
+            if recent_hits(db, acct_key, acct_s) == ACCOUNT_FAILS:
+                audit(db, f"admin:{user.id}", "login.attack", f"{ACCOUNT_FAILS} wrong passwords within an hour from different networks", level="alert", ip=ip)
+                notify.owner(
+                    db,
+                    "security",
+                    "Krijo Panel: shumë tentime për hyrje",
+                    "Dikush po provon fjalëkalimin tuaj",
+                    f"<p>{ACCOUNT_FAILS} fjalëkalime të gabuara brenda një ore, nga rrjete të ndryshme. Hyrja nga rrjete të reja "
+                    "është ndalur për pak kohë; ju mund të hyni nga rrjetet ku keni hyrë më parë. Kodi i aplikacionit mbetet i detyrueshëm.</p>",
+                    "/admin/security",
+                )
         else:
             audit(db, "public", "login.fail", "Unknown email", level="warn", ip=ip)
         db.commit()
         raise HTTPException(401, "Email or password is wrong.")
 
+    for h in hits:  # a right password doesn't count against the limits
+        db.delete(h)
     _new_session(db, request, response, user, mfa=False, method="password")
     db.commit()
     if not user.totp_enabled:
@@ -129,10 +166,17 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
     user = sess.user
     ip = client_ip(request)
     code_fails = f"codefail:{user.id}"
-    if recent_hits(db, code_fails, int(CODE_WINDOW.total_seconds())) >= CODE_TRIES_PER_USER:
+    window = int(CODE_WINDOW.total_seconds())
+    too_many = HTTPException(429, "Too many wrong codes. Wait 15 minutes, then sign in again.")
+    if recent_hits(db, code_fails, window) >= CODE_TRIES_PER_USER:
         audit(db, f"admin:{user.id}", "login.code_locked", "Authenticator step paused after too many wrong codes", level="warn", ip=ip)
         db.commit()
-        raise HTTPException(429, "Too many wrong codes. Wait 15 minutes, then sign in again.")
+        raise too_many
+    # Count the try before checking it, so parallel requests can't slip past; a right code takes it back.
+    attempt = record_hit(db, code_fails)
+    db.commit()
+    if recent_hits(db, code_fails, window) > CODE_TRIES_PER_USER:
+        raise too_many
     if not user.totp_secret:
         raise HTTPException(400, "Set up the authenticator first.")
     recovery_codes: list[str] | None = None
@@ -153,11 +197,11 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
         method = "recovery code"
         audit(db, f"admin:{user.id}", "login.recovery", f"Signed in with a recovery code ({len(user.recovery_hashes)} left)", level="warn", ip=ip)
     else:
-        record_hit(db, code_fails)
         audit(db, f"admin:{user.id}", "login.code_fail", "Wrong authenticator code", level="warn", ip=ip)
         db.commit()
         raise HTTPException(401, "That code is not right. Check the time on your phone and try again.")
 
+    db.delete(attempt)
     # Replace the pending session with a full one (new token, so the pre-2FA cookie is useless).
     sess.revoked_at = utcnow()
     _new_session(db, request, response, user, mfa=True, method=method)

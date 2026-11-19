@@ -44,7 +44,8 @@ def test_totp_code_cannot_be_replayed(client, owner):
     assert r.status_code == 401
 
 
-def test_five_wrong_passwords_lock_that_network_not_the_owner(client, owner, db):
+def test_five_wrong_passwords_lock_that_network_not_the_owner(client, owner, db, monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY_HEADERS", "1")
     attacker = {**H, "X-Forwarded-For": "203.0.113.9"}
     for _ in range(5):
         r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers=attacker)
@@ -58,6 +59,32 @@ def test_five_wrong_passwords_lock_that_network_not_the_owner(client, owner, db)
     owner_net = {**H, "X-Forwarded-For": "198.51.100.7"}
     r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=owner_net)
     assert r.status_code == 200
+
+
+def test_forwarded_header_is_ignored_without_a_trusted_proxy(client, owner, monkeypatch):
+    monkeypatch.delenv("TRUST_PROXY_HEADERS", raising=False)
+    monkeypatch.delenv("VERCEL", raising=False)
+    for i in range(5):
+        client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers={**H, "X-Forwarded-For": f"203.0.113.{i}"})
+    # a made-up address doesn't get the attacker a fresh network
+    r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers={**H, "X-Forwarded-For": "203.0.113.99"})
+    assert r.status_code == 423
+
+
+def test_many_networks_pause_new_ones_but_not_the_owners(client, owner, db, monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY_HEADERS", "1")
+    sign_in(client)  # the owner's network becomes a known one
+    client.post("/api/auth/logout", headers=H)
+    for n in range(6):
+        for _ in range(5):
+            r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers={**H, "X-Forwarded-For": f"198.18.0.{n}"})
+            assert r.status_code == 401
+    r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers={**H, "X-Forwarded-For": "198.18.1.1"})
+    assert r.status_code == 429
+    r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H)
+    assert r.status_code == 200
+    db.expire_all()
+    assert db.query(AuditLog).filter(AuditLog.action == "login.attack").count() == 1
 
 
 def test_wrong_codes_are_limited_per_account_not_per_session(client, owner):
