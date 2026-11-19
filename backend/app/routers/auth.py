@@ -3,6 +3,10 @@
 The very first sign-in after `create-owner` walks through authenticator setup and shows recovery codes once.
 """
 
+import hashlib
+import hmac
+import os
+import secrets
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -22,7 +26,8 @@ from ..deps import (
     require_csrf_header,
     set_cookie,
 )
-from ..models import AdminSession, AdminUser
+from ..config import get_settings
+from ..models import AdminSession, AdminUser, AuditLog
 from ..security import (
     audit,
     client_ip,
@@ -49,11 +54,14 @@ LOCK = timedelta(minutes=15)
 # Authenticator codes across every pending session of one account. Each new password sign-in gets a fresh
 # session, so a per-session limit alone would let someone who knows the password guess codes forever.
 CODE_TRIES_PER_USER = 10
-# Wrong passwords for one account from all networks together. Past this, only networks the owner has
-# fully signed in from before may try; everyone else waits. The owner gets one email when it trips.
+# Wrong passwords for one account from all networks together. Past this, only browsers or networks the owner
+# has fully signed in from before may try; everyone else waits. The owner gets one email per hour while it lasts.
 ACCOUNT_FAILS = 30
 ACCOUNT_WINDOW = timedelta(hours=1)
 CODE_WINDOW = timedelta(minutes=15)
+# Set after a full sign-in (password + code) so this browser counts as known, wherever it is.
+DEVICE_COOKIE = "krijo_device"
+DEVICE_MAX = timedelta(days=180)
 
 # A real hash so a missing account takes as long to reject as a wrong password.
 _DUMMY_HASH = hash_password("not-a-real-password-krijo")
@@ -79,9 +87,40 @@ def _new_session(db: Session, request: Request, response: Response, user: AdminU
     set_cookie(response, ADMIN_COOKIE, token, ADMIN_MAX if mfa else ADMIN_PENDING)
 
 
+def _device_mac(user: AdminUser, nonce: str) -> str:
+    # Signed with the server secret and the current password hash: changing the password forgets every device.
+    key = ("device:" + get_settings().ip_salt).encode()
+    return hmac.new(key, f"{user.id}.{nonce}.{user.password_hash}".encode(), hashlib.sha256).hexdigest()[:40]
+
+
+def _device_token(user: AdminUser) -> str:
+    nonce = secrets.token_urlsafe(12)
+    return f"{user.id}.{nonce}.{_device_mac(user, nonce)}"
+
+
+def _known_device(request: Request, user: AdminUser) -> bool:
+    """True if this browser holds a device cookie from an earlier full sign-in by this owner."""
+    if os.environ.get("VERCEL") == "1" and get_settings().ip_salt == "krijo-dev-salt":
+        return False  # without a real IP_SALT on the live site the cookie could be forged
+    parts = request.cookies.get(DEVICE_COOKIE, "").split(".")
+    if len(parts) != 3 or parts[0] != str(user.id):
+        return False
+    return hmac.compare_digest(parts[2], _device_mac(user, parts[1]))
+
+
 def _known_network(db: Session, user: AdminUser, ip: str) -> bool:
     """True if the owner has completed a full sign-in (password + code) from this address before."""
     q = select(AdminSession.id).where(AdminSession.user_id == user.id, AdminSession.mfa.is_(True), AdminSession.ip == ip[:64]).limit(1)
+    return db.scalar(q) is not None
+
+
+def _trusted(db: Session, request: Request, user: AdminUser, ip: str) -> bool:
+    return _known_device(request, user) or _known_network(db, user, ip)
+
+
+def _alerted_recently(db: Session, user: AdminUser) -> bool:
+    since = utcnow() - ACCOUNT_WINDOW
+    q = select(AuditLog.id).where(AuditLog.actor == f"admin:{user.id}", AuditLog.action == "login.attack", AuditLog.at > since).limit(1)
     return db.scalar(q) is not None
 
 
@@ -104,15 +143,19 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
             audit(db, f"admin:{user.id}", "login.locked", "Sign-in attempt from a locked network", level="warn", ip=ip)
             db.commit()
             raise locked
-        if recent_hits(db, acct_key, acct_s) >= ACCOUNT_FAILS and not _known_network(db, user, ip):
-            audit(db, f"admin:{user.id}", "login.paused", "Sign-in from a new network refused while the account is under attack", level="warn", ip=ip)
+        paused = HTTPException(429, "Sign-in is paused for new devices for a while. Try again later, or from a browser or network you signed in from before.")
+        trusted = _trusted(db, request, user, ip)
+        if recent_hits(db, acct_key, acct_s) >= ACCOUNT_FAILS and not trusted:
+            audit(db, f"admin:{user.id}", "login.paused", "Sign-in from a new device refused while the account is under attack", level="warn", ip=ip)
             db.commit()
-            raise HTTPException(429, "Sign-in is paused for new networks for a while. Try again later or from a network you used before.")
-        # Count the attempt before checking the password, so parallel requests can't slip past the limits.
+            raise paused
+        # Count the attempt before checking the password, then check again: parallel requests can't slip past.
         hits = [record_hit(db, net_key), record_hit(db, acct_key)]
         db.commit()
         if recent_hits(db, net_key, lock_s) > MAX_FAILS:
             raise locked
+        if recent_hits(db, acct_key, acct_s) > ACCOUNT_FAILS and not trusted:
+            raise paused
     ok = verify_password(user.password_hash if user else _DUMMY_HASH, body.password)
     if not ok or user is None:
         if user:
@@ -120,7 +163,7 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
                 audit(db, f"admin:{user.id}", "login.lock", "Network locked for 15 minutes after 5 failed sign-ins", level="warn", ip=ip)
             else:
                 audit(db, f"admin:{user.id}", "login.fail", "Wrong password", level="warn", ip=ip)
-            if recent_hits(db, acct_key, acct_s) == ACCOUNT_FAILS:
+            if recent_hits(db, acct_key, acct_s) >= ACCOUNT_FAILS and not _alerted_recently(db, user):
                 audit(db, f"admin:{user.id}", "login.attack", f"{ACCOUNT_FAILS} wrong passwords within an hour from different networks", level="alert", ip=ip)
                 notify.owner(
                     db,
@@ -128,7 +171,7 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
                     "Krijo Panel: shumë tentime për hyrje",
                     "Dikush po provon fjalëkalimin tuaj",
                     f"<p>{ACCOUNT_FAILS} fjalëkalime të gabuara brenda një ore, nga rrjete të ndryshme. Hyrja nga rrjete të reja "
-                    "është ndalur për pak kohë; ju mund të hyni nga rrjetet ku keni hyrë më parë. Kodi i aplikacionit mbetet i detyrueshëm.</p>",
+                    "është ndalur për pak kohë; ju mund të hyni nga shfletuesit dhe rrjetet ku keni hyrë më parë. Kodi i aplikacionit mbetet i detyrueshëm.</p>",
                     "/admin/security",
                 )
         else:
@@ -209,6 +252,7 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
     user.last_login_at = utcnow()
     audit(db, f"admin:{user.id}", "login.ok", f"Signed in with password + {method}", ip=ip)
     db.commit()
+    set_cookie(response, DEVICE_COOKIE, _device_token(user), DEVICE_MAX)
     return {"ok": True, "recovery_codes": recovery_codes}
 
 

@@ -89,23 +89,19 @@ def hash_recovery(code: str) -> str:
 # ---------------------------------------------------------------- request info
 
 
-def _trust_proxy_headers() -> bool:
-    """Proxy headers are only believed behind Vercel (which sets VERCEL=1 and writes them itself at its edge)
-    or when TRUST_PROXY_HEADERS=1 says another trusted proxy does. Anywhere else a visitor could send any value."""
-    return os.environ.get("VERCEL") == "1" or os.environ.get("TRUST_PROXY_HEADERS") == "1"
-
-
 def client_ip(request: Request) -> str:
+    """The visitor's address. Only the header the deployment's own proxy writes is believed; every other
+    forwarding header could have been typed by the visitor, so it is ignored."""
     direct = request.client.host if request.client else "unknown"
-    if not _trust_proxy_headers():
-        return direct
-    for h in ("x-vercel-forwarded-for", "x-real-ip"):
-        v = request.headers.get(h, "").strip()
-        if v:
-            return v.split(",")[0].strip()
-    fwd = request.headers.get("x-forwarded-for", "")
-    # right-most entry: the one our own proxy added, not one the visitor wrote
-    return fwd.split(",")[-1].strip() if fwd.strip() else direct
+    if os.environ.get("VERCEL") == "1":
+        # Vercel's edge writes this header itself for every request.
+        v = request.headers.get("x-vercel-forwarded-for", "").strip()
+        return v.split(",")[0].strip() if v else direct
+    if os.environ.get("TRUST_PROXY_HEADERS") == "1":
+        # Another proxy you control: the right-most entry is the one it added, not one the visitor wrote.
+        fwd = request.headers.get("x-forwarded-for", "")
+        return fwd.split(",")[-1].strip() if fwd.strip() else direct
+    return direct
 
 
 def ip_hash(request: Request) -> str:

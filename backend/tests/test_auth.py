@@ -71,18 +71,30 @@ def test_forwarded_header_is_ignored_without_a_trusted_proxy(client, owner, monk
     assert r.status_code == 423
 
 
-def test_many_networks_pause_new_ones_but_not_the_owners(client, owner, db, monkeypatch):
+def test_many_networks_pause_new_devices_but_not_the_owners(client, owner, db, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
     monkeypatch.setenv("TRUST_PROXY_HEADERS", "1")
-    sign_in(client)  # the owner's network becomes a known one
+    sign_in(client)  # this browser gets a device cookie and its network becomes known
     client.post("/api/auth/logout", headers=H)
+    attacker = TestClient(app, base_url="http://localhost")
     for n in range(6):
         for _ in range(5):
-            r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers={**H, "X-Forwarded-For": f"198.18.0.{n}"})
+            r = attacker.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": "wrong"}, headers={**H, "X-Forwarded-For": f"198.18.0.{n}"})
             assert r.status_code == 401
-    r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers={**H, "X-Forwarded-For": "198.18.1.1"})
-    assert r.status_code == 429
-    r = client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H)
-    assert r.status_code == 200
+    good = {"email": OWNER_EMAIL, "password": OWNER_PASSWORD}
+    travel = {**H, "X-Forwarded-For": "192.0.2.50"}
+    # a new browser on a new network waits, even with the right password
+    assert attacker.post("/api/auth/login", json=good, headers={**H, "X-Forwarded-For": "198.18.1.1"}).status_code == 429
+    # a forged device cookie doesn't help
+    forged = TestClient(app, base_url="http://localhost", cookies={"krijo_device": f"{owner.id}.abc.0000"})
+    assert forged.post("/api/auth/login", json=good, headers=travel).status_code == 429
+    # the owner's own browser gets in from anywhere, and a fresh browser on the owner's usual network too
+    assert client.post("/api/auth/login", json=good, headers=travel).status_code == 200
+    fresh = TestClient(app, base_url="http://localhost")
+    assert fresh.post("/api/auth/login", json=good, headers=H).status_code == 200
     db.expire_all()
     assert db.query(AuditLog).filter(AuditLog.action == "login.attack").count() == 1
 
@@ -116,3 +128,24 @@ def test_signing_out_other_sessions(admin, client):
     data = admin.get("/api/admin/security").json()
     assert data["sessions"][0]["this"] is True
     assert data["score"] >= 5
+
+
+def test_only_the_trusted_proxys_header_is_believed(monkeypatch):
+    from starlette.requests import Request
+
+    from app.security import client_ip
+
+    def req(headers: dict[str, str]) -> Request:
+        raw = [(k.lower().encode(), v.encode()) for k, v in headers.items()]
+        return Request({"type": "http", "headers": raw, "client": ("10.0.0.5", 1234)})
+
+    forged = {"X-Vercel-Forwarded-For": "1.1.1.1", "X-Real-IP": "2.2.2.2", "X-Forwarded-For": "3.3.3.3, 4.4.4.4"}
+    monkeypatch.delenv("VERCEL", raising=False)
+    monkeypatch.delenv("TRUST_PROXY_HEADERS", raising=False)
+    assert client_ip(req(forged)) == "10.0.0.5"
+    # behind a generic proxy only its X-Forwarded-For entry counts, not Vercel's or X-Real-IP
+    monkeypatch.setenv("TRUST_PROXY_HEADERS", "1")
+    assert client_ip(req(forged)) == "4.4.4.4"
+    monkeypatch.delenv("TRUST_PROXY_HEADERS")
+    monkeypatch.setenv("VERCEL", "1")
+    assert client_ip(req(forged)) == "1.1.1.1"
