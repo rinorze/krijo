@@ -20,7 +20,6 @@ from ..deps import (
     pending_admin_session,
     require_csrf_header,
     set_cookie,
-    _aware,
 )
 from ..models import AdminSession, AdminUser
 from ..security import (
@@ -34,6 +33,8 @@ from ..security import (
     new_token,
     new_totp_secret,
     rate_limit,
+    recent_hits,
+    record_hit,
     totp_uri,
     user_agent,
     verify_password,
@@ -44,6 +45,10 @@ router = APIRouter(prefix="/api/auth", tags=["auth"], dependencies=[Depends(requ
 
 MAX_FAILS = 5
 LOCK = timedelta(minutes=15)
+# Authenticator codes across every pending session of one account. Each new password sign-in gets a fresh
+# session, so a per-session limit alone would let someone who knows the password guess codes forever.
+CODE_TRIES_PER_USER = 10
+CODE_WINDOW = timedelta(minutes=15)
 
 # A real hash so a missing account takes as long to reject as a wrong password.
 _DUMMY_HASH = hash_password("not-a-real-password-krijo")
@@ -71,24 +76,24 @@ def _new_session(db: Session, request: Request, response: Response, user: AdminU
 
 @router.post("/login")
 def login(body: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
-    rate_limit(db, f"login:{ip_hash(request)}", 20, 3600)
+    source = ip_hash(request)
+    rate_limit(db, f"login:{source}", 20, 3600)
     email = str(body.email).lower()
     user = db.scalar(select(AdminUser).where(AdminUser.email == email))
     ip = client_ip(request)
-    now = utcnow()
-    if user and user.locked_until and _aware(user.locked_until) > now:
-        mins = max(1, int((_aware(user.locked_until) - now).total_seconds() // 60) + 1)
-        audit(db, f"admin:{user.id}", "login.locked", "Sign-in attempt while locked", level="warn", ip=ip)
+    # Wrong passwords lock out the network they come from, not the account, so a stranger who knows the
+    # owner's email can't keep the owner out. Getting in still needs the authenticator code after this.
+    fails_key = f"pwfail:{user.id if user else 'none'}:{source}"
+    if user and recent_hits(db, fails_key, int(LOCK.total_seconds())) >= MAX_FAILS:
+        audit(db, f"admin:{user.id}", "login.locked", "Sign-in attempt from a locked network", level="warn", ip=ip)
         db.commit()
-        raise HTTPException(423, f"Too many attempts. Try again in {mins} minutes.")
+        raise HTTPException(423, f"Too many attempts. Try again in {int(LOCK.total_seconds() // 60)} minutes.")
     ok = verify_password(user.password_hash if user else _DUMMY_HASH, body.password)
     if not ok or user is None:
         if user:
-            user.failed_logins += 1
-            if user.failed_logins >= MAX_FAILS:
-                user.locked_until = now + LOCK
-                user.failed_logins = 0
-                audit(db, f"admin:{user.id}", "login.lock", "Account locked for 15 minutes after 5 failed sign-ins", level="warn", ip=ip)
+            record_hit(db, fails_key)
+            if recent_hits(db, fails_key, int(LOCK.total_seconds())) >= MAX_FAILS:
+                audit(db, f"admin:{user.id}", "login.lock", "Network locked for 15 minutes after 5 failed sign-ins", level="warn", ip=ip)
             else:
                 audit(db, f"admin:{user.id}", "login.fail", "Wrong password", level="warn", ip=ip)
         else:
@@ -123,6 +128,11 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
     rate_limit(db, f"verify:{sess.id}", 6, 600)
     user = sess.user
     ip = client_ip(request)
+    code_fails = f"codefail:{user.id}"
+    if recent_hits(db, code_fails, int(CODE_WINDOW.total_seconds())) >= CODE_TRIES_PER_USER:
+        audit(db, f"admin:{user.id}", "login.code_locked", "Authenticator step paused after too many wrong codes", level="warn", ip=ip)
+        db.commit()
+        raise HTTPException(429, "Too many wrong codes. Wait 15 minutes, then sign in again.")
     if not user.totp_secret:
         raise HTTPException(400, "Set up the authenticator first.")
     recovery_codes: list[str] | None = None
@@ -143,6 +153,7 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
         method = "recovery code"
         audit(db, f"admin:{user.id}", "login.recovery", f"Signed in with a recovery code ({len(user.recovery_hashes)} left)", level="warn", ip=ip)
     else:
+        record_hit(db, code_fails)
         audit(db, f"admin:{user.id}", "login.code_fail", "Wrong authenticator code", level="warn", ip=ip)
         db.commit()
         raise HTTPException(401, "That code is not right. Check the time on your phone and try again.")

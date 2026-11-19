@@ -498,6 +498,17 @@ def patch_client(client_id: int, body: ClientPatch, request: Request, admin: Adm
     return client_view(db, c, today_local(db))
 
 
+def _cell(v) -> str:
+    """CSV cell safe to open in Excel or Sheets: text starting with = + - @ (or a tab/CR) would run as a formula,
+    so it gets a leading apostrophe. Numbers are left as numbers."""
+    if v is None:
+        return ""
+    if isinstance(v, (int, float)):
+        return str(v)
+    t = str(v)
+    return "'" + t if t[:1] in ("=", "+", "-", "@", "\t", "\r") else t
+
+
 @router.get("/clients.csv")
 def export_clients(request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     import csv
@@ -511,7 +522,7 @@ def export_clients(request: Request, admin: AdminUser = Depends(current_admin), 
     today = today_local(db)
     for c in db.scalars(select(Client).order_by(Client.name)):
         v = client_view(db, c, today)
-        w.writerow([c.name, c.city, c.country, c.contact_name, c.email, c.phone, c.services, c.status, iso(c.since), v["mrr"]])
+        w.writerow([_cell(x) for x in (c.name, c.city, c.country, c.contact_name, c.email, c.phone, c.services, c.status, iso(c.since), v["mrr"])])
     audit(db, _actor(admin), "client.export", "Exported client list (CSV)", ip=client_ip(request))
     db.commit()
     return Response(buf.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="krijo-clients.csv"'})

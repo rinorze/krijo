@@ -196,7 +196,7 @@ def security(sess: AdminSession = Depends(current_admin_session), db: Session = 
     left = len(user.recovery_hashes or [])
     checks = [
         {"t": "Authenticator code required at every sign-in", "ok": user.totp_enabled},
-        {"t": "Sign-in limit: 5 tries, then a 15-minute lock", "ok": True},
+        {"t": "Sign-in limit: 5 wrong passwords lock that network for 15 minutes; 10 wrong codes pause the code step", "ok": True},
         {"t": "Only 1 admin account", "ok": admins == 1},
         {"t": "Recovery codes stored offline", "ok": user.recovery_stored and left > 0},
         {"t": f"At least 3 recovery codes left ({left} left)", "ok": left >= 3},

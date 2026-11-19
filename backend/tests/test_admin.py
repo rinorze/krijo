@@ -94,3 +94,12 @@ def test_bookings_admin_flow(admin):
     assert done["status"] == "noshow"
     week = admin.get("/api/admin/bookings?start=2026-11-30&days=7").json()
     assert len(week["items"]) == 1
+
+
+def test_client_export_cannot_carry_spreadsheet_formulas(admin):
+    r = admin.post("/api/admin/clients", json={"name": "=HYPERLINK(\"http://evil.test\",\"x\")", "city": "+1 Prishtina", "contact_name": "Arta"}, headers=H)
+    assert r.status_code == 200, r.text
+    csv_text = admin.get("/api/admin/clients.csv").text
+    assert "'=HYPERLINK" in csv_text
+    assert "'+1 Prishtina" in csv_text
+    assert ",Arta," in csv_text

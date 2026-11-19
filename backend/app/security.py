@@ -120,6 +120,16 @@ def rate_limit(db: Session, key: str, limit: int, window_seconds: int) -> None:
     db.commit()
 
 
+def recent_hits(db: Session, key: str, window_seconds: int) -> int:
+    """How many times `key` was recorded in the window (for limits that only count failures)."""
+    since = utcnow() - timedelta(seconds=window_seconds)
+    return db.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since)) or 0
+
+
+def record_hit(db: Session, key: str) -> None:
+    db.add(RateHit(key=key))
+
+
 # ---------------------------------------------------------------- audit
 
 
