@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 import { copy, edited, type Content, type Field, type PageId } from "@/content/defaults";
 import type { SiteInfo } from "@/lib/site-data";
 
@@ -42,7 +42,8 @@ export function HeroTitle({ text }: { text: string }) {
 
 /** Current year, set after hydration so the prerendered page stays static. */
 export function Year() {
-  const [y, setY] = useState(2026);
-  useEffect(() => setY(new Date().getFullYear()), []);
+  const y = useSyncExternalStore(noSubscribe, thisYear, () => 2026);
   return <>{y}</>;
 }
+const noSubscribe = () => () => {};
+const thisYear = () => new Date().getFullYear();

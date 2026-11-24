@@ -2,7 +2,7 @@
 // The /kontakt project form: one question per screen, mostly tap-to-answer, contact details last.
 // Short choices move on by themselves; the form only asks for typing at the end, once people are invested.
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { api, honeypot } from "@/lib/api";
 import { useSite } from "@/components/SiteProvider";
 import { isPlaceholder, waLink } from "@/lib/sq";
@@ -11,6 +11,9 @@ import "./ProjectForm.css";
 type Choice = { id: string; kicker: string; q: string; sub?: string; options: string[]; multi?: boolean };
 
 // Service names match the backend's price table (public.py _guess_value) so leads get a rough value.
+/** Plan name on /cmimet → the service it means in this form. */
+const PACKAGES: Record<string, string> = { Start: "Uebsajt", Biznes: "Uebsajt", Dyqan: "Dyqan online", "Me porosi": "Uebsajt" };
+
 const SERVICES = ["Uebsajt", "Dyqan online", "AI chatbot", "Logo dhe brend", "Rrjete sociale", "Google dhe SEO", "Nuk jam i sigurt, më këshilloni"];
 
 const CHOICES: Choice[] = [
@@ -81,15 +84,26 @@ const TOTAL = CHOICES.length + 2; // + name + contact
 
 type Answers = Record<string, string[]>;
 
+const noSubscribe = () => () => {};
+const readSearch = () => window.location.search;
+
 export default function ProjectForm() {
   const biz = useSite()?.site?.business;
   const [step, setStep] = useState(0);
   // Service pages link here as /kontakt?sherbimi=AI%20chatbot: start with that service ticked. (The services
   // question is step 4, so the first render on the server and in the browser still match.)
-  const [ans, setAns] = useState<Answers>((): Answers => {
-    const s = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("sherbimi");
-    return s && SERVICES.includes(s) ? { services: [s] } : {};
-  });
+  // /kontakt?sherbimi=AI%20chatbot (service pages) or /kontakt?paketa=Biznes (plan buttons on /cmimet) start with
+  // that service ticked, and the plan goes along with the lead. The query is read through useSyncExternalStore:
+  // on an in-app link the page renders before the address bar changes, and React re-reads it right after.
+  const search = useSyncExternalStore(noSubscribe, readSearch, () => "");
+  const { preset, pkg } = useMemo(() => {
+    const q = new URLSearchParams(search);
+    const plan = q.get("paketa") ?? "";
+    const svc = q.get("sherbimi") ?? PACKAGES[plan] ?? "";
+    return { preset: SERVICES.includes(svc) ? svc : "", pkg: plan in PACKAGES ? plan : "" };
+  }, [search]);
+  const [picked, setAns] = useState<Answers>({});
+  const ans: Answers = picked.services === undefined && preset ? { ...picked, services: [preset] } : picked;
   const [name, setName] = useState("");
   const [business, setBusiness] = useState("");
   const [pref, setPref] = useState<Pref>("WhatsApp");
@@ -177,7 +191,12 @@ export default function ProjectForm() {
           website: site.trim(),
           message: note.trim(),
           contact_pref: pref,
-          answers: { "Lloji i biznesit": one("biz"), "Klientët sot": one("now"), "Pengesa kryesore": one("pain") },
+          answers: {
+            ...(pkg ? { "Paketa e zgjedhur": pkg } : {}),
+            "Lloji i biznesit": one("biz"),
+            "Klientët sot": one("now"),
+            "Pengesa kryesore": one("pain"),
+          },
           source_page: "kontakt",
           hp: honeypot(formRef.current),
         },
@@ -203,7 +222,7 @@ export default function ProjectForm() {
         </span>
         <h3 tabIndex={-1}>{first ? `Faleminderit, ${first}.` : "Faleminderit."}</h3>
         <p>
-          E morëm kërkesën. Ju shkruajmë në {pref === "Telefon" ? "telefon" : pref} brenda 24 orësh, me një ide të parë dhe një çmim
+          E morëm kërkesën. Ju shkruajmë në {pref === "Telefon" ? "telefon" : pref}, me një ide të parë dhe një çmim
           të përafërt.
         </p>
         <ul className="pf-sum">

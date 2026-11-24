@@ -28,6 +28,47 @@ ALLOWED_TYPES = {
 }
 
 
+# Extensions allowed for each type, so a renamed file can't pass as another kind.
+EXTENSIONS = {
+    "application/pdf": {".pdf"},
+    "image/png": {".png"},
+    "image/jpeg": {".jpg", ".jpeg"},
+    "image/webp": {".webp"},
+    "image/gif": {".gif"},
+    "image/svg+xml": {".svg"},
+    "application/zip": {".zip"},
+    "application/x-zip-compressed": {".zip"},
+    "text/plain": {".txt"},
+    "text/csv": {".csv"},
+    "application/msword": {".doc"},
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {".docx"},
+    "application/vnd.ms-excel": {".xls"},
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {".xlsx"},
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": {".pptx"},
+    "text/calendar": {".ics"},
+}
+
+
+class UploadRejected(Exception):
+    def __init__(self, status: int, kind: str):
+        self.status, self.kind = status, kind
+
+
+async def read_upload(file, limit_bytes: int) -> tuple[bytes, str]:
+    """Read an UploadFile in chunks, stopping as soon as it passes the limit. Returns (data, content_type)."""
+    ctype = (file.content_type or "application/octet-stream").split(";")[0].strip().lower()
+    ext = Path(file.filename or "").suffix.lower()
+    if ctype not in ALLOWED_TYPES or ext not in EXTENSIONS.get(ctype, set()):
+        raise UploadRejected(415, "type")
+    chunks, total = [], 0
+    while chunk := await file.read(1024 * 1024):
+        total += len(chunk)
+        if total > limit_bytes:
+            raise UploadRejected(413, "size")
+        chunks.append(chunk)
+    return b"".join(chunks), ctype
+
+
 def safe_name(name: str) -> str:
     name = _SAFE.sub("", Path(name).name).strip() or "file"
     return name[:150]

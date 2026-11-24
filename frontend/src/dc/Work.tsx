@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Work.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -155,10 +155,10 @@ export default function Work(props: any) {
     <div className="pg-work" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="work" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 56px",
+              padding: "88px var(--gutter) 56px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -195,7 +195,7 @@ export default function Work(props: any) {
               Të gjitha projektet më poshtë janë koncepte. Klientët e parë shtohen këtu me lejen e tyre.
             </span>
           </section>{" "}
-          <section style={{ padding: "0 48px 88px" }}>
+          <section style={{ padding: "0 var(--gutter) 88px" }}>
             <A
               href="/punet/vita-dental"
               className="card hov two"
@@ -230,7 +230,7 @@ export default function Work(props: any) {
                       style={{
                         marginLeft: "10px",
                         fontSize: "11px",
-                        color: "#8A919C",
+                        color: "#69717D",
                         padding: "3px 10px",
                         borderRadius: "6px",
                         background: "#F4F5F7",
@@ -351,7 +351,7 @@ export default function Work(props: any) {
           </section>{" "}
           <section
             style={{
-              padding: "0 48px",
+              padding: "0 var(--gutter)",
               display: "flex",
               flexWrap: "wrap",
               gap: "14px",
@@ -381,7 +381,7 @@ export default function Work(props: any) {
           </section>
           {on($v.isGrid) && (
             <>
-              <section style={{ padding: "0 48px 112px" }}>
+              <section style={{ padding: "0 var(--gutter) 112px" }}>
                 <div className="wgrid">
                   {($v.items ?? []).map((w: any, w$i: number) => (
                     <Fragment key={w$i}>
@@ -424,7 +424,7 @@ export default function Work(props: any) {
                                 style={{
                                   marginLeft: "8px",
                                   fontSize: "10px",
-                                  color: "#8A919C",
+                                  color: "#69717D",
                                   padding: "2px 8px",
                                   borderRadius: "5px",
                                   background: "#F4F5F7",
@@ -566,7 +566,7 @@ export default function Work(props: any) {
                       <span className="wk-t" style={{ fontSize: "19px", fontWeight: "600", letterSpacing: "-0.015em" }}>
                         Bëhuni klienti i parë
                       </span>
-                      <span className="sm">Auditim falas · Ofertë fikse brenda 24 orësh</span>
+                      <span className="sm">Auditim falas · Ofertë fikse me shkrim</span>
                     </div>
                   </A>
                 </div>
@@ -575,11 +575,11 @@ export default function Work(props: any) {
           )}
           {on($v.isList) && (
             <>
-              <section style={{ padding: "0 48px 112px" }}>
+              <section style={{ padding: "0 var(--gutter) 112px" }}>
                 <div className="card" style={{ overflow: "hidden" }}>
                   <div
                     className="lrow"
-                    style={{ borderTop: "0", fontSize: "12px", fontWeight: "600", color: "#8A919C", background: "#FAFAFB" }}
+                    style={{ borderTop: "0", fontSize: "12px", fontWeight: "600", color: "#69717D", background: "#FAFAFB" }}
                   >
                     <span>Projekti</span>
                     <span>Industria</span>
@@ -637,7 +637,7 @@ export default function Work(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

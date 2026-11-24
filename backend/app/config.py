@@ -33,10 +33,13 @@ class Settings(BaseSettings):
 
     anthropic_api_key: str | None = None
     anthropic_model: str = "claude-haiku-5-5"
+    # Site-wide AI replies per 24 hours. Past this the chat uses the scripted answers, so the bill can't run away.
+    ai_daily_cap: int = 500
 
     blob_read_write_token: str | None = None
     upload_dir: str = "uploads"
-    max_upload_mb: int = 20
+    # Vercel Functions accept request bodies up to 4.5 MB, so uploads through the API stop at 4 MB.
+    max_upload_mb: int = 4
 
     cron_secret: str | None = None
     revalidate_secret: str | None = None
@@ -48,6 +51,10 @@ class Settings(BaseSettings):
     @classmethod
     def _db(cls, v: str | None) -> str | None:
         return normalize_db_url(v) if v else v
+
+    @property
+    def is_production(self) -> bool:
+        return self.vercel_env == "production"
 
     @property
     def on_vercel(self) -> bool:

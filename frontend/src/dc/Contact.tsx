@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Contact.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -82,7 +82,7 @@ export class Logic extends DCLogic {
       !isPlaceholder(biz.whatsapp) && {
         n: "WhatsApp",
         v: "Shkruani tani",
-        s: "Më i shpejti · zakonisht brenda 1 ore",
+        s: "Më i shpejti për pyetje të shkurtra",
         h: waLink(biz.whatsapp),
         i: "M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z",
       },
@@ -96,9 +96,16 @@ export class Logic extends DCLogic {
       !isPlaceholder(biz.phone) && {
         n: "Telefon",
         v: biz.phone,
-        s: "E hënë–e premte, 09:00–18:00",
+        s: "Thirrje ose mesazh",
         h: telLink(biz.phone),
         i: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z",
+      },
+      {
+        n: "Bisedë 20 min",
+        v: "Rezervoni një orar",
+        s: "Me video ose telefon, falas",
+        h: "#rezervo",
+        i: "M5 6h14v14H5zM5 10h14M9 4v4M15 4v4",
       },
       !isPlaceholder(biz.address) && {
         n: "Zyra",
@@ -113,7 +120,7 @@ export class Logic extends DCLogic {
       chanCols: Math.max(chans.length, 1),
       notBooked: !st.booked,
       booked: !!st.booked,
-      mtypes: ["Video", "Telefon", "Në zyrë"].map((l) => ({
+      mtypes: ["Video", "Telefon"].map((l) => ({
         l,
         on: st.mtype === l ? "true" : "false",
         pick: () => this.setState({ mtype: l }),
@@ -172,7 +179,7 @@ export class Logic extends DCLogic {
           n: "01",
           h: "Lexojmë kërkesën",
           p: "Shohim faqen tuaj aktuale, konkurrencën dhe çfarë kërkojnë klientët tuaj në Google.",
-          t: "Brenda 24 orësh",
+          t: "Në ditë pune",
         },
         {
           n: "02",
@@ -184,7 +191,7 @@ export class Logic extends DCLogic {
           n: "03",
           h: "Ofertë fikse me shkrim",
           p: "Çmimi, afati dhe çfarë përfshihet, në një faqe. E pranoni vetëm nëse ju bind.",
-          t: "Brenda 48 orësh pas bisedës",
+          t: "Pas bisedës",
         },
       ],
       faq: [
@@ -202,7 +209,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Si i përdorni të dhënat që ju dërgoj?",
-          a: "Vetëm për t’ju kthyer përgjigje dhe për ofertën. Nuk i ndajmë me askënd dhe i fshijmë nëse nuk vazhdojmë bashkë, kur ta kërkoni.",
+          a: "Vetëm për t’ju kthyer përgjigje dhe për ofertën. I ndajmë vetëm me shërbimet që e mbajnë faqen në punë, të listuara te Privatësia, dhe i fshijmë kur ta kërkoni.",
         },
       ],
     };
@@ -217,10 +224,10 @@ export default function Contact(props: any) {
     <div className="pg-contact" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="contact" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 56px",
+              padding: "88px var(--gutter) 56px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -240,7 +247,7 @@ export default function Contact(props: any) {
                 <>
                   Le të flasim.
                   <br />
-                  <span className="g">Përgjigjemi brenda 24 orësh.</span>
+                  <span className="g">Ju përgjigjet ai që e ndërton.</span>
                 </>
               )}
             </h1>{" "}
@@ -248,7 +255,7 @@ export default function Contact(props: any) {
               {t("sub")}
             </p>
           </section>{" "}
-          <section style={{ padding: "0 48px 72px" }}>
+          <section style={{ padding: "0 var(--gutter) 72px" }}>
             <div className="rule chans" style={{ gridTemplateColumns: `repeat(${$v.chanCols}, minmax(0, 1fr))` }}>
               {($v.chans ?? []).map((c: any, c$i: number) => (
                 <Fragment key={c$i}>
@@ -278,7 +285,7 @@ export default function Contact(props: any) {
               ))}
             </div>
           </section>{" "}
-          <section style={{ padding: "0 48px 112px" }}>
+          <section style={{ padding: "0 var(--gutter) 112px" }}>
             <div
               className="two"
               style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.25fr) minmax(0, 1fr)", gap: "24px", alignItems: "start" }}
@@ -314,7 +321,7 @@ export default function Contact(props: any) {
                       <div style={{ display: "grid", gridTemplateColumns: `repeat(${$v.cols}, minmax(0, 1fr))`, gap: "6px" }}>
                         {($v.wd ?? []).map((w: any, w$i: number) => (
                           <Fragment key={w$i}>
-                            <span style={{ textAlign: "center", fontSize: "11px", fontWeight: "600", color: "#8A919C" }}>{w.l}</span>
+                            <span style={{ textAlign: "center", fontSize: "11px", fontWeight: "600", color: "#69717D" }}>{w.l}</span>
                           </Fragment>
                         ))}
                         {($v.pad ?? []).map((_: any, p$i: number) => (
@@ -458,7 +465,7 @@ export default function Contact(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter band="no" />
       </div>
     </div>

@@ -6,8 +6,16 @@
   --blue: #2458b3;
   --rule: #e6e8ec;
   --muted: #6e7580;
-  --faint: #8a919c;
+  --faint: #69717D;
+  /* one side gutter for nav, every page section and the footer, so all edges line up */
+  --gutter: 48px;
   color-scheme: light;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 20px;
+  }
 }
 
 *,
@@ -32,6 +40,23 @@ body {
 
 [id] {
   scroll-margin-top: 24px;
+}
+
+/* Responsive safety for the canvas-built pages (.k is each page's root):
+   grid columns may shrink below their content, and tab rows scroll inside themselves instead of widening the page. */
+.k [style*="grid-template-columns"]:not(.sheet *) > * {
+  min-width: 0;
+}
+.k .seg {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.k .seg::-webkit-scrollbar {
+  display: none;
+}
+.k .seg > button {
+  flex: none;
 }
 
 :focus-visible {

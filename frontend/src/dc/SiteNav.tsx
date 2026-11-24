@@ -1,10 +1,11 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/SiteNav.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { useSite } from "@/components/SiteProvider";
+import { isPlaceholder, waLink } from "@/lib/sq";
 
 import "./SiteNav.css";
 
@@ -47,9 +48,12 @@ export class Logic extends DCLogic {
       ["en", "English", "EN"],
       ["mk", "Македонски", "MK"],
     ];
+    const wa = this.props.site?.business?.whatsapp;
     return {
+      wa: isPlaceholder(wa) ? "" : waLink(wa) + "?text=" + encodeURIComponent("Përshëndetje Krijo Studio, dua të pyes për një uebsajt."),
       showBar: st.bar && !!offer?.on && offer.left > 0,
       offerText: offer ? `${offer.pct}% zbritje për ${offer.total} klientët e parë · ${offer.left} vende të lira` : "",
+      offerShort: offer ? `−${offer.pct}% për klientët e parë · ${offer.left} vende` : "",
       hideBar: () => {
         this.setState({ bar: false });
         try {
@@ -83,16 +87,20 @@ export default function SiteNav(props: any) {
   const $v: any = useDC(Logic, { ...props, site: ctx?.site });
   return (
     <div className="pg-sitenav" style={{ display: "contents" }}>
+      <a className="kn-skip" href="#main">
+        Kalo te përmbajtja
+      </a>
       <header className="kn">
         {on($v.showBar) && (
           <>
             <div style={{ background: "#0B2A5C", color: "#FFFFFF" }}>
               <div
+                className="kn-bar"
                 style={{
                   maxWidth: "1200px",
                   margin: "0 auto",
                   height: "36px",
-                  padding: "0 48px",
+                  padding: "0 var(--gutter)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -101,11 +109,13 @@ export default function SiteNav(props: any) {
                   position: "relative",
                 }}
               >
-                <span style={{ color: "#C9D6EC" }}>Ofertë themelimi</span>{" "}
-                <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "#6F86AE" }} />{" "}
-                <span>{$v.offerText}</span>{" "}
-                <A href="/cmimet" style={{ fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                  {"Shiko paketat "}
+                <span className="kn-bar-l" style={{ color: "#C9D6EC" }}>Ofertë themelimi</span>{" "}
+                <span className="kn-bar-l" style={{ width: "3px", height: "3px", borderRadius: "50%", background: "#6F86AE" }} />{" "}
+                <span className="kn-long">{$v.offerText}</span>
+                <span className="kn-short">{$v.offerShort}</span>{" "}
+                <A href="/cmimet" style={{ fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+                  <span className="kn-long">Shiko paketat</span>
+                  <span className="kn-short">Paketat</span>{" "}
                   <svg
                     width="12"
                     height="12"
@@ -152,7 +162,7 @@ export default function SiteNav(props: any) {
               maxWidth: "1200px",
               margin: "0 auto",
               height: "60px",
-              padding: "0 24px",
+              padding: "0 var(--gutter)",
               display: "flex",
               alignItems: "center",
               gap: "24px",
@@ -247,14 +257,22 @@ export default function SiteNav(props: any) {
                           }}
                         >
                           <span>{g.name}</span>
-                          <span style={{ color: "#8A919C" }}>{g.code}</span>
+                          <span style={{ color: "#69717D" }}>{g.code}</span>
                         </button>
                       </Fragment>
                     ))}
                   </div>
                 </>
               )}
-              <A className="kn-b" href="/kontakt">
+              {$v.wa && (
+                <a className="kn-w" href={$v.wa} target="_blank" rel="noopener noreferrer" aria-label="Na shkruani në WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
+                    <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" />
+                  </svg>
+                </a>
+              )}
+              <A className="kn-b" href="/#auditimi">
                 Auditim falas
               </A>{" "}
               <button
@@ -293,7 +311,7 @@ export default function SiteNav(props: any) {
           </nav>
           {on($v.showMenu) && (
             <>
-              <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "8px 16px 20px", display: "flex", flexDirection: "column" }}>
+              <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "8px var(--gutter) 20px", display: "flex", flexDirection: "column" }}>
                 {($v.links ?? []).map((l: any, l$i: number) => (
                   <Fragment key={l$i}>
                     <A

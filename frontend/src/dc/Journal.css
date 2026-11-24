@@ -3,8 +3,8 @@
 .pg-journal .k{font-family:var(--font-inter),Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
 .pg-journal .k a{color:inherit;text-decoration:none}
 .pg-journal .k input,.pg-journal .k textarea,.pg-journal .k select,.pg-journal .k button{font-family:inherit}
-.pg-journal .wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
-.pg-journal .sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.pg-journal .wrap{max-width:1200px;margin:0 auto}
+.pg-journal .sec{padding:112px var(--gutter);border-top:1px solid #E6E8EC}
 .pg-journal .tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .pg-journal .h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
 .pg-journal .h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
@@ -13,8 +13,8 @@
 .pg-journal .lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
 .pg-journal .p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
 .pg-journal .sm{font-size:14px;line-height:1.55;color:#6E7580}
-.pg-journal .xs{font-size:13px;line-height:1.45;color:#8A919C}
-.pg-journal .crumb{font-size:13px;color:#8A919C}
+.pg-journal .xs{font-size:13px;line-height:1.45;color:#69717D}
+.pg-journal .crumb{font-size:13px;color:#69717D}
 .pg-journal .crumb a:hover{color:#111318}
 .pg-journal .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
 .pg-journal .btn:hover{background:#081F47}
@@ -63,8 +63,7 @@
 .pg-journal .cell:hover{background:#FAFAFB !important}
 .pg-journal .hov{transition:transform .2s ease}
 .pg-journal .hov:hover{transform:translateY(-3px)}
-@media (max-width:900px){.pg-journal .sec{padding:80px 20px}
-.pg-journal .wrap{border:0}
+@media (max-width:900px){.pg-journal .sec{padding:80px var(--gutter)}
 .pg-journal .two{grid-template-columns:1fr !important}
 .pg-journal .hidem{display:none !important}
 }
@@ -72,7 +71,7 @@
 .pg-journal .post{display:flex;flex-direction:column;gap:14px}
 .pg-journal .post:hover .post-t{text-decoration:underline;text-underline-offset:3px}
 .pg-journal .cover{aspect-ratio:4/3;border-radius:12px;display:flex;align-items:flex-end;justify-content:space-between;padding:20px;overflow:hidden}
-.pg-journal .srch{display:flex;align-items:center;gap:8px;width:100%;max-width:440px;height:44px;padding:0 14px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#8A919C}
+.pg-journal .srch{display:flex;align-items:center;gap:8px;width:100%;max-width:440px;height:44px;padding:0 14px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#69717D}
 .pg-journal .srch:focus-within{box-shadow:inset 0 0 0 1px #2458B3,0 0 0 3px #EDF2FF}
 .pg-journal .srch input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:15px;color:#111318}
 @media (max-width:1000px){.pg-journal .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}

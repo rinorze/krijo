@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/SiteFooter.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -19,6 +19,7 @@ export class Logic extends DCLogic {
     const L = (arr) => arr.filter(Boolean).map(([n, h]) => ({ n, h }));
     const biz = this.props.site?.business || {};
     return {
+      nrb: isPlaceholder(biz.nrb) ? "" : biz.nrb,
       showBand: (this.props.band ?? "yes") !== "no",
       notJoined: !this.state.joined,
       joined: this.state.joined,
@@ -86,7 +87,7 @@ export class Logic extends DCLogic {
             !isPlaceholder(biz.phone) && [biz.phone, telLink(biz.phone)],
             !isPlaceholder(biz.whatsapp) && ["WhatsApp", waLink(biz.whatsapp)],
             ["Prishtinë, Kosovë", "/kontakt"],
-            ["E hënë–e premte, 09–18", "/kontakt#rezervo"],
+            ["Rezervo një bisedë", "/kontakt#rezervo"],
           ]),
         },
       ],
@@ -108,9 +109,7 @@ export default function SiteFooter(props: any) {
                 style={{
                   maxWidth: "1200px",
                   margin: "0 auto",
-                  borderLeft: "1px solid #E6E8EC",
-                  borderRight: "1px solid #E6E8EC",
-                  padding: "120px 48px",
+                  padding: "120px var(--gutter)",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
@@ -138,18 +137,18 @@ export default function SiteFooter(props: any) {
                   <span style={{ color: "#878E99" }}>Auditimi është falas.</span>
                 </h2>{" "}
                 <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.55", color: "#6E7580" }}>
-                  Na tregoni për biznesin tuaj. Brenda 24 orësh merrni një raport të shkurtër dhe një çmim fiks.
+                  Na tregoni për biznesin tuaj. Merrni një raport të shkurtër dhe një çmim fiks, me shkrim.
                 </p>{" "}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
-                  <A className="kf-btn" href="/kontakt">
+                  <A className="kf-btn" href="/#auditimi">
                     Kërko auditim falas
                   </A>
                   <A className="kf-btn w" href="/cmimet">
                     Llogarit çmimin
                   </A>
                 </div>{" "}
-                <span style={{ fontSize: "13px", color: "#8A919C" }}>
-                  Pa detyrim · Përgjigje brenda 24 orësh · Shqip, English, Македонски
+                <span style={{ fontSize: "13px", color: "#69717D" }}>
+                  Pa detyrim · Çmim fiks me shkrim · Shqip, English, Македонски
                 </span>
               </div>
             </section>
@@ -161,9 +160,7 @@ export default function SiteFooter(props: any) {
             style={{
               maxWidth: "1200px",
               margin: "0 auto",
-              borderLeft: "1px solid #E6E8EC",
-              borderRight: "1px solid #E6E8EC",
-              padding: "64px 48px 28px",
+              padding: "64px var(--gutter) 28px",
               display: "flex",
               flexDirection: "column",
               gap: "56px",
@@ -268,7 +265,7 @@ export default function SiteFooter(props: any) {
               {($v.cols ?? []).map((c: any, c$i: number) => (
                 <Fragment key={c$i}>
                   <div style={{ display: "flex", flexDirection: "column" }}>
-                    <span style={{ fontSize: "12px", fontWeight: "500", color: "#8A919C", marginBottom: "8px" }}>{c.t}</span>
+                    <span style={{ fontSize: "12px", fontWeight: "500", color: "#69717D", marginBottom: "8px" }}>{c.t}</span>
                     {(c.l ?? []).map((l: any, l$i: number) => (
                       <Fragment key={l$i}>
                         <A className="kf-a" href={l.h}>
@@ -290,10 +287,10 @@ export default function SiteFooter(props: any) {
                 paddingTop: "22px",
                 borderTop: "1px solid #EFF1F3",
                 fontSize: "12px",
-                color: "#8A919C",
+                color: "#69717D",
               }}
             >
-              <span>© <Year /> Krijo Studio · Prishtinë</span>{" "}
+              <span>© <Year /> Krijo Studio{$v.nrb && <> · NRB {$v.nrb}</>} · Prishtinë</span>{" "}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", alignItems: "center" }}>
                 <A className="kf-a" href="/privatesia" style={{ fontSize: "12px", lineHeight: "20px" }}>
                   Privatësia

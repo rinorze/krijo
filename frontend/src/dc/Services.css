@@ -3,8 +3,8 @@
 .pg-services .k{font-family:var(--font-inter),Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
 .pg-services .k a{color:inherit;text-decoration:none}
 .pg-services .k input,.pg-services .k textarea,.pg-services .k select,.pg-services .k button{font-family:inherit}
-.pg-services .wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
-.pg-services .sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.pg-services .wrap{max-width:1200px;margin:0 auto}
+.pg-services .sec{padding:112px var(--gutter);border-top:1px solid #E6E8EC}
 .pg-services .tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .pg-services .h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
 .pg-services .h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
@@ -13,8 +13,8 @@
 .pg-services .lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
 .pg-services .p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
 .pg-services .sm{font-size:14px;line-height:1.55;color:#6E7580}
-.pg-services .xs{font-size:13px;line-height:1.45;color:#8A919C}
-.pg-services .crumb{font-size:13px;color:#8A919C}
+.pg-services .xs{font-size:13px;line-height:1.45;color:#69717D}
+.pg-services .crumb{font-size:13px;color:#69717D}
 .pg-services .crumb a:hover{color:#111318}
 .pg-services .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
 .pg-services .btn:hover{background:#081F47}
@@ -63,8 +63,7 @@
 .pg-services .cell:hover{background:#FAFAFB !important}
 .pg-services .hov{transition:transform .2s ease}
 .pg-services .hov:hover{transform:translateY(-3px)}
-@media (max-width:900px){.pg-services .sec{padding:80px 20px}
-.pg-services .wrap{border:0}
+@media (max-width:900px){.pg-services .sec{padding:80px var(--gutter)}
 .pg-services .two{grid-template-columns:1fr !important}
 .pg-services .hidem{display:none !important}
 }

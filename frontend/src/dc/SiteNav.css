@@ -10,7 +10,24 @@
 .pg-sitenav .kn-g:hover{background:#F4F5F7;color:#111318}
 .pg-sitenav .kn-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s}
 .pg-sitenav .kn-b:hover{background:#081F47}
+.pg-sitenav .kn-w{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:#1F7A4D !important;box-shadow:inset 0 0 0 1px #D9DCE1;transition:background .15s}
+.pg-sitenav .kn-w:hover{background:#F4F5F7}
 .pg-sitenav .kn-m{display:none !important}
 @media (max-width:1080px){.pg-sitenav .kn-links,.pg-sitenav .kn-in{display:none !important}
 .pg-sitenav .kn-m{display:inline-flex !important}
+}
+/* small phones (320–400px): logo, CTA and menu must fit in one row; only Albanian exists, so the language switch can go */
+@media (max-width:400px){.pg-sitenav nav{gap:12px !important}
+.pg-sitenav nav .kn-g{display:none !important}
+.pg-sitenav .kn-b{padding:0 11px;font-size:13px}
+}
+@media (max-width:359px){.pg-sitenav .kn-w{display:none}}
+/* skip link: hidden until focused with the keyboard */
+.pg-sitenav .kn-skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:8px;background:#0B2A5C;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}
+.pg-sitenav .kn-skip:focus{top:12px}
+/* offer bar: one line on phones */
+.pg-sitenav .kn-short{display:none}
+@media (max-width:760px){.pg-sitenav .kn-bar-l,.pg-sitenav .kn-long{display:none !important}
+.pg-sitenav .kn-short{display:inline}
+.pg-sitenav .kn-bar{gap:10px !important;font-size:12.5px !important;padding-right:44px !important;white-space:nowrap}
 }

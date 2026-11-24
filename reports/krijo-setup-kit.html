@@ -1,0 +1,238 @@
+<title>Krijo Studio Setup Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 760px reading column in Krijo's own look (Inter, navy, hairline rules); tables scroll inside themselves on phones */
+:root{
+  --bg:#ffffff; --surface:#f6f7f9; --ink:#111318; --muted:#5d6470; --rule:#e6e8ec;
+  --navy:#0b2a5c; --accent:#2458b3; --good:#157347; --warn:#9a5b00; --bad:#b3261e;
+  --good-bg:#e8f4ee; --warn-bg:#fbf1e1; --bad-bg:#fbeceb; --accent-bg:#eaf0fb;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --surface:#161a21; --ink:#e8eaee; --muted:#9aa2ae; --rule:#262b34;
+  --navy:#9db8ec; --accent:#7ea4ec; --good:#5fc48d; --warn:#e0a54a; --bad:#f08a80;
+  --good-bg:#14261d; --warn-bg:#2a2214; --bad-bg:#2b1716; --accent-bg:#172238; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --surface:#161a21; --ink:#e8eaee; --muted:#9aa2ae; --rule:#262b34;
+  --navy:#9db8ec; --accent:#7ea4ec; --good:#5fc48d; --warn:#e0a54a; --bad:#f08a80;
+  --good-bg:#14261d; --warn-bg:#2a2214; --bad-bg:#2b1716; --accent-bg:#172238; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding-block:56px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.02em}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;font-weight:700}
+h2{font-size:24px;line-height:1.25;font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.pick{border:1px solid var(--rule);border-left:3px solid var(--navy);border-radius:10px;padding:20px 22px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.pick strong{color:var(--navy)}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.good{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.info{background:var(--accent-bg);color:var(--accent)}
+ul.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+ul.list li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ul.list li b{font-weight:600}
+ul.list li span{color:var(--muted)}
+@media (max-width:560px){ul.list li{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--muted)}
+.callout{border-radius:10px;padding:16px 18px;font-size:15px}
+.callout.bad{background:var(--bad-bg)}
+.callout.warn{background:var(--warn-bg)}
+.callout b{font-weight:600}
+pre{margin:0;overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;font-family:var(--mono);font-size:13px;line-height:1.7}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--navy);font-weight:500;padding-top:2px}
+ol.steps li div{display:flex;flex-direction:column;gap:2px}
+ol.steps li span{color:var(--muted);font-size:15px}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.cost > div{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cost .total{font-size:28px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.cost dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.cost dt{color:var(--muted)}
+.cost dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.src{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin:0;padding-left:18px}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Krijo Studio · before launch</span>
+  <h1>Krijo Studio Setup Kit</h1>
+  <p class="lead">Business email on krijo.studio, plus everything else a solo studio needs to look and run like a premium agency: getting paid, registering, being findable, and staying safe.</p>
+  <div class="meta"><span>Researched 19 Nov 2026</span><span>Prices are list prices that day; check again at signup</span><span>Nothing has been created or changed</span></div>
+</header>
+
+<section>
+  <span class="eyebrow">1 · Email</span>
+  <h2>hello@krijo.studio</h2>
+  <div class="pick">
+    <h3>Recommendation: <strong>Zoho Mail</strong>. Start on the free plan, move to Mail Lite (€0.90 a month) the day you want it inside Gmail, Apple Mail or Outlook.</h3>
+    <p>It is real email hosting on your domain with its own signing keys, so mail from hello@ lands in the inbox and shows krijo.studio, not "via gmail.com". The free plan covers 5 mailboxes on one domain, but only in Zoho's web and mobile apps. Mail Lite adds IMAP/SMTP so any mail app works. Move to Google Workspace later if clients start sending you Google Meet and Calendar invites all day.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Option</th><th>Price</th><th>What you get</th><th>Catch</th></tr></thead>
+    <tbody>
+      <tr><td><b>Zoho Mail Forever Free</b></td><td class="num">€0</td><td>Up to 5 users, 5 GB each, 25 MB attachments, one domain</td><td><span class="chip warn">Web + Zoho app only</span> No IMAP/SMTP, so it can't live inside Gmail or Outlook</td></tr>
+      <tr><td><b>Zoho Mail Lite</b></td><td class="num">€0.90 /user/mo</td><td>5 GB (€1.13 for 10 GB), IMAP/SMTP, works in any mail app</td><td>Billed yearly only</td></tr>
+      <tr><td><b>Google Workspace Business Starter</b></td><td class="num">€6.80 /user/mo</td><td>Gmail on your domain, 30 GB pooled, Meet, Calendar booking pages, Drive</td><td>€8.10 if paid monthly. 7.5× the Zoho price for mostly the same email</td></tr>
+      <tr><td><b>Microsoft 365 Business Basic</b></td><td class="num">$7 /user/mo</td><td>Outlook, 100 GB mailbox, 1 TB OneDrive, Teams, web Office</td><td>$8.40 monthly. Heavier admin than you need alone</td></tr>
+      <tr><td><b>Proton Mail Essentials</b></td><td class="num">$6.99 /user/mo</td><td>15 GB, end-to-end encryption, 3 domains</td><td>Privacy-first, fewer integrations</td></tr>
+      <tr><td><b>Cloudflare Email Routing + Gmail "Send as"</b></td><td class="num">€0</td><td>hello@ forwards to your personal Gmail and you reply from it</td><td><span class="chip bad">Not for a premium brand</span> see below</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout bad"><b>Why not the free Cloudflare + Gmail trick.</b> Cloudflare only forwards incoming mail. Replies go out through Gmail's servers, signed as gmail.com rather than krijo.studio, so they fail the DMARC check for your domain. Some recipients will see "via gmail.com", and some replies will go to spam, which is the opposite of premium. Forwarded mail from senders with strict DMARC also gets spam-filtered more often. It's fine for receive-only aliases, but don't use it for the address clients write to.</div>
+
+  <h3>Addresses to create</h3>
+  <ul class="list">
+    <li><b>hello@krijo.studio</b><span>The one public address: site, Google profile, invoices. The mailbox itself.</span></li>
+    <li><b>fatura@krijo.studio</b><span>Alias into the same mailbox, for invoices and payments, so clients' accountants have a clear address. Check how many aliases your plan allows.</span></li>
+    <li><b>Your own name</b><span>Optional. The site uses a studio voice, so you can skip a personal address and sign as "Krijo Studio".</span></li>
+    <li><b>hello@krijo.studio (sent by Resend)</b><span>Booking, form and portal emails go out from your main address through Resend. Only Resend's bounce records (MX and SPF) sit on the <code>send</code> subdomain, plus a DKIM key at <code>resend._domainkey</code>, so they don't clash with Zoho's records on the main domain.</span></li>
+  </ul>
+
+  <h3>DNS records on Cloudflare (when you say go)</h3>
+  <p class="note">Zoho shows the exact values during setup. Their shape is roughly this. Keep the Vercel A/CNAME records and Resend's <code>send</code> and <code>resend._domainkey</code> records as they are.</p>
+<pre>MX    @                   mx.zoho.eu   (10), mx2.zoho.eu (20), mx3.zoho.eu (50)
+TXT   @                   v=spf1 include:zoho.eu ~all
+TXT   zmail._domainkey    v=DKIM1; k=rsa; p=…        (copied from Zoho)
+TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
+                          → after 2–4 clean weeks: p=quarantine</pre>
+  <p class="note">Choose Zoho's EU data centre (zoho.eu) at signup: it's closer, and it fits the GDPR-style privacy page you're writing.</p>
+</section>
+
+<section>
+  <span class="eyebrow">2 · Getting paid</span>
+  <h2>Stripe isn't an option from Kosovo</h2>
+  <div class="callout warn"><b>Checked on Stripe's country list today:</b> Kosovo, Albania, North Macedonia, Serbia and Montenegro are all unsupported. Plan around bank transfer, and don't build card checkout into the site yet.</div>
+  <ul class="list">
+    <li><b>Business bank account</b><span>Primary method. A Kosovo IBAN in the business name, printed on every invoice. Most local clients pay by transfer anyway.</span></li>
+    <li><b>Invoices</b><span>Your admin already has an invoices module. Add the business number (NUI) from ARBK, the IBAN, due date and "Not VAT registered" until you pass the threshold.</span></li>
+    <li><b>Clients abroad (diaspora, EU)</b><span>Payoneer or Paysera can give you EUR receiving details. Check that each one accepts a Kosovo business before you rely on it. I didn't confirm their current eligibility.</span></li>
+    <li><b>Deposits</b><span>Take 50% upfront by transfer before work starts. This is normal for studios, and the transfer itself screens out clients who aren't serious.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">3 · Registering and tax</span>
+  <h2>Be a real business before the site says so</h2>
+  <ul class="list">
+    <li><b>Register at ARBK</b><span>A sole trader (biznes individual) is enough to start. You apply online at rbk.rks-gov.net. You get a business number for invoices and the footer.</span></li>
+    <li><b>Tax under €30,000 a year</b><span>The tax office lists 9% of gross income for service activities, paid quarterly, instead of profit tax.</span></li>
+    <li><b>VAT</b><span>Registration is required once turnover passes €30,000 in a calendar year, or if you import/export. The standard rate is 18%.</span></li>
+    <li><b>Accountant</b><span>Talk to a local accountant (kontabilist) once before your first invoice. They can confirm the regime above for your case and file the quarterly returns. Don't take this page as tax advice.</span></li>
+    <li><b>Then update the site</b><span>Once you're registered, swap the bracketed placeholders on /rreth-nesh and /kontakt for the real legal name and number, and publish /privatesia and /kushtet. These are three of the six launch blockers.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">4 · Being found and reached</span>
+  <h2>Where clients look before they write</h2>
+  <ul class="list">
+    <li><b>Google Business Profile</b><span>Free. Set it up as a service-area business covering Kosovo, Albania and North Macedonia, so no office address is shown. Use hello@ and the site link, and plan for Google's verification (often a short video).</span></li>
+    <li><b>WhatsApp Business</b><span>Free app. Put it on its own SIM/number, with a catalogue of your packages, quick replies and an away message. This also clears the "no WhatsApp link" launch blocker.</span></li>
+    <li><b>LinkedIn company page</b><span>A Krijo Studio page, not a personal profile, which fits the no-face rule. Post concept work clearly labelled "Koncept".</span></li>
+    <li><b>Instagram</b><span>Before/after redesign concepts and short screen recordings. Keep it to one channel you can actually keep up.</span></li>
+    <li><b>Email signature</b><span>Wordmark, "Krijo Studio", hello@, the WhatsApp number and the site. No photo, and no claims you can't back yet.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">5 · Running it safely</span>
+  <h2>Things that save you on a bad day</h2>
+  <ul class="list">
+    <li><b>Password manager</b><span>Bitwarden (free). Every account gets its own password, plus 2FA through an authenticator app on Cloudflare, Vercel, GitHub, Neon, Resend, Zoho and the domain registrar.</span></li>
+    <li><b>Domain</b><span>Auto-renew on, transfer lock on, and a payment card that won't expire soon. If krijo.studio lapses, the site and the email both stop.</span></li>
+    <li><b>Database backups</b><span>Neon keeps a short restore window. Add a weekly export (<code>pg_dump</code>) to cloud storage you control. The CRM and invoices are your business.</span></li>
+    <li><b>Uptime alerts</b><span>A free monitor (UptimeRobot or Better Stack) on krijo.studio and the API health route, sending alerts to hello@ and your phone.</span></li>
+    <li><b>Errors</b><span>Sentry's free plan on the Next.js app and the FastAPI service, so you hear about a broken booking form before a client does.</span></li>
+    <li><b>Analytics</b><span>Vercel Web Analytics. It's cookie-free, so the site needs no cookie banner, which suits the privacy page.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">6 · Premium touches</span>
+  <h2>What makes a one-person studio feel like an agency</h2>
+  <ul class="list">
+    <li><b>Proposal template</b><span>Two to three pages: the problem in the client's words, package, price, timeline, and what you need from them. Send it as a PDF from hello@ within a day of the call.</span></li>
+    <li><b>Contract + e-signature</b><span>One short service agreement (scope, payment schedule, revisions, ownership, support window), signed online. Documenso and DocuSeal both have free plans for low volume.</span></li>
+    <li><b>Onboarding page</b><span>A single page per client with logins needed, content checklist, dates and how to reach you. Your planned /portal can grow into this.</span></li>
+    <li><b>Branded invoice PDF</b><span>Same wordmark, navy and Inter as the site. Clients notice it when an invoice looks like it came from the same studio as the website.</span></li>
+    <li><b>Reply promise you can keep</b><span>Only publish "replies within 24 hours" once you're sure you can always meet it. Until then, "within one working day" is safer.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Monthly running cost</span>
+  <h2>What this costs</h2>
+  <div class="cost">
+    <div>
+      <span class="eyebrow">Lean start</span>
+      <span class="total">≈ $20 / mo</span>
+      <dl>
+        <dt>Vercel Pro (commercial use)</dt><dd>$20</dd>
+        <dt>Zoho Mail Free</dt><dd>€0</dd>
+        <dt>Bitwarden, Sentry, uptime, GBP, WhatsApp</dt><dd>€0</dd>
+        <dt>Domain renewal</dt><dd>yearly, separate</dd>
+      </dl>
+    </div>
+    <div>
+      <span class="eyebrow">Comfortable</span>
+      <span class="total">≈ $28 / mo</span>
+      <dl>
+        <dt>Vercel Pro</dt><dd>$20</dd>
+        <dt>Google Workspace Starter (annual)</dt><dd>€6.80</dd>
+        <dt>or Zoho Mail Lite instead</dt><dd>€0.90</dd>
+        <dt>Everything else above</dt><dd>€0</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">Leaves out the accountant, bank fees and the yearly domain renewal. Ask your accountant and bank for those figures.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Order of work</span>
+  <h2>Do it in this order</h2>
+  <ol class="steps">
+    <li><div><b>Register the business at ARBK</b><span>Everything else (bank, invoices, legal pages) needs the name and number.</span></div></li>
+    <li><div><b>Open the business bank account</b><span>The IBAN goes on invoices and the contract.</span></div></li>
+    <li><div><b>Set up Zoho Mail and the DNS records</b><span>I can add the records on Cloudflare once you approve it. Your Zoho account and password stay yours.</span></div></li>
+    <li><div><b>Secure accounts</b><span>Bitwarden, then 2FA everywhere, then domain auto-renew and lock.</span></div></li>
+    <li><div><b>WhatsApp Business and Google Business Profile</b><span>Then put the real number and profile link on the site.</span></div></li>
+    <li><div><b>Fix the remaining launch blockers and deploy</b><span>Legal pages, real business details, the team section, /portal, production env, Vercel Pro.</span></div></li>
+    <li><div><b>Proposal, contract and invoice templates</b><span>Ready before the first enquiry, not after.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Sources</span>
+  <ul class="src">
+    <li>Zoho Mail pricing and plan limits: zoho.com/mail/zohomail-pricing.html, zoho.com/mail/help/adminconsole/subscription.html</li>
+    <li>Google Workspace EUR prices: knowledge.workspace.google.com (Flexible vs Annual plans)</li>
+    <li>Microsoft 365 and Proton prices: exclaimer.com and dupple.com 2026 comparisons, citing vendor pages</li>
+    <li>Cloudflare Email Routing: cloudflare.com/products/email-routing; DMARC issues: community.cloudflare.com threads</li>
+    <li>Stripe availability: stripe.com/global (checked 19 Nov 2026)</li>
+    <li>Kosovo tax: atk-ks.org general tax information (9% services); PwC Worldwide Tax Summaries, Kosovo (VAT €30,000, CIT)</li>
+    <li>Business registration: rbk.rks-gov.net (ARBK online)</li>
+  </ul>
+</section>
+</main>

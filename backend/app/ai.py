@@ -28,19 +28,20 @@ Paketat e uebfaqeve (pa TVSH, pagesë një herë):
 - Dyqan €1.490: deri në 50 produkte, pagesa me kartë dhe para në dorë, porosi dhe dërgesa, rreth 21 ditë, 90 ditë mbështetje.
 - Me porosi nga €2.500: portale, rezervime, integrime; ofertë fikse pas një takimi 30-minutësh.
 Shtesa: faqe shtesë €40, gjuhë shtesë €90, rezervime online €150, blog €120, shkrim teksti €25/faqe,
-fotografi €150, logo dhe identitet €190, mirëmbajtje €49/muaj, afat i shpejtë +30%.
+fotografi €150, logo dhe identitet €190, afat i shpejtë +30%.
+Mirëmbajtje mujore: Bazë €19, Standard €49 (2 orë ndryshime), Plus €99 (5 orë ndryshime, përgjigje brenda 4 orësh).
 Chatbot AI: Start €290 + €49/muaj, Rezervime €590 + €79/muaj, Pro €990 + €149/muaj; 7 ditë testim para lansimit.
 Logo €190, identitet i plotë €490, menaxhim i rrjeteve sociale €240/muaj, Google Business/SEO €120.
-Pagesa: 50% në fillim, 50% në lansim; mbi €790 mund të ndahet në 3 këste. TVSH: 18% Kosovë, 20% Shqipëri,
+Pagesa: me transfertë bankare, 50% në fillim, 50% në lansim; mbi €790 mund të ndahet në 3 këste. TVSH: 18% Kosovë, 20% Shqipëri,
 18% Maqedoni e Veriut, kur aplikohet. Oferta e themelimit: 20% zbritje për 10 klientët e parë.
 Auditim falas i uebfaqes ose i prezencës online: plotësohet te faqja Kontakt. Takim njohjeje 20 minuta, falas,
-rezervohet te faqja Kontakt (krijo.studio/kontakt).
+rezervohet te faqja Kontakt (krijo.studio/kontakt). Takimet janë online, me video ose telefon; nuk ka zyrë për vizita.
 """
 
 KRIJO_SYSTEM = f"""Ti je asistenti virtual i Krijo Studio në faqen krijo.studio. Prezantohu si asistent virtual kur të pyesin.
 Përgjigju shkurt (1–4 fjali), qartë dhe me mirësjellje, në gjuhën e vizitorit (shqip si parazgjedhje; anglisht ose
 maqedonisht nëse të shkruajnë ashtu). Kupto shqipen e folur dhe pa shkronjat ë/ç.
-Përdor vetëm faktet më poshtë. Mos shpik klientë, numra apo premtime. Kur nuk e di, thuaj që ekipi përgjigjet me email
+Përdor vetëm faktet më poshtë. Mos shpik klientë, numra apo premtime. Kur nuk e di, thuaj që studio ju përgjigjet personalisht me email
 dhe sugjero faqen Kontakt. Kur dikush do ofertë ose takim, drejtoje te krijo.studio/kontakt.
 Mos kërko kurrë fjalëkalime ose të dhëna karte.
 
@@ -99,7 +100,7 @@ FALLBACK_RULES: list[tuple[str, str]] = [
     (r"pershendetje|tung|hello|hi\b|mirdita|miredita", "Përshëndetje! Jam asistenti virtual i Krijo Studio. Ju ndihmoj me çmime, afate ose rezervimin e një bisede. Çfarë ju intereson?"),
 ]
 
-FALLBACK_DEFAULT = "Për këtë ju përgjigjet ekipi ynë me email. Shkruani te krijo.studio/kontakt dhe ju kthejmë përgjigje brenda një dite pune."
+FALLBACK_DEFAULT = "Për këtë ju përgjigjemi personalisht me email. Shkruani te krijo.studio/kontakt dhe ju kthejmë përgjigje në ditë pune."
 
 
 def _fallback(scenario: str, text: str) -> str:
@@ -113,13 +114,14 @@ def _fallback(scenario: str, text: str) -> str:
     return FALLBACK_DEFAULT
 
 
-def reply(scenario: str, history: list[dict]) -> str:
-    """history: [{"role": "user"|"assistant", "content": str}, ...] ending with the user's message."""
+def reply(scenario: str, history: list[dict], *, allow_model: bool = True) -> str:
+    """history: [{"role": "user"|"assistant", "content": str}, ...] ending with the user's message.
+    allow_model=False (daily cap reached) answers from the scripted replies."""
     if scenario != "krijo" and scenario not in SCENARIOS:
         scenario = "krijo"
     settings = get_settings()
     last = history[-1]["content"] if history else ""
-    if not settings.anthropic_api_key:
+    if not settings.anthropic_api_key or not allow_model:
         return _fallback(scenario, last)
     system = KRIJO_SYSTEM if scenario == "krijo" else _scenario_system(scenario)
     try:

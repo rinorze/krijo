@@ -25,6 +25,7 @@ const MSG = {
   },
 };
 
+/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- callers that skip the type get raw JSON */
 export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
   const m = MSG[opts.lang ?? "sq"];
   const headers: Record<string, string> = { "X-Krijo": "1", Accept: "application/json" };

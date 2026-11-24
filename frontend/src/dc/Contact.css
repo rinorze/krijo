@@ -3,8 +3,8 @@
 .pg-contact .k{font-family:var(--font-inter),Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
 .pg-contact .k a{color:inherit;text-decoration:none}
 .pg-contact .k input,.pg-contact .k textarea,.pg-contact .k select,.pg-contact .k button{font-family:inherit}
-.pg-contact .wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
-.pg-contact .sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.pg-contact .wrap{max-width:1200px;margin:0 auto}
+.pg-contact .sec{padding:112px var(--gutter);border-top:1px solid #E6E8EC}
 .pg-contact .tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .pg-contact .h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
 .pg-contact .h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
@@ -13,8 +13,8 @@
 .pg-contact .lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
 .pg-contact .p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
 .pg-contact .sm{font-size:14px;line-height:1.55;color:#6E7580}
-.pg-contact .xs{font-size:13px;line-height:1.45;color:#8A919C}
-.pg-contact .crumb{font-size:13px;color:#8A919C}
+.pg-contact .xs{font-size:13px;line-height:1.45;color:#69717D}
+.pg-contact .crumb{font-size:13px;color:#69717D}
 .pg-contact .crumb a:hover{color:#111318}
 .pg-contact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
 .pg-contact .btn:hover{background:#081F47}
@@ -63,15 +63,14 @@
 .pg-contact .cell:hover{background:#FAFAFB !important}
 .pg-contact .hov{transition:transform .2s ease}
 .pg-contact .hov:hover{transform:translateY(-3px)}
-@media (max-width:900px){.pg-contact .sec{padding:80px 20px}
-.pg-contact .wrap{border:0}
+@media (max-width:900px){.pg-contact .sec{padding:80px var(--gutter)}
 .pg-contact .two{grid-template-columns:1fr !important}
 .pg-contact .hidem{display:none !important}
 }
 .pg-contact .ch{display:flex;flex-direction:column;gap:10px;padding:24px}
 .pg-contact .ch:hover .ch-a{text-decoration:underline}
 .pg-contact .day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;border:0;border-radius:9px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8EC;color:#111318;font-size:15px;font-weight:600;cursor:pointer}
-.pg-contact .day span{font-size:10px;font-weight:500;color:#8A919C}
+.pg-contact .day span{font-size:10px;font-weight:500;color:#69717D}
 .pg-contact .day:hover{box-shadow:inset 0 0 0 1px #B8BEC7}
 .pg-contact .day[aria-pressed="true"]{background:#0B2A5C;box-shadow:none;color:#FFFFFF}
 .pg-contact .day[aria-pressed="true"] span{color:#C9D6EC}

@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Case.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -13,6 +13,10 @@ export class Logic extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { pg: "home", dev: "desk", svc: "Pastrim", day: 2, slot: null, booked: false, ba: "after" };
+  }
+  mount() {
+    // a desktop preview cannot fit on a phone screen, so phones start on the phone preview
+    if (window.matchMedia("(max-width: 760px)").matches) this.setState({ dev: "mob" });
   }
   renderVals() {
     const st = this.state;
@@ -45,7 +49,7 @@ export class Logic extends DCLogic {
       v: {
         desk,
         mob: !desk,
-        w: desk ? "100%" : "380px",
+        w: desk ? "100%" : "min(380px, 100%)",
         r: desk ? "12px" : "32px",
         path: PG.find((p) => p[0] === st.pg)[2],
         navPad: desk ? "14px 32px" : "14px 18px",
@@ -121,7 +125,7 @@ export class Logic extends DCLogic {
         "Mesazhet pas orarit mbeten pa përgjigje",
       ]),
       after: F([
-        "Ballina hapet për nën 2 sekonda",
+        "Ballina hapet në më pak se 2 sekonda",
         "Rezervim online në 30 sekonda, 24/7",
         "Lista e plotë e çmimeve, publike",
         "Asistent që përgjigjet natën në 3 gjuhë",
@@ -155,7 +159,7 @@ export class Logic extends DCLogic {
         { v: "−40%", h: "Telefonata për termine", p: "Pjesa e rezervimeve që kalon online ose te asistenti." },
         { v: "+25%", h: "Rezervime pas orarit", p: "Termine që sot humbasin sepse askush nuk përgjigjet." },
         { v: "−30%", h: "Mungesa në termine", p: "Me kujtues automatik me SMS 24 orë para." },
-        { v: "Top 3", h: "Në Google Maps lokalisht", p: "Për “dentist Prishtinë” brenda 90 ditëve." },
+        { v: "100%", h: "Profili në Google", p: "I plotë dhe i verifikuar, me orare, foto dhe shërbime." },
       ],
     };
   }
@@ -168,8 +172,8 @@ export default function Case(props: any) {
     <div className="pg-case" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="work" />{" "}
-        <div className="wrap">
-          <section style={{ padding: "72px 48px 48px", display: "flex", flexDirection: "column", gap: "22px" }}>
+        <main id="main" className="wrap">
+          <section style={{ padding: "72px var(--gutter) 48px", display: "flex", flexDirection: "column", gap: "22px" }}>
             <nav className="crumb" aria-label="Ku jeni">
               <A href="/">Ballina</A>
               {" / "}
@@ -198,7 +202,7 @@ export default function Case(props: any) {
               ))}
             </div>
           </section>{" "}
-          <section style={{ padding: "0 48px 96px" }}>
+          <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div
               style={{
                 borderRadius: "16px",
@@ -262,7 +266,7 @@ export default function Case(props: any) {
                           style={{
                             marginLeft: "10px",
                             fontSize: "11px",
-                            color: "#8A919C",
+                            color: "#69717D",
                             padding: "3px 10px",
                             borderRadius: "6px",
                             background: "#F4F5F7",
@@ -854,7 +858,7 @@ export default function Case(props: any) {
               </A>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter band="no" />
       </div>
     </div>

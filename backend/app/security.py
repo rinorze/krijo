@@ -118,15 +118,17 @@ def user_agent(request: Request) -> str:
 
 def rate_limit(db: Session, key: str, limit: int, window_seconds: int) -> None:
     """Allow `limit` hits per window for a key. Stored in Postgres so it works across serverless instances."""
+    # Record the hit first, then count it: requests arriving at the same moment all see each other's rows,
+    # so a burst can't slip past the limit. Refused requests still count, which also slows a flood down.
     since = utcnow() - timedelta(seconds=window_seconds)
-    count = db.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since))
-    if count is not None and count >= limit:
-        raise HTTPException(429, "Too many requests. Please wait a few minutes and try again.")
     db.add(RateHit(key=key))
     # opportunistic cleanup of old rows
     if secrets.randbelow(50) == 0:
         db.execute(delete(RateHit).where(RateHit.at < utcnow() - timedelta(days=1)))
     db.commit()
+    count = db.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since)) or 0
+    if count > limit:
+        raise HTTPException(429, "Too many requests. Please wait a few minutes and try again.")
 
 
 def recent_hits(db: Session, key: str, window_seconds: int) -> int:

@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Services.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -36,18 +36,18 @@ export class Logic extends DCLogic {
         i: "M3 5h18v14H3zM3 9h18M7 7h.01",
         who: "Për çdo biznes lokal",
         title: "Uebsajt që sjell kërkesa, jo vetëm vizita",
-        d: "Dizajn i personalizuar, tekst që shet dhe gjithçka e lidhur me Google, WhatsApp dhe rezervimet. I shpejtë në telefon, ku janë 8 nga 10 klientë.",
+        d: "Dizajn i personalizuar, tekst që shet dhe gjithçka e lidhur me Google, WhatsApp dhe rezervimet. I shpejtë në telefon, ku janë shumica e klientëve.",
         inc: [
           "Dizajn i personalizuar, jo shabllon",
           "Tekst që shet, i shkruar nga ne",
           "Google Maps dhe SEO bazë",
           "Formular, WhatsApp dhe Viber",
-          "Ngarkim nën 2 sekonda në telefon",
+          "Ndërtuar për ngarkim të shpejtë në telefon",
           "Panel për të ndryshuar tekstet vetë",
         ],
         ph: [
           ["Dita 1–2", "Auditim dhe plan"],
-          ["Dita 3–8", "Dizajn dhe tekst"],
+          ["Ditët 3–8", "Dizajn dhe tekst"],
           ["Dita 9–12", "Ndërtim"],
           ["Dita 13–14", "Testim dhe lansim"],
         ],
@@ -123,7 +123,7 @@ export class Logic extends DCLogic {
         ],
         ph: [
           ["Dita 1–2", "Pyetjet dhe përgjigjet"],
-          ["Dita 3–5", "Trajnim dhe testim"],
+          ["Ditët 3–5", "Trajnim dhe testim"],
           ["Dita 6–7", "Lansimi"],
           ["Çdo muaj", "Përmirësim"],
         ],
@@ -267,7 +267,7 @@ export class Logic extends DCLogic {
         "Për uebsajte që ndryshojnë rrallë.",
         [
           ["Përditësime dhe siguri", 1],
-          ["Backup javor", 1],
+          ["Kopje rezervë javore", 1],
           ["Monitorim 24/7", 1],
           ["30 min ndryshime / muaj", 0],
           ["Raport mujor", 0],
@@ -279,7 +279,7 @@ export class Logic extends DCLogic {
         "Për bizneset që përditësojnë shpesh.",
         [
           ["Përditësime dhe siguri", 1],
-          ["Backup ditor", 1],
+          ["Kopje rezervë ditore", 1],
           ["Monitorim 24/7", 1],
           ["2 orë ndryshime / muaj", 1],
           ["Raport mujor", 1],
@@ -311,7 +311,7 @@ export class Logic extends DCLogic {
       basics: [
         ["HTTPS dhe siguri", "Certifikatë SSL dhe mbrojtje nga spam-i në çdo formular.", "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"],
         ["Gati për telefon", "Projektojmë fillimisht për telefon, pastaj për kompjuter.", "M7 2h10v20H7zM11 18h2"],
-        ["Shpejtësi nën 2 sekonda", "Imazhe të optimizuara dhe hosting i shpejtë në Evropë.", "M13 2L4 14h7l-1 8 9-12h-7z"],
+        ["Shpejtësi në telefon", "Imazhe të optimizuara dhe hosting i shpejtë në Evropë.", "M13 2L4 14h7l-1 8 9-12h-7z"],
         [
           "Google Maps dhe SEO bazë",
           "Profili i lidhur, tituj dhe përshkrime për çdo faqe.",
@@ -363,10 +363,10 @@ export default function Services(props: any) {
     <div className="pg-services" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="services" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 72px",
+              padding: "88px var(--gutter) 72px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -381,7 +381,7 @@ export default function Services(props: any) {
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
 {ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Gjashtë shërbime. "}
-              <span className="g">Një ekip që i lidh të gjitha.</span></>)}
+              <span className="g">Një studio që i lidh të gjitha.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -423,7 +423,7 @@ export default function Services(props: any) {
                     </span>{" "}
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       <b style={{ fontSize: "15px", fontWeight: "600" }}>{t.n}</b>
-                      <span style={{ fontSize: "13px", color: "#8A919C" }}>{t.p}</span>
+                      <span style={{ fontSize: "13px", color: "#69717D" }}>{t.p}</span>
                     </span>
                   </button>
                 </Fragment>
@@ -431,7 +431,7 @@ export default function Services(props: any) {
             </div>{" "}
             <div
               className="two"
-              style={{ padding: "72px 48px 112px", display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "56px", alignItems: "start" }}
+              style={{ padding: "72px var(--gutter) 112px", display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "56px", alignItems: "start" }}
             >
               <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                 <span className="tag" style={{ alignSelf: "flex-start" }}>
@@ -595,7 +595,7 @@ export default function Services(props: any) {
                 ))}
               </div>
             </div>{" "}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>
               {($v.care ?? []).map((c: any, c$i: number) => (
                 <Fragment key={c$i}>
                   <div
@@ -694,7 +694,7 @@ export default function Services(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

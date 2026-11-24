@@ -30,6 +30,9 @@ class RequestCodeIn(BaseModel):
 @router.post("/auth/request")
 def request_code(body: RequestCodeIn, request: Request, db: Session = Depends(get_db)):
     email = str(body.email).lower()
+    settings = get_settings()
+    if settings.is_production and not settings.resend_api_key:
+        raise HTTPException(503, "Hyrja në portal nuk punon tani. Na shkruani te hello@krijo.studio.")
     rate_limit(db, f"pcode:{ip_hash(request)}", 8, 3600)
     rate_limit(db, f"pcode-mail:{email}", 4, 3600)
     user = db.scalar(select(ClientUser).where(ClientUser.email == email))
@@ -149,13 +152,13 @@ async def upload(file: UploadFile = File(...), user: ClientUser = Depends(curren
     if not user.client.portal_allow_uploads:
         raise HTTPException(403, "Ngarkimi i skedarëve është i çaktivizuar.")
     rate_limit(db, f"pupload:{user.id}", 60, 3600)
-    data = await file.read()
-    limit = get_settings().max_upload_mb * 1024 * 1024
-    if len(data) > limit:
-        raise HTTPException(413, f"Skedari është mbi {get_settings().max_upload_mb} MB.")
-    ctype = file.content_type or "application/octet-stream"
-    if ctype not in storage.ALLOWED_TYPES:
-        raise HTTPException(415, "Ky lloj skedari nuk lejohet. Përdorni PDF, foto, Word, Excel ose ZIP.")
+    mb = get_settings().max_upload_mb
+    try:
+        data, ctype = await storage.read_upload(file, mb * 1024 * 1024)
+    except storage.UploadRejected as e:
+        if e.kind == "size":
+            raise HTTPException(413, f"Skedari është mbi {mb} MB. Për skedarë më të mëdhenj na dërgoni një link.") from None
+        raise HTTPException(415, "Ky lloj skedari nuk lejohet. Përdorni PDF, foto, Word, Excel ose ZIP.") from None
     kind, key = storage.save(user.client_id, file.filename or "skedar", data, ctype)
     project = db.scalar(select(Project).where(Project.client_id == user.client_id, Project.status != "done").order_by(Project.created_at.desc()))
     f = FileItem(

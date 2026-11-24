@@ -329,12 +329,11 @@ async def upload_file(
     db: Session = Depends(get_db),
 ):
     c = db.get(Client, client_id) or _404()
-    data = await file.read()
-    if len(data) > get_settings().max_upload_mb * 1024 * 1024:
-        raise HTTPException(413, f"File is over {get_settings().max_upload_mb} MB.")
-    ctype = file.content_type or "application/octet-stream"
-    if ctype not in storage.ALLOWED_TYPES:
-        raise HTTPException(415, "This file type is not allowed.")
+    mb = get_settings().max_upload_mb
+    try:
+        data, ctype = await storage.read_upload(file, mb * 1024 * 1024)
+    except storage.UploadRejected as e:
+        raise HTTPException(e.status, f"File is over {mb} MB." if e.kind == "size" else "This file type is not allowed.") from None
     kind, key = storage.save(c.id, file.filename or "file", data, ctype)
     f = FileItem(
         client_id=c.id,

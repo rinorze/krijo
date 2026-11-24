@@ -8,7 +8,13 @@ web
 
 ## Stack
 
-Delegated: Next.js with Payload CMS 3 for the admin, on its own subdomain behind Cloudflare Access. This was chosen because the brief asks for a secure self-hosted CMS and chatbot integrations. The hosting choice (Vercel Pro or Cloudflare) is still open.
+- **Frontend:** Next.js 16 (`frontend/`).
+- **Backend:** FastAPI with a Postgres database (`backend/`).
+- **Hosting:** both deploy as one Vercel project through Vercel Services (`vercel.json`). `/api/*` goes to the API.
+- **Services:** the database is Neon Postgres. Email goes through Resend and files are stored in Vercel Blob. The site chat runs on Anthropic (Claude Haiku).
+- **Admin:** a full CRM at a secret sign-in path (`ADMIN_LOGIN_PATH`), with a password plus an authenticator app.
+- **Client portal:** clients sign in at `/portal` with a code sent by email.
+- **Go-live steps:** see `DEPLOY.md`.
 
 ## Users
 
@@ -26,7 +32,7 @@ Krijo Studio (krijo.studio) sells websites, logos and branding, social media, an
 
 ## Positioning
 
-Krijo publishes fixed prices and delivery times, which local competitors don't do. The site will also show a working chatbot that answers in Albanian, a capability few local studios offer.
+Fixed, published prices with a delivery date, a free written audit, and a chat assistant on the site that really answers in Albanian. Fixed prices alone no longer set Krijo apart: Hostinkos (€390 / €595) and PorositWeb (from €500) publish packages too. The difference is the combination of a written audit before any sale, a dated 14-day plan, AI assistants, and the client owning everything.
 
 ## Operating Context
 
@@ -39,34 +45,39 @@ Krijo publishes fixed prices and delivery times, which local competitors don't d
 
 ## Capabilities and Constraints
 
-Prices come from the strategy draft and are not yet final.
+The site is the source of truth for prices: `frontend/src/dc/Pricing.tsx`, `Services.tsx` and `Ai.tsx`, plus the AI facts in `backend/app/ai.py`. When a price changes, update all four together, then this table. Prices are without VAT.
 
 | Service | Price |
 |---|---|
-| Website Start | €390 |
-| Website Biznes | €790 |
-| Website Pro | €1,490 |
-| E-shop | from €1,290 |
-| Logo Start | €250 |
-| Identity | €690 |
-| Social Setup | €190 |
-| Social Prezencë | €290/mo |
-| Chatbot Start | €290 + €49/mo |
-| Chatbot Biznes | €590 + €99/mo |
-| Chatbot Pro | €990 + €189/mo |
-| QR menu | €149 |
-| Google profile kit | €99 |
-| Care plans | €19, €39 or €89/mo |
+| Website Start (up to 5 pages, about 7 days) | €390 |
+| Website Biznes (up to 10 pages, 2 languages, about 14 days) | €790 |
+| Online shop "Dyqan" (up to 50 products, about 21 days) | €1,490 |
+| Custom "Me porosi" | from €2,500 |
+| Redesign | €490 |
+| Extras | €40 per extra page, €90 per extra language, €150 for online booking, €120 for a blog, €25 per page of copywriting, €150 for photography |
+| Logo / full identity | €190 / €490 |
+| Social media management | €240 / month |
+| Google Business and local SEO | €120 |
+| AI chatbot Start | €290 + €49 / month |
+| AI chatbot Rezervime | €590 + €79 / month |
+| AI chatbot Pro | €990 + €149 / month |
+| Care plans (Bazë / Standard / Plus) | €19 / €49 / €99 per month |
+
+Offer terms, pending the owner's confirmation:
+- 20% off for the first 10 clients, who agree to be shown as a case study and to leave an honest review;
+- +30% for a rush deadline;
+- 3 instalments above €790;
+- payment by bank transfer, 50% at the start and 50% at launch.
 
 Languages: Albanian first, then English and Macedonian.
 
 Undecided:
-- business registration and accountant
-- hosting
-- Macedonian translator
-- final launch date
-- the purpose of teamfollowup.ai
-- first-month budget
+- business registration (ARBK) and accountant;
+- business phone and WhatsApp number;
+- Macedonian translator;
+- final launch date;
+- the purpose of teamfollowup.ai;
+- first-month budget.
 
 ## Brand Commitments
 

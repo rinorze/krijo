@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Pricing.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -123,7 +123,7 @@ export class Logic extends DCLogic {
       bg: x.hot ? "#F5F8FF" : "#FFFFFF",
       edge: x.hot ? "#CFD9F8" : "#E6E8EC",
       btnc: x.hot ? "btn" : "btn w",
-      href: "/kontakt",
+      href: "/kontakt?paketa=" + encodeURIComponent(x.n) + (x.from ? "#rezervo" : ""),
     }));
 
     const T = {
@@ -158,7 +158,7 @@ export class Logic extends DCLogic {
       ["copy", "Shkrim teksti", fmt(25) + " për faqe, pas një bisede me ju", pages * 25, 0, 0],
       ["photo", "Fotografi profesionale", "Gjysmë dite në lokalin tuaj", 150, 0, 1],
       ["logo", "Logo dhe identitet", "Logo, ngjyra, fonte dhe udhëzues i shkurtër", 190, 0, 3],
-      ["care", "Mirëmbajtje", "Përditësime, kopje rezervë dhe ndryshime të vogla", 0, 49, 0],
+      ["care", "Mirëmbajtje Standard", "Përditësime, kopje rezervë ditore dhe 2 orë ndryshime në muaj", 0, 49, 0],
     ];
     const opts = O.map(([k, n, d, a, m, dd]) => {
       const on = !!st.on[k];
@@ -212,8 +212,8 @@ export class Logic extends DCLogic {
           i: "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z",
         },
         {
-          h: "Faturë zyrtare",
-          p: "Biznes i regjistruar, me faturë për çdo pagesë dhe marrëveshje me shkrim.",
+          h: "Marrëveshje me shkrim",
+          p: "Çmimi, afati dhe çfarë përfshihet shkruhen para se të fillojmë. Pa kosto të fshehura.",
           i: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
         },
       ],
@@ -368,10 +368,10 @@ export default function Pricing(props: any) {
     <div className="pg-pricing" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="pricing" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 64px",
+              padding: "88px var(--gutter) 64px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -429,7 +429,7 @@ export default function Pricing(props: any) {
             </div>{" "}
             <span className="xs">Pa TVSH · Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
           </section>{" "}
-          <section style={{ padding: "0 48px 96px" }}>
+          <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="plans">
               {($v.plans ?? []).map((p: any, p$i: number) => (
                 <Fragment key={p$i}>
@@ -745,7 +745,7 @@ export default function Pricing(props: any) {
                         lineHeight: "1.5",
                       }}
                     >
-                      Faleminderit. E morëm vlerësimin dhe ju kthejmë përgjigje me ofertë fikse brenda 24 orësh, në ditë pune.
+                      Faleminderit. E morëm vlerësimin dhe ju kthejmë përgjigje me ofertë fikse me shkrim, në ditë pune.
                     </div>
                   </>
                 )}
@@ -771,22 +771,22 @@ export default function Pricing(props: any) {
                     <th>
                       Start
                       <br />
-                      <span style={{ fontWeight: "500", color: "#8A919C" }}>{$v.pStart}</span>
+                      <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pStart}</span>
                     </th>
                     <th>
                       Biznes
                       <br />
-                      <span style={{ fontWeight: "500", color: "#8A919C" }}>{$v.pBiz}</span>
+                      <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pBiz}</span>
                     </th>
                     <th>
                       Dyqan
                       <br />
-                      <span style={{ fontWeight: "500", color: "#8A919C" }}>{$v.pShop}</span>
+                      <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pShop}</span>
                     </th>
                     <th>
                       Me porosi
                       <br />
-                      <span style={{ fontWeight: "500", color: "#8A919C" }}>
+                      <span style={{ fontWeight: "500", color: "#69717D" }}>
                         {"nga "}
                         {$v.pCustom}
                       </span>
@@ -851,7 +851,7 @@ export default function Pricing(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

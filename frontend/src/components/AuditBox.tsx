@@ -260,7 +260,7 @@ export default function AuditBox() {
                 </span>
                 <b>{first ? `Faleminderit, ${first}.` : "Faleminderit."}</b>
                 <p>
-                  Auditimin e plotë për <b>{host}</b> jua dërgojmë në {pref} brenda 24 orësh, në ditë pune.
+                  Auditimin e plotë për <b>{host}</b> jua dërgojmë në {pref} sa më shpejt, në ditë pune.
                 </p>
               </div>
             ) : (

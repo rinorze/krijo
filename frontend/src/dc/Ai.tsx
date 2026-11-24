@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Ai.dc.html, then edited by hand where the page talks to the API.
 import { Fragment, useEffect } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -346,7 +346,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Çfarë ndodh nëse jep përgjigje të gabuar?",
-          a: "Gjatë 7 ditëve të testimit kontrollojmë çdo përgjigje bashkë. Pas lansimit, çdo përgjigje që shënoni si të gabuar e korrigjojmë brenda 24 orësh.",
+          a: "Gjatë 7 ditëve të testimit kontrollojmë çdo përgjigje bashkë. Pas lansimit, çdo përgjigje që shënoni si të gabuar e korrigjojmë.",
         },
         {
           q: "A punon me shqipen e folur dhe me gabime?",
@@ -378,10 +378,10 @@ export default function Ai(props: any) {
     <div className="pg-ai" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="ai" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 64px",
+              padding: "88px var(--gutter) 64px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -410,7 +410,7 @@ export default function Ai(props: any) {
             </div>{" "}
             <span className="xs">Nga €290 + €49 / muaj · 7 ditë testim para lansimit · Pa kontratë vjetore</span>
           </section>{" "}
-          <section id="demo" style={{ padding: "0 48px 96px" }}>
+          <section id="demo" style={{ padding: "0 var(--gutter) 96px" }}>
             <div
               style={{
                 borderRadius: "16px",
@@ -701,7 +701,7 @@ export default function Ai(props: any) {
           <section
             style={{
               borderTop: "1px solid #E6E8EC",
-              padding: "28px 48px",
+              padding: "28px var(--gutter)",
               display: "flex",
               flexWrap: "wrap",
               gap: "14px 40px",
@@ -1007,7 +1007,7 @@ export default function Ai(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

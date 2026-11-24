@@ -4,7 +4,7 @@ import type { Content } from "@/content/defaults";
 
 export type SiteInfo = {
   offer: { on: boolean; pct: number; total: number; left: number };
-  business: { name: string; email: string; phone: string; whatsapp: string; address: string };
+  business: { name: string; nrb?: string; email: string; phone: string; whatsapp: string; address: string };
   currencies: string[];
   fx: Record<string, number>;
 };

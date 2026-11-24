@@ -147,10 +147,10 @@ export default function Journal(props: any) {
     <div className="pg-journal" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="journal" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 48px",
+              padding: "88px var(--gutter) 48px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -203,7 +203,7 @@ export default function Journal(props: any) {
           </section>
           {on($v.showFeat) && (
             <>
-              <section style={{ padding: "0 48px 72px" }}>
+              <section style={{ padding: "0 var(--gutter) 72px" }}>
                 <A
                   href="/blog/sa-kushton-nje-uebsajt"
                   className="card hov two"
@@ -290,7 +290,7 @@ export default function Journal(props: any) {
               </section>
             </>
           )}
-          <section style={{ padding: "0 48px 112px" }}>
+          <section style={{ padding: "0 var(--gutter) 112px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "28px" }}>
               <span style={{ fontSize: "15px", fontWeight: "600" }}>{$v.listTitle}</span>
               <span className="xs">{$v.countLabel}</span>
@@ -388,7 +388,7 @@ export default function Journal(props: any) {
                       </span>
                     )}
                     <span className="xs" style={{ display: "block", marginTop: "10px" }}>
-                      Çabonoheni me një klik. Emaili nuk ndahet me askënd.
+                      Çabonoheni me një klik. Emaili përdoret vetëm për këtë.
                     </span>
                   </>
                 )}
@@ -411,7 +411,7 @@ export default function Journal(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter band="no" />
       </div>
     </div>

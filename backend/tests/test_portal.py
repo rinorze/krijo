@@ -89,4 +89,4 @@ def test_portal_turned_off_blocks_access(admin, codes):
 def test_cron_needs_secret(client):
     assert client.get("/api/cron/reminders").status_code == 401
     r = client.get("/api/cron/reminders", headers={"Authorization": "Bearer test-cron-secret"})
-    assert r.status_code == 200 and r.json() == {"reminders_sent": 0}
+    assert r.status_code == 200 and r.json()["reminders_sent"] == 0

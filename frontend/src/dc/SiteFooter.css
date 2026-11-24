@@ -11,6 +11,3 @@
 .pg-sitefooter .kf-btn.w:hover{background:#F4F5F7}
 .pg-sitefooter .kf-s{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;color:#6E7580 !important}
 .pg-sitefooter .kf-s:hover{background:#F4F5F7;color:#111318 !important}
-@media (max-width:760px){.pg-sitefooter .kf-wrap{border:0 !important}
-.pg-sitefooter .kf-pad{padding-left:20px !important;padding-right:20px !important}
-}

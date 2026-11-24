@@ -27,7 +27,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     seoD: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks, gati në 14 ditë.",
   },
   services: {
-    h: "Gjashtë shërbime.|Një ekip që i lidh të gjitha.",
+    h: "Gjashtë shërbime.|Një studio që i lidh të gjitha.",
     sub: "Zgjidhni vetëm atë që ju duhet. Çdo shërbim ka çmim fiks, afat të shkruar dhe të njëjtin person kontakti nga fillimi në fund.",
     cta: "Kërko ofertë",
     seoT: "Shërbimet · Krijo Studio",
@@ -63,17 +63,17 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   about: {
     h: "Studio e vogël.|Me qëllim.",
-    sub: "Një ekip i vogël në Prishtinë që ndërton uebsajte, brende dhe asistentë AI për bizneset e rajonit. Pa ndërmjetës, pa menaxherë llogarish, pa prezantime 40 faqesh.",
+    sub: "Një studio e vogël në Prishtinë që ndërton uebsajte, brende dhe asistentë AI për bizneset e rajonit. Pa ndërmjetës, pa menaxherë llogarish, pa prezantime 40 faqesh.",
     cta: "",
     seoT: "Rreth nesh · Krijo Studio",
     seoD: "Krijo Studio është një studio e vogël në Prishtinë për uebsajte, brende dhe asistentë AI për bizneset e rajonit.",
   },
   contact: {
-    h: "Le të flasim.|Përgjigjemi brenda 24 orësh.",
+    h: "Le të flasim.|Ju përgjigjet ai që e ndërton.",
     sub: "Na tregoni çfarë ju duhet, ose rezervoni direkt një bisedë 20-minutëshe. Pa detyrim dhe pa prezantim shitjeje.",
     cta: "",
     seoT: "Kontakt · Krijo Studio",
-    seoD: "Na tregoni çfarë ju duhet ose rezervoni një bisedë 20-minutëshe. Përgjigjemi brenda 24 orësh.",
+    seoD: "Na tregoni çfarë ju duhet ose rezervoni një bisedë 20-minutëshe. Ju përgjigjemi personalisht, në ditë pune.",
   },
   journal: {
     h: "Blogu.|Udhëzime të thjeshta për biznese.",

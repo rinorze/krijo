@@ -11,6 +11,7 @@ export type Counts = {
   clients: number;
   projects: number;
   invoices: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- booking JSON shape varies by page
   next_booking: Record<string, any> | null;
 };
 
@@ -22,11 +23,14 @@ export function useAdmin(): Ctx | null {
 }
 
 /** Admin API call: like api(), but a lost session sends the owner back to the sign-in page. */
+/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- callers that skip the type get raw JSON */
 export async function adminApi<T = any>(path: string, opts: Parameters<typeof api>[1] = {}): Promise<T> {
   try {
     return await api<T>(path, { lang: "en", ...opts });
   } catch (e) {
     if (e instanceof ApiError && e.status === 401 && typeof window !== "undefined") {
+      // a full reload on purpose: it drops every piece of state from the expired session
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.href = "/admin/login?next=" + encodeURIComponent(window.location.pathname);
     }
     throw e;

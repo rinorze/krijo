@@ -18,29 +18,6 @@ export class Logic extends DCLogic {
         { v: "10", l: "Vende për klientët themelues" },
         { v: "1", l: "Person për projektin, nga fillimi në fund" },
       ],
-      team: [
-        {
-          n: "[EMRI DHE MBIEMRI]",
-          r: "Themelues · Strategji dhe dizajn",
-          p: "Flet me çdo klient në fillim dhe vendos si duhet të duket e të punojë faqja.",
-          i: "A",
-          bg: "#F4F5F7",
-        },
-        {
-          n: "[EMRI DHE MBIEMRI]",
-          r: "Zhvillim ueb dhe AI",
-          p: "Ndërton faqet, rezervimet dhe asistentët, dhe kujdeset që gjithçka të jetë e shpejtë.",
-          i: "B",
-          bg: "#F4F5F7",
-        },
-        {
-          n: "[EMRI DHE MBIEMRI]",
-          r: "Tekst dhe SEO",
-          p: "Shkruan tekstet në tre gjuhë dhe kujdeset që klientët t’ju gjejnë në Google.",
-          i: "C",
-          bg: "#F4F5F7",
-        },
-      ],
       values: [
         {
           n: "01",
@@ -49,11 +26,11 @@ export class Logic extends DCLogic {
         },
         {
           n: "02",
-          h: "Përgjigje brenda 24 orësh",
-          p: "Në ditë pune, çdo mesazh merr përgjigje brenda një dite. Zakonisht shumë më shpejt.",
+          h: "Një person, nga fillimi në fund",
+          p: "Flisni gjithmonë me atë që e ndërton projektin tuaj. Pa ndërmjetës dhe pa kalim nga dora në dorë.",
         },
         { n: "03", h: "Ju jeni pronari", p: "Domain-i, kodi, përmbajtja dhe llogaritë janë në emrin tuaj. Mund të largoheni kur të doni." },
-        { n: "04", h: "Nuk premtojmë pa matur", p: "Nuk themi “do dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh." },
+        { n: "04", h: "Nuk premtojmë pa matur", p: "Nuk themi “do t’i dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh." },
         {
           n: "05",
           h: "Shqip i mirë, jo i përkthyer",
@@ -63,7 +40,7 @@ export class Logic extends DCLogic {
       ],
       cmp: [
         { k: "Çmimi", a: "Fiks, me shkrim, nga €390", b: "I lartë, shpesh me orë", c: "I ulët, shpesh i paqartë" },
-        { k: "Kush punon", a: "Ekipi që takoni", b: "Ekip junior pas shitjes", c: "Një person për gjithçka" },
+        { k: "Kush punon", a: "Personi me të cilin flisni", b: "Ekip junior pas shitjes", c: "Një person, pa proces të shkruar" },
         { k: "Afati", a: "7–21 ditë pune", b: "6–12 javë", c: "Varet nga ngarkesa" },
         { k: "Pas lansimit", a: "30–90 ditë mbështetje falas", b: "Me kontratë mirëmbajtjeje", c: "Rrallë" },
         { k: "Pronësia", a: "Gjithçka në emrin tuaj", b: "Ndonjëherë e agjencisë", c: "Varet nga marrëveshja" },
@@ -73,8 +50,8 @@ export class Logic extends DCLogic {
         {
           n: "Kosovë",
           c: "Prishtinë, Prizren, Pejë",
-          p: "Takime në zyrë në Prishtinë. Faturë me NRB dhe TVSH 18% kur aplikohet.",
-          m: "Në zyrë · Online",
+          p: "Takime online, ose në vend kur projekti e kërkon. Çmime në euro.",
+          m: "Online · Vizita",
         },
         {
           n: "Shqipëri",
@@ -101,10 +78,10 @@ export default function About(props: any) {
     <div className="pg-about" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="about" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "88px 48px 72px",
+              padding: "88px var(--gutter) 72px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -124,7 +101,7 @@ export default function About(props: any) {
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
-          <section style={{ padding: "0 48px 96px" }}>
+          <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="rule" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
               {($v.nums ?? []).map((n: any, n$i: number) => (
                 <Fragment key={n$i}>
@@ -176,79 +153,28 @@ export default function About(props: any) {
                 }}
               >
                 <span
+                  aria-hidden="true"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     width: "48px",
                     height: "48px",
-                    borderRadius: "50%",
-                    background: "#E6E8EC",
-                    color: "#6E7580",
-                    fontSize: "15px",
-                    fontWeight: "600",
+                    borderRadius: "12px",
+                    background: "#0B2A5C",
+                    color: "#FFFFFF",
+                    fontSize: "20px",
+                    fontWeight: "700",
+                    letterSpacing: "-0.04em",
                   }}
                 >
-                  KS
+                  k.
                 </span>{" "}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "15px", fontWeight: "600" }}>[EMRI DHE MBIEMRI]</span>
-                  <span className="sm">Themelues, Krijo Studio</span>
+                  <span style={{ fontSize: "15px", fontWeight: "600" }}>Krijo Studio</span>
+                  <span className="sm">Prishtinë · që nga 2026</span>
                 </span>
               </div>
-            </div>
-          </section>{" "}
-          <section className="sec">
-            <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "660px", marginBottom: "44px" }}>
-              <span className="tag" style={{ alignSelf: "flex-start" }}>
-                Ekipi
-              </span>{" "}
-              <h2 className="h2">
-                {"Njerëzit që takoni "}
-                <span className="g">janë njerëzit që ndërtojnë.</span>
-              </h2>
-            </div>{" "}
-            <div className="team">
-              {($v.team ?? []).map((t: any, t$i: number) => (
-                <Fragment key={t$i}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                    <div
-                      style={{
-                        aspectRatio: "4 / 3",
-                        borderRadius: "14px",
-                        background: `${t.bg}`,
-                        display: "flex",
-                        alignItems: "flex-end",
-                        justifyContent: "space-between",
-                        padding: "18px",
-                      }}
-                    >
-                      <span style={{ fontSize: "56px", fontWeight: "600", letterSpacing: "-0.04em", color: "rgba(17,19,24,.18)" }}>
-                        {t.i}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: "600",
-                          color: "#6E7580",
-                          background: "rgba(255,255,255,.8)",
-                          padding: "4px 8px",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        Foto së shpejti
-                      </span>
-                    </div>{" "}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                      <span style={{ fontSize: "18px", fontWeight: "600", letterSpacing: "-0.015em" }}>{t.n}</span>
-                      <span style={{ fontSize: "14px", fontWeight: "500", color: "#2458B3" }}>{t.r}</span>
-                      <span className="sm" style={{ marginTop: "4px" }}>
-                        {t.p}
-                      </span>
-                    </div>
-                  </div>
-                </Fragment>
-              ))}
             </div>
           </section>{" "}
           <section className="sec">
@@ -322,7 +248,7 @@ export default function About(props: any) {
                   {"Tre vende. "}
                   <span className="g">Një gjuhë e përbashkët.</span>
                 </h2>{" "}
-                <p className="p">Takime në zyrë në Prishtinë, online kudo tjetër. Kontrata dhe faturat sipas vendit tuaj.</p>
+                <p className="p">Takime online në të tre vendet, vizita kur projekti e kërkon. Marrëveshja me shkrim, sipas vendit tuaj.</p>
               </div>{" "}
               <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
                 {($v.places ?? []).map((p: any, p$i: number) => (
@@ -364,7 +290,7 @@ export default function About(props: any) {
           <section
             style={{
               borderTop: "1px solid #E6E8EC",
-              padding: "36px 48px",
+              padding: "36px var(--gutter)",
               display: "flex",
               flexWrap: "wrap",
               gap: "14px 40px",
@@ -387,13 +313,13 @@ export default function About(props: any) {
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontSize: "20px", fontWeight: "600", letterSpacing: "-0.015em" }}>Jeni dizajner, zhvillues ose shkrues?</span>
-              <span className="sm">Punojmë me bashkëpunëtorë të jashtëm për projekte më të mëdha. Na dërgoni punët tuaja.</span>
+              <span className="sm">Për projekte më të mëdha kërkojmë herë pas here bashkëpunëtorë. Na dërgoni punët tuaja.</span>
             </div>{" "}
             <A className="btn w" href="/kontakt">
               Na shkruani
             </A>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

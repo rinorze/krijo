@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Main.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -212,7 +212,7 @@ export class Logic extends DCLogic {
         ["Pastrim", "€30"],
         ["Zbardhim", "€120"],
       ].map(([a, b]) => ({ a, b })),
-      calDays: ["Hën 17", "Mar 18", "Mër 19", "Enj 20", "Pre 21"].map((n, i) => ({ n, c: i === 2 ? "#2458B3" : "#8A919C" })),
+      calDays: ["Hën 17", "Mar 18", "Mër 19", "Enj 20", "Pre 21"].map((n, i) => ({ n, c: i === 2 ? "#2458B3" : "#69717D" })),
       calRows: ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"].map((t, r) => ({
         t,
         c: [0, 1, 2, 3, 4].map((d) => {
@@ -226,7 +226,7 @@ export class Logic extends DCLogic {
       today: [
         ["09:00", "L. Hoxha · Pastrim", "Erdhi", "#1F9D61"],
         ["11:00", "F. Gashi · Mbushje", "Tani", "#2458B3"],
-        ["14:30", "E lirë", "Hapur", "#8A919C"],
+        ["14:30", "E lirë", "Hapur", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
       bookOpts: ["Kujtesë me SMS 24 orë para", "Konfirmim në WhatsApp"],
       convos: [
@@ -339,9 +339,9 @@ export class Logic extends DCLogic {
           x: "Shikojmë uebfaqen, Google dhe 3 konkurrentë. Ju dërgojmë raportin dhe çmimin fiks.",
           o: "raport dhe ofertë",
         },
-        { d: "Dita 2", a: 2, b: 2, t: "Takimi", x: "30 minuta online ose në zyrë. Konfirmojmë faqet, tekstin dhe afatin.", o: "plan me data" },
+        { d: "Dita 2", a: 2, b: 2, t: "Takimi", x: "30 minuta online. Konfirmojmë faqet, tekstin dhe afatin.", o: "plan me data" },
         {
-          d: "Dita 3–12",
+          d: "Ditët 3–12",
           a: 3,
           b: 12,
           t: "Dizajni dhe ndërtimi",
@@ -401,7 +401,7 @@ export class Logic extends DCLogic {
           "Kush e zotëron domenin dhe uebsajtin?",
           "Ju. Domeni regjistrohet në emrin tuaj dhe ju japim qasje të plotë. Nëse largoheni, gjithçka mbetet e juaja.",
         ],
-        ["Si paguhet?", "50% në fillim dhe 50% në lansim, me faturë dhe TVSH sipas vendit tuaj. Pranojmë transfer bankar ose kartelë."],
+        ["Si paguhet?", "50% në fillim dhe 50% në lansim, me marrëveshje me shkrim. Pagesa bëhet me transfertë bankare."],
         [
           "A punoni me biznese në Shqipëri dhe Maqedoni?",
           "Po. Takimet bëhen online, faturojmë në euro, lek ose denarë, dhe shkruajmë në shqip, anglisht ose maqedonisht.",
@@ -424,10 +424,11 @@ export default function Main(props: any) {
     <div className="pg-main" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="home" />{" "}
+        <main id="main">
         <div className="wrap">
           <section
             style={{
-              padding: "104px 48px 0",
+              padding: "104px var(--gutter) 0",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -453,7 +454,7 @@ export default function Main(props: any) {
               <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#1F9D61", boxShadow: "0 0 0 3px #DDF3E8" }} />
               {offer?.on && offer.left > 0
                 ? `Ofertë themelimi: ${offer.pct}% zbritje, ${offer.left} vende të lira`
-                : "Auditim falas brenda 24 orësh"}
+                : "Auditim falas, me shkrim"}
               <span style={{ color: "#9AA0A9" }}>→</span>
             </A>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
@@ -480,11 +481,11 @@ export default function Main(props: any) {
             </div>{" "}
             <span className="xs">Nga €390 · Pa kontratë vjetore · 30 ditë mbështetje falas pas lansimit</span>
           </section>{" "}
-          <section style={{ padding: "64px 48px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
+          <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
             <div className="seg" role="tablist" aria-label="Çka merrni">
               {($v.tabs ?? []).map((t: any, t$i: number) => (
                 <Fragment key={t$i}>
-                  <button type="button" role="tab" aria-selected={t.on} aria-pressed={t.on} onClick={t.pick}>
+                  <button type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
                     {t.n}
                   </button>
                 </Fragment>
@@ -788,7 +789,7 @@ export default function Main(props: any) {
                               display: "grid",
                               gridTemplateColumns: "48px repeat(5, minmax(0, 1fr))",
                               fontSize: "12px",
-                              color: "#8A919C",
+                              color: "#69717D",
                             }}
                           >
                             <span />
@@ -868,11 +869,11 @@ export default function Main(props: any) {
                             <b style={{ fontSize: "14px" }}>Arta K. · Pastrim profesional</b>{" "}
                             <span style={{ fontSize: "12px", color: "#6E7580" }}>E enjte 20 nëntor, 11:00 · nga uebsajti</span>
                           </div>{" "}
-                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#8A919C", paddingTop: "6px" }}>Sot</span>
+                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D", paddingTop: "6px" }}>Sot</span>
                           {($v.today ?? []).map((t: any, t$i: number) => (
                             <Fragment key={t$i}>
                               <div style={{ display: "flex", gap: "10px", alignItems: "center", fontSize: "13px" }}>
-                                <span style={{ width: "44px", color: "#8A919C" }}>{t.t}</span>
+                                <span style={{ width: "44px", color: "#69717D" }}>{t.t}</span>
                                 <span style={{ flex: "1" }}>{t.n}</span>
                                 <span style={{ fontSize: "11px", color: `${t.c}`, fontWeight: "600" }}>{t.s}</span>
                               </div>
@@ -942,7 +943,7 @@ export default function Main(props: any) {
                             gap: "2px",
                           }}
                         >
-                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#8A919C", padding: "4px 8px 8px" }}>
+                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D", padding: "4px 8px 8px" }}>
                             Bisedat · 3 të reja
                           </span>
                           {($v.convos ?? []).map((c: any, c$i: number) => (
@@ -1007,7 +1008,7 @@ export default function Main(props: any) {
                           >
                             <span style={{ display: "flex", flexDirection: "column" }}>
                               <b style={{ fontSize: "14px" }}>Besa M.</b>
-                              <span style={{ fontSize: "12px", color: "#8A919C" }}>WhatsApp · 22:47</span>
+                              <span style={{ fontSize: "12px", color: "#69717D" }}>WhatsApp · 22:47</span>
                             </span>
                             <span
                               style={{
@@ -1100,7 +1101,7 @@ export default function Main(props: any) {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                             <b style={{ fontSize: "18px", letterSpacing: "-.02em" }}>Mirëmëngjes, Vita Dental</b>
-                            <span style={{ fontSize: "12px", color: "#8A919C" }}>Paneli juaj · 30 ditët e fundit</span>
+                            <span style={{ fontSize: "12px", color: "#69717D" }}>Paneli juaj · 30 ditët e fundit</span>
                           </span>
                           <span
                             style={{
@@ -1122,7 +1123,7 @@ export default function Main(props: any) {
                           {($v.kpis ?? []).map((s: any, s$i: number) => (
                             <Fragment key={s$i}>
                               <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                <span style={{ fontSize: "12px", color: "#8A919C" }}>{s.n}</span>
+                                <span style={{ fontSize: "12px", color: "#69717D" }}>{s.n}</span>
                                 <b style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-.03em" }}>{s.v}</b>
                                 <span style={{ fontSize: "11px", fontWeight: "600", color: "#1F9D61" }}>{s.d}</span>
                               </div>
@@ -1182,7 +1183,7 @@ export default function Main(props: any) {
                                     {l.i}
                                   </span>
                                   <span style={{ flex: "1" }}>{l.n}</span>
-                                  <span style={{ color: "#8A919C" }}>{l.s}</span>
+                                  <span style={{ color: "#69717D" }}>{l.s}</span>
                                 </div>
                               </Fragment>
                             ))}
@@ -1201,7 +1202,7 @@ export default function Main(props: any) {
           <section
             style={{
               marginTop: "56px",
-              padding: "36px 48px",
+              padding: "36px var(--gutter)",
               borderTop: "1px solid #E6E8EC",
               display: "flex",
               flexWrap: "wrap",
@@ -1252,14 +1253,14 @@ export default function Main(props: any) {
                 </span>
                 <h2 className="h2">
                   {"Gjithçka që i duhet biznesit online. "}
-                  <span className="g">Një ekip, një faturë.</span>
+                  <span className="g">Një studio, një marrëveshje.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
                 Të gjitha shërbimet →
               </A>
             </div>{" "}
-            <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+            <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
               {($v.services ?? []).map((s: any, s$i: number) => (
                 <Fragment key={s$i}>
                   <A
@@ -1296,7 +1297,7 @@ export default function Main(props: any) {
                       }}
                     >
                       <b style={{ fontWeight: "600" }}>{s.p}</b>
-                      <span style={{ color: "#8A919C" }}>{s.w}</span>
+                      <span style={{ color: "#69717D" }}>{s.w}</span>
                     </span>
                   </A>
                 </Fragment>
@@ -1406,7 +1407,7 @@ export default function Main(props: any) {
                     <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#E1E3E7" }} />
                     <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#E1E3E7" }} />
                     <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#E1E3E7" }} />
-                    <span style={{ margin: "0 auto", fontSize: "11px", color: "#8A919C" }}>{$v.ind.site}</span>
+                    <span style={{ margin: "0 auto", fontSize: "11px", color: "#69717D" }}>{$v.ind.site}</span>
                   </div>{" "}
                   <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "14px" }}>
                     <span
@@ -1539,7 +1540,7 @@ export default function Main(props: any) {
             <span className="tag">Auditim falas</span>{" "}
             <h2 className="h2" style={{ maxWidth: "760px" }}>
               {"Sa e mirë është uebfaqja juaj sot? "}
-              <span className="g">Ju dërgojmë auditimin brenda 24 orësh.</span>
+              <span className="g">Ju dërgojmë auditimin me shkrim.</span>
             </h2>{" "}
             <AuditBox />
           </section>{" "}
@@ -1551,7 +1552,7 @@ export default function Main(props: any) {
                 <span className="g">Të publikuara, pa surpriza.</span>
               </h2>
             </div>{" "}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>
               {($v.plans ?? []).map((p: any, p$i: number) => (
                 <Fragment key={p$i}>
                   <div
@@ -1644,11 +1645,11 @@ export default function Main(props: any) {
               }}
             >
               <span className="xs" style={{ letterSpacing: ".05em", textTransform: "uppercase", fontWeight: "600" }}>
-                Një letër nga themeluesi
+                Një letër nga studio
               </span>{" "}
               <b style={{ fontSize: "22px", fontWeight: "600", letterSpacing: "-.02em", color: "#111318" }}>Përshëndetje,</b>{" "}
               <p style={{ margin: "0" }}>
-                Krijo Studio e nisa sepse pashë shumë biznese të mira në Prishtinë, Tiranë dhe Shkup që humbnin klientë vetëm sepse nuk
+                Krijo Studio e nisëm sepse pamë shumë biznese të mira në Prishtinë, Tiranë dhe Shkup që humbnin klientë vetëm sepse nuk
                 dukeshin mirë online, ose nuk arrinin t’u përgjigjeshin të gjithëve në kohë.
               </p>{" "}
               <p style={{ margin: "0" }}>
@@ -1658,27 +1659,29 @@ export default function Main(props: any) {
                 </span>
                 . Flisni gjithmonë me të njëjtin person, nga takimi i parë deri pas lansimit.
               </p>{" "}
-              <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, më shkruani. Auditimin e bëj vetë.</p>{" "}
+              <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, na shkruani. Auditimin e bëjmë vetë, jo me një mjet automatik.</p>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "14px", paddingTop: "12px" }}>
                 <span
+                  aria-hidden="true"
                   style={{
                     width: "48px",
                     height: "48px",
-                    borderRadius: "50%",
-                    background: "#EFF1F3",
-                    border: "1px dashed #B8BEC7",
+                    borderRadius: "12px",
+                    background: "#0B2A5C",
+                    color: "#FFFFFF",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "9px",
-                    color: "#8A919C",
+                    fontSize: "20px",
+                    fontWeight: "700",
+                    letterSpacing: "-0.04em",
                   }}
                 >
-                  FOTO
+                  k.
                 </span>{" "}
                 <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.4" }}>
-                  <b style={{ fontSize: "15px", color: "#111318" }}>[EMRI DHE MBIEMRI]</b>
-                  <span className="xs">Themelues, Krijo Studio</span>
+                  <b style={{ fontSize: "15px", color: "#111318" }}>Krijo Studio</b>
+                  <span className="xs">Prishtinë</span>
                 </span>
               </div>
             </article>
@@ -1689,7 +1692,7 @@ export default function Main(props: any) {
                 <h2 className="h2" style={{ fontSize: "clamp(30px, 3.4vw, 44px)" }}>
                   Pyetje të shpeshta
                 </h2>
-                <p className="p">Nuk e gjeni përgjigjen? Na shkruani në WhatsApp, përgjigjemi brenda ditës.</p>
+                <p className="p">Nuk e gjeni përgjigjen? Na shkruani dhe ju përgjigjemi personalisht.</p>
                 <A className="lnk" href="/kontakt">
                   Na kontaktoni →
                 </A>
@@ -1706,7 +1709,8 @@ export default function Main(props: any) {
               </div>
             </div>
           </section>
-        </div>{" "}
+        </div>
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>

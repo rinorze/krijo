@@ -93,7 +93,7 @@ export default function InvoiceDoc({ data, lang: forced }: { data: InvoiceData; 
       </div>
       <article className="inv-page">
         {stamp && (
-          <span className="inv-stamp" style={{ color: inv.status === "paid" ? "#1D7A46" : "#8A919C" }}>
+          <span className="inv-stamp" style={{ color: inv.status === "paid" ? "#1D7A46" : "#69717D" }}>
             {stamp}
           </span>
         )}

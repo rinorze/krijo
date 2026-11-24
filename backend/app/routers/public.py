@@ -11,7 +11,8 @@ from .. import ai, notify
 from ..booking import available_slots, is_slot_free, slot_to_utc
 from ..db import get_db, utcnow
 from ..models import Booking, ChatConversation, ContentEntry, Lead, LeadActivity, Subscriber
-from ..security import ip_hash, new_token, rate_limit
+from ..config import get_settings
+from ..security import ip_hash, new_token, rate_limit, recent_hits, record_hit
 from ..site_settings import get_setting
 
 router = APIRouter(prefix="/api/public", tags=["public"])
@@ -227,7 +228,13 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
     if len(history) >= 40:
         raise HTTPException(429, "Kjo bisedë u bë shumë e gjatë. Rifreskoni faqen për të nisur një të re.")
     history.append({"role": "user", "content": body.message.strip(), "scenario": body.scenario})
-    answer = ai.reply(body.scenario, [{"role": m["role"], "content": m["content"]} for m in history if m.get("scenario", "krijo") == body.scenario])
+    allow_model = recent_hits(db, "chat-site", 86400) < get_settings().ai_daily_cap
+    record_hit(db, "chat-site")
+    answer = ai.reply(
+        body.scenario,
+        [{"role": m["role"], "content": m["content"]} for m in history if m.get("scenario", "krijo") == body.scenario],
+        allow_model=allow_model,
+    )
     history.append({"role": "assistant", "content": answer, "scenario": body.scenario})
     conv.messages = history
     db.commit()
@@ -244,7 +251,7 @@ def site(db: Session = Depends(get_db)):
     money = get_setting(db, "money")
     return {
         "offer": {"on": offer["on"], "pct": offer["pct"], "total": offer["total"], "left": max(0, offer["total"] - offer["used"])},
-        "business": {k: biz[k] for k in ("name", "email", "phone", "whatsapp", "address")},
+        "business": {k: biz[k] for k in ("name", "nrb", "email", "phone", "whatsapp", "address")},
         "currencies": money["currencies"],
         "fx": money["fx"],
     }

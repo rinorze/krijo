@@ -3,6 +3,7 @@
     uv run python -m app.cli create-owner --email you@example.com --name "Your Name"
     uv run python -m app.cli seed            # project templates (safe to run again)
     uv run python -m app.cli reset-2fa --email you@example.com
+    uv run python -m app.cli check           # is this environment ready for production?
 """
 
 import argparse
@@ -62,6 +63,48 @@ def seed() -> None:
     print(f"Added {len(TEMPLATES)} project templates.")
 
 
+def check() -> None:
+    """Print what is missing before going live. Run it with the production env vars loaded."""
+    from .config import get_settings
+    from .site_settings import get_setting
+
+    s = get_settings()
+    problems: list[str] = []
+    warn: list[str] = []
+    if not s.site_url.startswith("https://"):
+        problems.append(f"SITE_URL is {s.site_url!r}; set it to https://www.krijo.studio")
+    if not s.resend_api_key:
+        problems.append("RESEND_API_KEY is empty: lead, booking and portal emails will not be sent")
+    if not s.anthropic_api_key:
+        warn.append("ANTHROPIC_API_KEY is empty: the /ai chat uses scripted answers, but the page says the real assistant answers")
+    if not s.cron_secret:
+        problems.append("CRON_SECRET is empty: booking reminders and data clean-up will not run")
+    if not s.revalidate_secret:
+        problems.append("REVALIDATE_SECRET is empty: published text changes will not reach the site")
+    if s.ip_salt == "krijo-dev-salt":
+        problems.append("IP_SALT is the development value; set a long random string")
+    if not s.blob_read_write_token:
+        problems.append("BLOB_READ_WRITE_TOKEN is empty: portal uploads would go to the function's temporary disk and be lost")
+    try:
+        with SessionLocal() as db:
+            if not db.scalar(select(func.count()).select_from(AdminUser)):
+                problems.append("No owner account: run `python -m app.cli create-owner`")
+            biz = get_setting(db, "business")
+            for k, label in (("nrb", "business number (NRB)"), ("whatsapp", "WhatsApp number"), ("bank", "bank / IBAN")):
+                v = str(biz.get(k) or "")
+                if not v or "[" in v:
+                    warn.append(f"Settings > Business: {label} is not filled in (hidden on the site until it is)")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"Database not reachable or not migrated (run `alembic upgrade head`): {exc.__class__.__name__}")
+    for line in problems:
+        print("MISSING  " + line)
+    for line in warn:
+        print("CHECK    " + line)
+    if not problems:
+        print("OK       Required settings are in place." + (" Review the CHECK lines." if warn else ""))
+    sys.exit(1 if problems else 0)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="app.cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -71,6 +114,7 @@ def main() -> None:
     r2 = sub.add_parser("reset-2fa")
     r2.add_argument("--email", required=True)
     sub.add_parser("seed")
+    sub.add_parser("check")
     a = ap.parse_args()
     if a.cmd == "create-owner":
         create_owner(a.email, a.name)
@@ -78,6 +122,8 @@ def main() -> None:
         reset_2fa(a.email)
     elif a.cmd == "seed":
         seed()
+    elif a.cmd == "check":
+        check()
 
 
 if __name__ == "__main__":

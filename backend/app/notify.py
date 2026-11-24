@@ -63,11 +63,11 @@ def new_lead(db: Session, lead: Lead) -> None:
             )
         elif lead.kind == "estimate":
             body = E.p(f"Faleminderit, {first}. E morëm vlerësimin tuaj.") + E.p(
-                "E shohim bashkë me nevojat tuaja dhe ju kthejmë një ofertë fikse me shkrim brenda 48 orësh."
+                "E shohim bashkë me nevojat tuaja dhe ju kthejmë një ofertë fikse me shkrim."
             )
         else:
             body = E.p(f"Faleminderit, {first}. E morëm kërkesën tuaj.") + E.p(
-                "E lexojmë brenda 24 orësh dhe ju kontaktojmë në mënyrën që zgjodhët. Nëse doni të flasim më shpejt, "
+                "E lexojmë personalisht dhe ju kontaktojmë në mënyrën që zgjodhët. Nëse doni të flasim më shpejt, "
                 "rezervoni një bisedë 20-minutëshe:"
             ) + E.button("Rezervo bisedën", get_settings().site_url + "/kontakt#rezervo")
         E.send_email(lead.email, "E morëm kërkesën tuaj · Krijo Studio", "Faleminderit për kërkesën", body, reply_to=_owner_email(db))

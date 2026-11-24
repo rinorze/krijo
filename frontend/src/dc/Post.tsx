@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-/* eslint-disable */
+ 
 // Generated from docs/design-canvas/Post.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
@@ -80,10 +80,10 @@ export default function Post(props: any) {
     <div className="pg-post" style={{ display: "contents" }}>
       <div className="k">
         <SiteNav current="journal" />{" "}
-        <div className="wrap">
+        <main id="main" className="wrap">
           <section
             style={{
-              padding: "80px 48px 48px",
+              padding: "80px var(--gutter) 48px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -126,7 +126,7 @@ export default function Post(props: any) {
               </span>
             </div>
           </section>{" "}
-          <section style={{ padding: "0 48px 64px" }}>
+          <section style={{ padding: "0 var(--gutter) 64px" }}>
             <div
               style={{
                 height: "360px",
@@ -156,7 +156,7 @@ export default function Post(props: any) {
               ))}
             </div>
           </section>{" "}
-          <section style={{ padding: "0 48px 112px" }}>
+          <section style={{ padding: "0 var(--gutter) 112px" }}>
             <div className="two" style={{ display: "grid", gridTemplateColumns: "240px minmax(0, 1fr)", gap: "64px", alignItems: "start" }}>
               <aside className="hidem" style={{ position: "sticky", top: "24px", display: "flex", flexDirection: "column", gap: "18px" }}>
                 <span className="xs" style={{ fontWeight: "600", color: "#111318" }}>
@@ -386,7 +386,7 @@ export default function Post(props: any) {
               ))}
             </div>
           </section>
-        </div>{" "}
+        </main>{" "}
         <SiteFooter />
       </div>
     </div>
