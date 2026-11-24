@@ -14,6 +14,7 @@ export type NavId =
   | "invoices"
   | "content"
   | "templates"
+  | "brand"
   | "portal"
   | "settings"
   | "security";

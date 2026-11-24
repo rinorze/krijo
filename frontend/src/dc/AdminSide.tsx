@@ -26,6 +26,7 @@ export class Logic extends DCLogic {
       invoices: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
       content: "M4 5h16v14H4zM4 9h16M9 9v10",
       templates: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+      brand: "M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3zM7.5 12a1 1 0 1 0 0-2M10.5 8a1 1 0 1 0 0-2M15 8a1 1 0 1 0 0-2",
       portal: "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",
       settings:
         "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",
@@ -54,7 +55,7 @@ export class Logic extends DCLogic {
           item("invoices", "Invoices", "/admin/invoices", c.invoices, c.invoices > 0),
         ],
       },
-      { label: "Website", items: [item("content", "Content", "/admin/content"), item("templates", "Templates", "/admin/templates")] },
+      { label: "Website", items: [item("content", "Content", "/admin/content"), item("templates", "Templates", "/admin/templates"), item("brand", "Brand kit", "/admin/brand")] },
       { label: "Clients", items: [item("portal", "Client portal", "/admin/portal")] },
       { label: "Account", items: [item("settings", "Settings", "/admin/settings"), item("security", "Security", "/admin/security")] },
     ];

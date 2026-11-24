@@ -3,13 +3,16 @@
 Run from the repo root:  python brand/build.py
 Needs Python Playwright with Chrome installed. Every PNG is drawn from the HTML in this file with Inter, so
 editing a line of text here and re-running regenerates the image.
+
+The files land in frontend/public/brand/, so the site serves them: the admin "Brand kit" page shows and
+downloads them, and the email signature loads its logo from krijo.studio/brand/logo/krijo-mark-96.png.
 """
 
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-OUT = Path(__file__).parent
+OUT = Path(__file__).resolve().parent.parent / "frontend" / "public" / "brand"
 NAVY, INK, BLUE, TINT, MUTED = "#0B2A5C", "#111318", "#2458B3", "#EDF2FF", "#6E7580"
 
 
@@ -45,6 +48,7 @@ IMAGES = [
     ("logo/krijo-mark-512.png", 512, 512, 1, "", mark(512)),
     ("logo/krijo-mark-1024.png", 1024, 1024, 1, "", mark(1024)),
     ("logo/krijo-mark-white-512.png", 512, 512, 1, "", mark(512, "#FFFFFF", NAVY)),
+    ("logo/krijo-mark-96.png", 48, 48, 2, "", mark(48)),  # email signature, shown at 48px
     ("logo/krijo-logo-on-white.png", 720, 200, 2, f"background:#fff;{CENTER}", lockup(72)),
     ("logo/krijo-logo-on-navy.png", 720, 200, 2, f"background:{NAVY};{CENTER}", lockup(72, "#FFFFFF", "#FFFFFF", NAVY)),
     ("logo/krijo-logo-transparent.png", 720, 200, 2, CENTER, lockup(72)),
@@ -118,11 +122,11 @@ IMAGES += [
 
 
 def main() -> None:
-    (OUT / "logo").mkdir(exist_ok=True)
-    (OUT / "social").mkdir(exist_ok=True)
-    # plain SVG logo files
-    (OUT / "logo/krijo-mark.svg").write_text(mark(32).replace('width="32" height="32" ', ""), encoding="utf-8")
-    (OUT / "logo/krijo-mark-white.svg").write_text(mark(32, "#FFFFFF", NAVY).replace('width="32" height="32" ', ""), encoding="utf-8")
+    (OUT / "logo").mkdir(parents=True, exist_ok=True)
+    (OUT / "social").mkdir(parents=True, exist_ok=True)
+    # plain SVG logo files: drop only the <svg> size (count=1), the rect keeps its own width and height
+    (OUT / "logo/krijo-mark.svg").write_text(mark(32).replace('width="32" height="32" ', "", 1), encoding="utf-8")
+    (OUT / "logo/krijo-mark-white.svg").write_text(mark(32, "#FFFFFF", NAVY).replace('width="32" height="32" ', "", 1), encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
         for name, w, h, scale, style, body in IMAGES:

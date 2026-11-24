@@ -95,7 +95,7 @@ ol.steps li span{color:var(--muted);font-size:15px}
 <section>
   <span class="eyebrow">0 · Ready-made kit</span>
   <h2>Everything to fill your accounts on day one</h2>
-  <p>Made on 24 November from the site's own logo, colours and Inter. Tap a file to save it to your device. The originals are in the repo under <code>brand/</code>; to change a text and redraw the images, run <code>python brand/build.py</code>.</p>
+  <p>Made on 24 November from the site's own logo, colours and Inter. Tap a file to save it to your device. The same files, the email signature with copy buttons, and every profile text are in your admin panel under <b>Website → Brand kit</b>. To change a text on an image, edit <code>brand/build.py</code> and run it.</p>
 
   <h3>Documents, in Albanian</h3>
   <div class="docs">
@@ -108,7 +108,7 @@ ol.steps li span{color:var(--muted);font-size:15px}
   <h3>Texts to paste</h3>
   <ul class="list">
     <li><b><a href="kit/text/profiles.md" data-save>Profile texts</a></b><span>Bios within each limit for Instagram, Facebook, LinkedIn, TikTok and X; the Google Business Profile description, categories and services; WhatsApp Business greeting, away message, 7 quick replies (/cmimet, /auditim, /takim…) and labels; captions for the first 3 posts.</span></li>
-    <li><b><a href="kit/text/email-signature.html" data-save>Email signature</a></b><span>For hello@ in Zoho Mail, with step-by-step setup. The logo loads from krijo.studio, so it shows once the site is live. The WhatsApp line stays hidden until you have the business number.</span></li>
+    <li><b><a href="kit/text/email-signature.html" data-save>Email signature</a></b><span>For hello@ in Lark Mail, with step-by-step setup. The logo loads from krijo.studio, so it shows once the site is live. The WhatsApp line stays hidden until you have the business number.</span></li>
   </ul>
 
   <h3>Logo</h3>
@@ -124,38 +124,27 @@ ol.steps li span{color:var(--muted);font-size:15px}
   <span class="eyebrow">1 · Email</span>
   <h2>hello@krijo.studio</h2>
   <div class="pick">
-    <h3>Recommendation: <strong>Zoho Mail</strong>. Start on the free plan, move to Mail Lite (€0.90 a month) the day you want it inside Gmail, Apple Mail or Outlook.</h3>
-    <p>It is real email hosting on your domain with its own signing keys, so mail from hello@ lands in the inbox and shows krijo.studio, not "via gmail.com". The free plan covers 5 mailboxes on one domain, but only in Zoho's web and mobile apps. Mail Lite adds IMAP/SMTP so any mail app works. Move to Google Workspace later if clients start sending you Google Meet and Calendar invites all day.</p>
+    <h3><span class="chip good">Done 24 Nov</span> Running on <strong>Lark Mail</strong>, free Starter plan.</h3>
+    <p>It is real email hosting on your domain, with its own signing key (DKIM), so mail from hello@ shows krijo.studio and not "via gmail.com". Read and send in the Lark app (desktop, phone or web), under Mail. The free plan covers up to 20 users and about 450 sent emails a day, which is far more than one studio needs.</p>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Option</th><th>Price</th><th>What you get</th><th>Catch</th></tr></thead>
-    <tbody>
-      <tr><td><b>Zoho Mail Forever Free</b></td><td class="num">€0</td><td>Up to 5 users, 5 GB each, 25 MB attachments, one domain</td><td><span class="chip warn">Web + Zoho app only</span> No IMAP/SMTP, so it can't live inside Gmail or Outlook</td></tr>
-      <tr><td><b>Zoho Mail Lite</b></td><td class="num">€0.90 /user/mo</td><td>5 GB (€1.13 for 10 GB), IMAP/SMTP, works in any mail app</td><td>Billed yearly only</td></tr>
-      <tr><td><b>Google Workspace Business Starter</b></td><td class="num">€6.80 /user/mo</td><td>Gmail on your domain, 30 GB pooled, Meet, Calendar booking pages, Drive</td><td>€8.10 if paid monthly. 7.5× the Zoho price for mostly the same email</td></tr>
-      <tr><td><b>Microsoft 365 Business Basic</b></td><td class="num">$7 /user/mo</td><td>Outlook, 100 GB mailbox, 1 TB OneDrive, Teams, web Office</td><td>$8.40 monthly. Heavier admin than you need alone</td></tr>
-      <tr><td><b>Proton Mail Essentials</b></td><td class="num">$6.99 /user/mo</td><td>15 GB, end-to-end encryption, 3 domains</td><td>Privacy-first, fewer integrations</td></tr>
-      <tr><td><b>Cloudflare Email Routing + Gmail "Send as"</b></td><td class="num">€0</td><td>hello@ forwards to your personal Gmail and you reply from it</td><td><span class="chip bad">Not for a premium brand</span> see below</td></tr>
-    </tbody>
-  </table></div>
-  <div class="callout bad"><b>Why not the free Cloudflare + Gmail trick.</b> Cloudflare only forwards incoming mail. Replies go out through Gmail's servers, signed as gmail.com rather than krijo.studio, so they fail the DMARC check for your domain. Some recipients will see "via gmail.com", and some replies will go to spam, which is the opposite of premium. Forwarded mail from senders with strict DMARC also gets spam-filtered more often. It's fine for receive-only aliases, but don't use it for the address clients write to.</div>
 
-  <h3>Addresses to create</h3>
+  <h3>Your addresses</h3>
   <ul class="list">
-    <li><b>hello@krijo.studio</b><span>The one public address: site, Google profile, invoices. The mailbox itself.</span></li>
-    <li><b>fatura@krijo.studio</b><span>Alias into the same mailbox, for invoices and payments, so clients' accountants have a clear address. Check how many aliases your plan allows.</span></li>
-    <li><b>Your own name</b><span>Optional. The site uses a studio voice, so you can skip a personal address and sign as "Krijo Studio".</span></li>
-    <li><b>hello@krijo.studio (sent by Resend)</b><span>Booking, form and portal emails go out from your main address through Resend. Only Resend's bounce records (MX and SPF) sit on the <code>send</code> subdomain, plus a DKIM key at <code>resend._domainkey</code>, so they don't clash with Zoho's records on the main domain.</span></li>
+    <li><b>hello@krijo.studio</b><span>The mailbox itself, and the one public address on the site, the signature and the documents.</span></li>
+    <li><b>info@krijo.studio</b><span>A mailing list that delivers into hello@. It keeps the old address working and receives the DMARC reports. Anyone can write to it.</span></li>
+    <li><b>fatura@krijo.studio</b><span>Also delivers into hello@. Give it to clients' accountants for invoices and payments. Anyone can write to it.</span></li>
+    <li><b>hello@krijo.studio (sent by Resend)</b><span>Booking, form and portal emails still go out from hello@ through Resend. Resend's bounce records sit on the <code>send</code> subdomain and its key at <code>resend._domainkey</code>, so they don't clash with Lark's records.</span></li>
   </ul>
+  <p class="note">Replies to mail that came in through info@ or fatura@ go out from hello@. That's fine for a one-person studio.</p>
 
-  <h3>DNS records on Cloudflare (when you say go)</h3>
-  <p class="note">Zoho shows the exact values during setup. Their shape is roughly this. Keep the Vercel A/CNAME records and Resend's <code>send</code> and <code>resend._domainkey</code> records as they are.</p>
-<pre>MX    @                   mx.zoho.eu   (10), mx2.zoho.eu (20), mx3.zoho.eu (50)
-TXT   @                   v=spf1 include:zoho.eu ~all
-TXT   zmail._domainkey    v=DKIM1; k=rsa; p=…        (copied from Zoho)
-TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
-                          → after 2–4 clean weeks: p=quarantine</pre>
-  <p class="note">Choose Zoho's EU data centre (zoho.eu) at signup: it's closer, and it fits the GDPR-style privacy page you're writing.</p>
+  <h3>DNS records on Cloudflare (now live)</h3>
+<pre>MX    @                          mx1.larksuite.com (1), mx2 (5), mx3 (10)
+TXT   @                          v=spf1 +include:spf.onlarksuite.com -all
+TXT   @                          verification-code-site-App_lark=…
+TXT   lark2611241530._domainkey  v=DKIM1; k=rsa; p=…   (Lark's key)
+TXT   _dmarc                     v=DMARC1; p=none; rua=mailto:info@krijo.studio
+                                 → after 2–4 clean weeks: p=quarantine</pre>
+  <p class="note">Cloudflare Email Routing, which used to forward info@ to Gmail, is switched off, and the old Zoho verification record is gone. The Vercel and Resend records were not touched.</p>
 </section>
 
 <section>
@@ -198,7 +187,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
   <span class="eyebrow">5 · Running it safely</span>
   <h2>Things that save you on a bad day</h2>
   <ul class="list">
-    <li><b>Password manager</b><span>Bitwarden (free). Every account gets its own password, plus 2FA through an authenticator app on Cloudflare, Vercel, GitHub, Neon, Resend, Zoho and the domain registrar.</span></li>
+    <li><b>Password manager</b><span>Bitwarden (free). Every account gets its own password, plus 2FA through an authenticator app on Cloudflare, Vercel, GitHub, Neon, Resend, Lark and the domain registrar.</span></li>
     <li><b>Domain</b><span>Auto-renew on, transfer lock on, and a payment card that won't expire soon. If krijo.studio lapses, the site and the email both stop.</span></li>
     <li><b>Database backups</b><span>Neon keeps a short restore window. Add a weekly export (<code>pg_dump</code>) to cloud storage you control. The CRM and invoices are your business.</span></li>
     <li><b>Uptime alerts</b><span>A free monitor (UptimeRobot or Better Stack) on krijo.studio and the API health route, sending alerts to hello@ and your phone.</span></li>
@@ -228,7 +217,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
       <span class="total">≈ $20 / mo</span>
       <dl>
         <dt>Vercel Pro (commercial use)</dt><dd>$20</dd>
-        <dt>Zoho Mail Free</dt><dd>€0</dd>
+        <dt>Lark Mail Starter</dt><dd>€0</dd>
         <dt>Bitwarden, Sentry, uptime, GBP, WhatsApp</dt><dd>€0</dd>
         <dt>Domain renewal</dt><dd>yearly, separate</dd>
       </dl>
@@ -238,8 +227,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
       <span class="total">≈ $28 / mo</span>
       <dl>
         <dt>Vercel Pro</dt><dd>$20</dd>
-        <dt>Google Workspace Starter (annual)</dt><dd>€6.80</dd>
-        <dt>or Zoho Mail Lite instead</dt><dd>€0.90</dd>
+        <dt>Google Workspace Starter (annual), if you outgrow Lark</dt><dd>€6.80</dd>
         <dt>Everything else above</dt><dd>€0</dd>
       </dl>
     </div>
@@ -253,7 +241,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
   <ol class="steps">
     <li><div><b>Register the business at ARBK</b><span>Everything else (bank, invoices, legal pages) needs the name and number.</span></div></li>
     <li><div><b>Open the business bank account</b><span>The IBAN goes on invoices and the contract.</span></div></li>
-    <li><div><b>Set up Zoho Mail and the DNS records</b><span>I can add the records on Cloudflare once you approve it. Your Zoho account and password stay yours.</span></div></li>
+    <li><div><b><span class="chip good">Done</span> Business email and DNS records</b><span>hello@, info@ and fatura@ on Lark Mail. Send yourself a test from Gmail and reply once.</span></div></li>
     <li><div><b>Secure accounts</b><span>Bitwarden, then 2FA everywhere, then domain auto-renew and lock.</span></div></li>
     <li><div><b>WhatsApp Business and Google Business Profile</b><span>Then put the real number and profile link on the site.</span></div></li>
     <li><div><b>Fix the remaining launch blockers and deploy</b><span>Legal pages, real business details, the team section, /portal, production env, Vercel Pro.</span></div></li>
@@ -264,7 +252,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
 <section>
   <span class="eyebrow">Sources</span>
   <ul class="src">
-    <li>Zoho Mail pricing and plan limits: zoho.com/mail/zohomail-pricing.html, zoho.com/mail/help/adminconsole/subscription.html</li>
+    <li>Lark Starter plan limits and mail DNS records: larksuite.com pricing and the Lark admin console's domain setup</li>
     <li>Google Workspace EUR prices: knowledge.workspace.google.com (Flexible vs Annual plans)</li>
     <li>Microsoft 365 and Proton prices: exclaimer.com and dupple.com 2026 comparisons, citing vendor pages</li>
     <li>Cloudflare Email Routing: cloudflare.com/products/email-routing; DMARC issues: community.cloudflare.com threads</li>
