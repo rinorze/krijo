@@ -64,7 +64,7 @@ Two-part headlines put the second line in `.g` grey ("Uebsajte që sjellin klien
 ## Components
 
 - **Nav:**
-  - the "k." mark plus "Krijo Studio";
+  - the Krijo mark (navy rounded square, two linked white dots; `src/app/icon.svg`, `brand/logo/`) plus "Krijo Studio";
   - page links;
   - a WhatsApp icon (only when the number is set);
   - the navy "Auditim falas" button, which goes to `/#auditimi`.

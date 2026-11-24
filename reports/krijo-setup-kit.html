@@ -72,6 +72,16 @@ ol.steps li span{color:var(--muted);font-size:15px}
 .cost dt{color:var(--muted)}
 .cost dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 .src{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin:0;padding-left:18px}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}
+.kit a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.kit .thumb{aspect-ratio:4/3;border:1px solid var(--rule);border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.kit img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.kit .cap{font-size:13px;line-height:1.4;display:flex;flex-direction:column}
+.kit .cap small{color:var(--muted);font-size:12px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.docs a{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.docs a b{color:var(--accent);font-weight:600}
+.docs a span{font-size:14px;color:var(--muted)}
 </style>
 
 <main>
@@ -79,8 +89,36 @@ ol.steps li span{color:var(--muted);font-size:15px}
   <span class="eyebrow">Krijo Studio · before launch</span>
   <h1>Krijo Studio Setup Kit</h1>
   <p class="lead">Business email on krijo.studio, plus everything else a solo studio needs to look and run like a premium agency: getting paid, registering, being findable, and staying safe.</p>
-  <div class="meta"><span>Researched 19 Nov 2026</span><span>Prices are list prices that day; check again at signup</span><span>Nothing has been created or changed</span></div>
+  <div class="meta"><span>Researched 19 Nov 2026</span><span>Ready-made kit added 24 Nov 2026</span><span>Prices are list prices that day; check again at signup</span><span>No accounts have been created</span></div>
 </header>
+
+<section>
+  <span class="eyebrow">0 · Ready-made kit</span>
+  <h2>Everything to fill your accounts on day one</h2>
+  <p>Made on 24 November from the site's own logo, colours and Inter. Tap a file to save it to your device. The originals are in the repo under <code>brand/</code>; to change a text and redraw the images, run <code>python brand/build.py</code>.</p>
+
+  <h3>Documents, in Albanian</h3>
+  <div class="docs">
+    <a href="https://claude.ai/artifact/DrHFPwNAUjJhd7CvifRBet" target="_blank" rel="noopener"><b>Marrëveshje për shërbime</b><span>Service agreement: 16 articles plus Annex A for scope, price and dates. Fill the [BRACKETS] per client.</span></a>
+    <a href="https://claude.ai/artifact/HxNWXi4qZ45TQaip1zkfaN" target="_blank" rel="noopener"><b>Ofertë</b><span>Proposal: their problem, the package, dates, price, payment plan and next step. Send as PDF within a day.</span></a>
+    <a href="https://claude.ai/artifact/FaRrSG6YMxyXmYZdFHay8C" target="_blank" rel="noopener"><b>Pyetësori i projektit</b><span>Client brief and materials checklist, plus your own onboarding checklist from signing to launch.</span></a>
+  </div>
+  <p class="note">Each document can be edited, shared and exported to Word or PDF. Have a lawyer or accountant in Kosovo read the agreement once before the first client; it is a template, not legal advice.</p>
+
+  <h3>Texts to paste</h3>
+  <ul class="list">
+    <li><b><a href="kit/text/profiles.md" data-save>Profile texts</a></b><span>Bios within each limit for Instagram, Facebook, LinkedIn, TikTok and X; the Google Business Profile description, categories and services; WhatsApp Business greeting, away message, 7 quick replies (/cmimet, /auditim, /takim…) and labels; captions for the first 3 posts.</span></li>
+    <li><b><a href="kit/text/email-signature.html" data-save>Email signature</a></b><span>For hello@ in Zoho Mail, with step-by-step setup. The logo loads from krijo.studio, so it shows once the site is live. The WhatsApp line stays hidden until you have the business number.</span></li>
+  </ul>
+
+  <h3>Logo</h3>
+  <div class="kit"><a href="kit/logo/krijo-logo-on-white.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-on-white.png" alt="Logo on white" loading="lazy"></span><span class="cap">Logo on white<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-logo-on-navy.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-on-navy.png" alt="Logo on navy" loading="lazy"></span><span class="cap">Logo on navy<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-logo-transparent.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-transparent.png" alt="Logo, transparent" loading="lazy"></span><span class="cap">Logo, transparent<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-mark-1024.png" data-save><span class="thumb"><img src="kit/logo/krijo-mark-1024.png" alt="Mark" loading="lazy"></span><span class="cap">Mark<small>1024 PNG · also 512</small></span></a><a href="kit/logo/krijo-mark-white-512.png" data-save><span class="thumb"><img src="kit/logo/krijo-mark-white-512.png" alt="Mark, white" loading="lazy"></span><span class="cap">Mark, white<small>512 PNG</small></span></a><a href="kit/logo/krijo-mark.svg" data-save><span class="thumb"><img src="kit/logo/krijo-mark.svg" alt="Mark, vector" loading="lazy"></span><span class="cap">Mark, vector<small>SVG · also white</small></span></a></div>
+
+  <h3>Social images</h3>
+  <div class="kit"><a href="kit/social/avatar-1080.png" data-save><span class="thumb"><img src="kit/social/avatar-1080.png" alt="Profile picture" loading="lazy"></span><span class="cap">Profile picture<small>1080×1080 · every platform</small></span></a><a href="kit/social/facebook-cover-1640x624.png" data-save><span class="thumb"><img src="kit/social/facebook-cover-1640x624.png" alt="Facebook cover" loading="lazy"></span><span class="cap">Facebook cover<small>1640×624</small></span></a><a href="kit/social/linkedin-cover-2256x382.png" data-save><span class="thumb"><img src="kit/social/linkedin-cover-2256x382.png" alt="LinkedIn cover" loading="lazy"></span><span class="cap">LinkedIn cover<small>2256×382</small></span></a><a href="kit/social/x-header-1500x500.png" data-save><span class="thumb"><img src="kit/social/x-header-1500x500.png" alt="X header" loading="lazy"></span><span class="cap">X header<small>1500×500</small></span></a><a href="kit/social/post-1-hapja.png" data-save><span class="thumb"><img src="kit/social/post-1-hapja.png" alt="Post 1: opening" loading="lazy"></span><span class="cap">Post 1: opening<small>1080×1350</small></span></a><a href="kit/social/post-2-auditim.png" data-save><span class="thumb"><img src="kit/social/post-2-auditim.png" alt="Post 2: free audit" loading="lazy"></span><span class="cap">Post 2: free audit<small>1080×1350</small></span></a><a href="kit/social/post-3-cmimet.png" data-save><span class="thumb"><img src="kit/social/post-3-cmimet.png" alt="Post 3: prices" loading="lazy"></span><span class="cap">Post 3: prices<small>1080×1350</small></span></a></div>
+  <p class="note">The same mark is now on the site too: the share image, the About page, the home page letter and the client portal header.</p>
+</section>
+
 
 <section>
   <span class="eyebrow">1 · Email</span>
@@ -152,7 +190,7 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
     <li><b>WhatsApp Business</b><span>Free app. Put it on its own SIM/number, with a catalogue of your packages, quick replies and an away message. This also clears the "no WhatsApp link" launch blocker.</span></li>
     <li><b>LinkedIn company page</b><span>A Krijo Studio page, not a personal profile, which fits the no-face rule. Post concept work clearly labelled "Koncept".</span></li>
     <li><b>Instagram</b><span>Before/after redesign concepts and short screen recordings. Keep it to one channel you can actually keep up.</span></li>
-    <li><b>Email signature</b><span>Wordmark, "Krijo Studio", hello@, the WhatsApp number and the site. No photo, and no claims you can't back yet.</span></li>
+    <li><b>Email signature</b><span>Ready in the kit above: mark, "Krijo Studio", hello@ and the site, with the WhatsApp line waiting for your number. No photo, and no claims you can't back yet.</span></li>
   </ul>
 </section>
 
@@ -235,4 +273,27 @@ TXT   _dmarc              v=DMARC1; p=none; rua=mailto:fatura@krijo.studio
     <li>Business registration: rbk.rks-gov.net (ARBK online)</li>
   </ul>
 </section>
+
+<script>
+// Kit files are saved through the viewer's downloads capability; plain download links are blocked in the artifact viewer.
+(async () => {
+  let downloads = null;
+  try { downloads = await window.claude?.use?.("downloads"); } catch (e) { downloads = null; }
+  document.querySelectorAll("a[data-save]").forEach((a) => {
+    if (!downloads) { a.target = "_blank"; a.rel = "noopener"; return; }
+    a.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      const name = a.getAttribute("href").split("/").pop();
+      try {
+        const res = await fetch(a.getAttribute("href"));
+        if (!res.ok) throw new Error(String(res.status));
+        await downloads.save({ filename: name, data: await res.blob() });
+      } catch (err) {
+        if (err && err.code === "declined") return;
+        a.target = "_blank"; a.rel = "noopener";
+      }
+    });
+  });
+})();
+</script>
 </main>

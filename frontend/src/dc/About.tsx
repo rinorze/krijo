@@ -152,24 +152,12 @@ export default function About(props: any) {
                   borderTop: "1px solid #E6E8EC",
                 }}
               >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "12px",
-                    background: "#0B2A5C",
-                    color: "#FFFFFF",
-                    fontSize: "20px",
-                    fontWeight: "700",
-                    letterSpacing: "-0.04em",
-                  }}
-                >
-                  k.
-                </span>{" "}
+                <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
+                  <rect width="32" height="32" rx="8" fill="#0B2A5C" />
+                  <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
+                  <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
+                  <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
+                </svg>{" "}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "15px", fontWeight: "600" }}>Krijo Studio</span>
                   <span className="sm">Prishtinë · që nga 2026</span>

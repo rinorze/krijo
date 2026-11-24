@@ -1661,24 +1661,12 @@ export default function Main(props: any) {
               </p>{" "}
               <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, na shkruani. Auditimin e bëjmë vetë, jo me një mjet automatik.</p>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "14px", paddingTop: "12px" }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "12px",
-                    background: "#0B2A5C",
-                    color: "#FFFFFF",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "20px",
-                    fontWeight: "700",
-                    letterSpacing: "-0.04em",
-                  }}
-                >
-                  k.
-                </span>{" "}
+                <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
+                  <rect width="32" height="32" rx="8" fill="#0B2A5C" />
+                  <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
+                  <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
+                  <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
+                </svg>{" "}
                 <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.4" }}>
                   <b style={{ fontSize: "15px", color: "#111318" }}>Krijo Studio</b>
                   <span className="xs">Prishtinë</span>
