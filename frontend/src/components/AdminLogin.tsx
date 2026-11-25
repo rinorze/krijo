@@ -1,6 +1,7 @@
 "use client";
 // Owner sign-in: email + password, then an authenticator code. First sign-in sets up the authenticator app and
 // shows recovery codes once. Visual style follows docs/design-canvas/AdminLogin.dc.html.
+import Arrow from "@/components/Arrow";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
@@ -256,7 +257,7 @@ export default function AdminLogin() {
           <span>✓ Every sign-in is written to the security log</span>
         </div>
         <Link href="/" style={{ alignSelf: "center", fontSize: 14, color: "#111318", textDecoration: "none" }}>
-          ← Back to krijo.studio
+          <Arrow dir="left" /> Back to krijo.studio
         </Link>
       </main>
     </div>

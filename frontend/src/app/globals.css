@@ -107,3 +107,9 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Link arrows (components/Arrow.tsx): sharp SVG that follows the text colour and nudges on hover. */
+.arw{display:inline-block;flex:none;vertical-align:-0.125em;transition:transform .2s ease}
+a:hover .arw-right,button:hover .arw-right{transform:translateX(2px)}
+a:hover .arw-left,button:hover .arw-left{transform:translateX(-2px)}
+@media (prefers-reduced-motion: reduce){.arw{transition:none}}

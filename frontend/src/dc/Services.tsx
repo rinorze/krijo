@@ -2,6 +2,7 @@
 "use client";
  
 // Generated from docs/design-canvas/Services.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -669,7 +670,7 @@ export default function Services(props: any) {
                   Çdo shtesë ka çmim fiks dhe mund të shtohet edhe pas lansimit. Llogaritësi në faqen e çmimeve i mbledh automatikisht.
                 </p>
                 <A className="lnk" href="/cmimet">
-                  Hap llogaritësin →
+                  Hap llogaritësin <Arrow />
                 </A>
               </div>{" "}
               <div style={{ borderTop: "1px solid #E6E8EC" }}>

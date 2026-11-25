@@ -2,6 +2,7 @@
 "use client";
  
 // Generated from docs/design-canvas/SiteNav.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { useSite } from "@/components/SiteProvider";
@@ -116,19 +117,7 @@ export default function SiteNav(props: any) {
                 <A href="/cmimet" style={{ fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
                   <span className="kn-long">Shiko paketat</span>
                   <span className="kn-short">Paketat</span>{" "}
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <Arrow size="13px" />
                 </A>{" "}
                 <button
                   type="button"
@@ -329,7 +318,7 @@ export default function SiteNav(props: any) {
                       }}
                     >
                       {l.label}
-                      <span style={{ color: "#9AA0A9" }}>→</span>
+                      <span style={{ color: "#9AA0A9" }}><Arrow /></span>
                     </A>
                   </Fragment>
                 ))}

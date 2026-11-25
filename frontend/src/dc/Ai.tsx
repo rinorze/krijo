@@ -2,6 +2,7 @@
 "use client";
  
 // Generated from docs/design-canvas/Ai.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment, useEffect } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -994,7 +995,7 @@ export default function Ai(props: any) {
                 </h2>{" "}
                 <p className="p">Duam që ta dini saktë çfarë merrni, para se të paguani.</p>{" "}
                 <A className="lnk" href="/kontakt">
-                  Na shkruani →
+                  Na shkruani <Arrow />
                 </A>
               </div>{" "}
               <div style={{ borderBottom: "1px solid #EFF1F3" }}>

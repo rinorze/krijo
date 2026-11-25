@@ -2,6 +2,7 @@
 "use client";
  
 // Generated from docs/design-canvas/Post.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -351,7 +352,7 @@ export default function Post(props: any) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "28px" }}>
               <span className="h3">Lexoni më tej</span>
               <A className="lnk" href="/blog">
-                Të gjithë artikujt →
+                Të gjithë artikujt <Arrow />
               </A>
             </div>{" "}
             <div className="rel">

@@ -1,6 +1,7 @@
 "use client";
 // Client portal (client side). Sign in with a one-time code sent to the email, then see the project, approvals,
 // messages, files and invoices. Data: /api/portal/* (see backend/app/routers/portal.py).
+import Arrow from "@/components/Arrow";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type SubmitEvent } from "react";
 import InvoiceDoc, { type InvoiceData } from "@/components/InvoiceDoc";
@@ -262,7 +263,7 @@ function Dashboard({ me, reload }: { me: Me; reload: () => Promise<void> }) {
     return (
       <div className="pt-inv">
         <button type="button" className="pt-link pt-back" onClick={() => setInvoice(null)}>
-          ← Kthehu te portali
+          <Arrow dir="left" /> Kthehu te portali
         </button>
         <InvoiceDoc data={invoice} />
       </div>
@@ -399,7 +400,7 @@ function ApprovalItem({ a, onDone }: { a: Approval; onDone: () => Promise<void> 
       {a.description && <p className="pt-small">{a.description}</p>}
       {a.link && (
         <a className="pt-link" href={a.link} target="_blank" rel="noopener noreferrer">
-          Hape për ta parë →
+          Hape për ta parë <Arrow />
         </a>
       )}
       {mode === "changes" && (

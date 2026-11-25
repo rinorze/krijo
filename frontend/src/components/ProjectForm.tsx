@@ -1,6 +1,7 @@
 "use client";
 // The /kontakt project form: one question per screen, mostly tap-to-answer, contact details last.
 // Short choices move on by themselves; the form only asks for typing at the end, once people are invested.
+import Arrow from "@/components/Arrow";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { api, honeypot } from "@/lib/api";
@@ -246,7 +247,7 @@ export default function ProjectForm() {
         <div className="pf-row">
           {wa && (
             <a className="pf-btn" href={wa} target="_blank" rel="noopener noreferrer">
-              Vazhdoni në WhatsApp →
+              Vazhdoni në WhatsApp <Arrow />
             </a>
           )}
           {vb && (
@@ -276,7 +277,7 @@ export default function ProjectForm() {
       <div className="pf-top">
         {step > 0 ? (
           <button type="button" className="pf-back" onClick={() => go(step - 1)}>
-            ← Kthehu
+            <Arrow dir="left" /> Kthehu
           </button>
         ) : (
           <span className="pf-time">Rreth 2 minuta</span>
@@ -316,7 +317,7 @@ export default function ProjectForm() {
             </div>
             {step === 0 && (
               <Link className="pf-alt" href="/#auditimi">
-                Ende po mendoni? Merrni një auditim falas të faqes suaj →
+                Ende po mendoni? Merrni një auditim falas të faqes suaj <Arrow />
               </Link>
             )}
           </>
@@ -399,7 +400,7 @@ export default function ProjectForm() {
 
         {(c?.multi || !c) && (
           <button type="submit" className="pf-btn" disabled={sending}>
-            {step === TOTAL - 1 ? (sending ? "Po dërgohet…" : "Dërgo kërkesën") : "Vazhdo →"}
+            {step === TOTAL - 1 ? (sending ? "Po dërgohet…" : "Dërgo kërkesën") : <>Vazhdo <Arrow /></>}
           </button>
         )}
         {step === TOTAL - 1 && (

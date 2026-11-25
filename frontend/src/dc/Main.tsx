@@ -2,13 +2,13 @@
 "use client";
  
 // Generated from docs/design-canvas/Main.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy, useSite } from "@/components/SiteProvider";
 import AuditBox from "@/components/AuditBox";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
-import { NoCalls } from "@/components/InfoBand";
 import { PR, eur } from "@/content/prices";
 import "./Main.css";
 
@@ -326,12 +326,6 @@ export class Logic extends DCLogic {
         pick: () => this.setState({ ind: k }),
       })),
       ind: { ...ind, rows: ind.rows.map(([a, b]) => ({ a, b })) },
-      stats: [
-        ["7–21 ditë", "Afati i paketës, i shkruar në ofertë"],
-        ["0 thirrje", "Flasim në WhatsApp, Viber ose email"],
-        ["€0", "Kosto të fshehura pas ofertës"],
-        ["30–90 ditë", "Mbështetje falas pas lansimit, sipas paketës"],
-      ].map(([v, d]) => ({ v, d })),
       steps: [
         {
           d: "Dita 1",
@@ -457,7 +451,7 @@ export default function Main(props: any) {
               {offer?.on && offer.left > 0
                 ? `Ofertë themelimi: ${offer.pct}% zbritje, ${offer.left} vende të lira`
                 : "Auditim falas, me shkrim"}
-              <span style={{ color: "#9AA0A9" }}>→</span>
+              <span style={{ color: "#9AA0A9" }}><Arrow /></span>
             </A>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
               {ed("h") ? (
@@ -738,7 +732,7 @@ export default function Main(props: any) {
                                 <b style={{ fontSize: "13px", color: "#0A2A2E" }}>Termini i parë i lirë</b>
                                 <span style={{ fontSize: "12px", color: "#4A5666" }}>Sot, 14:30 · Kontroll</span>
                               </span>{" "}
-                              <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "600", color: "#0E7C86" }}>Rezervo →</span>
+                              <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "600", color: "#0E7C86" }}>Rezervo <Arrow /></span>
                             </div>
                           </div>
                         </div>
@@ -1259,7 +1253,7 @@ export default function Main(props: any) {
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
-                Të gjitha shërbimet →
+                Të gjitha shërbimet <Arrow />
               </A>
             </div>{" "}
             <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
@@ -1466,26 +1460,6 @@ export default function Main(props: any) {
               </div>
             </div>
           </section>{" "}
-          <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "48px", alignItems: "start" }}>
-              <h2 className="h2" style={{ fontSize: "clamp(28px, 3vw, 38px)" }}>
-                {"Premtime që i shkruajmë në ofertë. "}
-                <span className="g">Jo slogane.</span>
-              </h2>{" "}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "24px" }}>
-                {($v.stats ?? []).map((s: any, s$i: number) => (
-                  <Fragment key={s$i}>
-                    <div
-                      style={{ borderLeft: "2px solid #386BE5", paddingLeft: "16px", display: "flex", flexDirection: "column", gap: "6px" }}
-                    >
-                      <b style={{ fontSize: "34px", fontWeight: "600", letterSpacing: "-.035em", lineHeight: "1" }}>{s.v}</b>
-                      <span className="sm">{s.d}</span>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
-            </div>
-          </section>
         </div>{" "}
         <div className="wrap">
           <section className="sec proc">
@@ -1502,7 +1476,7 @@ export default function Main(props: any) {
               <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "360px" }}>
                 <p className="p">Katër hapa me data të qarta. Pas secilit hap e dini saktë çfarë merrni.</p>
                 <A className="lnk" href="#auditimi">
-                  Filloni me auditimin falas →
+                  Filloni me auditimin falas <Arrow />
                 </A>
               </div>
             </div>
@@ -1625,58 +1599,10 @@ export default function Main(props: any) {
             </div>{" "}
             <div style={{ display: "flex", justifyContent: "center" }}>
               <A className="lnk" href="/cmimet">
-                Krahaso paketat dhe llogarit çmimin tuaj →
+                Krahaso paketat dhe llogarit çmimin tuaj <Arrow />
               </A>
             </div>
           </section>{" "}
-          <section className="sec" style={{ background: "#FAFAFB", display: "flex", justifyContent: "center" }}>
-            <article
-              style={{
-                width: "100%",
-                maxWidth: "680px",
-                background: "#FFFFFF",
-                borderRadius: "6px",
-                padding: "clamp(32px, 5vw, 56px)",
-                boxShadow: "0 0 0 1px rgba(17,19,24,.05), 0 16px 40px rgba(17,19,24,.06)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "18px",
-                fontSize: "17px",
-                lineHeight: "1.75",
-                color: "#2A2E35",
-              }}
-            >
-              <span className="xs" style={{ letterSpacing: ".05em", textTransform: "uppercase", fontWeight: "600" }}>
-                Një letër nga studio
-              </span>{" "}
-              <b style={{ fontSize: "22px", fontWeight: "600", letterSpacing: "-.02em", color: "#111318" }}>Përshëndetje,</b>{" "}
-              <p style={{ margin: "0" }}>
-                Krijo Studio e nisëm sepse pamë shumë biznese të mira në Prishtinë, Tiranë dhe Shkup që humbnin klientë vetëm sepse nuk
-                dukeshin mirë online, ose nuk arrinin t’u përgjigjeshin të gjithëve në kohë.
-              </p>{" "}
-              <p style={{ margin: "0" }}>
-                {"Nuk jemi agjenci e madhe. Punojmë me pak klientë njëkohësisht, me "}
-                <span style={{ background: "#DCE6FD", padding: "0 2px", borderRadius: "3px" }}>
-                  çmime të publikuara dhe afate të shkruara
-                </span>
-                . I shkruani gjithmonë të njëjtit person, nga mesazhi i parë deri pas lansimit.
-              </p>{" "}
-              <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, na shkruani. Kontrollin e parë e bën Google automatikisht; auditimin me shkrim e bëjmë vetë.</p>{" "}
-              <div style={{ display: "flex", alignItems: "center", gap: "14px", paddingTop: "12px" }}>
-                <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
-                  <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                  <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-                  <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-                  <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-                </svg>{" "}
-                <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.4" }}>
-                  <b style={{ fontSize: "15px", color: "#111318" }}>Krijo Studio</b>
-                  <span className="xs">Prishtinë</span>
-                </span>
-              </div>
-            </article>
-          </section>{" "}
-          <NoCalls />{" "}
           <section className="sec">
             <div className="two" style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: "64px", alignItems: "start" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -1685,7 +1611,7 @@ export default function Main(props: any) {
                 </h2>
                 <p className="p">Nuk e gjeni përgjigjen? Na shkruani dhe ju përgjigjemi personalisht.</p>
                 <A className="lnk" href="/kontakt">
-                  Na kontaktoni →
+                  Na kontaktoni <Arrow />
                 </A>
               </div>{" "}
               <div style={{ borderBottom: "1px solid #EFF1F3" }}>

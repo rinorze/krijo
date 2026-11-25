@@ -2,13 +2,13 @@
 "use client";
  
 // Generated from docs/design-canvas/Pricing.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { api, honeypot } from "@/lib/api";
 import { HeroTitle, useCopy, useSite } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
-import { NoCalls, RiskTerms } from "@/components/InfoBand";
 import { PR, eur } from "@/content/prices";
 import "./Pricing.css";
 
@@ -827,8 +827,6 @@ export default function Pricing(props: any) {
               ))}
             </div>
           </section>{" "}
-          <RiskTerms bg="#FAFAFB" />{" "}
-          <NoCalls />{" "}
           <section className="sec">
             <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "64px", alignItems: "start" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -840,7 +838,7 @@ export default function Pricing(props: any) {
                 </h2>{" "}
                 <p className="p">Nuk e gjeni përgjigjen? Na shkruani në WhatsApp, Viber ose email.</p>{" "}
                 <A className="lnk" href="/kontakt">
-                  Na shkruani →
+                  Na shkruani <Arrow />
                 </A>
               </div>{" "}
               <div style={{ borderBottom: "1px solid #EFF1F3" }}>

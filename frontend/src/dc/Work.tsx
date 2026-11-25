@@ -2,6 +2,7 @@
 "use client";
  
 // Generated from docs/design-canvas/Work.dc.html, then edited by hand where the page talks to the API.
+import Arrow from "@/components/Arrow";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -344,7 +345,7 @@ export default function Work(props: any) {
                   </div>
                 </div>{" "}
                 <span className="lnk" style={{ marginTop: "6px" }}>
-                  Lexo rastin e plotë →
+                  Lexo rastin e plotë <Arrow />
                 </span>
               </div>
             </A>
@@ -602,7 +603,7 @@ export default function Work(props: any) {
                         <span className="hidem" style={{ color: "#6E7580" }}>
                           {w.tagline}
                         </span>
-                        <span style={{ color: "#9AA0A9" }}>→</span>
+                        <span style={{ color: "#9AA0A9" }}><Arrow /></span>
                       </A>
                     </Fragment>
                   ))}
