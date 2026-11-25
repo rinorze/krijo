@@ -1,7 +1,8 @@
 import ScrollTop from "@/components/ScrollTop";
 import { SiteProvider } from "@/components/SiteProvider";
 import { getContent, getSite, SITE_URL } from "@/lib/site-data";
-import { isPlaceholder } from "@/lib/sq";
+import { isPlaceholder, waLink } from "@/lib/sq";
+import { PR, eur } from "@/content/prices";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const [content, site] = await Promise.all([getContent("sq"), getSite()]);
@@ -15,18 +16,24 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         "@id": `${SITE_URL}/#studio`,
         name: b.name || "Krijo Studio",
         url: SITE_URL,
-        logo: `${SITE_URL}/icon.svg`,
+        logo: `${SITE_URL}/brand/logo/krijo-mark-512.png`,
         image: `${SITE_URL}/opengraph-image`,
         description: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks me shkrim.",
         ...(isPlaceholder(b.email) ? {} : { email: b.email }),
-        ...(isPlaceholder(b.phone) ? {} : { telephone: b.phone }),
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          availableLanguage: ["sq", "en"],
+          ...(isPlaceholder(b.email) ? {} : { email: b.email }),
+          ...(isPlaceholder(b.whatsapp) ? {} : { url: waLink(b.whatsapp) }),
+        },
         areaServed: [
           { "@type": "Country", name: "Kosovë" },
           { "@type": "Country", name: "Shqipëri" },
           { "@type": "Country", name: "Maqedoni e Veriut" },
         ],
-        availableLanguage: ["sq", "en", "mk"],
-        priceRange: "€€",
+        availableLanguage: ["sq", "en"],
+        priceRange: "nga " + eur(PR.web.start.eur),
       },
       { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Krijo Studio", inLanguage: "sq", publisher: { "@id": `${SITE_URL}/#studio` } },
     ],

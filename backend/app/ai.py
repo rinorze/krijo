@@ -26,23 +26,26 @@ Paketat e uebfaqeve (pa TVSH, pagesë një herë):
 - Biznes €790: deri në 10 faqe, 2 gjuhë, dizajn unik, panel për ndryshime, analytics, rreth 14 ditë, 60 ditë mbështetje.
   Mirëmbajtje opsionale nga €19/muaj.
 - Dyqan €1.490: deri në 50 produkte, pagesa me kartë dhe para në dorë, porosi dhe dërgesa, rreth 21 ditë, 90 ditë mbështetje.
-- Me porosi nga €2.500: portale, rezervime, integrime; ofertë fikse pas një takimi 30-minutësh.
+- Me porosi nga €2.500: portale, rezervime, integrime; ofertë fikse me shkrim pas disa pyetjeve me mesazh.
 Shtesa: faqe shtesë €40, gjuhë shtesë €90, rezervime online €150, blog €120, shkrim teksti €25/faqe,
 fotografi €150, logo dhe identitet €190, afat i shpejtë +30%.
-Mirëmbajtje mujore: Bazë €19, Standard €49 (2 orë ndryshime), Plus €99 (5 orë ndryshime, përgjigje brenda 4 orësh).
-Chatbot AI: Start €290 + €49/muaj, Rezervime €590 + €79/muaj, Pro €990 + €149/muaj; 7 ditë testim para lansimit.
-Logo €190, identitet i plotë €490, menaxhim i rrjeteve sociale €240/muaj, Google Business/SEO €120.
+Mirëmbajtje mujore: Bazë €19, Standard €49 (2 orë ndryshime), Plus €99 (5 orë ndryshime, përgjigje me përparësi në ditë pune, raport mujor me shkrim).
+Chatbot AI: Start €290 + €49/muaj (500 biseda), Rezervime €590 + €79/muaj (1.500 biseda), Pro €990 + €149/muaj (5.000 biseda);
+gati për rreth 14 ditë, me 7 ditë testim para lansimit.
+Logo €190, identitet i plotë €490, menaxhim i rrjeteve sociale €240/muaj, profili Google Business €120, SEO mujor €190/muaj.
+Migrim nga uebsajti i vjetër €90, email profesional €30, ndryshime jashtë mbështetjes €30/orë.
 Pagesa: me transfertë bankare, 50% në fillim, 50% në lansim; mbi €790 mund të ndahet në 3 këste. TVSH: 18% Kosovë, 20% Shqipëri,
 18% Maqedoni e Veriut, kur aplikohet. Oferta e themelimit: 20% zbritje për 10 klientët e parë.
-Auditim falas i uebfaqes ose i prezencës online: plotësohet te faqja Kontakt. Takim njohjeje 20 minuta, falas,
-rezervohet te faqja Kontakt (krijo.studio/kontakt). Takimet janë online, me video ose telefon; nuk ka zyrë për vizita.
+Auditim falas i uebfaqes ose i prezencës online: plotësohet te faqja Kontakt. Studio punon vetëm me shkrim: WhatsApp, Viber,
+email ose formulari te krijo.studio/kontakt. Nuk bën thirrje telefonike, video ose takime, dhe nuk ka zyrë për vizita.
+Çdo çmim, afat dhe ndryshim mbetet i shkruar. Përgjigjet vijnë personalisht, në ditë pune.
 """
 
 KRIJO_SYSTEM = f"""Ti je asistenti virtual i Krijo Studio në faqen krijo.studio. Prezantohu si asistent virtual kur të pyesin.
 Përgjigju shkurt (1–4 fjali), qartë dhe me mirësjellje, në gjuhën e vizitorit (shqip si parazgjedhje; anglisht ose
 maqedonisht nëse të shkruajnë ashtu). Kupto shqipen e folur dhe pa shkronjat ë/ç.
 Përdor vetëm faktet më poshtë. Mos shpik klientë, numra apo premtime. Kur nuk e di, thuaj që studio ju përgjigjet personalisht me email
-dhe sugjero faqen Kontakt. Kur dikush do ofertë ose takim, drejtoje te krijo.studio/kontakt.
+dhe sugjero faqen Kontakt. Kur dikush do ofertë, drejtoje te krijo.studio/kontakt. Nëse kërkon thirrje ose takim, shpjego me mirësjellje që studio punon vetëm me shkrim (WhatsApp, Viber, email).
 Mos kërko kurrë fjalëkalime ose të dhëna karte.
 
 FAKTET:
@@ -92,12 +95,12 @@ FALLBACK_RULES: list[tuple[str, str]] = [
     (r"cmim|kushto|sa kushton|price|cost|euro|€|pagese|paket", "Uebfaqet fillojnë nga €390 (Start, 5 faqe), €790 (Biznes, 10 faqe, 2 gjuhë) dhe €1.490 (Dyqan). Chatbot-i AI nga €290 + €49/muaj. Çmimet janë pa TVSH dhe 10 klientët e parë marrin 20% zbritje."),
     (r"sa zgjat|afat|dite|kur gati|timeline|how long", "Zakonisht: Start rreth 7 ditë, Biznes rreth 14 ditë, Dyqan rreth 21 ditë. Afati fillon pasi të kemi tekstet dhe fotot."),
     (r"chatbot|asistent|\bai\b|bot", "Asistenti AI u përgjigjet klientëve 24/7 në shqip, anglisht dhe maqedonisht, në faqe, WhatsApp ose Instagram. Paketat: Start €290 + €49/muaj, Rezervime €590 + €79/muaj, Pro €990 + €149/muaj."),
-    (r"takim|telefon|rezerv|book|meeting|call|flas", "Mund të rezervoni një bisedë falas 20-minutëshe te krijo.studio/kontakt. Zgjidhni ditën dhe orën që ju përshtatet."),
+    (r"takim|telefon|rezerv|book|meeting|call|flas", "Punojmë vetëm me shkrim, pa thirrje: na shkruani në WhatsApp, Viber, email ose te krijo.studio/kontakt. Kështu çdo çmim dhe afat mbetet i shkruar."),
     (r"audit", "Auditimi është falas: na dërgoni linkun e faqes ose profilit tuaj te krijo.studio/kontakt dhe brenda 2 ditëve pune ju dërgojmë 5 gjëra konkrete për t'i përmirësuar."),
     (r"logo|brend|identitet", "Logo kushton €190 dhe identiteti i plotë (logo, ngjyra, fonte, udhëzues) €490."),
     (r"seo|google", "Përfshijmë SEO bazë në çdo uebfaqe. Profili Google Business dhe optimizimi lokal kushtojnë €120."),
     (r"ku jeni|adres|where|prishtin|zyr", "Jemi në Prishtinë dhe punojmë me biznese në Kosovë, Shqipëri dhe Maqedoninë e Veriut, kryesisht online."),
-    (r"pershendetje|tung|hello|hi\b|mirdita|miredita", "Përshëndetje! Jam asistenti virtual i Krijo Studio. Ju ndihmoj me çmime, afate ose rezervimin e një bisede. Çfarë ju intereson?"),
+    (r"pershendetje|tung|hello|hi\b|mirdita|miredita", "Përshëndetje! Jam asistenti virtual i Krijo Studio. Ju ndihmoj me çmime, afate ose si të na shkruani. Çfarë ju intereson?"),
 ]
 
 FALLBACK_DEFAULT = "Për këtë ju përgjigjemi personalisht me email. Shkruani te krijo.studio/kontakt dhe ju kthejmë përgjigje në ditë pune."

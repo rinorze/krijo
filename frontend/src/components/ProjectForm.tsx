@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { api, honeypot } from "@/lib/api";
 import { useSite } from "@/components/SiteProvider";
-import { isPlaceholder, waLink } from "@/lib/sq";
+import { isPlaceholder, viberLink, waLink } from "@/lib/sq";
 import "./ProjectForm.css";
 
 type Choice = { id: string; kicker: string; q: string; sub?: string; options: string[]; multi?: boolean };
@@ -78,7 +78,7 @@ const CHOICES: Choice[] = [
   },
 ];
 
-const PREFS = ["WhatsApp", "Email", "Telefon"] as const;
+const PREFS = ["WhatsApp", "Viber", "Email"] as const;
 type Pref = (typeof PREFS)[number];
 const TOTAL = CHOICES.length + 2; // + name + contact
 
@@ -167,7 +167,7 @@ export default function ProjectForm() {
       return go(step + 1);
     }
     if (!contactOk())
-      return setErr(pref === "Email" ? "Kontrolloni adresën e emailit." : "Shkruani një numër telefoni, p.sh. +383 44 123 456.");
+      return setErr(pref === "Email" ? "Kontrolloni adresën e emailit." : "Shkruani numrin tuaj, p.sh. +383 44 123 456.");
     void submit();
   };
 
@@ -211,6 +211,7 @@ export default function ProjectForm() {
 
   const first = name.trim().split(/\s+/)[0] || "";
   const wa = biz?.whatsapp && !isPlaceholder(biz.whatsapp) ? waLink(biz.whatsapp) : "";
+  const vb = biz?.viber && !isPlaceholder(biz.viber) ? viberLink(biz.viber) : "";
 
   if (sent)
     return (
@@ -222,8 +223,7 @@ export default function ProjectForm() {
         </span>
         <h3 tabIndex={-1}>{first ? `Faleminderit, ${first}.` : "Faleminderit."}</h3>
         <p>
-          E morëm kërkesën. Ju shkruajmë në {pref === "Telefon" ? "telefon" : pref}, me një ide të parë dhe një çmim
-          të përafërt.
+          E morëm kërkesën. Ju shkruajmë në {pref}, me një ide të parë dhe një çmim të përafërt.
         </p>
         <ul className="pf-sum">
           <li>
@@ -244,12 +244,14 @@ export default function ProjectForm() {
           </li>
         </ul>
         <div className="pf-row">
-          <a className="pf-btn" href="#rezervo">
-            Rezervoni bisedën tani →
-          </a>
           {wa && (
-            <a className="pf-ghost" href={wa} target="_blank" rel="noopener noreferrer">
-              Shkruani në WhatsApp
+            <a className="pf-btn" href={wa} target="_blank" rel="noopener noreferrer">
+              Vazhdoni në WhatsApp →
+            </a>
+          )}
+          {vb && (
+            <a className={wa ? "pf-ghost" : "pf-btn"} href={vb}>
+              Vazhdoni në Viber
             </a>
           )}
         </div>
@@ -277,7 +279,7 @@ export default function ProjectForm() {
             ← Kthehu
           </button>
         ) : (
-          <span className="pf-time">Rreth 1 minutë</span>
+          <span className="pf-time">Rreth 2 minuta</span>
         )}
         <span className="pf-count" aria-live="polite">
           {step + 1} / {TOTAL}
@@ -356,7 +358,7 @@ export default function ProjectForm() {
               ))}
             </div>
             <label className="pf-field">
-              <span>{pref === "Email" ? "Email" : pref === "WhatsApp" ? "Numri i WhatsApp" : "Numri i telefonit"}</span>
+              <span>{pref === "Email" ? "Email" : "Numri juaj në " + pref}</span>
               <input
                 key={pref}
                 value={contact}

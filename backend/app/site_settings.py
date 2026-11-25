@@ -14,7 +14,8 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "nrb": "[NUMRI I BIZNESIT]",
         "email": "hello@krijo.studio",
         "phone": "[NUMRI I TELEFONIT]",
-        "whatsapp": "",
+        "whatsapp": "+383 45 964 715",
+        "viber": "+383 45 964 715",
         "address": "[ADRESA], Prishtinë, Kosovë",
         "bank": "[BANKA · IBAN]",
     },
@@ -26,6 +27,8 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "fx": {"EUR": 1, "ALL": 98, "MKD": 61.5},
     },
     "booking": {
+        # The studio works by chat only, so the public call-booking endpoints stay off unless this is turned on.
+        "public": False,
         "days": [0, 1, 2, 3, 4],  # Monday = 0
         "from": "09:00",
         "to": "18:00",

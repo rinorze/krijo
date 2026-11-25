@@ -21,10 +21,10 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Uebsajte që sjellin klientë,|jo vetëm vizita.",
-    sub: "Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe gati në 14 ditë.",
+    sub: "Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
     cta: "Kërko auditim falas",
     seoT: "Krijo Studio · Uebsajte, brend dhe AI për biznese",
-    seoD: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks, gati në 14 ditë.",
+    seoD: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
   },
   services: {
     h: "Gjashtë shërbime.|Një studio që i lidh të gjitha.",
@@ -42,10 +42,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   pricing: {
     h: "Çmime të qarta.|Pa surpriza.",
-    sub: "Katër paketa me çmim fiks dhe një llogaritës për çdo gjë tjetër. E dini koston para se të flasim.",
+    sub: "Katër paketa me çmim fiks dhe një llogaritës për çdo gjë tjetër. E dini koston para se të na shkruani.",
     cta: "Dërgo këtë vlerësim",
     seoT: "Çmimet · Krijo Studio",
-    seoD: "Paketa me çmim fiks për uebsajte, dyqane online dhe AI chatbot, nga €390. Llogaritni koston para se të flasim.",
+    seoD: "Paketa me çmim fiks për uebsajte, dyqane online dhe AI chatbot, nga €390. Llogaritni koston para se të na shkruani.",
   },
   work: {
     h: "Punë që mund ta shihni.|Dhe pse funksionon.",
@@ -69,11 +69,11 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     seoD: "Krijo Studio është një studio e vogël në Prishtinë për uebsajte, brende dhe asistentë AI për bizneset e rajonit.",
   },
   contact: {
-    h: "Le të flasim.|Ju përgjigjet ai që e ndërton.",
-    sub: "Na tregoni çfarë ju duhet, ose rezervoni direkt një bisedë 20-minutëshe. Pa detyrim dhe pa prezantim shitjeje.",
+    h: "Na shkruani.|Ju përgjigjet ai që e ndërton.",
+    sub: "Na tregoni çfarë ju duhet në formular, në WhatsApp, Viber ose email. Punojmë vetëm me mesazhe, pa thirrje, që çdo çmim dhe afat të mbetet i shkruar.",
     cta: "",
     seoT: "Kontakt · Krijo Studio",
-    seoD: "Na tregoni çfarë ju duhet ose rezervoni një bisedë 20-minutëshe. Ju përgjigjemi personalisht, në ditë pune.",
+    seoD: "Na shkruani në WhatsApp, Viber, email ose përmes formularit. Ju përgjigjemi personalisht, me shkrim, në ditë pune.",
   },
   journal: {
     h: "Blogu.|Udhëzime të thjeshta për biznese.",

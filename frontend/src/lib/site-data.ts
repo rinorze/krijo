@@ -4,14 +4,14 @@ import type { Content } from "@/content/defaults";
 
 export type SiteInfo = {
   offer: { on: boolean; pct: number; total: number; left: number };
-  business: { name: string; nrb?: string; email: string; phone: string; whatsapp: string; address: string };
+  business: { name: string; nrb?: string; email: string; phone: string; whatsapp: string; viber?: string; address: string };
   currencies: string[];
   fx: Record<string, number>;
 };
 
 export const FALLBACK_SITE: SiteInfo = {
   offer: { on: true, pct: 20, total: 10, left: 10 },
-  business: { name: "Krijo Studio", email: "hello@krijo.studio", phone: "", whatsapp: "", address: "Prishtinë, Kosovë" },
+  business: { name: "Krijo Studio", email: "hello@krijo.studio", phone: "", whatsapp: "+383 45 964 715", viber: "+383 45 964 715", address: "Prishtinë, Kosovë" },
   currencies: ["EUR", "ALL", "MKD"],
   fx: { EUR: 1, ALL: 98, MKD: 61.5 },
 };

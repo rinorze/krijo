@@ -142,7 +142,7 @@ export class Logic extends DCLogic {
         { v: "< 2 s", h: "Ngarkim në celular", p: "Matur në rrjet 4G, sepse aty janë shumica e klientëve tuaj." },
         { v: "90+", h: "Rezultat në Lighthouse", p: "Për shpejtësi, aksesueshmëri dhe SEO, në çdo faqe kryesore." },
         { v: "AA", h: "Kontrast dhe lexueshmëri", p: "Tekst që lexohet në diell, butona që shtypen lehtë me gisht." },
-        { v: "3", h: "Gjuhë kur ju duhen", p: "Shqip, anglisht dhe maqedonisht, të shkruara nga njerëz." },
+        { v: "2", h: "Gjuhë kur ju duhen", p: "Shqip dhe anglisht, të shkruara nga njerëz." },
       ],
     };
   }
@@ -326,7 +326,7 @@ export default function Work(props: any) {
                   Vita Dental
                 </span>{" "}
                 <span className="p">
-                  Klinikë dentare në Prishtinë që merr shumicën e pacientëve me telefon. Ndërtuam ballinën, rezervimet online dhe një
+                  Koncept për një klinikë dentare në Prishtinë që merr shumicën e pacientëve me telefon: ballina, rezervimet online dhe një
                   asistent që përgjigjet natën në tre gjuhë.
                 </span>{" "}
                 <div className="rule" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderRadius: "10px", marginTop: "6px" }}>

@@ -14,7 +14,7 @@ export class Logic extends DCLogic {
     return {
       nums: [
         { v: "2026", l: "Viti kur u themeluam" },
-        { v: "3", l: "Gjuhë pune: shqip, anglisht, maqedonisht" },
+        { v: "2", l: "Gjuhë pune: shqip dhe anglisht" },
         { v: "10", l: "Vende për klientët themelues" },
         { v: "1", l: "Person për projektin, nga fillimi në fund" },
       ],
@@ -27,7 +27,7 @@ export class Logic extends DCLogic {
         {
           n: "02",
           h: "Një person, nga fillimi në fund",
-          p: "Flisni gjithmonë me atë që e ndërton projektin tuaj. Pa ndërmjetës dhe pa kalim nga dora në dorë.",
+          p: "I shkruani gjithmonë atij që e ndërton projektin tuaj. Pa ndërmjetës dhe pa kalim nga dora në dorë.",
         },
         { n: "03", h: "Ju jeni pronari", p: "Domain-i, kodi, përmbajtja dhe llogaritë janë në emrin tuaj. Mund të largoheni kur të doni." },
         { n: "04", h: "Nuk premtojmë pa matur", p: "Nuk themi “do t’i dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh." },
@@ -44,26 +44,26 @@ export class Logic extends DCLogic {
         { k: "Afati", a: "7–21 ditë pune", b: "6–12 javë", c: "Varet nga ngarkesa" },
         { k: "Pas lansimit", a: "30–90 ditë mbështetje falas", b: "Me kontratë mirëmbajtjeje", c: "Rrallë" },
         { k: "Pronësia", a: "Gjithçka në emrin tuaj", b: "Ndonjëherë e agjencisë", c: "Varet nga marrëveshja" },
-        { k: "Gjuhë", a: "Shqip, anglisht, maqedonisht", b: "Zakonisht 1–2", c: "Zakonisht 1" },
+        { k: "Kontakti", a: "Me shkrim, në WhatsApp, Viber ose email", b: "Takime dhe telefonata", c: "Sipas rastit" },
       ],
       places: [
         {
           n: "Kosovë",
           c: "Prishtinë, Prizren, Pejë",
-          p: "Takime online, ose në vend kur projekti e kërkon. Çmime në euro.",
-          m: "Online · Vizita",
+          p: "Gjithçka online, me mesazhe. Çmime në euro.",
+          m: "Online · Me shkrim",
         },
         {
           n: "Shqipëri",
           c: "Tiranë, Durrës, Sarandë",
-          p: "Takime online dhe vizita për projekte më të mëdha. Çmime edhe në lekë.",
-          m: "Online · Vizita",
+          p: "Gjithçka online, me mesazhe. Çmime edhe në lekë.",
+          m: "Online · Me shkrim",
         },
         {
           n: "Maqedoni e Veriut",
           c: "Shkup, Tetovë, Ohër",
-          p: "Faqe dygjuhëshe shqip dhe maqedonisht. Çmime edhe në denarë.",
-          m: "Online · Vizita",
+          p: "Gjithçka online, me mesazhe. Çmime edhe në denarë.",
+          m: "Online · Me shkrim",
         },
       ],
       tools: ["Figma", "Next.js", "WordPress", "WooCommerce", "Cloudflare", "Google Business", "WhatsApp Business"].map((n) => ({ n })),
@@ -126,19 +126,18 @@ export default function About(props: any) {
               <span className="tag">Pse e nisëm</span>{" "}
               <div className="letter" style={{ marginTop: "28px" }}>
                 <p>
-                  Shumica e bizneseve që njohim në Prishtinë, Tiranë apo Shkup kanë një nga dy probleme. Ose nuk kanë fare uebfaqe, ose kanë
+                  Shumë biznese në Prishtinë, Tiranë apo Shkup kanë një nga dy probleme. Ose nuk kanë fare uebfaqe, ose kanë
                   një faqe që dikush e bëri para pesë vjetësh dhe që askush nuk di si ta ndryshojë.
                 </p>{" "}
                 <p>
-                  Në të dy rastet, klientët i gjejnë në Instagram, i pyesin në WhatsApp dhe presin. Shpesh presin deri të nesërmen. Shumë
-                  prej tyre nuk kthehen.
+                  Në të dy rastet, klientët i gjejnë në Instagram, i pyesin në WhatsApp dhe presin. Shpesh presin deri të nesërmen.
                 </p>{" "}
                 <p>
                   E nisëm Krijo Studio për ta zgjidhur këtë në mënyrë të thjeshtë: faqe të shpejta që gjenden në Google, rezervime që
                   punojnë natën dhe një asistent që përgjigjet kur ju flini. Me çmim fiks, të shkruar që në ditën e parë.
                 </p>{" "}
                 <p>
-                  Jemi të vegjël me qëllim. Kështu personi që takoni në fillim është i njëjti që e ndërton projektin, dhe i njëjti që ju
+                  Jemi të vegjël me qëllim. Kështu personi që ju shkruan në fillim është i njëjti që e ndërton projektin, dhe i njëjti që ju
                   përgjigjet kur diçka nuk shkon.
                 </p>
               </div>{" "}
@@ -236,7 +235,7 @@ export default function About(props: any) {
                   {"Tre vende. "}
                   <span className="g">Një gjuhë e përbashkët.</span>
                 </h2>{" "}
-                <p className="p">Takime online në të tre vendet, vizita kur projekti e kërkon. Marrëveshja me shkrim, sipas vendit tuaj.</p>
+                <p className="p">Pranojmë projekte nga të tre vendet dhe punojmë online, përmes WhatsApp, Viber dhe emailit. Marrëveshja bëhet me shkrim, sipas vendit tuaj.</p>
               </div>{" "}
               <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
                 {($v.places ?? []).map((p: any, p$i: number) => (

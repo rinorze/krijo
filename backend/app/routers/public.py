@@ -141,9 +141,17 @@ def unsubscribe(token: str = Query(max_length=100), db: Session = Depends(get_db
 # ---------------------------------------------------------------- booking
 
 
+def _booking_cfg(db: Session) -> dict:
+    """Booking settings, or 404 while public booking is off (the studio works by chat only)."""
+    cfg = get_setting(db, "booking")
+    if not cfg.get("public"):
+        raise HTTPException(404, "Nuk ka rezervime. Na shkruani në WhatsApp, Viber ose email.")
+    return cfg
+
+
 @router.get("/booking/slots")
 def booking_slots(start: date | None = None, days: int = Query(default=14, ge=1, le=42), db: Session = Depends(get_db)):
-    cfg = get_setting(db, "booking")
+    cfg = _booking_cfg(db)
     return {"length_min": cfg["length_min"], "timezone": get_setting(db, "money")["timezone"], "days": available_slots(db, start, days)}
 
 
@@ -162,6 +170,7 @@ class BookingIn(BaseModel):
 
 @router.post("/bookings")
 def create_booking(body: BookingIn, request: Request, db: Session = Depends(get_db)):
+    _booking_cfg(db)
     if _spam(body.hp):
         return {"ok": True}
     rate_limit(db, f"book:{ip_hash(request)}", 4, 3600)
@@ -251,7 +260,7 @@ def site(db: Session = Depends(get_db)):
     money = get_setting(db, "money")
     return {
         "offer": {"on": offer["on"], "pct": offer["pct"], "total": offer["total"], "left": max(0, offer["total"] - offer["used"])},
-        "business": {k: biz[k] for k in ("name", "nrb", "email", "phone", "whatsapp", "address")},
+        "business": {k: biz.get(k, "") for k in ("name", "nrb", "email", "whatsapp", "viber", "address")},
         "currencies": money["currencies"],
         "fx": money["fx"],
     }

@@ -2,7 +2,7 @@
 // Scroll position on page changes.
 // - A new page opens at the top. (Next.js measures the new page's first element to decide whether to scroll; our page
 //   wrappers use `display: contents`, which has no box, so it would otherwise leave you where you were.)
-// - A link to a section (/kontakt#rezervo) opens at that section.
+// - A link to a section (/cmimet#llogaritesi) opens at that section.
 // - Back/Forward returns to where you were. Positions are kept per browser history entry (Navigation API); browsers
 //   without it open at the top.
 // Next.js writes the new history entry just after it renders the page, so everything here waits until the browser's

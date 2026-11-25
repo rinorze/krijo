@@ -31,7 +31,7 @@ export default async function Page() {
           <li>Çmimet në faqe janë çmime fillestare në euro, pa TVSH, dhe tregojnë çfarë përfshin secila paketë.</li>
           <li>Llogaritësi i çmimit jep një vlerësim orientues. Ai nuk është ofertë.</li>
           <li>
-            Çmimi që vlen është ai në ofertën fikse me shkrim që ju dërgojmë pas bisedës. Ofertën e pranoni vetëm nëse ju bind, dhe ajo bëhet e
+            Çmimi që vlen është ai në ofertën fikse me shkrim që ju dërgojmë pas pyetjeve me mesazh. Ofertën e pranoni vetëm nëse ju bind, dhe ajo bëhet e
             detyrueshme vetëm kur e nënshkruajmë të dy.
           </li>
           <li>Ofertat speciale, si zbritja e themelimit, vlejnë për aq vende sa shkruhen në faqe dhe mund të mbarojnë pa njoftim.</li>
@@ -47,9 +47,9 @@ export default async function Page() {
       </section>
 
       <section>
-        <h2>Auditimi dhe biseda falas</h2>
+        <h2>Auditimi dhe oferta falas</h2>
         <p>
-          Auditimi i faqes dhe biseda 20-minutëshe janë falas dhe pa detyrim. Auditimi bazohet në atë që shihet publikisht në atë moment dhe është
+          Auditimi i faqes dhe oferta me shkrim janë falas dhe pa detyrim. Auditimi bazohet në atë që shihet publikisht në atë moment dhe është
           këshillë, jo garanci rezultati.
         </p>
       </section>

@@ -8,6 +8,7 @@ import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import { api } from "@/lib/api";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { PR, eur } from "@/content/prices";
 import "./Ai.css";
 
 export class Logic extends DCLogic {
@@ -183,7 +184,8 @@ export class Logic extends DCLogic {
     const hrsRaw = ((st.msg * 30 * st.min) / 60) * 0.7;
     const hrs = Math.round(hrsRaw);
     const val = Math.round(hrsRaw * st.rate);
-    const pk = st.msg <= 50 ? ["Start", 290, 49] : st.msg <= 150 ? ["Rezervime", 590, 79] : ["Pro", 990, 149];
+    const tier = st.msg <= 50 ? PR.ai.start : st.msg <= 150 ? PR.ai.rezervime : PR.ai.pro;
+    const pk = [tier.name, tier.eur, tier.monthly];
     const net = val - pk[2];
     const months = net > 0 ? Math.max(1, Math.ceil(pk[1] / net)) : 0;
     const verdict =
@@ -230,7 +232,7 @@ export class Logic extends DCLogic {
         "Rezervon termine dhe tavolina në kalendarin tuaj",
         "Kupton shqipen me gabime, pa ë dhe ç",
         "Flet anglisht dhe maqedonisht me turistët dhe klientët",
-        "Merr emrin dhe numrin e klientit dhe i ruan në panel",
+        "Merr emrin dhe numrin e klientit dhe jua dërgon menjëherë",
         "Dërgon kujtues para terminit dhe ul mungesat",
         "Ju kalon bisedën kur klienti kërkon njeri",
       ]),
@@ -246,7 +248,7 @@ export class Logic extends DCLogic {
         {
           n: "01",
           h: "Mbledhim përgjigjet",
-          p: "Një bisedë 45-minutëshe për çmimet, oraret, rregullat dhe pyetjet që ju bëjnë më shpesh.",
+          p: "Një pyetësor me shkrim për çmimet, oraret, rregullat dhe pyetjet që ju bëjnë më shpesh.",
           d: "Ditët 1–3",
         },
         {
@@ -276,21 +278,21 @@ export class Logic extends DCLogic {
       setRate: (e) => this.setState({ rate: Number(e.target.value) }),
       hrs,
       val: val.toLocaleString("de-DE"),
-      sug: pk[0] + " · €" + pk[1] + " një herë",
+      sug: pk[0] + " · " + eur(pk[1]) + " një herë",
       fee: pk[2],
       verdict,
       plans: [
         {
           n: "Start",
           d: "Për pyetjet e shpeshta, ditë e natë.",
-          a: "€290",
-          m: "€49",
+          a: eur(PR.ai.start.eur),
+          m: eur(PR.ai.start.monthly),
           cta: "Fillo me Start",
           f: F([
             "Përgjigje për çmime, orare dhe shërbime",
             "1 kanal: faqja ose WhatsApp",
             "Shqip dhe anglisht",
-            "Deri në 500 biseda në muaj",
+            "Deri në " + PR.ai.start.chats.toLocaleString("de-DE") + " biseda në muaj",
             "Kalim te njeriu me një klik",
             "Raport mujor",
           ]),
@@ -298,15 +300,15 @@ export class Logic extends DCLogic {
         {
           n: "Rezervime",
           d: "Për klinika, sallone dhe restorante.",
-          a: "€590",
-          m: "€79",
+          a: eur(PR.ai.rezervime.eur),
+          m: eur(PR.ai.rezervime.monthly),
           hot: true,
           cta: "Zgjidh Rezervime",
           f: F([
             "Gjithçka në Start",
             "Rezervime në kalendarin tuaj",
             "2 kanale dhe 3 gjuhë",
-            "Deri në 1.500 biseda në muaj",
+            "Deri në " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " biseda në muaj",
             "Kujtues me SMS ose email",
             "Raport javor",
           ]),
@@ -314,14 +316,14 @@ export class Logic extends DCLogic {
         {
           n: "Pro",
           d: "Për dyqane dhe biznese me shumë kanale.",
-          a: "€990",
-          m: "€149",
+          a: eur(PR.ai.pro.eur),
+          m: eur(PR.ai.pro.monthly),
           cta: "Zgjidh Pro",
           f: F([
             "Gjithçka në Rezervime",
             "Të gjitha kanalet",
             "Lidhje me CRM, dyqan ose POS",
-            "Deri në 5.000 biseda në muaj",
+            "Deri në " + PR.ai.pro.chats.toLocaleString("de-DE") + " biseda në muaj",
             "Veprime me porosi: statuse, kthime",
             "Përmirësim mujor i përgjigjeve",
           ]),
@@ -334,7 +336,7 @@ export class Logic extends DCLogic {
         btnc: p.hot ? "btn" : "btn w",
       })),
       safe: [
-        { h: "Ju shihni çdo bisedë", p: "Të gjitha bisedat ruhen në panelin tuaj dhe i lexoni kur të doni.", i: icon.eye },
+        { h: "Ju shihni çdo bisedë", p: "Bisedat ruhen dhe jua dërgojmë të plota kur t’i kërkoni.", i: icon.eye },
         { h: "Njeriu merr kontrollin", p: "Kur pyetja është e vështirë, asistenti ndalon dhe ju njofton menjëherë.", i: icon.hand },
         { h: "Vetëm nga burimet tuaja", p: "Përgjigjet bazohen vetëm te çmimet, oraret dhe informacioni që na jepni.", i: icon.book },
         { h: "Privatësia e klientëve", p: "Klienti e di që flet me asistent. Bisedat fshihen pas afatit që zgjidhni.", i: icon.lock },
@@ -408,7 +410,7 @@ export default function Ai(props: any) {
                 Shiko paketat
               </A>
             </div>{" "}
-            <span className="xs">Nga €290 + €49 / muaj · 7 ditë testim para lansimit · Pa kontratë vjetore</span>
+            <span className="xs">Nga {eur(PR.ai.start.eur)} + {eur(PR.ai.start.monthly)} / muaj · 7 ditë testim para lansimit · Pa kontratë vjetore</span>
           </section>{" "}
           <section id="demo" style={{ padding: "0 var(--gutter) 96px" }}>
             <div
@@ -654,7 +656,7 @@ export default function Ai(props: any) {
                   </div>{" "}
                   <div className="sheet" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>Kontakt i ri në panelin tuaj</span>
+                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>Kontakt i ri, ju njofton menjëherë</span>
                       <span
                         style={{
                           fontSize: "12px",
@@ -866,7 +868,7 @@ export default function Ai(props: any) {
                 </div>{" "}
                 <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#2A2E35" }}>{$v.verdict}</p>{" "}
                 <A className="btn" href="/kontakt" style={{ alignSelf: "flex-start" }}>
-                  Bisedë 20 minuta për biznesin tuaj
+                  Na shkruani për biznesin tuaj
                 </A>{" "}
                 <span className="xs">Numra orientues për të krahasuar, jo premtim. Rezultati varet nga lloji i pyetjeve.</span>
               </div>
@@ -942,7 +944,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Çmimet pa TVSH. Bisedat mbi limitin: €10 për çdo 100 biseda shtesë. Ofertë themelimi −20% vlen edhe këtu.
+              Çmimet pa TVSH. Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Ofertë themelimi −20% vlen edhe këtu.
             </p>
           </section>{" "}
           <section className="sec">

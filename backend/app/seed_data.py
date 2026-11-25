@@ -1,11 +1,11 @@
 """Default project templates (the Templates screen). Prices match the public Pricing page."""
 
 WEB_PHASES = [
-    {"en": "Discovery", "sq": "Brief", "tasks": ["Kickoff call", "Collect logo, photos and texts", "Agree on pages and sitemap", "Check competitors and Google searches", "Domain and hosting access"]},
+    {"en": "Discovery", "sq": "Brief", "tasks": ["Send onboarding questionnaire", "Collect logo, photos and texts", "Agree on pages and sitemap", "Check competitors and Google searches", "Domain and hosting access"]},
     {"en": "Design", "sq": "Dizajni", "tasks": ["Homepage design", "Inner page designs", "Mobile layouts", "Client review round 1", "Client review round 2"]},
     {"en": "Build", "sq": "Ndërtimi", "tasks": ["Set up project and hosting", "Build pages", "Contact form, WhatsApp and map", "Speed and accessibility pass", "Connect analytics"]},
     {"en": "Content and SEO", "sq": "Përmbajtja dhe SEO", "tasks": ["Final texts in place", "Page titles and descriptions", "Google Business profile", "Sitemap and Search Console"]},
-    {"en": "Launch", "sq": "Lansimi", "tasks": ["Final check with client", "Go live", "Short training call"]},
+    {"en": "Launch", "sq": "Lansimi", "tasks": ["Final check with client", "Go live", "Send video guide for the panel"]},
 ]
 
 TEMPLATES = [
@@ -29,7 +29,7 @@ TEMPLATES = [
         {"en": "Discovery", "sq": "Brief", "tasks": ["Brand questionnaire", "Mood board", "Name and tone check"]},
         {"en": "Concepts", "sq": "Konceptet", "tasks": ["Three logo directions", "Client review", "Refine chosen direction"]},
         {"en": "System", "sq": "Sistemi", "tasks": ["Colours and fonts", "Business card and social templates", "Short brand guide"]},
-        {"en": "Handover", "sq": "Dorëzimi", "tasks": ["Export all files", "Handover call"]},
+        {"en": "Handover", "sq": "Dorëzimi", "tasks": ["Export all files", "Send handover notes in writing"]},
     ]},
     {"name": "Logo", "category": "Brand", "price_eur": 190, "monthly_eur": 0, "days": 5, "phases": [
         {"en": "Brief", "sq": "Brief", "tasks": ["Short questionnaire", "References"]},

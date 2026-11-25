@@ -7,6 +7,7 @@ import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { PR, eur } from "@/content/prices";
 import "./Services.css";
 
 export class Logic extends DCLogic {
@@ -31,7 +32,7 @@ export class Logic extends DCLogic {
     const S = {
       web: {
         n: "Uebsajt",
-        p: "nga €390",
+        p: "nga " + eur(PR.web.start.eur),
         short: "uebsajt",
         i: "M3 5h18v14H3zM3 9h18M7 7h.01",
         who: "Për çdo biznes lokal",
@@ -52,10 +53,10 @@ export class Logic extends DCLogic {
           ["Dita 13–14", "Testim dhe lansim"],
         ],
         packs: [
-          P("Start", "€390", "njëherësh", "Deri në 5 faqe, 1 gjuhë.", ["Gati në 7 ditë", "Formular dhe WhatsApp", "Google Maps i lidhur"]),
+          P("Start", eur(PR.web.start.eur), "njëherësh", "Deri në 5 faqe, 1 gjuhë.", ["Gati në 7 ditë", "Formular dhe WhatsApp", "Google Maps i lidhur"]),
           P(
             "Biznes",
-            "€790",
+            eur(PR.web.biznes.eur),
             "njëherësh",
             "Deri në 10 faqe, 2 gjuhë.",
             ["Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekst profesional nga ne"],
@@ -67,7 +68,7 @@ export class Logic extends DCLogic {
       },
       shop: {
         n: "Dyqan online",
-        p: "nga €1.490",
+        p: "nga " + eur(PR.web.dyqan.eur),
         short: "dyqan",
         i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         who: "Për ata që shesin produkte",
@@ -90,13 +91,13 @@ export class Logic extends DCLogic {
         packs: [
           P(
             "Dyqan",
-            "€1.490",
+            eur(PR.web.dyqan.eur),
             "njëherësh",
-            "Deri në 200 produkte.",
-            ["Gati në 21 ditë", "Ngarkojmë 50 produktet e para", "Trajnim 60 minuta"],
+            "50 produkte të ngarkuara, më shumë sipas ofertës.",
+            ["Gati në 21 ditë", "Ngarkojmë 50 produktet e para", "Udhëzues me video"],
             1,
           ),
-          P("Me porosi", "nga €2.500", "sipas projektit", "Mbi 200 produkte ose integrime.", [
+          P("Me porosi", "nga " + eur(PR.web.custom.fromEur), "sipas projektit", "Shumë produkte, integrime ose sisteme të veçanta.", [
             "Lidhje me arkën ose ERP",
             "Disa valuta dhe gjuhë",
             "Program besnikërie",
@@ -107,7 +108,7 @@ export class Logic extends DCLogic {
       },
       ai: {
         n: "AI Chatbot",
-        p: "nga €290",
+        p: "nga " + eur(PR.ai.start.eur),
         short: "AI chatbot",
         i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "Për biznese me shumë pyetje",
@@ -122,23 +123,23 @@ export class Logic extends DCLogic {
           "Raport i pyetjeve çdo muaj",
         ],
         ph: [
-          ["Dita 1–2", "Pyetjet dhe përgjigjet"],
-          ["Ditët 3–5", "Trajnim dhe testim"],
-          ["Dita 6–7", "Lansimi"],
+          ["Ditët 1–3", "Pyetësori me shkrim"],
+          ["Ditët 4–7", "Ndërtimi dhe lidhja"],
+          ["Ditët 8–14", "Testim nga ju"],
           ["Çdo muaj", "Përmirësim"],
         ],
         packs: [
-          P("Start", "€290", "+ €49 / muaj", "Përgjigje për pyetjet e shpeshta.", [
-            "Uebsajt dhe WhatsApp",
-            "Deri në 1.000 biseda / muaj",
+          P("Start", eur(PR.ai.start.eur), "+ " + eur(PR.ai.start.monthly) + " / muaj", "Përgjigje për pyetjet e shpeshta.", [
+            "1 kanal: faqja ose WhatsApp",
+            "Deri në " + PR.ai.start.chats.toLocaleString("de-DE") + " biseda / muaj",
             "Raport mujor",
           ]),
           P(
             "Rezervime",
-            "€590",
-            "+ €79 / muaj",
+            eur(PR.ai.rezervime.eur),
+            "+ " + eur(PR.ai.rezervime.monthly) + " / muaj",
             "Përgjigje dhe rezervime në kalendar.",
-            ["Të gjitha kanalet", "Kujtesë automatike", "Deri në 3.000 biseda / muaj"],
+            ["2 kanale", "Kujtesë automatike", "Deri në " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " biseda / muaj"],
             1,
           ),
         ],
@@ -147,7 +148,7 @@ export class Logic extends DCLogic {
       },
       brand: {
         n: "Logo dhe brend",
-        p: "nga €190",
+        p: "nga " + eur(PR.brand.logo),
         short: "brend",
         i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
         who: "Për biznese të reja ose që rifreskohen",
@@ -168,10 +169,10 @@ export class Logic extends DCLogic {
           ["Dita 9–10", "Dorëzimi"],
         ],
         packs: [
-          P("Logo", "€190", "njëherësh", "Logo dhe variantet e saj.", ["2 koncepte", "2 raunde ndryshimesh", "PNG, SVG dhe PDF"]),
+          P("Logo", eur(PR.brand.logo), "njëherësh", "Logo dhe variantet e saj.", ["2 koncepte", "2 raunde ndryshimesh", "PNG, SVG dhe PDF"]),
           P(
             "Identitet",
-            "€490",
+            eur(PR.brand.identity),
             "njëherësh",
             "Logo dhe identitet i plotë.",
             ["3 koncepte", "Kartëvizita dhe shabllone", "Udhëzues 12 faqe"],
@@ -183,7 +184,7 @@ export class Logic extends DCLogic {
       },
       social: {
         n: "Rrjete sociale",
-        p: "€240 / muaj",
+        p: eur(PR.social.monthly) + " / muaj",
         short: "rrjete sociale",
         i: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
         who: "Për prani të rregullt",
@@ -206,7 +207,7 @@ export class Logic extends DCLogic {
         packs: [
           P(
             "Sociale",
-            "€240",
+            eur(PR.social.monthly),
             "/ muaj",
             "12 postime dhe stories çdo muaj.",
             ["Pa kontratë vjetore", "Aprovim në portal", "Raport mujor"],
@@ -218,11 +219,11 @@ export class Logic extends DCLogic {
       },
       seo: {
         n: "Google dhe SEO",
-        p: "nga €120",
+        p: "nga " + eur(PR.google.start),
         short: "Google",
         i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
         who: "Për bizneset që duan të gjenden",
-        title: "Dilni të parët kur ju kërkojnë afër",
+        title: "Gjendeni më lehtë kur ju kërkojnë afër",
         d: "Google Business i plotë, recensione që vijnë rregullisht dhe faqe që përgjigjen pikërisht për atë që kërkojnë klientët në qytetin tuaj.",
         inc: [
           "Google Business Profile i plotë",
@@ -239,14 +240,14 @@ export class Logic extends DCLogic {
           ["Çdo muaj", "Raporti"],
         ],
         packs: [
-          P("Google Start", "€120", "njëherësh", "Profili në Google, i plotë dhe i saktë.", [
+          P("Google Start", eur(PR.google.start), "njëherësh", "Profili në Google, i plotë dhe i saktë.", [
             "Gati në 5 ditë",
             "Foto dhe kategori",
             "Udhëzues për recensione",
           ]),
           P(
             "SEO mujor",
-            "€190",
+            eur(PR.google.seoMonthly),
             "/ muaj",
             "Punë e vazhdueshme për pozicione.",
             ["2 faqe të reja në muaj", "Ndjekje e 20 fjalëve kyçe", "Raport mujor"],
@@ -263,7 +264,7 @@ export class Logic extends DCLogic {
     const C = [
       [
         "Bazë",
-        19,
+        PR.care.baza,
         "Për uebsajte që ndryshojnë rrallë.",
         [
           ["Përditësime dhe siguri", 1],
@@ -275,7 +276,7 @@ export class Logic extends DCLogic {
       ],
       [
         "Standard",
-        49,
+        PR.care.standard,
         "Për bizneset që përditësojnë shpesh.",
         [
           ["Përditësime dhe siguri", 1],
@@ -288,14 +289,14 @@ export class Logic extends DCLogic {
       ],
       [
         "Plus",
-        99,
+        PR.care.plus,
         "Për dyqane dhe faqe me shumë trafik.",
         [
           ["Gjithçka në Standard", 1],
           ["5 orë ndryshime / muaj", 1],
           ["Optimizim i shpejtësisë", 1],
-          ["Përgjigje brenda 4 orësh", 1],
-          ["Takim mujor 30 min", 1],
+          ["Përgjigje me përparësi, në ditë pune", 1],
+          ["Raport mujor me shkrim", 1],
         ],
       ],
     ];
@@ -324,7 +325,7 @@ export class Logic extends DCLogic {
         ],
         ["Statistika pa cookies", "Shihni vizitat pa banera të bezdisshëm për klientët.", "M4 20V10M10 20V4M16 20v-7M22 20H2"],
         ["Domeni në emrin tuaj", "Ju jeni pronari. Gjithmonë, edhe nëse largoheni.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
-        ["Trajnim 30 minuta", "Ju tregojmë si t’i ndryshoni tekstet dhe fotot vetë.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
+        ["Udhëzues me video", "Video të shkurtra që tregojnë si t’i ndryshoni tekstet dhe fotot vetë.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
       ].map(([n, d, i]) => ({ n, d, i })),
       bill: [
         ["Mujore", false],
@@ -343,14 +344,14 @@ export class Logic extends DCLogic {
         f: f.map(([t, on]) => ({ t, cls: on ? "" : "no" })),
       })),
       addons: [
-        ["Faqe shtesë", "Dizajn, tekst dhe ndërtim për një faqe më shumë.", "€40"],
-        ["Gjuhë shtesë", "Përkthim profesional dhe kontroll nga folës vendas.", "€90"],
-        ["Rezervime online", "Kalendar me orare të lira, konfirmim dhe kujtesë.", "€150"],
-        ["Blog", "Struktura, kategoritë dhe 2 artikujt e parë.", "€120"],
-        ["Fotografi profesionale", "Gjysmë dite fotografimi në Prishtinë, 30 foto të përpunuara.", "€150"],
-        ["Tekst profesional", "Tekst që shet, për faqet që nuk i keni gati.", "€25 / faqe"],
-        ["Migrim nga uebsajti i vjetër", "Kalojmë përmbajtjen dhe ruajmë pozicionet në Google.", "€90"],
-        ["Email profesional", "Konfigurim i emri@biznesi.com për ekipin tuaj.", "€30"],
+        ["Faqe shtesë", "Dizajn, tekst dhe ndërtim për një faqe më shumë.", eur(PR.addons.page)],
+        ["Gjuhë shtesë", "Përkthim i tekstit dhe kontroll para publikimit.", eur(PR.addons.lang)],
+        ["Rezervime online", "Kalendar me orare të lira, konfirmim dhe kujtesë.", eur(PR.addons.booking)],
+        ["Blog", "Struktura, kategoritë dhe 2 artikujt e parë.", eur(PR.addons.blog)],
+        ["Fotografi profesionale", "Gjysmë dite fotografimi në Prishtinë, 30 foto të përpunuara.", eur(PR.addons.photo)],
+        ["Tekst profesional", "Tekst që shet, për faqet që nuk i keni gati.", eur(PR.addons.copyPerPage) + " / faqe"],
+        ["Migrim nga uebsajti i vjetër", "Kalojmë përmbajtjen dhe ridrejtojmë adresat e vjetra, që të humbni sa më pak nga Google.", eur(PR.addons.migration)],
+        ["Email profesional", "Konfigurim i emri@biznesi.com për ekipin tuaj.", eur(PR.addons.email)],
       ].map(([n, d, p]) => ({ n, d, p })),
     };
   }

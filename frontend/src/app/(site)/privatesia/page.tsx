@@ -44,13 +44,8 @@ export default async function Page() {
             <tbody>
               <tr>
                 <td>Formularët e kontaktit, auditimit dhe vlerësimit</td>
-                <td>Emri, biznesi, emaili, telefoni, faqja juaj, qyteti dhe çfarë na shkruani</td>
+                <td>Emri, biznesi, emaili ose numri juaj në WhatsApp/Viber, faqja juaj, qyteti dhe çfarë na shkruani</td>
                 <td>Për t’ju kthyer përgjigje, për auditimin dhe për ofertën që kërkuat</td>
-              </tr>
-              <tr>
-                <td>Rezervimi i bisedës</td>
-                <td>Emri, emaili, telefoni, data dhe ora, mënyra e takimit</td>
-                <td>Për ta mbajtur takimin dhe për t’ju dërguar konfirmimin dhe kujtuesin</td>
               </tr>
               <tr>
                 <td>Asistenti AI në faqe</td>
@@ -80,7 +75,7 @@ export default async function Page() {
         <h2>Sa kohë i mbajmë</h2>
         <ul>
           <li>Bisedat me asistentin AI fshihen automatikisht pas 90 ditësh.</li>
-          <li>Kërkesat dhe rezervimet që nuk bëhen projekt fshihen automatikisht 12 muaj pas ndryshimit të fundit.</li>
+          <li>Kërkesat që nuk bëhen projekt fshihen automatikisht 12 muaj pas ndryshimit të fundit.</li>
           <li>Të dhënat e klientëve i mbajmë gjatë bashkëpunimit. Faturat i mbajmë aq sa kërkon ligji për dokumentet kontabël.</li>
           <li>Emaili për lajme mbetet derisa të çabonoheni.</li>
           <li>Kodet e hyrjes në portal skadojnë pas 10 minutash dhe fshihen brenda një dite.</li>

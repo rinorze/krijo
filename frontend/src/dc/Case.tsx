@@ -36,7 +36,7 @@ export class Logic extends DCLogic {
     const F = (a) => a.map((t) => ({ t }));
     return {
       meta: [
-        { k: "Klienti", v: "Klinikë dentare, Prishtinë" },
+        { k: "Lloji", v: "Koncept · klinikë dentare, Prishtinë" },
         { k: "Shërbimet", v: "Uebsajt · Rezervime · AI" },
         { k: "Afati", v: "14 ditë pune" },
         { k: "Paketa", v: "Biznes + AI Rezervime" },
@@ -148,12 +148,12 @@ export class Logic extends DCLogic {
         },
       ],
       tl: [
-        ["Ditët 1–2", "Auditim dhe bisedë", "Pyetjet e pacientëve, çmimet, oraret dhe konkurrenca."],
+        ["Ditët 1–2", "Auditim dhe pyetësor", "Pyetjet e pacientëve, çmimet, oraret dhe konkurrenca."],
         ["Ditët 3–5", "Struktura dhe tekstet", "Faqet, rruga e rezervimit dhe tekstet në 3 gjuhë."],
         ["Ditët 6–8", "Dizajni", "Ballina dhe rezervimi, në desktop dhe celular."],
         ["Ditët 9–11", "Ndërtimi", "Faqja, kalendari, SMS dhe asistenti."],
         ["Dita 12–13", "Testimi", "Shpejtësia, celularët e vjetër dhe 50 pyetje për asistentin."],
-        ["Dita 14", "Lansimi", "Google Business, Analytics dhe trajnim për recepsionin."],
+        ["Dita 14", "Lansimi", "Google Business, Analytics dhe udhëzues me video për recepsionin."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Telefonata për termine", p: "Pjesa e rezervimeve që kalon online ose te asistenti." },
@@ -762,7 +762,7 @@ export default function Case(props: any) {
                 Procesi
               </span>{" "}
               <h2 className="h2">
-                {"Nga biseda te lansimi "}
+                {"Nga mesazhi i parë te lansimi "}
                 <span className="g">për 14 ditë pune.</span>
               </h2>
             </div>{" "}

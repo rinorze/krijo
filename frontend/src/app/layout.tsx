@@ -4,7 +4,7 @@ import SiteAnalytics from "@/components/SiteAnalytics";
 import { SITE_URL } from "@/lib/site-data";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-inter", display: "swap" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -8,6 +8,8 @@ import { HeroTitle, useCopy, useSite } from "@/components/SiteProvider";
 import AuditBox from "@/components/AuditBox";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { NoCalls } from "@/components/InfoBand";
+import { PR, eur } from "@/content/prices";
 import "./Main.css";
 
 export class Logic extends DCLogic {
@@ -82,7 +84,7 @@ export class Logic extends DCLogic {
           ["Orari", "Hapur deri në 23:00"],
         ],
         pk: "Biznes",
-        p: "€790",
+        p: eur(PR.web.biznes.eur),
         d: "14 ditë",
         cta: "Kërko ofertë për restorant",
         h: "/kontakt",
@@ -105,7 +107,7 @@ export class Logic extends DCLogic {
           ["Ekipi", "4 stomatologë"],
         ],
         pk: "Biznes + AI",
-        p: "€1.080",
+        p: eur(PR.web.biznes.eur + PR.ai.start.eur),
         d: "14 ditë",
         cta: "Shiko rastin e Vita Dental",
         h: "/punet/vita-dental",
@@ -128,7 +130,7 @@ export class Logic extends DCLogic {
           ["Gjuhët", "SQ · EN · IT"],
         ],
         pk: "Biznes",
-        p: "€790",
+        p: eur(PR.web.biznes.eur),
         d: "14 ditë",
         cta: "Kërko ofertë për apartamente",
         h: "/kontakt",
@@ -151,7 +153,7 @@ export class Logic extends DCLogic {
           ["Kthimi", "14 ditë falas"],
         ],
         pk: "Dyqan",
-        p: "€1.490",
+        p: eur(PR.web.dyqan.eur),
         d: "21 ditë",
         cta: "Kërko ofertë për dyqan",
         h: "/kontakt",
@@ -174,7 +176,7 @@ export class Logic extends DCLogic {
           ["Galeria", "Para dhe pas"],
         ],
         pk: "Biznes",
-        p: "€790",
+        p: eur(PR.web.biznes.eur),
         d: "14 ditë",
         cta: "Kërko ofertë për sallon",
         h: "/kontakt",
@@ -197,7 +199,7 @@ export class Logic extends DCLogic {
           ["Gjuhët", "SQ · EN"],
         ],
         pk: "Start",
-        p: "€390",
+        p: eur(PR.web.start.eur),
         d: "7 ditë",
         cta: "Kërko ofertë",
         h: "/kontakt",
@@ -271,7 +273,7 @@ export class Logic extends DCLogic {
         {
           t: "Uebsajt",
           d: "Faqe e shpejtë që lexohet mirë në telefon, me tekst që shet dhe Google të lidhur që në ditën e parë.",
-          p: "nga €390",
+          p: "nga " + eur(PR.web.start.eur),
           w: "7–14 ditë",
           h: "/sherbimet",
           i: "M3 5h18v14H3zM3 9h18M7 7h.01",
@@ -279,7 +281,7 @@ export class Logic extends DCLogic {
         {
           t: "Dyqan online",
           d: "Produkte, pagesë me kartelë ose në dorë, dërgesa në Kosovë, Shqipëri dhe Maqedoni.",
-          p: "nga €1.490",
+          p: "nga " + eur(PR.web.dyqan.eur),
           w: "21 ditë",
           h: "/sherbimet",
           i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
@@ -287,15 +289,15 @@ export class Logic extends DCLogic {
         {
           t: "AI Chatbot",
           d: "Përgjigjet në WhatsApp, Instagram dhe uebsajt 24 orë, dhe rezervon termine vetë.",
-          p: "nga €290 + €49/muaj",
-          w: "7 ditë",
+          p: "nga " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/muaj",
+          w: PR.ai.days + " ditë",
           h: "/ai",
           i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         },
         {
           t: "Logo dhe brend",
           d: "Logo, ngjyra, shkronja dhe udhëzues i shkurtër, gati për tabelë, Instagram dhe faturë.",
-          p: "nga €190",
+          p: "nga " + eur(PR.brand.logo),
           w: "7–10 ditë",
           h: "/sherbimet",
           i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
@@ -303,7 +305,7 @@ export class Logic extends DCLogic {
         {
           t: "Rrjete sociale",
           d: "Plan mujor, dizajne dhe tekste për Instagram dhe Facebook, në gjuhën e klientëve tuaj.",
-          p: "€240 / muaj",
+          p: eur(PR.social.monthly) + " / muaj",
           w: "çdo muaj",
           h: "/sherbimet",
           i: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
@@ -311,7 +313,7 @@ export class Logic extends DCLogic {
         {
           t: "Google dhe SEO",
           d: "Profili në Google Maps, recensionet dhe faqet që dalin kur dikush kërkon “afër meje”.",
-          p: "nga €120",
+          p: "nga " + eur(PR.google.start),
           w: "5 ditë",
           h: "/sherbimet",
           i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -325,10 +327,10 @@ export class Logic extends DCLogic {
       })),
       ind: { ...ind, rows: ind.rows.map(([a, b]) => ({ a, b })) },
       stats: [
-        ["14 ditë", "Lansim mesatar, nga takimi i parë"],
-        ["24 orë", "Përgjigje për çdo kërkesë"],
+        ["7–21 ditë", "Afati i paketës, i shkruar në ofertë"],
+        ["0 thirrje", "Flasim në WhatsApp, Viber ose email"],
         ["€0", "Kosto të fshehura pas ofertës"],
-        ["30 ditë", "Mbështetje falas pas lansimit"],
+        ["30–90 ditë", "Mbështetje falas pas lansimit, sipas paketës"],
       ].map(([v, d]) => ({ v, d })),
       steps: [
         {
@@ -339,22 +341,22 @@ export class Logic extends DCLogic {
           x: "Shikojmë uebfaqen, Google dhe 3 konkurrentë. Ju dërgojmë raportin dhe çmimin fiks.",
           o: "raport dhe ofertë",
         },
-        { d: "Dita 2", a: 2, b: 2, t: "Takimi", x: "30 minuta online. Konfirmojmë faqet, tekstin dhe afatin.", o: "plan me data" },
+        { d: "Dita 2", a: 2, b: 2, t: "Pyetësori", x: "Plotësoni një formular të shkurtër. Faqet, tekstin dhe afatin i konfirmojmë me mesazh.", o: "plan me data" },
         {
           d: "Ditët 3–12",
           a: 3,
           b: 12,
           t: "Dizajni dhe ndërtimi",
-          x: "E shihni punën në portal çdo ditë dhe komentoni drejtpërdrejt mbi faqe.",
+          x: "Në portal shihni ecurinë dhe miratoni çdo hap, ose kërkoni ndryshime me një koment.",
           o: "dy raunde ndryshimesh",
         },
-        { d: "Dita 13–14", a: 13, b: 14, t: "Lansimi", x: "Testojmë në telefona, lidhim Google dhe ju trajnojmë 30 minuta.", o: "uebsajt live" },
+        { d: "Dita 13–14", a: 13, b: 14, t: "Lansimi", x: "Testojmë në telefona, lidhim Google dhe ju dërgojmë një udhëzues me video për panelin.", o: "uebsajt live" },
       ],
       plans: [
         {
           n: "Start",
           d: "Për bizneset që duan të dalin online shpejt.",
-          p: "€390",
+          p: eur(PR.web.start.eur),
           u: "njëherësh",
           f: ["Deri në 5 faqe", "Gati në 7 ditë", "Google Maps i lidhur", "Formular dhe WhatsApp"],
           cta: "Fillo me Start",
@@ -366,7 +368,7 @@ export class Logic extends DCLogic {
         {
           n: "Biznes",
           d: "Për bizneset që duan kërkesa dhe rezervime çdo javë.",
-          p: "€790",
+          p: eur(PR.web.biznes.eur),
           u: "njëherësh",
           f: ["Deri në 10 faqe, 2 gjuhë", "Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekst që shet, nga ne"],
           cta: "Zgjidh Biznes",
@@ -378,9 +380,9 @@ export class Logic extends DCLogic {
         {
           n: "Dyqan",
           d: "Për ata që shesin produkte në të tre vendet.",
-          p: "€1.490",
+          p: eur(PR.web.dyqan.eur),
           u: "njëherësh",
-          f: ["Deri në 200 produkte", "Gati në 21 ditë", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK"],
+          f: ["50 produkte të ngarkuara nga ne", "Gati në 21 ditë", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK"],
           cta: "Fillo me Dyqan",
           cls: "w",
           bg: "#FFFFFF",
@@ -391,11 +393,11 @@ export class Logic extends DCLogic {
       faq: [
         [
           "Sa kohë duhet që uebsajti të jetë gati?",
-          "Start në 7 ditë, Biznes në 14, Dyqan në 21. Afati shkruhet në ofertë me data, dhe e shihni progresin në portal çdo ditë.",
+          "Start në 7 ditë, Biznes në 14, Dyqan në 21. Afati shkruhet në ofertë me data, dhe ecurinë e shihni në portal.",
         ],
         [
           "Çka duhet t’ju dërgoj unë?",
-          "Logon nëse e keni, disa foto dhe 30 minuta kohë për takim. Tekstin e shkruajmë ne, ju vetëm e aprovoni.",
+          "Logon nëse e keni, disa foto dhe përgjigjet e një pyetësori të shkurtër. Tekstin e shkruajmë ne, ju vetëm e aprovoni.",
         ],
         [
           "Kush e zotëron domenin dhe uebsajtin?",
@@ -404,11 +406,11 @@ export class Logic extends DCLogic {
         ["Si paguhet?", "50% në fillim dhe 50% në lansim, me marrëveshje me shkrim. Pagesa bëhet me transfertë bankare."],
         [
           "A punoni me biznese në Shqipëri dhe Maqedoni?",
-          "Po. Takimet bëhen online, faturojmë në euro, lek ose denarë, dhe shkruajmë në shqip, anglisht ose maqedonisht.",
+          "Po. Punojmë online, me mesazhe, dhe faturojmë në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",
         ],
         [
           "Çka ndodh pas lansimit?",
-          "30 ditë mbështetje falas. Pastaj mund të zgjidhni një plan mirëmbajtjeje nga €19 në muaj, ose ta menaxhoni vetë.",
+          "30 deri 90 ditë mbështetje falas, sipas paketës. Pastaj mund të zgjidhni një plan mirëmbajtjeje nga " + eur(PR.care.baza) + " në muaj, ose ta menaxhoni vetë.",
         ],
       ].map(([q, a]) => ({ q, a })),
     };
@@ -479,7 +481,7 @@ export default function Main(props: any) {
                 Shiko çmimet
               </A>
             </div>{" "}
-            <span className="xs">Nga €390 · Pa kontratë vjetore · 30 ditë mbështetje falas pas lansimit</span>
+            <span className="xs">Nga {eur(PR.web.start.eur)} · Pa kontratë vjetore · 30–90 ditë mbështetje falas pas lansimit</span>
           </section>{" "}
           <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
             <div className="seg" role="tablist" aria-label="Çka merrni">
@@ -1212,7 +1214,7 @@ export default function Main(props: any) {
             }}
           >
             <span className="xs" style={{ maxWidth: "220px" }}>
-              Ndërtojmë me të njëjtat mjete që përdorin kompanitë e mëdha
+              Mjetet me të cilat ndërtojmë
             </span>{" "}
             <div
               style={{
@@ -1493,7 +1495,7 @@ export default function Main(props: any) {
                   Procesi
                 </span>
                 <h2 className="h2">
-                  {"Nga takimi te lansimi në 14 ditë. "}
+                  {"Nga mesazhi i parë te lansimi në 14 ditë. "}
                   <span className="g">Ju dini çdo ditë ku jemi.</span>
                 </h2>
               </div>
@@ -1657,9 +1659,9 @@ export default function Main(props: any) {
                 <span style={{ background: "#DCE6FD", padding: "0 2px", borderRadius: "3px" }}>
                   çmime të publikuara dhe afate të shkruara
                 </span>
-                . Flisni gjithmonë me të njëjtin person, nga takimi i parë deri pas lansimit.
+                . I shkruani gjithmonë të njëjtit person, nga mesazhi i parë deri pas lansimit.
               </p>{" "}
-              <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, na shkruani. Auditimin e bëjmë vetë, jo me një mjet automatik.</p>{" "}
+              <p style={{ margin: "0" }}>Nëse kjo ju tingëllon mirë, na shkruani. Kontrollin e parë e bën Google automatikisht; auditimin me shkrim e bëjmë vetë.</p>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "14px", paddingTop: "12px" }}>
                 <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
                   <rect width="32" height="32" rx="8" fill="#0B2A5C" />
@@ -1674,6 +1676,7 @@ export default function Main(props: any) {
               </div>
             </article>
           </section>{" "}
+          <NoCalls />{" "}
           <section className="sec">
             <div className="two" style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: "64px", alignItems: "start" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>

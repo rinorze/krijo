@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Pill, Shell, useAction, useLoad } from "@/components/admin/ui";
 
-type Business = { name: string; nrb: string; email: string; phone: string; whatsapp: string; address: string; bank: string };
+type Business = { name: string; nrb: string; email: string; phone: string; whatsapp: string; viber?: string; address: string; bank: string };
 type Booking = {
   days: number[];
   from: string;
@@ -156,11 +156,14 @@ export default function Settings() {
                   <Field label="Email">
                     <input className="ad-input" type="email" value={v.email} placeholder="Not set" onChange={(e) => s({ ...v, email: e.target.value })} />
                   </Field>
-                  <Field label="Phone">
+                  <Field label="Phone" hint="Only printed on invoices. The website never shows it: clients reach you by chat.">
                     <input className="ad-input" type="tel" value={v.phone} placeholder="Not set" onChange={(e) => s({ ...v, phone: e.target.value })} />
                   </Field>
                   <Field label="WhatsApp number" hint="With country code, e.g. +383 44 123 456. Adds WhatsApp buttons on the site.">
                     <input className="ad-input" type="tel" value={v.whatsapp} onChange={(e) => s({ ...v, whatsapp: e.target.value })} />
+                  </Field>
+                  <Field label="Viber number" hint="With country code. Adds a Viber button on the contact page. Leave empty if you don't use Viber for the studio.">
+                    <input className="ad-input" type="tel" value={v.viber ?? ""} onChange={(e) => s({ ...v, viber: e.target.value })} />
                   </Field>
                   <Field label="Address">
                     <input className="ad-input" value={v.address} placeholder="Not set" onChange={(e) => s({ ...v, address: e.target.value })} />

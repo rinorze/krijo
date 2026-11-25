@@ -6,7 +6,7 @@ import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { api, honeypot } from "@/lib/api";
 import { useSite, Year } from "@/components/SiteProvider";
-import { isPlaceholder, telLink, waLink } from "@/lib/sq";
+import { isPlaceholder, viberLink, waLink } from "@/lib/sq";
 
 import "./SiteFooter.css";
 
@@ -84,10 +84,10 @@ export class Logic extends DCLogic {
           t: "Kontakt",
           l: L([
             !isPlaceholder(biz.email) && [biz.email, "mailto:" + biz.email],
-            !isPlaceholder(biz.phone) && [biz.phone, telLink(biz.phone)],
             !isPlaceholder(biz.whatsapp) && ["WhatsApp", waLink(biz.whatsapp)],
+            !isPlaceholder(biz.viber) && ["Viber", viberLink(biz.viber)],
             ["Prishtinë, Kosovë", "/kontakt"],
-            ["Rezervo një bisedë", "/kontakt#rezervo"],
+            ["Na shkruani", "/kontakt"],
           ]),
         },
       ],
@@ -148,7 +148,7 @@ export default function SiteFooter(props: any) {
                   </A>
                 </div>{" "}
                 <span style={{ fontSize: "13px", color: "#69717D" }}>
-                  Pa detyrim · Çmim fiks me shkrim · Shqip, English, Македонски
+                  Pa detyrim · Çmim fiks me shkrim · Pa thirrje
                 </span>
               </div>
             </section>

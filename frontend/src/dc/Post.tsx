@@ -60,7 +60,7 @@ export class Logic extends DCLogic {
       hasFb: !!st.fb,
       fbText:
         st.fb === "yes"
-          ? "Faleminderit! Kjo na ndihmon të shkruajmë më shumë si ky."
+          ? "Faleminderit!"
           : "Faleminderit. Na shkruani çfarë mungonte dhe e shtojmë.",
       yes: () => this.setState({ fb: "yes" }),
       no: () => this.setState({ fb: "no" }),

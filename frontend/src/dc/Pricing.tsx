@@ -8,6 +8,8 @@ import { api, honeypot } from "@/lib/api";
 import { HeroTitle, useCopy, useSite } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { NoCalls, RiskTerms } from "@/components/InfoBand";
+import { PR, eur } from "@/content/prices";
 import "./Pricing.css";
 
 export class Logic extends DCLogic {
@@ -54,7 +56,7 @@ export class Logic extends DCLogic {
       {
         n: "Start",
         d: "Prezencë e pastër online për bizneset e vogla, shpejt.",
-        p: 390,
+        p: PR.web.start.eur,
         note: "Pagesë një herë · gati për rreth 7 ditë",
         cta: "Zgjidh Start",
         f: F([
@@ -69,9 +71,9 @@ export class Logic extends DCLogic {
       {
         n: "Biznes",
         d: "Për bizneset që duan të marrin klientë nga uebfaqja.",
-        p: 790,
+        p: PR.web.biznes.eur,
         hot: true,
-        note: "Mirëmbajtje opsionale nga " + fmt(19) + " / muaj",
+        note: "Mirëmbajtje opsionale nga " + fmt(PR.care.baza) + " / muaj",
         cta: "Zgjidh Biznes",
         f: F([
           "Deri në 10 faqe, 2 gjuhë",
@@ -85,7 +87,7 @@ export class Logic extends DCLogic {
       {
         n: "Dyqan",
         d: "Shitje online me pagesa, porosi dhe dërgesa.",
-        p: 1490,
+        p: PR.web.dyqan.eur,
         note: "Pagesë një herë · gati për rreth 21 ditë",
         cta: "Zgjidh Dyqan",
         f: F([
@@ -93,17 +95,17 @@ export class Logic extends DCLogic {
           "Pagesë me kartë dhe para në dorë",
           "Porosi, stok dhe dërgesa sipas qytetit",
           "Email automatik për çdo porosi",
-          "Panel dhe trajnim 1 orë",
+          "Panel dhe udhëzues me video",
           "90 ditë mbështetje pas lansimit",
         ]),
       },
       {
         n: "Me porosi",
         d: "Portale, sisteme rezervimi dhe projekte më të mëdha.",
-        p: 2500,
+        p: PR.web.custom.fromEur,
         from: true,
-        note: "Ofertë fikse pas një takimi 30-minutësh",
-        cta: "Rezervo takim",
+        note: "Ofertë fikse me shkrim, pas disa pyetjeve me mesazh",
+        cta: "Kërko ofertë",
         f: F([
           "Portal, platformë ose aplikacion ueb",
           "Llogari përdoruesish dhe role",
@@ -123,14 +125,14 @@ export class Logic extends DCLogic {
       bg: x.hot ? "#F5F8FF" : "#FFFFFF",
       edge: x.hot ? "#CFD9F8" : "#E6E8EC",
       btnc: x.hot ? "btn" : "btn w",
-      href: "/kontakt?paketa=" + encodeURIComponent(x.n) + (x.from ? "#rezervo" : ""),
+      href: "/kontakt?paketa=" + encodeURIComponent(x.n),
     }));
 
     const T = {
-      start: ["Start", 390, 5, 7, 1, "5 faqe · 1 gjuhë"],
-      biz: ["Biznes", 790, 10, 14, 2, "10 faqe · 2 gjuhë"],
-      shop: ["Dyqan online", 1490, 20, 21, 2, "50 produkte · 2 gjuhë"],
-      redo: ["Ridizajn", 490, 10, 10, 1, "Faqja ekzistuese, e re"],
+      start: ["Start", PR.web.start.eur, PR.web.start.pages, PR.web.start.days, PR.web.start.langs, "5 faqe · 1 gjuhë"],
+      biz: ["Biznes", PR.web.biznes.eur, PR.web.biznes.pages, PR.web.biznes.days, PR.web.biznes.langs, "10 faqe · 2 gjuhë"],
+      shop: ["Dyqan online", PR.web.dyqan.eur, PR.web.dyqan.pages, PR.web.dyqan.days, PR.web.dyqan.langs, "50 produkte · 2 gjuhë"],
+      redo: ["Ridizajn", PR.web.redesign.eur, PR.web.redesign.pages, PR.web.redesign.days, PR.web.redesign.langs, "Faqja ekzistuese, e re"],
     };
     const [tn, base, incl, d0, inclL] = T[st.type];
     const pages = st.pages;
@@ -141,24 +143,24 @@ export class Logic extends DCLogic {
       days = d0;
     const lines = [{ l: tn + " · " + incl + " faqe", t: fmt(base), c: "#111318" }];
     if (xp) {
-      lines.push({ l: xp + " faqe shtesë × " + fmt(40), t: fmt(xp * 40), c: "#111318" });
-      one += xp * 40;
+      lines.push({ l: xp + " faqe shtesë × " + fmt(PR.addons.page), t: fmt(xp * PR.addons.page), c: "#111318" });
+      one += xp * PR.addons.page;
       days += Math.ceil(xp / 4);
     }
     if (xl) {
-      lines.push({ l: xl + " gjuhë shtesë × " + fmt(90), t: fmt(xl * 90), c: "#111318" });
-      one += xl * 90;
+      lines.push({ l: xl + " gjuhë shtesë × " + fmt(PR.addons.lang), t: fmt(xl * PR.addons.lang), c: "#111318" });
+      one += xl * PR.addons.lang;
       days += 2 * xl;
     }
 
     const O = [
-      ["book", "Rezervime online", "Kalendar, konfirmim me email dhe kujtues", 150, 0, 2],
-      ["blog", "Blog dhe lajme", "Shkruani vetë nga paneli", 120, 0, 1],
-      ["ai", "AI chatbot", "Përgjigjet 24/7 në shqip, anglisht dhe maqedonisht", 290, 49, 3],
-      ["copy", "Shkrim teksti", fmt(25) + " për faqe, pas një bisede me ju", pages * 25, 0, 0],
-      ["photo", "Fotografi profesionale", "Gjysmë dite në lokalin tuaj", 150, 0, 1],
-      ["logo", "Logo dhe identitet", "Logo, ngjyra, fonte dhe udhëzues i shkurtër", 190, 0, 3],
-      ["care", "Mirëmbajtje Standard", "Përditësime, kopje rezervë ditore dhe 2 orë ndryshime në muaj", 0, 49, 0],
+      ["book", "Rezervime online", "Kalendar, konfirmim me email dhe kujtues", PR.addons.booking, 0, 2],
+      ["blog", "Blog dhe lajme", "Shkruani vetë nga paneli", PR.addons.blog, 0, 1],
+      ["ai", "AI chatbot", "Përgjigjet 24/7 në shqip, anglisht dhe maqedonisht", PR.ai.start.eur, PR.ai.start.monthly, 3],
+      ["copy", "Shkrim teksti", fmt(PR.addons.copyPerPage) + " për faqe, pas një pyetësori të shkurtër", pages * PR.addons.copyPerPage, 0, 0],
+      ["photo", "Fotografi profesionale", "Gjysmë dite në lokalin tuaj", PR.addons.photo, 0, 1],
+      ["logo", "Logo dhe identitet", "Logo, ngjyra, fonte dhe udhëzues i shkurtër", PR.brand.logo, 0, 3],
+      ["care", "Mirëmbajtje Standard", "Përditësime, kopje rezervë ditore dhe 2 orë ndryshime në muaj", 0, PR.care.standard, 0],
     ];
     const opts = O.map(([k, n, d, a, m, dd]) => {
       const on = !!st.on[k];
@@ -255,7 +257,7 @@ export class Logic extends DCLogic {
         const c = this.state.c;
         if (this.state.busy) return;
         if (!c.name.trim()) return this.setState({ err: "Shkruani emrin tuaj." });
-        if (!c.email.trim() && !c.phone.trim()) return this.setState({ err: "Na lini një email ose numër telefoni." });
+        if (!c.email.trim() && !c.phone.trim()) return this.setState({ err: "Na lini një email ose numrin tuaj në WhatsApp ose Viber." });
         this.setState({ busy: true, err: "" });
         const picked = O.filter(([k]) => st.on[k]).map(([, n]) => n);
         try {
@@ -289,10 +291,10 @@ export class Logic extends DCLogic {
           this.setState({ busy: false, err: err.message });
         }
       },
-      pStart: fmt(disc(390)),
-      pBiz: fmt(disc(790)),
-      pShop: fmt(disc(1490)),
-      pCustom: fmt(disc(2500)),
+      pStart: fmt(disc(PR.web.start.eur)),
+      pBiz: fmt(disc(PR.web.biznes.eur)),
+      pShop: fmt(disc(PR.web.dyqan.eur)),
+      pCustom: fmt(disc(PR.web.custom.fromEur)),
       cmp: [
         R("Faqe të përfshira", "5", "10", "20 + produktet", "Pa limit"),
         R("Dizajn unik, jo model", "n", "y", "y", "y"),
@@ -311,7 +313,7 @@ export class Logic extends DCLogic {
         {
           k: "Pagesa",
           h: "50% në fillim, 50% në lansim",
-          p: "Për projekte mbi " + fmt(790) + " mund të paguani në 3 këste pa kosto shtesë.",
+          p: "Për projekte mbi " + fmt(PR.web.biznes.eur) + " mund të paguani në 3 këste pa kosto shtesë.",
         },
         { k: "TVSH", h: "Çmimet janë pa TVSH", p: "Kur aplikohet, shtohet sipas vendit: 18% Kosovë, 20% Shqipëri, 18% Maqedoni e Veriut." },
         {
@@ -323,7 +325,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Pse nuk keni paketë " + fmt(99) + "?",
-          a: "Me atë buxhet merrni zakonisht një model të gatshëm pa strategji, tekst apo SEO. Paketa Start është më e vogla me të cilën mund të premtojmë rezultat: faqe të shpejtë që gjendet në Google dhe sjell kontakte.",
+          a: "Me atë buxhet merrni zakonisht një model të gatshëm pa strategji, tekst apo SEO. Paketa Start është më e vogla që e bëjmë si duhet: faqe e shpejtë, e gatshme për Google dhe me rrugë të qarta për t’ju kontaktuar.",
         },
         {
           q: "Çfarë kosto vjetore ka pas lansimit?",
@@ -342,18 +344,18 @@ export class Logic extends DCLogic {
         },
         {
           q: "A mund të paguaj me këste?",
-          a: "Po. Për projekte mbi " + fmt(790) + ", pagesa mund të ndahet në 3 këste: në fillim, në miratimin e dizajnit dhe në lansim.",
+          a: "Po. Për projekte mbi " + fmt(PR.web.biznes.eur) + ", pagesa mund të ndahet në 3 këste: në fillim, në miratimin e dizajnit dhe në lansim.",
         },
         {
           q: "Sa kushtojnë ndryshimet pas lansimit?",
           a:
             "Ndryshimet e vogla brenda periudhës së mbështetjes janë falas. Më pas kushtojnë " +
-            fmt(30) +
+            fmt(PR.hourly) +
             " në orë, ose përfshihen në planin e mirëmbajtjes.",
         },
         {
           q: "A keni zbritje për OJQ ose startup?",
-          a: "Po, 15% për organizata jofitimprurëse dhe startup-e në vitin e parë. Na tregoni për projektin kur na shkruani.",
+          a: "Po, " + PR.ngoPct + "% për organizata jofitimprurëse dhe startup-e në vitin e parë. Na tregoni për projektin kur na shkruani.",
         },
       ],
     };
@@ -716,7 +718,7 @@ export default function Pricing(props: any) {
                       <input className="fld" type="email" value={$v.c.email} onChange={$v.onC.email} autoComplete="email" />
                     </label>
                     <label className="lbl">
-                      Telefon ose WhatsApp
+                      WhatsApp ose Viber
                       <input className="fld" type="tel" value={$v.c.phone} onChange={$v.onC.phone} autoComplete="tel" placeholder="opsionale" />
                     </label>
                     <label className="lbl">
@@ -749,7 +751,7 @@ export default function Pricing(props: any) {
                     </div>
                   </>
                 )}
-                <span className="xs">Çmim orientues, pa TVSH. Çmimin fiks e merrni me shkrim pas një bisede 20-minutëshe.</span>
+                <span className="xs">Çmim orientues, pa TVSH. Çmimin fiks jua dërgojmë me shkrim, pasi t’u përgjigjeni disa pyetjeve me mesazh.</span>
               </aside>
             </div>
           </section>{" "}
@@ -825,6 +827,8 @@ export default function Pricing(props: any) {
               ))}
             </div>
           </section>{" "}
+          <RiskTerms bg="#FAFAFB" />{" "}
+          <NoCalls />{" "}
           <section className="sec">
             <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "64px", alignItems: "start" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -834,9 +838,9 @@ export default function Pricing(props: any) {
                 <h2 className="h2" style={{ fontSize: "40px" }}>
                   Pyetje për çmimet
                 </h2>{" "}
-                <p className="p">Nuk e gjeni përgjigjen? Na shkruani në WhatsApp ose rezervoni një bisedë.</p>{" "}
+                <p className="p">Nuk e gjeni përgjigjen? Na shkruani në WhatsApp, Viber ose email.</p>{" "}
                 <A className="lnk" href="/kontakt">
-                  Bisedë 20 minuta →
+                  Na shkruani →
                 </A>
               </div>{" "}
               <div style={{ borderBottom: "1px solid #EFF1F3" }}>

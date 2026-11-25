@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // the booking link shared from the admin Bookings screen
-      { source: "/bisede", destination: "/kontakt#rezervo", permanent: false },
-      { source: "/rezervo", destination: "/kontakt#rezervo", permanent: false },
+      // old booking links now open the contact page (the studio works by chat only)
+      { source: "/bisede", destination: "/kontakt", permanent: false },
+      { source: "/rezervo", destination: "/kontakt", permanent: false },
     ];
   },
   async headers() {

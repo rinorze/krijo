@@ -36,6 +36,8 @@ export function waLink(num: string): string {
   return "https://wa.me/" + num.replace(/[^\d]/g, "");
 }
 
-export function telLink(num: string): string {
-  return "tel:" + num.replace(/[^\d+]/g, "");
+/** Opens a Viber chat with the number (needs the Viber app on the device). */
+export function viberLink(num: string): string {
+  const digits = num.replace(/[^\d]/g, "");
+  return "viber://chat?number=%2B" + digits;
 }

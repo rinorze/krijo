@@ -82,3 +82,4 @@
 @media (max-width:900px){.pg-contact .chans{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media (max-width:520px){.pg-contact .chans{grid-template-columns:1fr !important}}
 .pg-contact .btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:900px){.pg-contact .chat-qr{display:none !important}}

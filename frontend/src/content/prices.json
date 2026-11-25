@@ -1,0 +1,35 @@
+{
+  "_note": "The one price list for the site, the calculator, /cmimet.md and the site assistant (backend/app/ai.py is checked against it by backend/tests/test_prices_sync.py). Euro, without VAT.",
+  "web": {
+    "start": { "name": "Start", "eur": 390, "pages": 5, "langs": 1, "days": 7, "supportDays": 30 },
+    "biznes": { "name": "Biznes", "eur": 790, "pages": 10, "langs": 2, "days": 14, "supportDays": 60 },
+    "dyqan": { "name": "Dyqan", "eur": 1490, "pages": 20, "langs": 2, "days": 21, "supportDays": 90, "products": 50 },
+    "custom": { "name": "Me porosi", "fromEur": 2500 },
+    "redesign": { "name": "Ridizajn", "eur": 490, "pages": 10, "langs": 1, "days": 10 }
+  },
+  "addons": {
+    "page": 40,
+    "lang": 90,
+    "booking": 150,
+    "blog": 120,
+    "copyPerPage": 25,
+    "photo": 150,
+    "migration": 90,
+    "email": 30,
+    "rushPct": 30
+  },
+  "care": { "baza": 19, "standard": 49, "plus": 99 },
+  "ai": {
+    "days": 14,
+    "extraPer100": 10,
+    "start": { "name": "Start", "eur": 290, "monthly": 49, "chats": 500 },
+    "rezervime": { "name": "Rezervime", "eur": 590, "monthly": 79, "chats": 1500 },
+    "pro": { "name": "Pro", "eur": 990, "monthly": 149, "chats": 5000 }
+  },
+  "brand": { "logo": 190, "identity": 490 },
+  "social": { "monthly": 240 },
+  "google": { "start": 120, "seoMonthly": 190 },
+  "hourly": 30,
+  "ngoPct": 15,
+  "vat": { "Kosovë": 18, "Shqipëri": 20, "Maqedoni e Veriut": 18 }
+}

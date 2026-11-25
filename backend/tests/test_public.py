@@ -1,5 +1,7 @@
 from datetime import date, timedelta
 
+import pytest
+
 from app.models import Booking, Lead, Subscriber
 from tests.conftest import H
 
@@ -60,6 +62,19 @@ def test_newsletter_is_idempotent(client, db):
     assert db.query(Subscriber).one().email == "reader@example.com"
 
 
+@pytest.fixture
+def public_booking(monkeypatch):
+    from app import site_settings
+
+    monkeypatch.setitem(site_settings.DEFAULTS["booking"], "public", True)
+
+
+def test_public_booking_is_off_by_default(client):
+    assert client.get("/api/public/booking/slots").status_code == 404
+    r = client.post("/api/public/bookings", json={"day": date.today().isoformat(), "time": "10:00", "name": "X", "email": "x@example.com"})
+    assert r.status_code == 404
+
+
 def _first_slot(client):
     days = client.get("/api/public/booking/slots?days=21").json()["days"]
     for d in days:
@@ -68,7 +83,7 @@ def _first_slot(client):
     raise AssertionError("no free slot in the next 3 weeks")
 
 
-def test_booking_creates_booking_and_lead_and_blocks_the_slot(client, db):
+def test_booking_creates_booking_and_lead_and_blocks_the_slot(client, db, public_booking):
     day, time = _first_slot(client)
     body = {"day": day, "time": time, "channel": "Video", "name": "Mira D.", "email": "mira@example.com", "business": "Furra"}
     r = client.post("/api/public/bookings", json=body)
@@ -84,7 +99,7 @@ def test_booking_creates_booking_and_lead_and_blocks_the_slot(client, db):
     assert time not in days[0]["slots"]
 
 
-def test_booking_outside_hours_is_refused(client):
+def test_booking_outside_hours_is_refused(client, public_booking):
     sunday = date.today() + timedelta(days=(6 - date.today().weekday()) or 7)
     r = client.post("/api/public/bookings", json={"day": sunday.isoformat(), "time": "10:00", "channel": "video", "name": "X", "email": "x@example.com"})
     assert r.status_code == 409

@@ -124,7 +124,7 @@ Si punojmë:
 • Fillojmë me një auditim falas me shkrim të faqes suaj.
 • Çmimi, afati dhe çfarë përfshihet shkruhen para se të fillojmë.
 • Domain-i, kodi dhe llogaritë regjistrohen në emrin tuaj.
-• I njëjti person ju udhëheq nga biseda e parë deri në lansim.
+• I njëjti person ju udhëheq nga mesazhi i parë deri në lansim.
 
 Kërkoni auditimin falas në krijo.studio ose shkruani te hello@krijo.studio.`,
       },
@@ -186,7 +186,7 @@ Mirëmbajtje e uebsajtit: nga €19/muaj`,
         label: "First update post",
         text: "Krijo Studio është hapur. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni. Kërkoni një auditim falas me shkrim të faqes suaj.",
       },
-      { label: "Booking link", text: "https://krijo.studio/kontakt#rezervo" },
+      { label: "Contact link", text: "https://krijo.studio/kontakt" },
     ],
   },
   {
@@ -217,7 +217,7 @@ Ky është Krijo Studio. Na tregoni shkurt:
 
 Ndërkohë mund të:
 • shihni çmimet: krijo.studio/cmimet
-• rezervoni një bisedë 20 min: krijo.studio/kontakt#rezervo`,
+• na lini kërkesën me shkrim: krijo.studio/kontakt`,
       },
     ],
   },
@@ -243,13 +243,17 @@ Të gjitha detajet: krijo.studio/cmimet`,
 Na dërgoni lidhjen e faqes ose emrin e biznesit në Google, ose plotësoni formularin: krijo.studio/#auditimi`,
       },
       {
-        label: "/takim",
-        text: `Le të flasim 20 minuta, falas dhe pa detyrim. Zgjidhni orarin që ju përshtatet këtu:
-krijo.studio/kontakt#rezervo`,
+        label: "/pyetje",
+        text: `Që t'ju dërgojmë ofertën fikse, na tregoni me mesazh:
+1. Çfarë bën biznesi juaj dhe ku?
+2. Cilat faqe ju duhen (p.sh. ballina, shërbimet, kontakti)?
+3. A keni logo, foto dhe domain?
+4. Kur ju duhet gati?
+Mund të përgjigjeni edhe me mesazh zanor.`,
       },
       {
         label: "/oferta",
-        text: "Faleminderit për bisedën! Brenda [DITA] do t'ju dërgojmë ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. Ju e pranoni vetëm nëse ju bind.",
+        text: "Faleminderit për përgjigjet! Brenda [DITA] do t'ju dërgojmë ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. Ju e pranoni vetëm nëse ju bind.",
       },
       {
         label: "/pagesa",
