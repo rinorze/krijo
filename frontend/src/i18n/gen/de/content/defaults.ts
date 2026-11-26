@@ -22,7 +22,7 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Websites, die Kunden bringen,|nicht nur Besucher.",
-    sub: "Ein kleines Studio aus Prishtina. Wir bauen Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, mit Festpreis und schriftlichem Zeitplan: 7 bis 21 Tage, je nach Paket.",
+    sub: "Ein kleines Studio aus Vushtrri. Wir bauen Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, mit Festpreis und schriftlichem Zeitplan: 7 bis 21 Tage, je nach Paket.",
     cta: "Kostenloses Audit anfordern",
     seoT: "Krijo Studio · Websites, Branding und KI für Unternehmen",
     seoD: "Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien. Festpreis und schriftlicher Zeitplan, ab 7 Tagen.",
@@ -64,10 +64,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   about: {
     h: "Ein kleines Studio.|Mit Absicht.",
-    sub: "Ein kleines Studio in Prishtina, das Websites, Marken und KI-Assistenten für Unternehmen der Region baut. Ohne Vermittler, ohne Account-Manager, ohne 40-seitige Präsentationen.",
+    sub: "Ein kleines Studio in Vushtrri, das Websites, Marken und KI-Assistenten für Unternehmen der Region baut. Ohne Vermittler, ohne Account-Manager, ohne 40-seitige Präsentationen.",
     cta: "",
     seoT: "Über uns · Krijo Studio",
-    seoD: "Krijo Studio ist ein kleines Studio in Prishtina für Websites, Marken und KI-Assistenten für Unternehmen der Region.",
+    seoD: "Krijo Studio ist ein kleines Studio in Vushtrri für Websites, Marken und KI-Assistenten für Unternehmen der Region.",
   },
   contact: {
     h: "Schreiben Sie uns.|Es antwortet, wer es baut.",

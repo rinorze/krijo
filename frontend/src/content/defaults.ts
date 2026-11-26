@@ -21,7 +21,7 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Uebsajte që sjellin klientë,|jo vetëm vizita.",
-    sub: "Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
+    sub: "Studio e vogël nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
     cta: "Kërko auditim falas",
     seoT: "Krijo Studio · Uebsajte, brend dhe AI për biznese",
     seoD: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
@@ -63,10 +63,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   about: {
     h: "Studio e vogël.|Me qëllim.",
-    sub: "Një studio e vogël në Prishtinë që ndërton uebsajte, brende dhe asistentë AI për bizneset e rajonit. Pa ndërmjetës, pa menaxherë llogarish, pa prezantime 40 faqesh.",
+    sub: "Një studio e vogël në Vushtrri që ndërton uebsajte, brende dhe asistentë AI për bizneset e rajonit. Pa ndërmjetës, pa menaxherë llogarish, pa prezantime 40 faqesh.",
     cta: "",
     seoT: "Rreth nesh · Krijo Studio",
-    seoD: "Krijo Studio është një studio e vogël në Prishtinë për uebsajte, brende dhe asistentë AI për bizneset e rajonit.",
+    seoD: "Krijo Studio është një studio e vogël në Vushtrri për uebsajte, brende dhe asistentë AI për bizneset e rajonit.",
   },
   contact: {
     h: "Na shkruani.|Ju përgjigjet ai që e ndërton.",

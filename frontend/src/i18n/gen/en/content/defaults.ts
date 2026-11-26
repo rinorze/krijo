@@ -22,7 +22,7 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Websites that bring customers,|not just visits.",
-    sub: "A small studio from Prishtina. We build websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia, with a fixed price and a written timeline: 7 to 21 days, depending on the package.",
+    sub: "A small studio from Vushtrri. We build websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia, with a fixed price and a written timeline: 7 to 21 days, depending on the package.",
     cta: "Get a free audit",
     seoT: "Krijo Studio · Websites, branding and AI for businesses",
     seoD: "Websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia. Fixed price and a written timeline, from 7 days.",
@@ -64,10 +64,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   about: {
     h: "A small studio.|On purpose.",
-    sub: "A small studio in Prishtina that builds websites, brands and AI assistants for businesses in the region. No middlemen, no account managers, no 40-page presentations.",
+    sub: "A small studio in Vushtrri that builds websites, brands and AI assistants for businesses in the region. No middlemen, no account managers, no 40-page presentations.",
     cta: "",
     seoT: "About us · Krijo Studio",
-    seoD: "Krijo Studio is a small studio in Prishtina for websites, brands and AI assistants for businesses in the region.",
+    seoD: "Krijo Studio is a small studio in Vushtrri for websites, brands and AI assistants for businesses in the region.",
   },
   contact: {
     h: "Write to us.|The person who builds it replies.",

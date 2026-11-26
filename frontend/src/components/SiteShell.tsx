@@ -53,6 +53,7 @@ export default async function SiteShell({ lang, Chat, children }: { lang: Lang; 
           ...(isPlaceholder(b.email) ? {} : { email: b.email }),
           ...(isPlaceholder(b.whatsapp) ? {} : { url: waLink(b.whatsapp) }),
         },
+        address: { "@type": "PostalAddress", addressLocality: "Vushtrri", addressCountry: "XK" },
         areaServed: about.countries.map((name) => ({ "@type": "Country", name })),
         availableLanguage: ["sq", "en", "de"],
         priceRange: about.from + eur(PR.web.start.eur),

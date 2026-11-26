@@ -20,14 +20,19 @@ from .seed_data import TEMPLATES
 
 def create_owner(email: str, name: str) -> None:
     email = email.strip().lower()
+    # Ask for the password before opening a session: a hosted database (Neon) closes a transaction that
+    # sits idle while someone types, and the insert then fails.
     with SessionLocal() as db:
         if db.scalar(select(AdminUser).where(AdminUser.email == email)):
             sys.exit("An account with this email already exists.")
-        pw = getpass.getpass("Password (at least 12 characters): ")
-        if len(pw) < 12:
-            sys.exit("Password is too short.")
-        if getpass.getpass("Repeat password: ") != pw:
-            sys.exit("Passwords do not match.")
+    pw = getpass.getpass("Password (at least 12 characters): ")
+    if len(pw) < 12:
+        sys.exit("Password is too short.")
+    if getpass.getpass("Repeat password: ") != pw:
+        sys.exit("Passwords do not match.")
+    with SessionLocal() as db:
+        if db.scalar(select(AdminUser).where(AdminUser.email == email)):
+            sys.exit("An account with this email already exists.")
         u = AdminUser(email=email, name=name.strip() or "Owner", password_hash=hash_password(pw))
         db.add(u)
         db.flush()

@@ -159,7 +159,7 @@ export default function About(props: any) {
                 </svg>{" "}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "15px", fontWeight: "600" }}>Krijo Studio</span>
-                  <span className="sm">Prishtinë · që nga 2026</span>
+                  <span className="sm">Vushtrri · që nga 2026</span>
                 </span>
               </div>
             </div>

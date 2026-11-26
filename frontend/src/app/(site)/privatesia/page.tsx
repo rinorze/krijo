@@ -23,7 +23,7 @@ export default async function Page() {
         <h2>Kush i përpunon të dhënat</h2>
         <p>
           <b>{b.name || "Krijo Studio"}</b>
-          {nrb ? `, NRB ${nrb}` : ""}, Prishtinë, Kosovë. Për çdo pyetje rreth të dhënave tuaja shkruani te <a href={`mailto:${email}`}>{email}</a>.
+          {nrb ? `, NRB ${nrb}` : ""}, Vushtrri, Kosovë. Për çdo pyetje rreth të dhënave tuaja shkruani te <a href={`mailto:${email}`}>{email}</a>.
         </p>
         <p>
           Të dhënat i përpunojmë sipas Ligjit Nr. 06/L-082 për Mbrojtjen e të Dhënave Personale të Republikës së Kosovës.
