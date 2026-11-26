@@ -30,7 +30,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Gjashtë shërbime.|Një studio që i lidh të gjitha.",
     sub: "Zgjidhni vetëm atë që ju duhet. Çdo shërbim ka çmim fiks, afat të shkruar dhe të njëjtin person kontakti nga fillimi në fund.",
     cta: "Kërko ofertë",
-    seoT: "Shërbimet · Krijo Studio",
+    seoT: "Shërbimet: uebsajte, e-shop, brend dhe AI · Krijo Studio",
     seoD: "Uebsajte, dyqane online, AI chatbot, logo dhe brend, rrjete sociale dhe Google. Çmime fikse dhe afate të shkruara.",
   },
   ai: {
@@ -44,14 +44,14 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Çmime të qarta.|Pa surpriza.",
     sub: "Katër paketa me çmim fiks dhe një llogaritës për çdo gjë tjetër. E dini koston para se të na shkruani.",
     cta: "Dërgo këtë vlerësim",
-    seoT: "Çmimet · Krijo Studio",
+    seoT: "Çmimet e uebsajteve në Kosovë, nga €290 · Krijo Studio",
     seoD: "Paketa me çmim fiks për uebsajte, dyqane online dhe AI chatbot, nga €290. Llogaritni koston para se të na shkruani.",
   },
   work: {
     h: "Punë që mund ta shihni.|Dhe pse funksionon.",
     sub: "Jemi studio e re, pa portofol të fryrë. Këto janë koncepte që i ndërtuam për biznese tipike të rajonit, me të njëjtin standard që marrin klientët.",
     cta: "",
-    seoT: "Punët · Krijo Studio",
+    seoT: "Punët: koncepte uebsajtesh · Krijo Studio",
     seoD: "Koncepte uebsajtesh për klinika, restorante, apartamente dhe dyqane në rajon, me shpjegimin pse funksionojnë.",
   },
   case: {
@@ -72,7 +72,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Na shkruani.|Ju përgjigjet ai që e ndërton.",
     sub: "Na tregoni çfarë ju duhet në formular, në WhatsApp, Viber ose email. Punojmë vetëm me mesazhe, pa thirrje, që çdo çmim dhe afat të mbetet i shkruar.",
     cta: "",
-    seoT: "Kontakt · Krijo Studio",
+    seoT: "Kontakt dhe auditim falas · Krijo Studio",
     seoD: "Na shkruani në WhatsApp, Viber, email ose përmes formularit. Ju përgjigjemi personalisht, me shkrim, në ditë pune.",
   },
   journal: {

@@ -31,7 +31,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Sechs Leistungen.|Ein Studio, das alles verbindet.",
     sub: "Wählen Sie nur, was Sie brauchen. Jede Leistung hat einen Festpreis, einen schriftlichen Zeitplan und dieselbe Ansprechperson von Anfang bis Ende.",
     cta: "Angebot anfragen",
-    seoT: "Leistungen · Krijo Studio",
+    seoT: "Leistungen: Websites, Onlineshops, Branding und KI · Krijo Studio",
     seoD: "Websites, Onlineshops, KI-Chatbots, Logo und Branding, Social Media und Google. Festpreise und schriftliche Zeitpläne.",
   },
   ai: {
@@ -45,14 +45,14 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Klare Preise.|Keine Überraschungen.",
     sub: "Vier Pakete zum Festpreis und ein Rechner für alles andere. Sie kennen die Kosten, bevor Sie uns schreiben.",
     cta: "Diese Schätzung senden",
-    seoT: "Preise · Krijo Studio",
+    seoT: "Website-Preise im Kosovo, ab 290 € · Krijo Studio",
     seoD: "Festpreis-Pakete für Websites, Onlineshops und KI-Chatbots, ab 290 €. Berechnen Sie die Kosten, bevor Sie uns schreiben.",
   },
   work: {
     h: "Arbeit, die man sehen kann.|Und warum sie funktioniert.",
     sub: "Wir sind ein neues Studio, ohne aufgeblähtes Portfolio. Das sind Konzepte, die wir für typische Unternehmen der Region gebaut haben, im selben Standard, den unsere Kunden bekommen.",
     cta: "",
-    seoT: "Projekte · Krijo Studio",
+    seoT: "Projekte: Website-Konzepte · Krijo Studio",
     seoD: "Website-Konzepte für Kliniken, Restaurants, Apartments und Läden in der Region, mit Erklärung, warum sie funktionieren.",
   },
   case: {
@@ -73,7 +73,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Schreiben Sie uns.|Es antwortet, wer es baut.",
     sub: "Sagen Sie uns, was Sie brauchen: im Formular, per WhatsApp, Viber oder E-Mail. Wir arbeiten nur per Nachricht, ohne Anrufe, damit jeder Preis und jede Frist schriftlich bleibt.",
     cta: "",
-    seoT: "Kontakt · Krijo Studio",
+    seoT: "Kontakt und kostenloses Audit · Krijo Studio",
     seoD: "Schreiben Sie uns per WhatsApp, Viber, E-Mail oder über das Formular. Wir antworten persönlich, schriftlich, an Werktagen.",
   },
   journal: {

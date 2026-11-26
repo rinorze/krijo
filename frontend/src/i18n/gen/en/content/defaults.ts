@@ -31,7 +31,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Six services.|One studio that connects them all.",
     sub: "Choose only what you need. Every service has a fixed price, a written timeline and the same contact person from start to finish.",
     cta: "Get a quote",
-    seoT: "Services · Krijo Studio",
+    seoT: "Services: websites, online shops, branding and AI · Krijo Studio",
     seoD: "Websites, online shops, AI chatbots, logo and branding, social media and Google. Fixed prices and written timelines.",
   },
   ai: {
@@ -45,14 +45,14 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Clear prices.|No surprises.",
     sub: "Four fixed-price packages and a calculator for everything else. You know the cost before you write to us.",
     cta: "Send this estimate",
-    seoT: "Pricing · Krijo Studio",
+    seoT: "Website prices in Kosovo, from €290 · Krijo Studio",
     seoD: "Fixed-price packages for websites, online shops and AI chatbots, from €290. Work out the cost before you write to us.",
   },
   work: {
     h: "Work you can see.|And why it works.",
     sub: "We're a new studio, without a padded portfolio. These are concepts we built for typical businesses in the region, to the same standard our clients get.",
     cta: "",
-    seoT: "Work · Krijo Studio",
+    seoT: "Work: website concepts · Krijo Studio",
     seoD: "Website concepts for clinics, restaurants, apartments and shops in the region, with an explanation of why they work.",
   },
   case: {
@@ -73,7 +73,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     h: "Write to us.|The person who builds it replies.",
     sub: "Tell us what you need in the form, on WhatsApp, Viber or email. We work by message only, without calls, so every price and timeline stays in writing.",
     cta: "",
-    seoT: "Contact · Krijo Studio",
+    seoT: "Contact and free audit · Krijo Studio",
     seoD: "Write to us on WhatsApp, Viber, email or through the form. We reply personally, in writing, on working days.",
   },
   journal: {
