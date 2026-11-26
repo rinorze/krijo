@@ -10,7 +10,7 @@ Të dyja rrugët punojnë vetëm me chat: WhatsApp, Viber, email, Instagram DM, 
 ## Rregulla për çdo mesazh
 
 - **Shkruaj si studio, me "ne".** Mos përmend emra personash, ekip ose numër njerëzish. Nënshkrimi: "Krijo Studio".
-- **Asnjë pretendim i shpikur.** Pa klientë, recensione, statistika, vite përvojë, "kompani e regjistruar", adresë zyre ose premtim për kohën e përgjigjes. Studio është e re dhe ende nuk ka punë publike për klientë. Nëse pyesin, e themi drejt: "Jemi studio e re. Në /punet janë konceptet tona, të shënuara si Koncept."
+- **Asnjë pretendim i shpikur.** Pa klientë, recensione, statistika, vite përvojë, "kompani e regjistruar", adresë zyre ose premtim për kohën e përgjigjes. Studio është e re dhe ende nuk ka punë publike për klientë. Nëse pyesin, e themi drejt: "Jemi studio e re. Në /punet janë konceptet tona, me emra të shpikur dhe të shënuara si Koncept."
 - **Konceptet kanë etiketën "Koncept".** Numrat brenda tyre janë qëllime. Nuk janë rezultate.
 - **Një vëzhgim i vërtetë për biznesin e tyre.** Çdo mesazh i parë ka një gjë specifike që e ke parë vetë. Pa mesazhe të njëjta për të gjithë.
 - **Një ofertë e qartë.** Auditim falas ose koncept falas. Jo të dyja në mesazhin e parë.
@@ -621,3 +621,14 @@ Kjo nuk është këshillë ligjore. Kontrollo rregullat e vendit para se të shk
 - Në grupe në Facebook ndiq rregullat e grupit. Pa reklama aty ku nuk lejohen.
 - Mos thuaj kurrë që i njeh, që të ka rekomanduar dikush, ose që ke punuar me dikë, nëse nuk është e vërtetë.
 - Kur dikush kërkon që t'i fshish të dhënat, fshiji dhe konfirmoje me shkrim.
+
+**Çfarë premtojmë në /privatesia (seksioni "Kur ju shkruajmë ne të parët"), prandaj duhet ta mbajmë:**
+
+- Vetëm biznese, kurrë persona privatë. Vetëm kontaktet që biznesi vetë i ka publikuar.
+- Një mesazh personal dhe më së shumti dy follow-up. Pa mesazhe masive.
+- Pas një "jo" ose "mos na shkruani": ndalu menjëherë dhe fshije kontaktin brenda 8 ditësh. Mbaj vetëm emrin e biznesit në listën "mos kontakto" dhe kontrolloje para çdo mesazhi të parë.
+- Kontaktet e bizneseve që nuk përgjigjen fshiji 3 muaj pas mesazhit të fundit. Kontrolloje tabelën një herë në muaj.
+- Konceptin për një biznes real e sheh vetëm ai biznes. Në /punet dalin vetëm koncepte me emra të shpikur, derisa një klient të japë leje me shkrim.
+- Ankesat mund të shkojnë te Agjencia për Informim dhe Privatësi (AIP).
+
+Nëse ndryshon ndonjë nga këto rregulla, ndrysho edhe faqen /privatesia.

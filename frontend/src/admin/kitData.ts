@@ -42,6 +42,15 @@ export const SOCIAL_FILES: BrandFile[] = [
   { file: "social/post-1-hapja.png", name: "Post 1: opening", size: "1080×1350" },
   { file: "social/post-2-auditim.png", name: "Post 2: free audit", size: "1080×1350" },
   { file: "social/post-3-cmimet.png", name: "Post 3: prices", size: "1080×1350" },
+  { file: "social/post-4-chat.png", name: "Post 4: chat only", size: "1080×1350" },
+  { file: "social/post-5-cmim-fiks.png", name: "Post 5: fixed price", size: "1080×1350" },
+  { file: "social/post-6-koncept.png", name: "Post 6: concept", size: "1080×1350" },
+  { file: "social/post-7-ai.png", name: "Post 7: AI assistant", size: "1080×1350" },
+  { file: "social/post-8-pagesa.png", name: "Post 8: payment", size: "1080×1350" },
+  { file: "social/post-9-lista.png", name: "Post 9: checklist", size: "1080×1350" },
+  { file: "social/post-10-google.png", name: "Post 10: Google profile", size: "1080×1350" },
+  { file: "social/post-11-kartela.png", name: "Post 11: card payments", size: "1080×1350" },
+  { file: "social/post-12-pyetesori.png", name: "Post 12: questionnaire", size: "1080×1350" },
 ];
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -232,7 +241,7 @@ Ndërkohë mund të:
   {
     id: "posts",
     name: "Captions for the first 3 posts",
-    note: "Images: post-1-hapja.png, post-2-auditim.png, post-3-cmimet.png. Post one a day, or all three at once as a grid.",
+    note: "Images: post-1-hapja.png to post-12-pyetesori.png, one per topic in the 12-topic table. Post the first three together as a grid, then one every two or three days.",
     fields: [
       {
         label: "1. Opening",

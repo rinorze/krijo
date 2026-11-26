@@ -29,8 +29,8 @@ Teksti që studio përdor për veten:
 | Kontakti dhe auditimi falas | https://krijo.studio/kontakt |
 | Konceptet | https://krijo.studio/punet |
 | Asistenti AI | https://krijo.studio/ai |
-| WhatsApp | https://wa.me/[NUMRI] |
-| Viber | [NUMRI WHATSAPP] |
+| WhatsApp | https://wa.me/38345964715 |
+| Viber | +383 45 964 715 |
 | Email | hello@krijo.studio |
 
 Për të parë nga vijnë vizitorët mund t'i shtosh lidhjes një etiketë, p.sh. `https://krijo.studio/cmimet?utm_source=instagram`. Kjo është opsionale.
@@ -80,7 +80,7 @@ Vetëm me chat. Auditim falas ↓
 
 1. Auditim falas: https://krijo.studio/kontakt
 2. Çmimet: https://krijo.studio/cmimet
-3. WhatsApp: https://wa.me/[NUMRI]
+3. WhatsApp: https://wa.me/38345964715
 
 Butoni i kontaktit: vetëm email dhe WhatsApp. Mos e aktivizo butonin "Call".
 
@@ -307,7 +307,7 @@ Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI p�
 
 **Kategoria:** Web Designer. Kategori e dytë, nëse lejohet: Graphic Designer (për brendet).
 
-**Lidhjet:** faqja https://krijo.studio, WhatsApp https://wa.me/[NUMRI], email hello@krijo.studio. Butoni kryesor: "Send WhatsApp message" ose "Send message". Mos zgjidh "Call now" ose "Book now".
+**Lidhjet:** faqja https://krijo.studio, WhatsApp https://wa.me/38345964715, email hello@krijo.studio. Butoni kryesor: "Send WhatsApp message" ose "Send message". Mos zgjidh "Call now" ose "Book now".
 
 **Ide për kopertinën** (1640 × 856 px, pjesa e rëndësishme në mes sepse në telefon priten anët):
 
@@ -338,7 +338,7 @@ Me ne nuk ju duhet të caktoni takim. Gjithçka bëhet me shkrim: WhatsApp, Vibe
 
 Kështu çdo marrëveshje mbetet e shkruar dhe ju përgjigjeni kur keni kohë.
 
-Shkruani këtu: https://wa.me/[NUMRI]
+Shkruani këtu: https://wa.me/38345964715
 ```
 
 **3. Çmim fiks** · Foto
@@ -584,7 +584,7 @@ Rregullat e Google janë kontrolluar më 2026-11-25 në faqet e listuara te "Bur
 | Emri | Krijo Studio. Vetëm emri real, pa fjalë shtesë si "Uebsajte Prishtinë". |
 | Kategoria kryesore | Website designer (shqip mund të dalë "Projektues uebsajtesh") [e paverifikuar emri i saktë në listë] |
 | Kategori shtesë | Sa më pak. Mund të jetë "Graphic designer" për brendet [e paverifikuar]. Mos shto kategori vetëm si fjalë kyçe. |
-| Kontakti | Numri i biznesit [NUMRI WHATSAPP]. Nëse numri pranon vetëm mesazhe, shkruaje këtë në përshkrim. Aktivizo mesazhet në profil nëse janë të disponueshme. |
+| Kontakti | Numri i biznesit +383 45 964 715. Nëse numri pranon vetëm mesazhe, shkruaje këtë në përshkrim. Aktivizo mesazhet në profil nëse janë të disponueshme. |
 | Uebsajti | https://krijo.studio |
 | Orari | Orari kur lexojmë mesazhet, p.sh. E hënë deri e premte, [ORARI]. Mos premto kohë përgjigjeje. |
 | Adresa | E fshehur. Vetëm zonat e shërbimit. |

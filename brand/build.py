@@ -114,9 +114,55 @@ IMAGES += [
         "Kërkojeni në krijo.studio",
     ),
     post(
-        "3-cmimet", "Çmimet", "Nga €390.", "Pa surpriza.",
-        ["Start €390 · Biznes €790 · Dyqan €1.490", "50% në fillim, 50% në lansim", "Gati për rreth 14 ditë"],
+        "3-cmimet", "Çmimet", "Nga €290.", "Pa TVSH.",
+        ["Start €290 · Biznes €490 · Dyqan €790", "50% në fillim, 50% në lansim", "Gati për 7 deri 21 ditë"],
         "krijo.studio/cmimet",
+    ),
+    # posts 4 to 12: the rest of the first 12 topics in docs/business/social-kit.md
+    post(
+        "4-chat", "Vetëm chat", "Pa takime.", "Pa thirrje.",
+        ["Shkruani në WhatsApp, Viber ose email", "Pyetësor me shkrim në vend të takimit", "Çdo vendim mbetet me shkrim"],
+        "krijo.studio/kontakt",
+    ),
+    post(
+        "5-cmim-fiks", "Çmim fiks", "Çmimi dhe afati,", "me shkrim.",
+        ["Ofertë me çmim fiks, pa TVSH", "Afati në ditë, në marrëveshje", "Çka përfshihet, rresht për rresht"],
+        "krijo.studio/cmimet",
+    ),
+    post(
+        "6-koncept", "Koncept", "Restorant Liqeni.", "Një koncept.",
+        ["Menu në 3 gjuhë", "Rezervim tavoline online", "Porosi për marrje"],
+        "Emër i shpikur · krijo.studio/punet",
+    ),
+    post(
+        "7-ai", "Asistent AI", "Përgjigjet ditë", "e natë.",
+        ["Mëson çmimet dhe orarin tuaj", "Në faqe, WhatsApp dhe Instagram", "Ia kalon bisedën stafit kur duhet"],
+        "Nga €190 · krijo.studio/ai",
+    ),
+    post(
+        "8-pagesa", "Pagesa", "50% në fillim.", "50% në lansim.",
+        ["Marrëveshje me shkrim para punës", "Pagesë me transfer bankar", "Çmimet pa TVSH, të shkruara qartë"],
+        "krijo.studio/cmimet",
+    ),
+    post(
+        "9-lista", "Lista", "Çka i duhet", "një uebsajti biznesi.",
+        ["Hapet shpejt në telefon", "Numri dhe adresa me një prekje", "Del në Google Maps"],
+        "krijo.studio/blog",
+    ),
+    post(
+        "10-google", "Google", "Profili në Google", "është vitrina e parë.",
+        ["Orari, fotot dhe numri të sakta", "Përgjigje për çdo recension", "Lidhja për faqen tuaj"],
+        "Nga €80 · krijo.studio/sherbimet",
+    ),
+    post(
+        "11-kartela", "E-shop", "Pagesë me kartelë", "ose në dorë.",
+        ["Katalog i qartë me produkte", "Dërgesa në Kosovë, Shqipëri, Maqedoni", "Porositë dhe stoku në një panel"],
+        "Dyqan €790 · krijo.studio/cmimet",
+    ),
+    post(
+        "12-pyetesori", "Pyetësori", "Në vend të takimit,", "një pyetësor.",
+        ["E plotësoni kur keni kohë", "Na tregoni çka bëni dhe për kë", "Ne kthejmë ofertë me shkrim"],
+        "krijo.studio/kontakt",
     ),
 ]
 
