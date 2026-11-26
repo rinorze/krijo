@@ -286,7 +286,7 @@ export default function ClientPortal() {
                         <span>
                           <b>{pr.name}</b>
                           <small>
-                            {pr.current_phase || "Not started"}
+                            {pr.current_phase || (pr.pct === 100 ? "All tasks done" : "No tasks yet")}
                             {pr.due_date ? ` · due ${date(pr.due_date)}` : ""}
                           </small>
                         </span>

@@ -73,3 +73,5 @@
 .pg-about .cmp td:nth-child(2),.pg-about .cmp th:nth-child(2){background:#F5F8FF;color:#111318;font-weight:600}
 @media (max-width:900px){.pg-about .letter p{font-size:16px}
 }
+
+@media (max-width:700px){.pg-about .nums{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.pg-about .nums>div{padding:20px 16px !important}.pg-about .nums>div>span:first-child{font-size:32px !important}}

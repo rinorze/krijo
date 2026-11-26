@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Head, Kpi, Pill, Shell, useAction, useLoad } from "@/components/admin/ui";
-import { ago, CHANNEL, dateShort, eur, time } from "@/lib/fmt";
+import { ago, dateShort, eur } from "@/lib/fmt";
 
 type Lead = { id: number; created_at: string; stage: string; source: string; business: string; contact_name: string; service: string; value_eur: number };
-type Booking = { id: number; starts_at: string; business: string; contact_name: string; channel: string; status: string };
 type Task = { id: number; title: string; done: boolean; due_date: string | null };
 type Data = {
   today: string;
@@ -29,7 +28,6 @@ type Data = {
   recent_leads: Lead[];
   tasks: Task[];
   deadlines: { id: number; name: string; due_date: string }[];
-  today_bookings: Booking[];
 };
 
 const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
@@ -73,7 +71,7 @@ export default function Overview() {
 
   return (
     <Shell current="overview">
-      <Head title="Overview" sub="What needs you this week. Everything here comes from your leads, projects, invoices and bookings.">
+      <Head title="Overview" sub="What needs you this week. Everything here comes from your leads, chats, projects and invoices.">
         <Link className="ad-btn sm sec" href="/admin/leads?new=1">
           Add lead
         </Link>
@@ -106,29 +104,6 @@ export default function Overview() {
           <div className="ov-grid">
             <section className="ad-card pad ov-col">
               <div className="ov-h">
-                <h2>Today</h2>
-                <Link href="/admin/bookings">Calendar</Link>
-              </div>
-              {data.today_bookings.length ? (
-                <ul className="ov-list">
-                  {data.today_bookings.map((b) => (
-                    <li key={b.id}>
-                      <b className="ov-time">{time(b.starts_at)}</b>
-                      <Link href={`/admin/bookings?id=${b.id}`} className="ov-main">
-                        <span>{b.business || b.contact_name}</span>
-                        <small>
-                          {CHANNEL[b.channel] ?? b.channel}
-                          {b.business && b.contact_name ? ` · ${b.contact_name}` : ""}
-                        </small>
-                      </Link>
-                      {b.status !== "upcoming" && <Pill>{b.status === "noshow" ? "No-show" : b.status}</Pill>}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="ov-empty">No calls booked today. New bookings from the website show here.</p>
-              )}
-              <div className="ov-h" style={{ marginTop: 8 }}>
                 <h2>Deadlines</h2>
                 <Link href="/admin/projects">Projects</Link>
               </div>

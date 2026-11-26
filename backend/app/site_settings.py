@@ -26,19 +26,6 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         # how many units of each currency make 1 EUR, used for "≈ EUR" totals
         "fx": {"EUR": 1, "ALL": 98, "MKD": 61.5},
     },
-    "booking": {
-        # The studio works by chat only, so the public call-booking endpoints stay off unless this is turned on.
-        "public": False,
-        "days": [0, 1, 2, 3, 4],  # Monday = 0
-        "from": "09:00",
-        "to": "18:00",
-        "length_min": 20,
-        "buffer_min": 10,
-        "max_per_day": 4,
-        "min_notice_hours": 12,
-        "horizon_days": 21,
-        "meeting_url": "",
-    },
     "billing": {
         "prefix": "KRJ-2026-",
         "next_number": 1,
@@ -53,11 +40,50 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "offer": {"on": True, "pct": 20, "total": 10, "used": 0},
     "notifications": {
         "lead": True,
-        "booking": True,
         "paid": True,
         "approval": True,
-        "noshow": False,
         "message": True,
+        "chat": True,
+    },
+    # The chat bubble on the public site. Quick questions answer from this text, with no AI call.
+    # Prices here are checked against frontend/src/content/prices.json by tests/test_prices_sync.py.
+    "chat": {
+        "on": True,
+        "ai_on": True,
+        "greeting": "Përshëndetje! Zgjidhni një pyetje më poshtë ose shkruani tuajën.",
+        "quick": [
+            {
+                "id": "cmimi",
+                "q": "Sa kushton një uebsajt?",
+                "a": "Paketat tona për uebsajte:\n• Start €290, deri në 5 faqe\n• Biznes €490, deri në 10 faqe dhe 2 gjuhë\n"
+                "• Dyqan €790, deri në 50 produkte\nÇmimet janë pa TVSH. Pagesa: 50% në fillim, 50% në lansim. "
+                "Të gjitha detajet: krijo.studio/cmimet",
+            },
+            {
+                "id": "koha",
+                "q": "Sa kohë zgjat?",
+                "a": "Start është gati për rreth 7 ditë, Biznes për rreth 14 ditë dhe Dyqan për rreth 21 ditë. "
+                "Afatin e saktë jua shkruajmë në ofertë.",
+            },
+            {
+                "id": "si",
+                "q": "Si punojmë?",
+                "a": "Punojmë vetëm me shkrim: WhatsApp, Viber ose email, pa thirrje. Ju plotësoni një pyetësor të shkurtër, "
+                "ne ju dërgojmë ofertën me çmim fiks me shkrim, dhe ju e pranoni vetëm nëse ju bind.",
+            },
+            {
+                "id": "auditim",
+                "q": "Auditim falas",
+                "a": "Ju bëjmë një auditim falas të faqes suaj: shpejtësia në telefon, si dukeni në Google dhe ku humbni klientë. "
+                "E merrni me shkrim, pa asnjë detyrim. Plotësoni formularin: krijo.studio/#auditimi",
+            },
+            {
+                "id": "chatbot",
+                "q": "Chatbot AI për biznesin tim",
+                "a": "Një asistent AI u përgjigjet klientëve tuaj në faqe, në çdo orë. Paketat: Start €190 + €29/muaj, "
+                "Rezervime €390 + €49/muaj, Pro €690 + €99/muaj. Gati për rreth 14 ditë. Provojeni: krijo.studio/ai",
+            },
+        ],
     },
 }
 

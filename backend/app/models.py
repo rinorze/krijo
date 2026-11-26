@@ -162,6 +162,21 @@ class LeadActivity(Base):
     lead: Mapped[Lead] = relationship(back_populates="activity")
 
 
+class PushSubscription(Base):
+    """A phone or browser that gets the owner's alerts as push notifications (Web Push)."""
+
+    __tablename__ = "push_subscriptions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    admin_id: Mapped[int] = mapped_column(ForeignKey("admin_users.id", ondelete="CASCADE"), index=True)
+    endpoint: Mapped[str] = mapped_column(Text, unique=True)
+    p256dh: Mapped[str] = mapped_column(String(200))
+    auth: Mapped[str] = mapped_column(String(100))
+    device: Mapped[str] = mapped_column(String(120), default="")
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    last_ok_at: Mapped[datetime | None] = ts()
+
+
 class Subscriber(Base):
     __tablename__ = "subscribers"
 
@@ -205,6 +220,21 @@ class ChatConversation(Base):
     updated_at: Mapped[datetime] = ts(default=utcnow, onupdate=utcnow)
     messages: Mapped[list] = mapped_column(JSON, default=list)
     visitor: Mapped[str] = mapped_column(String(64), default="")
+    # The site chat (channel "widget") shows in the admin inbox; "demo" chats come from the /ai page.
+    channel: Mapped[str] = mapped_column(String(10), default="demo", server_default="demo")
+    status: Mapped[str] = mapped_column(String(10), default="open", server_default="open")  # open | closed
+    needs_human: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    ai_paused: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")  # the owner took over
+    ai_replies: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    owner_unread: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    last_seen_at: Mapped[datetime | None] = ts()  # the visitor's last message or poll
+    owner_emailed_at: Mapped[datetime | None] = ts()
+    visitor_emailed_at: Mapped[datetime | None] = ts()
+    page: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    contact_name: Mapped[str] = mapped_column(String(120), default="", server_default="")
+    contact_email: Mapped[str] = mapped_column(String(254), default="", server_default="")
+    contact_phone: Mapped[str] = mapped_column(String(40), default="", server_default="")
+    lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id", ondelete="SET NULL"))
 
 
 class Task(Base):

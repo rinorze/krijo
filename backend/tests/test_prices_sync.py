@@ -44,3 +44,16 @@ def test_assistant_quotes_the_site_prices():
         expected.append(f"{t['name']} {eur(t['eur'])} + {eur(t['monthly'])}/muaj ({t['chats']:,} biseda)".replace(",", "."))
     missing = [e for e in expected if e not in KRIJO_FACTS]
     assert not missing, f"backend/app/ai.py is out of date with prices.json: {missing}"
+
+
+def test_chat_quick_answers_quote_the_site_prices():
+    from app.site_settings import DEFAULTS
+
+    answers = {q["id"]: q["a"] for q in DEFAULTS["chat"]["quick"]}
+    w, a = PRICES["web"], PRICES["ai"]
+    for t in ("start", "biznes", "dyqan"):
+        assert f"{w[t]['name']} {eur(w[t]['eur'])}" in answers["cmimi"]
+        assert f"rreth {w[t]['days']} ditë" in answers["koha"]
+    for t in ("start", "rezervime", "pro"):
+        assert f"{a[t]['name']} {eur(a[t]['eur'])} + {eur(a[t]['monthly'])}/muaj" in answers["chatbot"]
+    assert f"rreth {a['days']} ditë" in answers["chatbot"]

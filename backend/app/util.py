@@ -28,6 +28,23 @@ def iso(dt: datetime | date | None) -> str | None:
     return dt.isoformat() if dt else None
 
 
+_TITLES = {"dr", "prof", "z", "znj", "zj", "zonja", "zoti", "ing", "av", "mr", "mrs", "ms"}
+
+
+def is_placeholder(value: object) -> bool:
+    """Settings ship with "[BANKA · IBAN]"-style placeholders; those are never shown to clients."""
+    v = str(value or "").strip()
+    return not v or bool(re.search(r"\[[^\]]+\]", v))
+
+
+def first_name(name: str | None) -> str:
+    """The word to greet someone by: "Dr. Blerta Hoxha" -> "Blerta". Empty if there is none."""
+    words = (name or "").split()
+    while len(words) > 1 and words[0].rstrip(".").lower() in _TITLES:
+        words = words[1:]
+    return words[0].rstrip(".,") if words else ""
+
+
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.lower())
     text = "".join(ch for ch in text if not unicodedata.combining(ch))

@@ -2,20 +2,23 @@
 // The /kontakt project form: one question per screen, mostly tap-to-answer, contact details last.
 // Short choices move on by themselves; the form only asks for typing at the end, once people are invested.
 import Arrow from "@/components/Arrow";
-import Link from "next/link";
+import { A } from "@/dc/runtime";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { api, honeypot } from "@/lib/api";
 import { useSite } from "@/components/SiteProvider";
-import { isPlaceholder, viberLink, waLink } from "@/lib/sq";
+import { firstName, isPlaceholder, viberLink, waLink } from "@/lib/sq";
 import "./ProjectForm.css";
 
 type Choice = { id: string; kicker: string; q: string; sub?: string; options: string[]; multi?: boolean };
 
 // Service names match the backend's price table (public.py _guess_value) so leads get a rough value.
 /** Plan name on /cmimet → the service it means in this form. */
+// i18n: keep
 const PACKAGES: Record<string, string> = { Start: "Uebsajt", Biznes: "Uebsajt", Dyqan: "Dyqan online", "Me porosi": "Uebsajt" };
 
 const SERVICES = ["Uebsajt", "Dyqan online", "AI chatbot", "Logo dhe brend", "Rrjete sociale", "Google dhe SEO", "Nuk jam i sigurt, më këshilloni"];
+// i18n: keep (what the lead stores, in Albanian in every language; the last choice, "not sure", sends nothing)
+const SERVICE_IDS = ["Uebsajt", "Dyqan online", "AI chatbot", "Logo dhe brend", "Rrjete sociale", "Google dhe SEO", ""];
 
 const CHOICES: Choice[] = [
   {
@@ -69,7 +72,7 @@ const CHOICES: Choice[] = [
     kicker: "Buxheti",
     q: "Sa planifikoni të investoni?",
     sub: "Një shifër e përafërt për ndërtimin dhe nisjen. Na ndihmon t’ju propozojmë diçka që funksionon vërtet.",
-    options: ["Nën €500", "€500–1.000", "€1.000–2.500", "Mbi €2.500", "Nuk e di ende"],
+    options: ["Nën €300", "€300–600", "€600–1.200", "Mbi €1.200", "Nuk e di ende"],
   },
   {
     id: "when",
@@ -89,7 +92,9 @@ const noSubscribe = () => () => {};
 const readSearch = () => window.location.search;
 
 export default function ProjectForm() {
-  const biz = useSite()?.site?.business;
+  const ctx = useSite();
+  const biz = ctx?.site?.business;
+  const lang = ctx?.lang ?? "sq";
   const [step, setStep] = useState(0);
   // Service pages link here as /kontakt?sherbimi=AI%20chatbot: start with that service ticked. (The services
   // question is step 4, so the first render on the server and in the browser still match.)
@@ -101,7 +106,9 @@ export default function ProjectForm() {
     const q = new URLSearchParams(search);
     const plan = q.get("paketa") ?? "";
     const svc = q.get("sherbimi") ?? PACKAGES[plan] ?? "";
-    return { preset: SERVICES.includes(svc) ? svc : "", pkg: plan in PACKAGES ? plan : "" };
+    // links carry the Albanian service name in every language; the form shows it in the page language
+    const at = SERVICE_IDS.indexOf(svc);
+    return { preset: svc && at >= 0 ? SERVICES[at] : "", pkg: plan in PACKAGES ? plan : "" };
   }, [search]);
   const [picked, setAns] = useState<Answers>({});
   const ans: Answers = picked.services === undefined && preset ? { ...picked, services: [preset] } : picked;
@@ -177,11 +184,12 @@ export default function ProjectForm() {
     setSending(true);
     setErr("");
     const one = (id: string) => ans[id]?.[0] ?? "";
-    const services = (ans.services ?? []).filter((s) => !s.startsWith("Nuk jam"));
+    const services = (ans.services ?? []).map((s) => SERVICE_IDS[SERVICES.indexOf(s)]).filter(Boolean);
     try {
       await api("/api/public/leads", {
         body: {
           kind: "contact",
+          // i18n: keep
           services: services.length ? services : ["Nuk jam i sigurt"],
           budget: one("budget"),
           timeline: one("when"),
@@ -192,6 +200,7 @@ export default function ProjectForm() {
           website: site.trim(),
           message: note.trim(),
           contact_pref: pref,
+          language: lang,
           answers: {
             ...(pkg ? { "Paketa e zgjedhur": pkg } : {}),
             "Lloji i biznesit": one("biz"),
@@ -210,7 +219,7 @@ export default function ProjectForm() {
     }
   }
 
-  const first = name.trim().split(/\s+/)[0] || "";
+  const first = firstName(name);
   const wa = biz?.whatsapp && !isPlaceholder(biz.whatsapp) ? waLink(biz.whatsapp) : "";
   const vb = biz?.viber && !isPlaceholder(biz.viber) ? viberLink(biz.viber) : "";
 
@@ -316,9 +325,9 @@ export default function ProjectForm() {
               })}
             </div>
             {step === 0 && (
-              <Link className="pf-alt" href="/#auditimi">
+              <A className="pf-alt" href="/#auditimi">
                 Ende po mendoni? Merrni një auditim falas të faqes suaj <Arrow />
-              </Link>
+              </A>
             )}
           </>
         )}

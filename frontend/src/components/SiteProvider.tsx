@@ -1,13 +1,15 @@
 "use client";
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
-import { copy, edited, type Content, type Field, type PageId } from "@/content/defaults";
+import { copy, edited, DEFAULTS, type Content, type Field, type PageCopy, type PageId } from "@/content/defaults";
+import type { Lang } from "@/lib/i18n";
 import type { SiteInfo } from "@/lib/site-data";
 
-type Ctx = { content: Content; site: SiteInfo };
+// lang and defaults come from the English and German layouts; the Albanian site uses the built-in ones.
+type Ctx = { content: Content; site: SiteInfo; lang?: Lang; defaults?: Record<PageId, PageCopy> };
 const SiteCtx = createContext<Ctx | null>(null);
 
-export function SiteProvider({ content, site, children }: Ctx & { children: ReactNode }) {
-  return <SiteCtx.Provider value={{ content, site }}>{children}</SiteCtx.Provider>;
+export function SiteProvider({ content, site, lang = "sq", defaults = DEFAULTS, children }: Ctx & { children: ReactNode }) {
+  return <SiteCtx.Provider value={{ content, site, lang, defaults }}>{children}</SiteCtx.Provider>;
 }
 
 export function useSite(): Ctx | null {
@@ -18,8 +20,8 @@ export function useSite(): Ctx | null {
 export function useCopy(page: PageId) {
   const ctx = useContext(SiteCtx);
   return {
-    t: (f: Field) => copy(ctx?.content, page, f),
-    ed: (f: Field) => edited(ctx?.content, page, f),
+    t: (f: Field) => copy(ctx?.content, page, f, ctx?.defaults),
+    ed: (f: Field) => edited(ctx?.content, page, f, ctx?.defaults),
   };
 }
 

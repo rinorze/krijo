@@ -7,12 +7,10 @@ export type Me = { id: number; name: string; email: string; recovery_left: numbe
 export type Counts = {
   leads: number;
   new_leads: number;
-  bookings: number;
   clients: number;
   projects: number;
   invoices: number;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- booking JSON shape varies by page
-  next_booking: Record<string, any> | null;
+  chats_unread?: number;
 };
 
 type Ctx = { me: Me; counts: Counts | null; refreshCounts: () => void; logout: () => Promise<void> };
@@ -63,6 +61,32 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       live = false;
     };
   }, [router, refreshCounts]);
+
+  // Keep badges current without a reload: every 30s while the panel is open, and right away when the owner comes back to it.
+  useEffect(() => {
+    if (!me) return;
+    const tick = () => document.visibilityState === "visible" && refreshCounts();
+    const t = setInterval(tick, 30000);
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    // The service worker shows push alerts; registering it here keeps it alive for the installed app.
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin-sw.js", { scope: "/admin" }).catch(() => {});
+    return () => {
+      clearInterval(t);
+      window.removeEventListener("focus", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [me, refreshCounts]);
+
+  // What needs a reply: new leads plus unread chats. Shown on the Home Screen icon and in the tab title.
+  const waiting = counts ? counts.new_leads + (counts.chats_unread ?? 0) : 0;
+  useEffect(() => {
+    const nav = navigator as Navigator & { setAppBadge?: (n?: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
+    if (waiting) nav.setAppBadge?.(waiting).catch(() => {});
+    else nav.clearAppBadge?.().catch(() => {});
+    const base = document.title.replace(/^\(\d+\) /, "");
+    document.title = waiting ? `(${waiting}) ${base}` : base;
+  }, [waiting]);
 
   const logout = useCallback(async () => {
     await api("/api/auth/logout", { method: "POST" }).catch(() => {});

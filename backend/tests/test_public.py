@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from app.models import Booking, Lead, Subscriber
+from app.models import Lead, Subscriber
 from tests.conftest import H
 
 
@@ -14,7 +14,7 @@ def test_contact_lead_is_saved_with_activity(client, db):
     assert r.status_code == 200, r.text
     lead = db.get(Lead, r.json()["id"])
     assert lead.business == "Vita Dental"
-    assert lead.value_eur == 790 + 590
+    assert lead.value_eur == 490 + 390
     assert lead.source == "Website form"
     assert lead.activity[0].text.startswith("Lead created")
 
@@ -62,54 +62,11 @@ def test_newsletter_is_idempotent(client, db):
     assert db.query(Subscriber).one().email == "reader@example.com"
 
 
-@pytest.fixture
-def public_booking(monkeypatch):
-    from app import site_settings
-
-    monkeypatch.setitem(site_settings.DEFAULTS["booking"], "public", True)
-
-
-def test_public_booking_is_off_by_default(client):
-    assert client.get("/api/public/booking/slots").status_code == 404
-    r = client.post("/api/public/bookings", json={"day": date.today().isoformat(), "time": "10:00", "name": "X", "email": "x@example.com"})
-    assert r.status_code == 404
-
-
-def _first_slot(client):
-    days = client.get("/api/public/booking/slots?days=21").json()["days"]
-    for d in days:
-        if d["slots"]:
-            return d["date"], d["slots"][0]
-    raise AssertionError("no free slot in the next 3 weeks")
-
-
-def test_booking_creates_booking_and_lead_and_blocks_the_slot(client, db, public_booking):
-    day, time = _first_slot(client)
-    body = {"day": day, "time": time, "channel": "Video", "name": "Mira D.", "email": "mira@example.com", "business": "Furra"}
-    r = client.post("/api/public/bookings", json=body)
-    assert r.status_code == 200, r.text
-    b = db.get(Booking, r.json()["id"])
-    assert b.channel == "video" and b.lead_id
-    assert (b.ends_at - b.starts_at) == timedelta(minutes=20)
-    # same slot again is refused
-    again = client.post("/api/public/bookings", json={**body, "email": "other@example.com"})
-    assert again.status_code == 409
-    # and no longer offered
-    days = client.get(f"/api/public/booking/slots?start={day}&days=1").json()["days"]
-    assert time not in days[0]["slots"]
-
-
-def test_booking_outside_hours_is_refused(client, public_booking):
-    sunday = date.today() + timedelta(days=(6 - date.today().weekday()) or 7)
-    r = client.post("/api/public/bookings", json={"day": sunday.isoformat(), "time": "10:00", "channel": "video", "name": "X", "email": "x@example.com"})
-    assert r.status_code == 409
-
-
 def test_chat_fallback_answers_in_albanian(client):
     r = client.post("/api/public/chat", json={"message": "Sa kushton nje uebsajt?"})
     assert r.status_code == 200
     data = r.json()
-    assert "€390" in data["reply"]
+    assert "€290" in data["reply"]
     r2 = client.post("/api/public/chat", json={"message": "faleminderit", "conversation": data["conversation"]})
     assert r2.json()["conversation"] == data["conversation"]
 
@@ -122,3 +79,15 @@ def test_site_info_shows_founding_spots(client):
 def test_public_endpoints_do_not_need_the_csrf_header(client):
     assert client.post("/api/public/newsletter", json={"email": "a@example.com"}, headers={}).status_code == 200
     assert H  # admin endpoints do, see test_auth
+
+
+def test_contact_confirmation_offers_chat_not_a_call(client, monkeypatch):
+    from app import emails
+
+    sent = []
+    monkeypatch.setattr(emails, "send_email", lambda to, subject, title, body, **kw: sent.append((to, body)) or True)
+    client.post("/api/public/leads", json={"kind": "contact", "name": "Dr. Blerta Hoxha", "email": "blerta@example.com", "services": ["Uebsajt"]})
+    to, body = next(s for s in sent if s[0] == "blerta@example.com")
+    assert "Faleminderit, Blerta." in body
+    assert "rezerv" not in body.lower() and "bisedë 20" not in body
+    assert "https://wa.me/38345964715" in body

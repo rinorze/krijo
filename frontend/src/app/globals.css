@@ -113,3 +113,23 @@ body {
 a:hover .arw-right,button:hover .arw-right{transform:translateX(2px)}
 a:hover .arw-left,button:hover .arw-left{transform:translateX(-2px)}
 @media (prefers-reduced-motion: reduce){.arw{transition:none}}
+
+/* Sections on the public pages: no divider lines between them, and a section's background colour
+   (grey, navy) runs edge to edge while its content stays in the page column. */
+.k .sec {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  position: relative;
+  isolation: isolate;
+}
+.k .sec::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: inherit;
+  z-index: -1;
+  pointer-events: none;
+}

@@ -191,7 +191,7 @@ export default function Case(props: any) {
               <span className="g">Më pak telefonata, më shumë pacientë.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "660px" }}>{t("sub")}</p>{" "}
-            <div className="rule" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginTop: "14px" }}>
+            <div className="rule facts4" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginTop: "14px" }}>
               {($v.meta ?? []).map((m: any, m$i: number) => (
                 <Fragment key={m$i}>
                   <div style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "4px" }}>

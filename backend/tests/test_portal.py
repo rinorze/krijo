@@ -89,4 +89,34 @@ def test_portal_turned_off_blocks_access(admin, codes):
 def test_cron_needs_secret(client):
     assert client.get("/api/cron/reminders").status_code == 401
     r = client.get("/api/cron/reminders", headers={"Authorization": "Bearer test-cron-secret"})
-    assert r.status_code == 200 and r.json()["reminders_sent"] == 0
+    assert r.status_code == 200 and r.json()["invoice_reminders"] == 0
+
+
+def test_unnamed_contact_shows_their_contact_name(admin, codes, monkeypatch):
+    from app import emails
+
+    sent = []
+    monkeypatch.setattr(emails, "send_email", lambda to, subject, title, body, **kw: sent.append(body) or True)
+    c = admin.post("/api/admin/clients", json={"name": "Klinika", "country": "KS", "contact_name": "Dr. Blerta Hoxha", "email": "blerta@example.com"}, headers=H).json()
+    admin.post(f"/api/admin/clients/{c['id']}/users", json={"email": "blerta@example.com", "send_email": True}, headers=H)
+    assert "Përshëndetje Blerta, portali" in sent[-1]
+    pc = _portal_login(codes, "blerta@example.com")
+    r = pc.post("/api/portal/messages", json={"body": "Tung"}, headers=H)
+    assert r.status_code == 200, r.text
+    msgs = admin.get(f"/api/admin/portal/{c['id']}").json()["messages"]
+    assert msgs[-1]["author_name"] == "Dr. Blerta Hoxha"
+
+
+def test_portal_names_the_current_phase(admin, codes, db):
+    from app.models import ProjectTemplate
+    from app.seed_data import TEMPLATES
+
+    db.add(ProjectTemplate(position=0, **TEMPLATES[0]))
+    db.commit()
+    c = admin.post("/api/admin/clients", json={"name": "Klinika", "country": "KS"}, headers=H).json()
+    admin.post(f"/api/admin/clients/{c['id']}/users", json={"email": "faza@example.com", "name": "Ana", "send_email": False}, headers=H)
+    tpl = admin.get("/api/admin/templates").json()[0]
+    admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-12-01"}, headers=H).json()
+    proj = _portal_login(codes, "faza@example.com").get("/api/portal/me").json()["projects"][0]
+    assert proj["current_phase"] == proj["phases"][0] == "Brief"
+    assert admin.get(f"/api/admin/portal/{c['id']}").json()["projects"][0]["current_phase"] == "Brief"

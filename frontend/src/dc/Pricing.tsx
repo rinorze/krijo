@@ -54,6 +54,7 @@ export class Logic extends DCLogic {
 
     const plans = [
       {
+        k: "Start", // the plan as /kontakt reads it, the same in every language
         n: "Start",
         d: "Prezencë e pastër online për bizneset e vogla, shpejt.",
         p: PR.web.start.eur,
@@ -69,6 +70,7 @@ export class Logic extends DCLogic {
         ]),
       },
       {
+        k: "Biznes",
         n: "Biznes",
         d: "Për bizneset që duan të marrin klientë nga uebfaqja.",
         p: PR.web.biznes.eur,
@@ -85,6 +87,7 @@ export class Logic extends DCLogic {
         ]),
       },
       {
+        k: "Dyqan",
         n: "Dyqan",
         d: "Shitje online me pagesa, porosi dhe dërgesa.",
         p: PR.web.dyqan.eur,
@@ -100,6 +103,7 @@ export class Logic extends DCLogic {
         ]),
       },
       {
+        k: "Me porosi",
         n: "Me porosi",
         d: "Portale, sisteme rezervimi dhe projekte më të mëdha.",
         p: PR.web.custom.fromEur,
@@ -125,7 +129,7 @@ export class Logic extends DCLogic {
       bg: x.hot ? "#F5F8FF" : "#FFFFFF",
       edge: x.hot ? "#CFD9F8" : "#E6E8EC",
       btnc: x.hot ? "btn" : "btn w",
-      href: "/kontakt?paketa=" + encodeURIComponent(x.n),
+      href: "/kontakt?paketa=" + encodeURIComponent(x.k),
     }));
 
     const T = {
@@ -160,7 +164,7 @@ export class Logic extends DCLogic {
       ["copy", "Shkrim teksti", fmt(PR.addons.copyPerPage) + " për faqe, pas një pyetësori të shkurtër", pages * PR.addons.copyPerPage, 0, 0],
       ["photo", "Fotografi profesionale", "Gjysmë dite në lokalin tuaj", PR.addons.photo, 0, 1],
       ["logo", "Logo dhe identitet", "Logo, ngjyra, fonte dhe udhëzues i shkurtër", PR.brand.logo, 0, 3],
-      ["care", "Mirëmbajtje Standard", "Përditësime, kopje rezervë ditore dhe 2 orë ndryshime në muaj", 0, PR.care.standard, 0],
+      ["care", "Mirëmbajtje Standard", "Hosting, kopje rezervë ditore, 2 orë ndryshime dhe raport çdo muaj", 0, PR.care.standard, 0],
     ];
     const opts = O.map(([k, n, d, a, m, dd]) => {
       const on = !!st.on[k];
@@ -175,7 +179,7 @@ export class Logic extends DCLogic {
         days += dd;
       }
       const p = a && m ? fmt(a) + " + " + fmt(m) + "/muaj" : m ? fmt(m) + "/muaj" : fmt(a);
-      return { n, d, p, on: on ? "true" : "false", tog: () => this.setState({ on: { ...st.on, [k]: !st.on[k] } }) };
+      return { n, d, p, on: on ? "true" : "false", tog: () => this.setState((s) => ({ on: { ...s.on, [k]: !s.on[k] } })) };
     });
     if (st.rush) {
       const r = Math.round(one * 0.3);
@@ -200,7 +204,7 @@ export class Logic extends DCLogic {
       offerOn: st.offer ? "true" : "false",
       offerLive,
       offerPct: `−${pct}%`,
-      toggleOffer: () => this.setState({ offer: !st.offer }),
+      toggleOffer: () => this.setState((s) => ({ offer: !s.offer })),
       plans,
       trust: [
         {
@@ -227,18 +231,18 @@ export class Logic extends DCLogic {
         pick: () => this.setState({ type: k, pages: T[k][2], langs: T[k][4] }),
       })),
       pages,
-      pagesNote: xp ? incl + " faqe përfshihen · " + xp + " shtesë nga " + fmt(40) : incl + " faqe përfshihen në paketë",
+      pagesNote: xp ? incl + " faqe përfshihen · " + xp + " shtesë nga " + fmt(PR.addons.page) : incl + " faqe përfshihen në paketë",
       setPages: (e) => this.setState({ pages: Number(e.target.value) }),
       langs: st.langs === 1 ? "1 gjuhë" : st.langs + " gjuhë",
       langsNote: xl
-        ? inclL + " përfshihen · çdo gjuhë shtesë " + fmt(90)
+        ? inclL + " përfshihen · çdo gjuhë shtesë " + fmt(PR.addons.lang)
         : inclL === 1
           ? "1 gjuhë përfshihet · shqip, anglisht ose maqedonisht"
           : inclL + " gjuhë përfshihen në paketë",
       setLangs: (e) => this.setState({ langs: Number(e.target.value) }),
       opts,
       rushOn: st.rush ? "true" : "false",
-      toggleRush: () => this.setState({ rush: !st.rush }),
+      toggleRush: () => this.setState((s) => ({ rush: !s.rush })),
       lines,
       total: fmt(one),
       hasMo: mo > 0,
@@ -249,7 +253,10 @@ export class Logic extends DCLogic {
       ask: st.ask && !st.sent,
       send: () => this.setState({ ask: true }),
       c: st.c,
-      onC: Object.fromEntries(["name", "email", "phone", "biz"].map((k) => [k, (e) => this.setState({ c: { ...this.state.c, [k]: e.target.value }, err: "" })])),
+      onC: Object.fromEntries(["name", "email", "phone", "biz"].map((k) => [k, (e) => {
+            const v = e.target.value;
+            this.setState((s) => ({ c: { ...s.c, [k]: v }, err: "" }));
+          }])),
       busy: st.busy,
       err: st.err,
       submit: async (e) => {
@@ -269,6 +276,7 @@ export class Logic extends DCLogic {
               email: c.email.trim() || null,
               phone: c.phone,
               source_page: "cmimet",
+              language: this.props.lang ?? "sq",
               services: [tn],
               estimate: {
                 type: tn,
@@ -365,7 +373,7 @@ export class Logic extends DCLogic {
 export default function Pricing(props: any) {
   const ctx = useSite();
   const { t, ed } = useCopy("pricing");
-  const $v: any = useDC(Logic, { ...props, site: ctx?.site });
+  const $v: any = useDC(Logic, { ...props, site: ctx?.site, lang: ctx?.lang });
   return (
     <div className="pg-pricing" style={{ display: "contents" }}>
       <div className="k">

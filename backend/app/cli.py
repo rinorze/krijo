@@ -74,11 +74,15 @@ def check() -> None:
     if not s.site_url.startswith("https://"):
         problems.append(f"SITE_URL is {s.site_url!r}; set it to https://www.krijo.studio")
     if not s.resend_api_key:
-        problems.append("RESEND_API_KEY is empty: lead, booking and portal emails will not be sent")
-    if not s.anthropic_api_key:
-        warn.append("ANTHROPIC_API_KEY is empty: the /ai chat uses scripted answers, but the page says the real assistant answers")
+        problems.append("RESEND_API_KEY is empty: lead, invoice and portal emails will not be sent")
+    from . import ai
+
+    if not ai.providers(s):
+        warn.append("No AI key (GEMINI_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY or ANTHROPIC_API_KEY): the /ai chat uses scripted answers, but the page says the real assistant answers")
+    if not (s.vapid_public_key and s.vapid_private_key):
+        warn.append("VAPID keys are empty: phone notifications are off (run `python -m app.cli vapid`)")
     if not s.cron_secret:
-        problems.append("CRON_SECRET is empty: booking reminders and data clean-up will not run")
+        problems.append("CRON_SECRET is empty: invoice reminders and data clean-up will not run")
     if not s.revalidate_secret:
         problems.append("REVALIDATE_SECRET is empty: published text changes will not reach the site")
     if s.ip_salt == "krijo-dev-salt":
@@ -105,6 +109,21 @@ def check() -> None:
     sys.exit(1 if problems else 0)
 
 
+def vapid() -> None:
+    """Print a new VAPID key pair for Web Push. Put both values in the environment, then reload the dashboard."""
+    import base64
+
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    raw_priv = key.private_numbers().private_value.to_bytes(32, "big")
+    raw_pub = key.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=").decode()  # noqa: E731
+    print(f"VAPID_PUBLIC_KEY={b64(raw_pub)}")
+    print(f"VAPID_PRIVATE_KEY={b64(raw_priv)}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="app.cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -115,6 +134,7 @@ def main() -> None:
     r2.add_argument("--email", required=True)
     sub.add_parser("seed")
     sub.add_parser("check")
+    sub.add_parser("vapid")
     a = ap.parse_args()
     if a.cmd == "create-owner":
         create_owner(a.email, a.name)
@@ -124,6 +144,8 @@ def main() -> None:
         seed()
     elif a.cmd == "check":
         check()
+    elif a.cmd == "vapid":
+        vapid()
 
 
 if __name__ == "__main__":

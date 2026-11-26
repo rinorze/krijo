@@ -55,13 +55,17 @@ const STAGES: [Stage, string][] = [
   ["lost", "Lost"],
 ];
 const STAGE_NAME = Object.fromEntries(STAGES) as Record<Stage, string>;
+const COUNTRY_NAME: Record<string, string> = Object.fromEntries(COUNTRIES);
 // Questions from the /kontakt step form are stored in Albanian; show them in English here.
 const ANSWER_LABEL: Record<string, string> = { "Lloji i biznesit": "Business type", "Klientët sot": "Customers come from", "Pengesa kryesore": "Main problem" };
 
-const SOURCES = ["Website form", "Audit form", "Price estimate", "Instagram", "Facebook", "TikTok", "WhatsApp", "Google", "LinkedIn", "Referral", "Phone", "Other"];
+const SOURCES = ["Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Google", "LinkedIn", "Referral", "Phone", "Other"];
 const EDITABLE = ["business", "contact_name", "email", "phone", "city", "country", "service", "value_eur", "source", "notes"] as const;
 type Form = Record<(typeof EDITABLE)[number], string>;
 
+/** The form takes "biznesi.com" or an Instagram handle like "@biznesi". */
+const siteHref = (w: string) =>
+  /^https?:/i.test(w) ? w : w.startsWith("@") ? `https://instagram.com/${encodeURIComponent(w.slice(1))}` : `https://${w}`;
 const name = (l: Lead) => l.business || l.contact_name || `Lead #${l.id}`;
 const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Referral", notes: "" };
 const toForm = (l: Lead): Form => ({ ...blank, ...Object.fromEntries(EDITABLE.map((k) => [k, String(l[k] ?? "")])) }) as Form;
@@ -275,7 +279,7 @@ function LeadPanel({
             <dt>Phone</dt>
             <dd>{l.phone ? <a href={`tel:${l.phone.replace(/\s/g, "")}`}>{l.phone}</a> : "—"}</dd>
             <dt>Location</dt>
-            <dd>{[l.city, l.country].filter(Boolean).join(", ") || "—"}</dd>
+            <dd>{[l.city, COUNTRY_NAME[l.country] ?? l.country].filter(Boolean).join(", ") || "—"}</dd>
             <dt>Service</dt>
             <dd>{l.service || "—"}</dd>
             <dt>Value</dt>
@@ -284,7 +288,7 @@ function LeadPanel({
               <>
                 <dt>Website</dt>
                 <dd>
-                  <a href={/^https?:/.test(l.website) ? l.website : `https://${l.website}`} target="_blank" rel="noreferrer noopener">
+                  <a href={siteHref(l.website)} target="_blank" rel="noreferrer noopener">
                     {l.website}
                   </a>
                 </dd>

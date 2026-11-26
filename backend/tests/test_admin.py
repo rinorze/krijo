@@ -30,14 +30,14 @@ def test_template_creates_project_with_phases_and_progress(admin, db):
     c = _client(admin)
     tpl = next(t for t in admin.get("/api/admin/templates").json() if t["name"] == "Website · Biznes")
     p = admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-11-23", "founding_offer": True}, headers=H).json()
-    assert p["value_eur"] == 632  # 790 − 20%
+    assert p["value_eur"] == 392  # 490 − 20%
     assert p["due_date"] == "2026-12-07"
     assert [ph["name_sq"] for ph in p["phases"]][:3] == ["Brief", "Dizajni", "Ndërtimi"]
     first_task = p["phases"][0]["tasks"][0]["id"]
     after = admin.patch(f"/api/admin/project-tasks/{first_task}", json={"done": True}, headers=H).json()
     assert after["progress"]["done"] == 1
     # monthly fee became a subscription → MRR
-    assert admin.get(f"/api/admin/clients/{c['id']}").json()["subscriptions"][0]["monthly_eur"] == 49
+    assert admin.get(f"/api/admin/clients/{c['id']}").json()["subscriptions"][0]["monthly_eur"] == 35
     # founding spot used
     assert admin.get("/api/public/site").json()["offer"]["left"] == 9
 
@@ -71,10 +71,11 @@ def test_content_draft_then_publish(admin, client):
 
 
 def test_settings_validation(admin):
-    ok = admin.put("/api/admin/settings/booking", json={"days": [0, 1, 2], "from": "10:00", "to": "16:00", "length_min": 30, "buffer_min": 0, "max_per_day": 3, "min_notice_hours": 2, "horizon_days": 14}, headers=H)
-    assert ok.status_code == 200 and ok.json()["days"] == [0, 1, 2]
-    bad = admin.put("/api/admin/settings/booking", json={"days": [0], "from": "18:00", "to": "09:00"}, headers=H)
+    ok = admin.put("/api/admin/settings/billing", json={"prefix": "KRJ-2027-", "next_number": 5, "terms_days": 10, "deposit_pct": 50}, headers=H)
+    assert ok.status_code == 200 and ok.json()["next_number"] == 5
+    bad = admin.put("/api/admin/settings/billing", json={"next_number": 0}, headers=H)
     assert bad.status_code == 422
+    assert admin.put("/api/admin/settings/booking", json={}, headers=H).status_code == 404
     assert admin.put("/api/admin/settings/nope", json={}, headers=H).status_code == 404
 
 
@@ -82,18 +83,9 @@ def test_overview_numbers(admin, client):
     client.post("/api/public/leads", json={"name": "A", "email": "a@example.com", "services": ["Uebsajt"]})
     data = admin.get("/api/admin/overview").json()
     assert data["kpis"]["new_leads"] == 1
-    assert data["kpis"]["open_value"] == 790
+    assert data["kpis"]["open_value"] == 490
     assert len(data["mrr_bars"]) == 6
     assert data["today"] == date.today().isoformat() or data["today"]
-
-
-def test_bookings_admin_flow(admin):
-    b = admin.post("/api/admin/bookings", json={"starts_at": "2026-12-01T10:00:00", "duration_min": 30, "business": "Moda Store", "channel": "office"}, headers=H).json()
-    assert b["starts_at"].startswith("2026-12-01T09:00:00")  # stored in UTC, entered in CET
-    done = admin.patch(f"/api/admin/bookings/{b['id']}", json={"status": "noshow"}, headers=H).json()
-    assert done["status"] == "noshow"
-    week = admin.get("/api/admin/bookings?start=2026-11-30&days=7").json()
-    assert len(week["items"]) == 1
 
 
 def test_client_export_cannot_carry_spreadsheet_formulas(admin):
@@ -103,3 +95,19 @@ def test_client_export_cannot_carry_spreadsheet_formulas(admin):
     assert "'=HYPERLINK" in csv_text
     assert "'+1 Prishtina" in csv_text
     assert ",Arta," in csv_text
+
+
+def test_invoice_email_hides_unfilled_bank_details(admin, monkeypatch):
+    from app import emails
+
+    sent = []
+    monkeypatch.setattr(emails, "send_email", lambda to, subject, title, body, **kw: sent.append(body) or True)
+    c = _client(admin)
+    body = {"client_id": c["id"], "currency": "EUR", "issue_date": "2026-11-01", "items": [{"description": "x", "qty": 1, "unit_price": 100}]}
+    inv = admin.post("/api/admin/invoices", json=body, headers=H).json()
+    admin.post(f"/api/admin/invoices/{inv['id']}/send", headers=H)
+    assert sent and "[BANKA" not in sent[-1] and "Pagesa" not in sent[-1]
+    admin.put("/api/admin/settings/business", json={"bank": "Banka Test · XK05 0000 0000 0000 0000"}, headers=H)
+    inv2 = admin.post("/api/admin/invoices", json=body, headers=H).json()
+    admin.post(f"/api/admin/invoices/{inv2['id']}/send", headers=H)
+    assert "XK05 0000" in sent[-1]

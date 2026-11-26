@@ -81,3 +81,4 @@
 .pg-journal .post.soon{cursor:default}
 .pg-journal .post.soon:hover .post-t{text-decoration:none}
 .pg-journal .post.soon .cover{opacity:.7}
+.pg-journal a.post{color:inherit;text-decoration:none}

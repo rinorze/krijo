@@ -17,6 +17,7 @@ dependencies = [
     "anthropic>=2.10,<3",
     "vercel>=0.13",
     "tzdata>=2026.6",
+    "pywebpush>=2.0",
 ]
 
 [dependency-groups]

@@ -5,7 +5,7 @@
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { useAdmin } from "@/components/AdminProvider";
-import { CHANNEL, dayKey, dayShort, initials, time } from "@/lib/fmt";
+import { initials } from "@/lib/fmt";
 
 import "./AdminSide.css";
 
@@ -20,7 +20,7 @@ export class Logic extends DCLogic {
     const I = {
       overview: "M4 13h6V4H4zM14 20h6v-9h-6zM14 8h6V4h-6zM4 20h6v-3H4z",
       leads: "M4 5h16l-6 7v6l-4 2v-8z",
-      bookings: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+      chats: "M4 5h16v11H9l-5 4z",
       clients: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6",
       projects: "M3 7h7l2 2h9v10H3z",
       invoices: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
@@ -49,7 +49,7 @@ export class Logic extends DCLogic {
         items: [
           item("overview", "Overview", "/admin"),
           item("leads", "Leads", "/admin/leads", c.leads, c.new_leads > 0),
-          item("bookings", "Bookings", "/admin/bookings", c.bookings, c.bookings > 0),
+          item("chats", "Chats", "/admin/chats", c.chats_unread, c.chats_unread > 0),
           item("clients", "Clients", "/admin/clients", c.clients),
           item("projects", "Projects", "/admin/projects", c.projects),
           item("invoices", "Invoices", "/admin/invoices", c.invoices, c.invoices > 0),
@@ -62,13 +62,7 @@ export class Logic extends DCLogic {
     const groups = G.map((g) => ({ ...g, items: g.items.filter((i) => !q || i.label.toLowerCase().includes(q)) })).filter(
       (g) => g.items.length,
     );
-    const nb = c.next_booking;
-    const isToday = nb && dayKey(nb.starts_at) === dayKey(new Date());
     return {
-      hasNext: !!nb,
-      nextWhen: nb ? (isToday ? "Next today · " : "Next · " + dayShort(nb.starts_at) + ", ") + time(nb.starts_at) : "",
-      nextTitle: nb ? nb.title + " · " + (nb.business || nb.contact_name) : "",
-      nextSub: nb ? (CHANNEL[nb.channel] || nb.channel) + " · " + Math.round((new Date(nb.ends_at) - new Date(nb.starts_at)) / 60000) + " min" : "",
       meName: this.props.me?.name || "Owner",
       meIni: initials(this.props.me?.name),
       logout: this.props.logout,
@@ -216,28 +210,7 @@ export default function AdminSide(props: any) {
           </>
         )}
         <div style={{ flex: "1" }} />{" "}
-        {on($v.hasNext) && (
-        <A
-          href="/admin/bookings"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-            margin: "10px 0",
-            padding: "12px",
-            borderRadius: "10px",
-            background: "#FFFFFF",
-            boxShadow: "inset 0 0 0 1px #E6E8EC",
-          }}
-        >
-          <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "600", color: "#2458B3" }}>
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F9D61" }} />
-            {$v.nextWhen}
-          </span>{" "}
-          <span style={{ fontSize: "13px", fontWeight: "600" }}>{$v.nextTitle}</span>{" "}
-          <span style={{ fontSize: "12px", color: "#8A919C" }}>{$v.nextSub}</span>
-        </A>
-        )}
+
         <A className="as-i" href="/">
           <svg
             width="16"

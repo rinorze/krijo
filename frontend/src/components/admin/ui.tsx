@@ -8,7 +8,7 @@ import "./admin.css";
 export type NavId =
   | "overview"
   | "leads"
-  | "bookings"
+  | "chats"
   | "clients"
   | "projects"
   | "invoices"

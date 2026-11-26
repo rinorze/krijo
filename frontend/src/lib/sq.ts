@@ -1,4 +1,13 @@
-// Albanian date and money formatting shared by the site, admin and portal.
+// Albanian names, dates and money formatting shared by the site, admin and portal.
+
+const TITLES = new Set(["dr", "prof", "z", "znj", "zj", "zonja", "zoti", "ing", "av", "mr", "mrs", "ms"]);
+
+/** The word to greet someone by: "Dr. Blerta Hoxha" gives "Blerta". Empty if there is none. */
+export function firstName(name?: string | null): string {
+  let words = (name || "").trim().split(/\s+/).filter(Boolean);
+  while (words.length > 1 && TITLES.has(words[0].replace(/\.+$/, "").toLowerCase())) words = words.slice(1);
+  return (words[0] || "").replace(/[.,]+$/, "");
+}
 
 export const MONTHS = ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"];
 export const MONTHS_SHORT = ["jan", "shk", "mar", "pri", "maj", "qer", "kor", "gus", "sht", "tet", "nën", "dhj"];

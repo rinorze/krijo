@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from .. import ai
 from ..config import get_settings
 from ..db import get_db, utcnow
 from ..deps import current_admin, current_admin_session, require_csrf_header
@@ -121,20 +122,7 @@ def _int(v, lo: int, hi: int) -> int:
 
 
 def _clean(key: str, v: dict) -> dict:
-    """Light validation so a bad value can't break bookings or invoice numbering."""
-    if key == "booking":
-        v["days"] = sorted({_int(d, 0, 6) for d in v.get("days", [])})
-        for k in ("from", "to"):
-            s = str(v.get(k, ""))
-            if len(s) != 5 or s[2] != ":" or not (s[:2] + s[3:]).isdigit():
-                raise HTTPException(422, "Times must look like 09:00.")
-        if v["from"] >= v["to"]:
-            raise HTTPException(422, "The start time must be before the end time.")
-        v["length_min"] = _int(v.get("length_min", 20), 10, 180)
-        v["buffer_min"] = _int(v.get("buffer_min", 10), 0, 120)
-        v["max_per_day"] = _int(v.get("max_per_day", 4), 1, 20)
-        v["min_notice_hours"] = _int(v.get("min_notice_hours", 12), 0, 168)
-        v["horizon_days"] = _int(v.get("horizon_days", 21), 1, 90)
+    """Light validation so a bad value can't break invoice numbering."""
     if key == "billing":
         v["next_number"] = _int(v.get("next_number", 1), 1, 999999)
         v["terms_days"] = _int(v.get("terms_days", 14), 0, 120)
@@ -156,6 +144,26 @@ def _clean(key: str, v: dict) -> dict:
             v["currencies"].insert(0, "EUR")
     if key == "business":
         v = {k: str(val)[:300] for k, val in v.items() if k in DEFAULTS["business"]}
+    if key == "chat":
+        v["on"] = bool(v.get("on", True))
+        v["ai_on"] = bool(v.get("ai_on", True))
+        v["greeting"] = str(v.get("greeting", "")).strip()[:300]
+        quick, used = [], set()
+        for item in v.get("quick", []) if isinstance(v.get("quick"), list) else []:
+            if not isinstance(item, dict):
+                continue
+            q, a = str(item.get("q", "")).strip()[:80], str(item.get("a", "")).strip()[:1000]
+            if q and a and len(quick) < 6:
+                quick.append({"id": str(item.get("id", "")).strip()[:20], "q": q, "a": a})
+        for i, item in enumerate(quick, 1):
+            # keep ids the widget already knows; give new or repeated ones a free "qN"
+            if not item["id"] or item["id"] in used or item["id"] == "person":
+                n = i
+                while f"q{n}" in used:
+                    n += 1
+                item["id"] = f"q{n}"
+            used.add(item["id"])
+        v["quick"] = quick
     return v
 
 
@@ -164,8 +172,9 @@ def get_settings_all(db: Session = Depends(get_db)):
     s = get_settings()
     data = get_all(db)
     data["integrations"] = {
+        "push": bool(s.vapid_public_key and s.vapid_private_key),
         "email": bool(s.resend_api_key),
-        "ai": bool(s.anthropic_api_key),
+        "ai": bool(ai.providers(s)),
         "files": bool(s.blob_read_write_token),
         "cron": bool(s.cron_secret),
         "revalidate": bool(s.revalidate_secret),
@@ -180,7 +189,7 @@ def put_settings(key: str, value: dict, request: Request, admin: AdminUser = Dep
     merged = put_setting(db, key, _clean(key, dict(value)))
     audit(db, f"admin:{admin.id}", "settings.update", f"Changed settings: {key}", ip=client_ip(request))
     db.commit()
-    if key in ("offer", "business"):
+    if key in ("offer", "business", "chat"):
         _revalidate()
     return merged
 

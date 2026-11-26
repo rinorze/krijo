@@ -103,7 +103,7 @@ export default function SiteFooter(props: any) {
       <footer className="kf">
         {on($v.showBand) && (
           <>
-            <section style={{ background: "#F4F5F7", borderTop: "1px solid #E6E8EC" }}>
+            <section style={{ background: "#F4F5F7" }}>
               <div
                 className="kf-wrap kf-pad"
                 style={{
@@ -154,7 +154,7 @@ export default function SiteFooter(props: any) {
             </section>
           </>
         )}
-        <div style={{ borderTop: "1px solid #E6E8EC" }}>
+        <div>
           <div
             className="kf-wrap kf-pad"
             style={{

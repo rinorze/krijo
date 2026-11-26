@@ -1,19 +1,19 @@
 """Emails sent by the app: owner notifications and messages to leads and clients."""
 
+import re
 from datetime import datetime
 
 from sqlalchemy.orm import Session
 
 from . import emails as E
-from .booking import ics
+from . import push
 from .config import get_settings
-from .models import Booking, Client, Invoice, Lead
+from .models import Client, Invoice, Lead
 from .site_settings import get_setting
-from .util import invoice_totals, local_tz, money_label
+from .util import first_name, invoice_totals, is_placeholder, local_tz, money_label
 
 SQ_DAYS = ["e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë", "e diel"]
 SQ_MONTHS = ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"]
-CHANNEL_SQ = {"video": "Video-thirrje", "phone": "Telefonatë", "office": "Takim në zyrë, Prishtinë"}
 
 
 def sq_datetime(db: Session, dt: datetime) -> str:
@@ -34,6 +34,7 @@ def owner(db: Session, event: str, subject: str, title: str, body: str, link_pat
         return
     site = get_settings().site_url
     E.send_email(_owner_email(db), subject, title, body + E.button("Hape në panel", site + link_path))
+    push.send(db, subject, push.plain(body), link_path, tag=event)
 
 
 # ---------------------------------------------------------------- leads
@@ -56,7 +57,7 @@ def new_lead(db: Session, lead: Lead) -> None:
     ]
     owner(db, "lead", f"Lead i ri: {lead.business or lead.contact_name}", "Lead i ri nga faqja", E.rows(pairs), "/admin/leads")
     if lead.email:
-        first = (lead.contact_name or "").split(" ")[0] or "ju"
+        first = first_name(lead.contact_name) or "ju"
         if lead.kind == "audit":
             body = E.p(f"Faleminderit, {first}. E morëm kërkesën për auditim falas.") + E.p(
                 "Brenda 2 ditëve pune ju dërgojmë me email 5 gjëra konkrete që do t'i përmirësonim, pa asnjë detyrim."
@@ -67,62 +68,21 @@ def new_lead(db: Session, lead: Lead) -> None:
             )
         else:
             body = E.p(f"Faleminderit, {first}. E morëm kërkesën tuaj.") + E.p(
-                "E lexojmë personalisht dhe ju kontaktojmë në mënyrën që zgjodhët. Nëse doni të flasim më shpejt, "
-                "rezervoni një bisedë 20-minutëshe:"
-            ) + E.button("Rezervo bisedën", get_settings().site_url + "/kontakt#rezervo")
+                "E lexojmë personalisht dhe ju shkruajmë në mënyrën që zgjodhët, në ditë pune."
+            )
+            wa = re.sub(r"\D", "", str(get_setting(db, "business").get("whatsapp") or ""))
+            if wa and not is_placeholder(get_setting(db, "business").get("whatsapp")):
+                body += E.p("Nëse doni përgjigje më shpejt, na shkruani në WhatsApp:") + E.button("Shkruani në WhatsApp", f"https://wa.me/{wa}")
         E.send_email(lead.email, "E morëm kërkesën tuaj · Krijo Studio", "Faleminderit për kërkesën", body, reply_to=_owner_email(db))
 
 
-# ---------------------------------------------------------------- bookings
-
-
-def booking_confirmed(db: Session, b: Booking) -> None:
-    when = sq_datetime(db, b.starts_at)
-    channel = CHANNEL_SQ.get(b.channel, b.channel)
-    owner(
-        db,
-        "booking",
-        f"Rezervim i ri: {when}",
-        "Rezervim i ri",
-        E.rows([("Kur", when), ("Si", channel), ("Biznesi", b.business), ("Kontakti", b.contact_name), ("Email", b.email), ("Telefoni", b.phone), ("Shënime", b.notes[:600])]),
-        "/admin/bookings",
-    )
-    if b.email:
-        cfg = get_setting(db, "booking")
-        extra = E.p(f"Linku i takimit: {cfg['meeting_url']}") if b.channel == "video" and cfg.get("meeting_url") else ""
-        if b.channel == "video" and not extra:
-            extra = E.p("Linkun e video-thirrjes jua dërgojmë një ditë para takimit.")
-        if b.channel == "phone":
-            extra = E.p("Ju telefonojmë në numrin që na latë.")
-        if b.channel == "office":
-            extra = E.p(f"Adresa: {get_setting(db, 'business')['address']}")
-        body = E.p(f"Faleminderit, {(b.contact_name or '').split(' ')[0] or 'ju'}. Biseda juaj është rezervuar.") + E.rows(
-            [("Kur", when), ("Si", channel), ("Kohëzgjatja", f"{int((b.ends_at - b.starts_at).total_seconds() // 60)} minuta")]
-        ) + extra + E.p("Nëse ju duhet ta ndryshoni orën, thjesht përgjigjuni këtij emaili.")
-        attachment = ("krijo-takim.ics", ics(b, "Bisedë me Krijo Studio", "Bisedë njohjeje 20 minuta."), "text/calendar")
-        E.send_email(b.email, f"Rezervimi u konfirmua: {when}", "Biseda u rezervua", body, reply_to=_owner_email(db), attachments=[attachment])
-
-
-def booking_reminder(db: Session, b: Booking) -> bool:
-    if not b.email:
-        return False
-    when = sq_datetime(db, b.starts_at)
-    body = E.p(f"Përshëndetje {(b.contact_name or '').split(' ')[0]}, ju kujtojmë bisedën me Krijo Studio.") + E.rows(
-        [("Kur", when), ("Si", CHANNEL_SQ.get(b.channel, b.channel))]
-    ) + E.p("Nëse nuk mundeni, përgjigjuni këtij emaili dhe e caktojmë një orë tjetër.")
-    return E.send_email(b.email, f"Kujtesë: biseda nesër, {when}", "Kujtesë për bisedën", body, reply_to=_owner_email(db))
-
-
-def booking_followup(db: Session, b: Booking) -> bool:
-    if not b.email:
-        return False
-    body = E.p(f"Përshëndetje {(b.contact_name or '').split(' ')[0]}, nuk arritëm të flisnim sot.") + E.p(
-        "S'ka problem. Zgjidhni një orë tjetër që ju përshtatet:"
-    ) + E.button("Zgjidh një orë", get_settings().site_url + "/kontakt#rezervo")
-    return E.send_email(b.email, "Ta caktojmë një orë tjetër?", "Një orë tjetër?", body, reply_to=_owner_email(db))
-
-
 # ---------------------------------------------------------------- portal and invoices
+
+
+def _hello(name: str | None) -> str:
+    """"Përshëndetje Blerta" or just "Përshëndetje" when there is no name."""
+    first = first_name(name)
+    return f"Përshëndetje {first}" if first else "Përshëndetje"
 
 
 def portal_code(email: str, code: str) -> bool:
@@ -134,7 +94,9 @@ def portal_code(email: str, code: str) -> bool:
 
 def portal_invite(db: Session, client: Client, email: str, name: str) -> bool:
     site = get_settings().site_url
-    body = E.p(f"Përshëndetje {name.split(' ')[0] if name else ''}, portali i projektit tuaj me Krijo Studio është gati.") + E.p(
+    if not name and email.lower() == (client.email or "").lower():
+        name = client.contact_name
+    body = E.p(f"{_hello(name)}, portali i projektit tuaj me Krijo Studio është gati.") + E.p(
         "Aty shihni progresin, miratoni dizajnet, ngarkoni skedarë dhe na shkruani. Hyni me emailin tuaj, pa fjalëkalim: "
         "ju dërgojmë një kod çdo herë."
     ) + E.button("Hap portalin", site + "/portal")
@@ -159,13 +121,53 @@ def invoice_email(db: Session, inv: Invoice, *, reminder: bool = False) -> bool:
     t = invoice_totals(inv)
     due = f"{inv.due_date.day} {SQ_MONTHS[inv.due_date.month - 1]} {inv.due_date.year}"
     bank = get_setting(db, "business").get("bank", "")
+    rows = [("Numri", inv.number), ("Shuma", money_label(t["total"], inv.currency)), ("Afati", due)]
+    if not is_placeholder(bank):
+        rows.append(("Pagesa", bank))
     intro = (
         f"Ju kujtojmë me mirësjellje faturën {inv.number}, me afat {due}."
         if reminder
         else f"Ju dërgojmë faturën {inv.number} për {inv.title or 'projektin tuaj'}."
     )
-    body = E.p(intro) + E.rows([("Numri", inv.number), ("Shuma", money_label(t["total"], inv.currency)), ("Afati", due), ("Pagesa", bank)])
+    body = E.p(intro) + E.rows(rows)
     if client.portal_show_invoices and client.users:
         body += E.button("Shiko faturën në portal", get_settings().site_url + "/portal")
     subject = f"Kujtesë: fatura {inv.number}" if reminder else f"Fatura {inv.number} nga Krijo Studio"
     return E.send_email(to, subject, "Kujtesë për faturën" if reminder else "Fatura juaj", body, reply_to=_owner_email(db))
+
+
+# ---------------------------------------------------------------- site chat
+
+
+def chat_owner(db: Session, conv, why: str) -> None:
+    """The owner hears when a chat visitor asks for a person, or writes again after the owner took over."""
+    who = conv.contact_name or f"Vizitor #{conv.id}"
+    last = next((m.get("content", "") for m in reversed(conv.messages or []) if m.get("role") == "user"), "")
+    if why == "contact":
+        subject, title = f"Bisedë: {who} kërkon një person", "Dikush kërkon një person në bisedë"
+    else:
+        subject, title = f"Mesazh i ri në bisedë: {who}", "Mesazh i ri në bisedë"
+    body = E.rows([("Kush", who), ("Email", conv.contact_email), ("WhatsApp / telefon", conv.contact_phone), ("Faqja", conv.page), ("Mesazhi i fundit", last[:600])])
+    owner(db, "chat", subject, title, body, f"/admin/chats?id={conv.id}")
+
+
+def chat_visitor(db: Session, conv) -> bool:
+    """Email the visitor the owner's replies they haven't seen, with a link that reopens the chat."""
+    if not conv.contact_email:
+        return False
+    seen = conv.last_seen_at
+
+    def unseen_by_visitor(m: dict) -> bool:
+        if m.get("role") != "owner" or not m.get("at"):
+            return False
+        return seen is None or datetime.fromisoformat(m["at"]) > seen
+
+    unseen = [m.get("content", "") for m in conv.messages or [] if unseen_by_visitor(m)]
+    if not unseen:
+        return False
+    first = first_name(conv.contact_name)
+    body = E.p(f"Përshëndetje{' ' + first if first else ''}, ju shkruajmë nga biseda në krijo.studio:")
+    body += "".join(E.p(t) for t in unseen)
+    body += E.button("Vazhdoni bisedën", f"{get_settings().site_url}/?chat={conv.token}")
+    sent = E.send_email(conv.contact_email, "Përgjigje nga Krijo Studio", "Përgjigje nga Krijo Studio", body, reply_to=_owner_email(db))
+    return bool(sent)

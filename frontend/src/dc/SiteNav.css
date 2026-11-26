@@ -17,7 +17,7 @@
 .pg-sitenav .kn-m{display:inline-flex !important}
 }
 /* small phones (320–400px): logo, CTA and menu must fit in one row; only Albanian exists, so the language switch can go */
-@media (max-width:400px){.pg-sitenav nav{gap:12px !important}
+@media (max-width:440px){.pg-sitenav nav{gap:12px !important}
 .pg-sitenav nav .kn-g{display:none !important}
 .pg-sitenav .kn-b{padding:0 11px;font-size:13px}
 }

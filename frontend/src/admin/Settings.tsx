@@ -1,50 +1,41 @@
 "use client";
-// Settings: every value here is stored in the database (/api/admin/settings) and used by the site, bookings and invoices.
+// Settings: every value here is stored in the database (/api/admin/settings) and used by the site, emails and invoices.
 import { useEffect, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Pill, Shell, useAction, useLoad } from "@/components/admin/ui";
+import PushCard from "./PushCard";
 
 type Business = { name: string; nrb: string; email: string; phone: string; whatsapp: string; viber?: string; address: string; bank: string };
-type Booking = {
-  days: number[];
-  from: string;
-  to: string;
-  length_min: number;
-  buffer_min: number;
-  max_per_day: number;
-  min_notice_hours: number;
-  horizon_days: number;
-  meeting_url: string;
-};
 type Billing = { prefix: string; next_number: number; terms_days: number; deposit_pct: number; vat: Record<string, { rate: number; on: boolean }> };
 type Money = { default_lang: string; currencies: string[]; timezone: string; fx: Record<string, number> };
 type Offer = { on: boolean; pct: number; total: number; used: number };
 type Notes = Record<string, boolean>;
+type ChatQ = { id?: string; q: string; a: string };
+type Chat = { on: boolean; ai_on: boolean; greeting: string; quick: ChatQ[] };
 type All = {
   business: Business;
-  booking: Booking;
   billing: Billing;
   money: Money;
   offer: Offer;
   notifications: Notes;
+  chat: Chat;
   integrations: Record<string, boolean>;
 };
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const COUNTRY = { KS: "Kosovo", AL: "Albania", MK: "North Macedonia" } as Record<string, string>;
 const NOTE_LABEL: Record<string, string> = {
   lead: "New lead from the website",
-  booking: "New call booked",
   paid: "Invoice marked paid",
   approval: "Client approved or asked for changes",
   message: "New message from a client",
-  noshow: "Someone missed a booked call",
+  chat: "Someone in the site chat asks for a person, or writes again after you replied",
 };
 const INTEGRATIONS: { k: string; name: string; what: string; env: string }[] = [
-  { k: "email", name: "Email sending (Resend)", what: "Lead alerts, booking invites, invoices and portal sign-in codes.", env: "RESEND_API_KEY" },
-  { k: "ai", name: "AI assistant (Anthropic)", what: "The chat assistant on the website.", env: "ANTHROPIC_API_KEY" },
+  { k: "push", name: "Phone notifications (Web Push)", what: "Alerts on your phone, next to the emails.", env: "VAPID_PUBLIC_KEY + VAPID_PRIVATE_KEY" },
+  { k: "email", name: "Email sending (Resend)", what: "Lead and chat alerts, invoices and portal sign-in codes.", env: "RESEND_API_KEY" },
+  { k: "ai", name: "AI assistant (Gemini, Groq as backup)", what: "AI answers in the site chat. Without a key the chat answers from fixed text.", env: "GEMINI_API_KEY" },
   { k: "files", name: "File storage (Vercel Blob)", what: "Files clients upload in the portal.", env: "BLOB_READ_WRITE_TOKEN" },
-  { k: "cron", name: "Scheduled jobs", what: "Invoice reminders and booking follow-ups.", env: "CRON_SECRET" },
+  { k: "cron", name: "Scheduled jobs", what: "Invoice reminders and data clean-up.", env: "CRON_SECRET" },
   { k: "revalidate", name: "Instant publishing", what: "Content changes show on the site right away.", env: "REVALIDATE_SECRET" },
 ];
 
@@ -107,7 +98,7 @@ export default function Settings() {
   const { data, err, set } = useLoad<All>("/api/admin/settings");
   const act = useAction();
 
-  // scroll to #booking etc. once the blocks exist
+  // scroll to #billing etc. once the blocks exist
   useEffect(() => {
     if (!data || !window.location.hash) return;
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
@@ -123,7 +114,7 @@ export default function Settings() {
 
   return (
     <Shell current="settings">
-      <Head title="Settings" sub="Business details, booking hours, invoices and alerts. Each block saves on its own." />
+      <Head title="Settings" sub="Business details, invoices, chat and alerts. Each block saves on its own." />
       <Err>{err || act.err}</Err>
       {!data && !err && <div className="ad-empty">Loading…</div>}
       {data && (
@@ -131,11 +122,12 @@ export default function Settings() {
           <nav className="st-nav" aria-label="Settings sections">
             {[
               ["business", "Business"],
-              ["booking", "Booking"],
               ["billing", "Invoices"],
               ["money", "Currencies"],
               ["offer", "Founding offer"],
-              ["alerts", "Email alerts"],
+              ["chat", "Site chat"],
+              ["alerts", "Alerts"],
+              ["phone", "Phone"],
               ["integrations", "Integrations"],
             ].map(([id, l]) => (
               <a key={id} href={`#${id}`}>
@@ -172,51 +164,6 @@ export default function Settings() {
                     <input className="ad-input" value={v.bank} placeholder="Not set" onChange={(e) => s({ ...v, bank: e.target.value })} />
                   </Field>
                 </div>
-              )}
-            </Block>
-
-            <Block id="booking" title="Booking hours" sub="When people can book a call on the website. Times are Kosovo time." key={JSON.stringify(data.booking)} value={data.booking} save={saver("booking", "Booking hours")}>
-              {(v, s) => (
-                <>
-                  <div className="st-days" role="group" aria-label="Days you take calls">
-                    {DAYS.map((d, i) => (
-                      <label key={d} className={"st-day" + (v.days.includes(i) ? " on" : "")}>
-                        <input
-                          type="checkbox"
-                          checked={v.days.includes(i)}
-                          onChange={() => s({ ...v, days: v.days.includes(i) ? v.days.filter((x) => x !== i) : [...v.days, i].sort() })}
-                        />
-                        {d}
-                      </label>
-                    ))}
-                  </div>
-                  <div className="ad-grid2">
-                    <Field label="From">
-                      <input className="ad-input" type="time" value={v.from} onChange={(e) => s({ ...v, from: e.target.value })} />
-                    </Field>
-                    <Field label="To">
-                      <input className="ad-input" type="time" value={v.to} onChange={(e) => s({ ...v, to: e.target.value })} />
-                    </Field>
-                    <Field label="Call length (minutes)">
-                      <input className="ad-input" type="number" min={10} max={180} value={v.length_min} onChange={(e) => s({ ...v, length_min: num(e.target.value) })} />
-                    </Field>
-                    <Field label="Break between calls (minutes)">
-                      <input className="ad-input" type="number" min={0} max={120} value={v.buffer_min} onChange={(e) => s({ ...v, buffer_min: num(e.target.value) })} />
-                    </Field>
-                    <Field label="Most calls in a day">
-                      <input className="ad-input" type="number" min={1} max={20} value={v.max_per_day} onChange={(e) => s({ ...v, max_per_day: num(e.target.value) })} />
-                    </Field>
-                    <Field label="Book at least (hours ahead)">
-                      <input className="ad-input" type="number" min={0} max={168} value={v.min_notice_hours} onChange={(e) => s({ ...v, min_notice_hours: num(e.target.value) })} />
-                    </Field>
-                    <Field label="Show days ahead">
-                      <input className="ad-input" type="number" min={1} max={90} value={v.horizon_days} onChange={(e) => s({ ...v, horizon_days: num(e.target.value) })} />
-                    </Field>
-                    <Field label="Video call link" hint="Google Meet or Zoom room, sent with video bookings.">
-                      <input className="ad-input" type="url" value={v.meeting_url} placeholder="https://meet.google.com/…" onChange={(e) => s({ ...v, meeting_url: e.target.value })} />
-                    </Field>
-                  </div>
-                </>
               )}
             </Block>
 
@@ -331,7 +278,46 @@ export default function Settings() {
               )}
             </Block>
 
-            <Block id="alerts" title="Email alerts" sub="What you get an email about. Needs email sending (below) to be connected." key={JSON.stringify(data.notifications)} value={data.notifications} save={saver("notifications", "Email alerts")}>
+            <Block id="chat" title="Site chat" sub="The chat bubble on every page. Quick questions answer instantly from the text below, with no AI." key={JSON.stringify(data.chat)} value={data.chat} save={saver("chat", "Site chat")}>
+              {(v, s) => (
+                <>
+                  <div className="st-list">
+                    <label className="ad-check">
+                      <input type="checkbox" checked={v.on} onChange={() => s({ ...v, on: !v.on })} />
+                      Show the chat on the website
+                    </label>
+                    <label className="ad-check">
+                      <input type="checkbox" checked={v.ai_on} onChange={() => s({ ...v, ai_on: !v.ai_on })} />
+                      AI answers typed questions (at most 6 per chat, then it offers a person)
+                    </label>
+                  </div>
+                  <Field label="Greeting" hint="The first line visitors see.">
+                    <input className="ad-input" maxLength={300} value={v.greeting} onChange={(e) => s({ ...v, greeting: e.target.value })} />
+                  </Field>
+                  {v.quick.map((q, i) => (
+                    <div key={q.id || i} className="st-chatq">
+                      <Field label={`Quick question ${i + 1}`}>
+                        <input className="ad-input" maxLength={80} value={q.q} onChange={(e) => s({ ...v, quick: v.quick.map((x, j) => (j === i ? { ...x, q: e.target.value } : x)) })} />
+                      </Field>
+                      <Field label="Answer">
+                        <textarea className="ad-input" rows={4} maxLength={1000} value={q.a} onChange={(e) => s({ ...v, quick: v.quick.map((x, j) => (j === i ? { ...x, a: e.target.value } : x)) })} />
+                      </Field>
+                      <button type="button" className="ad-btn sm ghost" onClick={() => s({ ...v, quick: v.quick.filter((_, j) => j !== i) })}>
+                        Remove question
+                      </button>
+                    </div>
+                  ))}
+                  {v.quick.length < 6 && (
+                    <button type="button" className="ad-btn sm sec" onClick={() => s({ ...v, quick: [...v.quick, { q: "", a: "" }] })}>
+                      Add a quick question
+                    </button>
+                  )}
+                  <p className="st-note">“Dua të flas me një person” is always shown last. Empty questions are dropped when you save.</p>
+                </>
+              )}
+            </Block>
+
+            <Block id="alerts" title="Alerts" sub="What you hear about, by email and on your phone. Email needs Resend; the phone needs the card below." key={JSON.stringify(data.notifications)} value={data.notifications} save={saver("notifications", "Alerts")}>
               {(v, s) => (
                 <div className="st-list">
                   {Object.keys(NOTE_LABEL).map((k) => (
@@ -343,6 +329,8 @@ export default function Settings() {
                 </div>
               )}
             </Block>
+
+            <PushCard />
 
             <section id="integrations" className="ad-card pad st-block">
               <div className="st-h">

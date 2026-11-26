@@ -48,9 +48,13 @@ export default async function Page() {
                 <td>Për t’ju kthyer përgjigje, për auditimin dhe për ofertën që kërkuat</td>
               </tr>
               <tr>
-                <td>Asistenti AI në faqe</td>
-                <td>Mesazhet që shkruani. Adresa IP ruhet vetëm si kod i shifruar (hash), jo si numër</td>
-                <td>Për t’ju përgjigjur dhe për të kufizuar abuzimin</td>
+                <td>Biseda në faqe</td>
+                <td>
+                  Mesazhet që shkruani, faqja ku e nisët bisedën dhe, nëse na i lini, emri, emaili ose numri i WhatsApp-it. Adresa IP
+                  ruhet vetëm si kod i shifruar (hash), jo si numër. Në shfletuesin tuaj ruhet vetëm një kod i bisedës (localStorage), pa
+                  cookies
+                </td>
+                <td>Për t’ju përgjigjur, në bisedë ose me email, dhe për të kufizuar abuzimin</td>
               </tr>
               <tr>
                 <td>Lajmet me email</td>
@@ -74,7 +78,7 @@ export default async function Page() {
       <section>
         <h2>Sa kohë i mbajmë</h2>
         <ul>
-          <li>Bisedat me asistentin AI fshihen automatikisht pas 90 ditësh.</li>
+          <li>Bisedat në faqe fshihen automatikisht 90 ditë pas mesazhit të fundit.</li>
           <li>Kërkesat që nuk bëhen projekt fshihen automatikisht 12 muaj pas ndryshimit të fundit.</li>
           <li>Të dhënat e klientëve i mbajmë gjatë bashkëpunimit. Faturat i mbajmë aq sa kërkon ligji për dokumentet kontabël.</li>
           <li>Emaili për lajme mbetet derisa të çabonoheni.</li>
@@ -104,11 +108,15 @@ export default async function Page() {
               </tr>
               <tr>
                 <td>Resend</td>
-                <td>Dërgimi i emaileve: konfirmime, kujtues, kode hyrjeje dhe fatura</td>
+                <td>Dërgimi i emaileve: konfirmime, kujtues, kode hyrjeje, fatura dhe përgjigjet nga biseda</td>
               </tr>
               <tr>
-                <td>Anthropic</td>
+                <td>Google (Gemini)</td>
                 <td>Përgjigjet e asistentit AI në faqe. Mesazhet e bisedës i dërgohen për të krijuar përgjigjen</td>
+              </tr>
+              <tr>
+                <td>Groq</td>
+                <td>Rezervë për asistentin AI: përdoret vetëm kur Gemini nuk përgjigjet, me të njëjtat mesazhe</td>
               </tr>
             </tbody>
           </table>

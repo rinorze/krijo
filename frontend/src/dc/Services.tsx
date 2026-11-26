@@ -34,7 +34,8 @@ export class Logic extends DCLogic {
       web: {
         n: "Uebsajt",
         p: "nga " + eur(PR.web.start.eur),
-        short: "uebsajt",
+        quote: "Kërko ofertë për uebsajt",
+        packsT: "Paketat për uebsajt",
         i: "M3 5h18v14H3zM3 9h18M7 7h.01",
         who: "Për çdo biznes lokal",
         title: "Uebsajt që sjell kërkesa, jo vetëm vizita",
@@ -70,7 +71,8 @@ export class Logic extends DCLogic {
       shop: {
         n: "Dyqan online",
         p: "nga " + eur(PR.web.dyqan.eur),
-        short: "dyqan",
+        quote: "Kërko ofertë për dyqan",
+        packsT: "Paketat për dyqan",
         i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         who: "Për ata që shesin produkte",
         title: "Dyqan online që shet në tre vende",
@@ -110,7 +112,8 @@ export class Logic extends DCLogic {
       ai: {
         n: "AI Chatbot",
         p: "nga " + eur(PR.ai.start.eur),
-        short: "AI chatbot",
+        quote: "Kërko ofertë për AI chatbot",
+        packsT: "Paketat për AI chatbot",
         i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "Për biznese me shumë pyetje",
         title: "Një asistent që përgjigjet 24 orë",
@@ -150,7 +153,8 @@ export class Logic extends DCLogic {
       brand: {
         n: "Logo dhe brend",
         p: "nga " + eur(PR.brand.logo),
-        short: "brend",
+        quote: "Kërko ofertë për brend",
+        packsT: "Paketat për brend",
         i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
         who: "Për biznese të reja ose që rifreskohen",
         title: "Një brend që njihet nga larg",
@@ -186,7 +190,8 @@ export class Logic extends DCLogic {
       social: {
         n: "Rrjete sociale",
         p: eur(PR.social.monthly) + " / muaj",
-        short: "rrjete sociale",
+        quote: "Kërko ofertë për rrjete sociale",
+        packsT: "Paketat për rrjete sociale",
         i: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
         who: "Për prani të rregullt",
         title: "Instagram dhe Facebook, pa e menduar çdo ditë",
@@ -221,7 +226,8 @@ export class Logic extends DCLogic {
       seo: {
         n: "Google dhe SEO",
         p: "nga " + eur(PR.google.start),
-        short: "Google",
+        quote: "Kërko ofertë për Google",
+        packsT: "Paketat për Google",
         i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
         who: "Për bizneset që duan të gjenden",
         title: "Gjendeni më lehtë kur ju kërkojnë afër",
@@ -268,10 +274,12 @@ export class Logic extends DCLogic {
         PR.care.baza,
         "Për uebsajte që ndryshojnë rrallë.",
         [
-          ["Përditësime dhe siguri", 1],
+          ["Hosting dhe certifikata SSL", 1],
+          ["Përditësime dhe mbrojtje nga sulmet", 1],
           ["Kopje rezervë javore", 1],
-          ["Monitorim 24/7", 1],
-          ["30 min ndryshime / muaj", 0],
+          ["Monitorim 24/7, ju njoftojmë nëse bie", 1],
+          ["Rinovimin e domain-it e ndjekim ne", 1],
+          ["30 min ndryshime / muaj", 1],
           ["Raport mujor", 0],
         ],
       ],
@@ -280,24 +288,27 @@ export class Logic extends DCLogic {
         PR.care.standard,
         "Për bizneset që përditësojnë shpesh.",
         [
-          ["Përditësime dhe siguri", 1],
+          ["Gjithçka në Bazë", 1],
           ["Kopje rezervë ditore", 1],
-          ["Monitorim 24/7", 1],
           ["2 orë ndryshime / muaj", 1],
-          ["Raport mujor", 1],
+          ["2 postime në Google Business / muaj", 1],
+          ["Kontroll i shpejtësisë dhe i formave çdo muaj", 1],
+          ["Raport mujor: vizitat, kontaktet, shpejtësia", 1],
         ],
         1,
       ],
       [
         "Plus",
         PR.care.plus,
-        "Për dyqane dhe faqe me shumë trafik.",
+        "Për dyqane, chatbot-e dhe faqe me shumë trafik.",
         [
           ["Gjithçka në Standard", 1],
           ["5 orë ndryshime / muaj", 1],
-          ["Optimizim i shpejtësisë", 1],
-          ["Përgjigje me përparësi, në ditë pune", 1],
-          ["Raport mujor me shkrim", 1],
+          ["Optimizim i shpejtësisë dhe kontroll SEO mujor", 1],
+          ["4 postime në Google Business / muaj", 1],
+          ["Përditësim i përgjigjeve të chatbot-it", 1],
+          ["Përgjigje brenda 1 dite pune", 1],
+          ["Takim me shkrim çdo 3 muaj për hapat e ardhshëm", 1],
         ],
       ],
     ];
@@ -454,7 +465,7 @@ export default function Services(props: any) {
                   ))}
                 </div>{" "}
                 <b style={{ fontSize: "14px", fontWeight: "600", paddingTop: "16px" }}>Si punojmë</b>{" "}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "0" }}>
+                <div className="steps4" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "0" }}>
                   {($v.s.ph ?? []).map((p: any, p$i: number) => (
                     <Fragment key={p$i}>
                       <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingRight: "12px" }}>
@@ -479,8 +490,7 @@ export default function Services(props: any) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "16px" }}>
                   <A className="btn" href="/kontakt">
                     <span>
-                      {"Kërko ofertë për "}
-                      {$v.s.short}
+                      {$v.s.quote}
                     </span>
                   </A>
                   <A className="btn w" href={$v.s.more}>
@@ -499,8 +509,7 @@ export default function Services(props: any) {
                 }}
               >
                 <span className="xs" style={{ fontWeight: "600", padding: "0 4px 4px" }}>
-                  {"Paketat për "}
-                  {$v.s.short}
+                  {$v.s.packsT}
                 </span>
                 {($v.s.packs ?? []).map((k: any, k$i: number) => (
                   <Fragment key={k$i}>

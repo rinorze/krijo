@@ -1,4 +1,4 @@
-"""Admin: overview, leads, bookings, clients, subscriptions and the owner's to-do list."""
+"""Admin: overview, leads, clients, subscriptions and the owner's to-do list."""
 
 from datetime import date, datetime, timedelta, timezone
 
@@ -8,12 +8,11 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .. import notify
-from ..booking import available_slots
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import (
     AdminUser,
-    Booking,
+    ChatConversation,
     Client,
     ClientActivity,
     ClientUser,
@@ -27,7 +26,7 @@ from ..models import (
 from ..security import audit, client_ip
 from ..site_settings import get_setting
 from ..util import iso, local_tz, mrr_on, slugify, today_local, unique_slug
-from ..views import booking_view, client_view, invoice_view, lead_detail, lead_view, project_view
+from ..views import client_view, invoice_view, lead_detail, lead_view, project_view
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_csrf_header), Depends(current_admin)])
 
@@ -89,13 +88,6 @@ def overview(db: Session = Depends(get_db)):
         {"id": p.id, "name": f"{p.client.name} · {p.name}", "due_date": iso(p.due_date)}
         for p in sorted((p for p in active_projects if p.due_date), key=lambda p: p.due_date)[:4]
     ]
-    day_start = datetime.combine(today, datetime.min.time(), tz).astimezone(timezone.utc)
-    today_bookings = [
-        booking_view(b)
-        for b in db.scalars(
-            select(Booking).where(Booking.starts_at >= day_start, Booking.starts_at < day_start + timedelta(days=1), Booking.status != "cancelled").order_by(Booking.starts_at)
-        )
-    ]
     return {
         "today": today.isoformat(),
         "kpis": {
@@ -116,7 +108,6 @@ def overview(db: Session = Depends(get_db)):
         "recent_leads": recent,
         "tasks": tasks,
         "deadlines": deadlines,
-        "today_bookings": today_bookings,
     }
 
 
@@ -124,19 +115,18 @@ def overview(db: Session = Depends(get_db)):
 def counts(db: Session = Depends(get_db)):
     """Badges for the sidebar."""
     today = today_local(db)
-    tz = local_tz(db)
-    start = datetime.combine(today, datetime.min.time(), tz).astimezone(timezone.utc)
-    nxt = db.scalar(
-        select(Booking).where(Booking.status == "upcoming", Booking.starts_at >= utcnow()).order_by(Booking.starts_at).limit(1)
-    )
     return {
-        "next_booking": booking_view(nxt) if nxt else None,
         "leads": db.scalar(select(func.count()).select_from(Lead).where(Lead.stage.in_(["new", "contacted", "audit", "proposal"]))) or 0,
         "new_leads": db.scalar(select(func.count()).select_from(Lead).where(Lead.stage == "new")) or 0,
-        "bookings": db.scalar(select(func.count()).select_from(Booking).where(Booking.status == "upcoming", Booking.starts_at >= start, Booking.starts_at < start + timedelta(days=7))) or 0,
         "clients": db.scalar(select(func.count()).select_from(Client).where(Client.status != "past")) or 0,
         "projects": db.scalar(select(func.count()).select_from(Project).where(Project.status.in_(["active", "client_review"]))) or 0,
         "invoices": db.scalar(select(func.count()).select_from(Invoice).where(Invoice.status == "sent", Invoice.due_date < today)) or 0,
+        "chats_unread": db.scalar(
+            select(func.count()).select_from(ChatConversation).where(
+                ChatConversation.channel == "widget", ChatConversation.status == "open", ChatConversation.owner_unread.is_(True)
+            )
+        )
+        or 0,
     }
 
 
@@ -302,117 +292,6 @@ def convert_lead(lead_id: int, request: Request, admin: AdminUser = Depends(curr
     audit(db, _actor(admin), "client.create", f"Created client {name} from lead #{lead.id}", ip=client_ip(request))
     db.commit()
     return {"client_id": c.id}
-
-
-# ---------------------------------------------------------------- bookings
-
-
-@router.get("/bookings")
-def list_bookings(start: date | None = None, days: int = Query(default=7, ge=1, le=62), db: Session = Depends(get_db)):
-    tz = local_tz(db)
-    first = start or today_local(db)
-    a = datetime.combine(first, datetime.min.time(), tz).astimezone(timezone.utc)
-    b = a + timedelta(days=days)
-    rows = db.scalars(select(Booking).where(Booking.starts_at >= a, Booking.starts_at < b).order_by(Booking.starts_at))
-    items = [booking_view(x) for x in rows]
-    # stats for the KPI row
-    month_ago = utcnow() - timedelta(days=30)
-    recent = list(db.scalars(select(Booking).where(Booking.created_at >= month_ago)))
-    from_site = sum(1 for x in recent if x.source in ("website", "ai"))
-    noshows = db.scalar(select(func.count()).select_from(Booking).where(Booking.status == "noshow", Booking.starts_at >= month_ago)) or 0
-    return {
-        "start": first.isoformat(),
-        "days": days,
-        "timezone": str(tz),
-        "items": items,
-        "stats": {
-            "from_site_pct": round(from_site * 100 / len(recent)) if recent else None,
-            "noshows_30d": noshows,
-            "booked_30d": len(recent),
-        },
-        "availability": get_setting(db, "booking"),
-    }
-
-
-class BookingIn(BaseModel):
-    starts_at: datetime
-    duration_min: int = Field(default=30, ge=10, le=480)
-    title: str = Field(default="Intro call", max_length=80)
-    business: str = Field(default="", max_length=160)
-    contact_name: str = Field(default="", max_length=120)
-    email: str = Field(default="", max_length=254)
-    phone: str = Field(default="", max_length=40)
-    channel: str = Field(default="video", pattern="^(video|phone|office)$")
-    source: str = Field(default="manual", pattern="^(website|ai|whatsapp|client|manual)$")
-    notes: str = Field(default="", max_length=4000)
-    meeting_url: str = Field(default="", max_length=300)
-    client_id: int | None = None
-    notify_client: bool = False
-
-
-class BookingPatch(BaseModel):
-    starts_at: datetime | None = None
-    duration_min: int | None = Field(default=None, ge=10, le=480)
-    title: str | None = Field(default=None, max_length=80)
-    status: str | None = Field(default=None, pattern="^(upcoming|done|noshow|cancelled)$")
-    notes: str | None = Field(default=None, max_length=4000)
-    channel: str | None = Field(default=None, pattern="^(video|phone|office)$")
-    meeting_url: str | None = Field(default=None, max_length=300)
-
-
-def _aware_utc(dt: datetime, db: Session) -> datetime:
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=local_tz(db))
-    return dt.astimezone(timezone.utc)
-
-
-@router.post("/bookings")
-def create_booking(body: BookingIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
-    start = _aware_utc(body.starts_at, db)
-    b = Booking(
-        starts_at=start,
-        ends_at=start + timedelta(minutes=body.duration_min),
-        **body.model_dump(exclude={"starts_at", "duration_min", "notify_client"}),
-    )
-    db.add(b)
-    audit(db, _actor(admin), "booking.create", f"Added booking {b.title} · {b.business or b.contact_name}", ip=client_ip(request))
-    db.commit()
-    if body.notify_client and b.email:
-        notify.booking_confirmed(db, b)
-    return booking_view(b)
-
-
-@router.patch("/bookings/{booking_id}")
-def patch_booking(booking_id: int, body: BookingPatch, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
-    b = db.get(Booking, booking_id) or _404()
-    ch = body.model_dump(exclude_unset=True)
-    if "starts_at" in ch or "duration_min" in ch:
-        length = timedelta(minutes=ch.get("duration_min") or int((b.ends_at - b.starts_at).total_seconds() // 60))
-        start = _aware_utc(ch["starts_at"], db) if ch.get("starts_at") else b.starts_at
-        b.starts_at, b.ends_at = start, start + length
-        b.reminder_sent_at = None
-    for k in ("title", "status", "notes", "channel", "meeting_url"):
-        if k in ch and ch[k] is not None:
-            setattr(b, k, ch[k])
-    if "status" in ch:
-        audit(db, _actor(admin), "booking.status", f"Booking {b.business or b.contact_name}: {ch['status']}", ip=client_ip(request))
-    db.commit()
-    return booking_view(b)
-
-
-@router.post("/bookings/{booking_id}/followup")
-def booking_followup(booking_id: int, db: Session = Depends(get_db)):
-    b = db.get(Booking, booking_id) or _404()
-    if not notify.booking_followup(db, b):
-        raise HTTPException(400, "This booking has no email address.")
-    b.followup_sent_at = utcnow()
-    db.commit()
-    return booking_view(b)
-
-
-@router.get("/bookings/slots")
-def admin_slots(db: Session = Depends(get_db)):
-    return available_slots(db, None, 14)
 
 
 # ---------------------------------------------------------------- clients

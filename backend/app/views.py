@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 
 from .models import (
     Approval,
-    Booking,
     Client,
     ClientActivity,
     FileItem,
@@ -50,27 +49,6 @@ def lead_detail(l: Lead) -> dict:
     d = lead_view(l)
     d["activity"] = [{"at": iso(a.at), "text": a.text} for a in l.activity]
     return d
-
-
-def booking_view(b: Booking) -> dict:
-    return {
-        "id": b.id,
-        "starts_at": iso(b.starts_at),
-        "ends_at": iso(b.ends_at),
-        "title": b.title,
-        "business": b.business,
-        "contact_name": b.contact_name,
-        "email": b.email,
-        "phone": b.phone,
-        "channel": b.channel,
-        "source": b.source,
-        "status": b.status,
-        "notes": b.notes,
-        "meeting_url": b.meeting_url,
-        "lead_id": b.lead_id,
-        "client_id": b.client_id,
-        "followup_sent": b.followup_sent_at is not None,
-    }
 
 
 def client_view(db: Session, c: Client, today: date) -> dict:
@@ -245,6 +223,7 @@ def portal_view(db: Session, c: Client, *, file_base: str, for_admin: bool = Fal
     proj = []
     for p in projects:
         prog = project_progress(p)
+        i = prog["current_phase"]
         proj.append(
             {
                 "id": p.id,
@@ -252,7 +231,8 @@ def portal_view(db: Session, c: Client, *, file_base: str, for_admin: bool = Fal
                 "due_date": iso(p.due_date),
                 "status": p.status,
                 "pct": prog["pct"],
-                "current_phase": prog["current_phase"],
+                # the phase's Albanian name, as listed in "phases"; empty once every task is done
+                "current_phase": p.phases[i].name_sq if i < len(p.phases) else "",
                 "phases": [ph.name_sq for ph in p.phases],
             }
         )

@@ -8,6 +8,7 @@ import { api, honeypot } from "@/lib/api";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { POSTS, sqDate } from "@/content/posts";
 import "./Journal.css";
 
 export class Logic extends DCLogic {
@@ -25,81 +26,7 @@ export class Logic extends DCLogic {
       soc: ["#F4F5F7", "#0B2A5C"],
       price: ["#F4F5F7", "#0B2A5C"],
     };
-    const P = [
-      [
-        "seo",
-        "Google Business: 10 minuta që ju sjellin klientë",
-        "Profili falas që shfaqet në Maps. Si ta plotësoni që të dilni para konkurrencës.",
-        5,
-        "5 nëntor 2026",
-        "G",
-      ],
-      [
-        "ai",
-        "A ia vlen një chatbot për një klinikë të vogël?",
-        "Llogaritje e thjeshtë me numrin e mesazheve, kohën e recepsionit dhe mungesat.",
-        6,
-        "29 tetor 2026",
-        "AI",
-      ],
-      [
-        "soc",
-        "Instagram apo uebfaqe? Pse ju duhen të dyja",
-        "Instagram sjell vëmendje, faqja e kthen në klient. Si lidhen të dyja.",
-        4,
-        "22 tetor 2026",
-        "@",
-      ],
-      [
-        "web",
-        "7 gabime që e bëjnë faqen tuaj të ngadaltë",
-        "Fotot e mëdha, shtojcat e tepërta dhe hosting-u i lirë. Si t’i rregulloni sot.",
-        6,
-        "15 tetor 2026",
-        "7",
-      ],
-      [
-        "web",
-        "Si të shkruani një faqe “Rreth nesh” që lexohet",
-        "Më pak “staf profesional”, më shumë njerëz dhe arsye pse t’ju zgjedhin.",
-        5,
-        "8 tetor 2026",
-        "Aa",
-      ],
-      [
-        "ai",
-        "Rezervime online: si t’i ulni mungesat në termine",
-        "Kujtuesit me SMS, kapari dhe anulimi me një klik. Çfarë funksionon realisht.",
-        5,
-        "1 tetor 2026",
-        "✓",
-      ],
-      [
-        "seo",
-        "Fjalët që kërkojnë klientët tuaj në Prishtinë",
-        "Si të gjeni çfarë shkruajnë njerëzit në Google, falas, për 15 minuta.",
-        7,
-        "24 shtator 2026",
-        "#",
-      ],
-      [
-        "web",
-        "Domain .com, .al apo .mk? Çfarë të zgjidhni",
-        "Kur ia vlen domain-i lokal, kur jo, dhe sa kushton secili në vit.",
-        4,
-        "17 shtator 2026",
-        ".al",
-      ],
-      [
-        "price",
-        "Çmimet në faqe: t’i shfaqni apo jo?",
-        "Pse çmimet e qarta sjellin më shumë kontakte, edhe kur jeni më të shtrenjtë.",
-        5,
-        "10 shtator 2026",
-        "%",
-      ],
-    // These articles are planned but not written yet, so they show as "coming soon" without links or dates.
-    ].map(([k, t, x, min, date, g]) => ({ k, t, x, min, date: "Së shpejti", g, cat: C[k], bg: COL[k][0], fg: COL[k][1] }));
+    const P = POSTS.map((p) => ({ ...p, href: "/blog/" + p.slug, date: sqDate(p.date) + " · " + p.min + " min", cat: C[p.k], bg: COL[p.k][0], fg: COL[p.k][1] }));
     const all = P.concat([{ k: "price", t: "Sa kushton një uebsajt në Kosovë në 2026?", x: "", feat: true }]);
     const q = st.q.trim().toLowerCase();
     const posts = P.filter((p) => (st.cat === "all" || p.k === st.cat) && (!q || (p.t + " " + p.x).toLowerCase().includes(q)));
@@ -235,7 +162,7 @@ export default function Journal(props: any) {
                         color: "#0B2A5C",
                       }}
                     >
-                      €390–2.500
+                      €290–1.200
                     </span>{" "}
                     <span
                       className="sheet"
@@ -243,15 +170,15 @@ export default function Journal(props: any) {
                     >
                       <span>
                         <b style={{ color: "#111318" }}>Start</b>
-                        {" €390"}
+                        {" €290"}
                       </span>
                       <span>
                         <b style={{ color: "#111318" }}>Biznes</b>
-                        {" €790"}
+                        {" €490"}
                       </span>
                       <span>
                         <b style={{ color: "#111318" }}>Dyqan</b>
-                        {" €1.490"}
+                        {" €790"}
                       </span>
                     </span>
                   </div>{" "}
@@ -300,7 +227,7 @@ export default function Journal(props: any) {
                 <div className="jgrid">
                   {($v.posts ?? []).map((p: any, p$i: number) => (
                     <Fragment key={p$i}>
-                      <div className="post soon">
+                      <A className="post" href={p.href}>
                         <div className="cover" style={{ background: `${p.bg}` }}>
                           <span style={{ fontSize: "12px", fontWeight: "600", color: `${p.fg}`, opacity: ".8" }}>{p.cat}</span>
                           <span
@@ -323,7 +250,7 @@ export default function Journal(props: any) {
                           </span>{" "}
                           <span className="sm">{p.x}</span>
                         </div>
-                      </div>
+                      </A>
                     </Fragment>
                   ))}
                 </div>

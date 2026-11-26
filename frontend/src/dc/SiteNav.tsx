@@ -7,13 +7,15 @@ import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { useSite } from "@/components/SiteProvider";
 import { isPlaceholder, waLink } from "@/lib/sq";
+import { LANGS, switchHref } from "@/lib/i18n";
+import { usePathname, useRouter } from "next/navigation";
 
 import "./SiteNav.css";
 
 export class Logic extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { bar: true, lang: "sq", langOpen: false, menu: false };
+    this.state = { bar: true, langOpen: false, menu: false };
   }
   mount() {
     try {
@@ -37,18 +39,13 @@ export class Logic extends DCLogic {
     const st = this.state;
     const items = [
       ["services", "Shërbimet", "/sherbimet"],
-      ["ai", "AI Chatbot", "/ai"],
       ["pricing", "Çmimet", "/cmimet"],
       ["work", "Punët", "/punet"],
       ["about", "Rreth nesh", "/rreth-nesh"],
       ["journal", "Blogu", "/blog"],
       ["contact", "Kontakt", "/kontakt"],
     ];
-    const langs = [
-      ["sq", "Shqip", "SQ"],
-      ["en", "English", "EN"],
-      ["mk", "Македонски", "MK"],
-    ];
+    const lang = this.props.lang ?? "sq";
     const wa = this.props.site?.business?.whatsapp;
     return {
       wa: isPlaceholder(wa) ? "" : waLink(wa) + "?text=" + encodeURIComponent("Përshëndetje Krijo Studio, dua të pyes për një uebsajt."),
@@ -62,18 +59,22 @@ export class Logic extends DCLogic {
         } catch {}
       },
       links: items.map(([id, label, href]) => ({ label, href, current: id === cur ? "page" : "false" })),
-      langCode: langs.find((l) => l[0] === st.lang)[2],
+      langCode: LANGS.find((l) => l.id === lang)?.code ?? "SQ",
       langOpen: st.langOpen ? "true" : "false",
       showLang: st.langOpen,
       toggleLang: () => this.setState({ langOpen: !st.langOpen }),
-      // English and Macedonian copy is not written yet; the menu shows them as coming soon.
-      langs: langs.map(([k, name, code]) => ({
-        name,
-        code: k === "sq" ? code : "Së shpejti",
-        on: k === st.lang ? "true" : "false",
-        dis: k !== "sq",
-        bg: k === st.lang ? "#F1F2F4" : "transparent",
-        pick: () => k === "sq" && this.setState({ lang: k, langOpen: false }),
+      // Each language opens the same page in that language (the blog and legal pages only exist in Albanian).
+      langs: LANGS.map((l) => ({
+        name: l.name,
+        code: l.code,
+        hreflang: l.id,
+        on: l.id === lang ? "true" : "false",
+        dis: false,
+        bg: l.id === lang ? "#F1F2F4" : "transparent",
+        pick: () => {
+          this.setState({ langOpen: false, menu: false });
+          if (l.id !== lang) this.props.go?.(switchHref(this.props.pathname ?? "/", l.id) + (typeof location !== "undefined" ? location.hash : ""));
+        },
       })),
       menuOpen: st.menu ? "true" : "false",
       showMenu: st.menu,
@@ -85,7 +86,9 @@ export class Logic extends DCLogic {
 
 export default function SiteNav(props: any) {
   const ctx = useSite();
-  const $v: any = useDC(Logic, { ...props, site: ctx?.site });
+  const router = useRouter();
+  const pathname = usePathname();
+  const $v: any = useDC(Logic, { ...props, site: ctx?.site, lang: ctx?.lang, pathname, go: (h: string) => router.push(h) });
   return (
     <div className="pg-sitenav" style={{ display: "contents" }}>
       <a className="kn-skip" href="#main">
@@ -228,6 +231,7 @@ export default function SiteNav(props: any) {
                           role="menuitemradio"
                           aria-checked={g.on}
                           aria-disabled={g.dis}
+                          lang={g.hreflang}
                           onClick={g.pick}
                           style={{
                             display: "flex",

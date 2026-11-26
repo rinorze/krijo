@@ -7,6 +7,8 @@ export type SiteInfo = {
   business: { name: string; nrb?: string; email: string; phone: string; whatsapp: string; viber?: string; address: string };
   currencies: string[];
   fx: Record<string, number>;
+  // the chat bubble; quick-question answers stay on the server
+  chat?: { on: boolean; greeting: string; quick: { id: string; q: string }[] };
 };
 
 export const FALLBACK_SITE: SiteInfo = {
@@ -14,6 +16,8 @@ export const FALLBACK_SITE: SiteInfo = {
   business: { name: "Krijo Studio", email: "hello@krijo.studio", phone: "", whatsapp: "+383 45 964 715", viber: "+383 45 964 715", address: "Prishtinë, Kosovë" },
   currencies: ["EUR", "ALL", "MKD"],
   fx: { EUR: 1, ALL: 98, MKD: 61.5 },
+  // without the API there is no one to answer, so the bubble stays hidden
+  chat: { on: false, greeting: "", quick: [] },
 };
 
 /** Where server code reaches FastAPI: the Vercel service binding in production, the local dev server otherwise. */

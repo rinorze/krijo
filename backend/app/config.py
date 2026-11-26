@@ -28,11 +28,22 @@ class Settings(BaseSettings):
 
     resend_api_key: str | None = None
     email_from: str = "Krijo Studio <hello@krijo.studio>"
-    # Where new-lead and booking notifications go. Falls back to the business email in Settings.
+    # Where new-lead and chat notifications go. Falls back to the business email in Settings.
     notify_email: str | None = None
 
+    # AI chat providers, tried in this order: Anthropic, Gemini, Groq, Cerebras, Mistral. Only those with a key are used.
+    # If every provider fails (or none has a key) the chat answers from the scripted replies in ai.py.
+    # Keep the processors list on /privatesia in line with the providers you give keys to.
     anthropic_api_key: str | None = None
     anthropic_model: str = "claude-haiku-5-5"
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-2.5-flash"
+    groq_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-120b"
+    cerebras_api_key: str | None = None
+    cerebras_model: str = "gpt-oss-120b"
+    mistral_api_key: str | None = None
+    mistral_model: str = "mistral-small-latest"
     # Site-wide AI replies per 24 hours. Past this the chat uses the scripted answers, so the bill can't run away.
     ai_daily_cap: int = 500
 
@@ -40,6 +51,11 @@ class Settings(BaseSettings):
     upload_dir: str = "uploads"
     # Vercel Functions accept request bodies up to 4.5 MB, so uploads through the API stop at 4 MB.
     max_upload_mb: int = 4
+
+    # Web Push for the owner's phone. Generate once with `python -m app.cli vapid` and keep the pair together.
+    vapid_public_key: str | None = None
+    vapid_private_key: str | None = None
+    vapid_subject: str = "mailto:hello@krijo.studio"
 
     cron_secret: str | None = None
     revalidate_secret: str | None = None

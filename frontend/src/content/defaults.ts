@@ -45,14 +45,14 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Katër paketa me çmim fiks dhe një llogaritës për çdo gjë tjetër. E dini koston para se të na shkruani.",
     cta: "Dërgo këtë vlerësim",
     seoT: "Çmimet · Krijo Studio",
-    seoD: "Paketa me çmim fiks për uebsajte, dyqane online dhe AI chatbot, nga €390. Llogaritni koston para se të na shkruani.",
+    seoD: "Paketa me çmim fiks për uebsajte, dyqane online dhe AI chatbot, nga €290. Llogaritni koston para se të na shkruani.",
   },
   work: {
     h: "Punë që mund ta shihni.|Dhe pse funksionon.",
-    sub: "Jemi studio e re, pa portofol të fryrë. Këto janë koncepte që i ndërtuam për biznese tipike të rajonit, me të njëjtin standard që marrin klientët.",
+    sub: "Jemi studio e re, pa portofol të fryrë. Këto janë koncepte për biznese të vërteta në Kosovë: si do t’ua ndërtonim faqen, me logot dhe fotot e tyre.",
     cta: "",
     seoT: "Punët · Krijo Studio",
-    seoD: "Koncepte uebsajtesh për klinika, restorante, apartamente dhe dyqane në rajon, me shpjegimin pse funksionojnë.",
+    seoD: "Koncepte uebsajtesh për hotele, restorante, palestra dhe zyra në Kosovë, me logot dhe fotot e vërteta të bizneseve.",
   },
   case: {
     h: "Vita Dental.|Më pak telefonata, më shumë pacientë.",
@@ -94,13 +94,13 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
 export type Content = Partial<Record<string, Partial<PageCopy>>>;
 
 /** Published value if there is one, otherwise the built-in copy. */
-export function copy(content: Content | undefined, page: PageId, field: Field): string {
+export function copy(content: Content | undefined, page: PageId, field: Field, defaults: Record<PageId, PageCopy> = DEFAULTS): string {
   const v = content?.[page]?.[field];
-  return v && v.trim() ? v : DEFAULTS[page][field];
+  return v && v.trim() ? v : defaults[page][field];
 }
 
 /** True when the owner has published a different value than the built-in one. */
-export function edited(content: Content | undefined, page: PageId, field: Field): boolean {
+export function edited(content: Content | undefined, page: PageId, field: Field, defaults: Record<PageId, PageCopy> = DEFAULTS): boolean {
   const v = content?.[page]?.[field];
-  return Boolean(v && v.trim() && v !== DEFAULTS[page][field]);
+  return Boolean(v && v.trim() && v !== defaults[page][field]);
 }

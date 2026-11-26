@@ -6,6 +6,9 @@
 // 3. Meanwhile they say where to send the full audit, which a person writes within 24 hours.
 import { useEffect, useRef, useState } from "react";
 import { api, honeypot } from "@/lib/api";
+import { firstName } from "@/lib/sq";
+import { useSite } from "@/components/SiteProvider";
+import { A } from "@/dc/runtime";
 import "./AuditBox.css";
 
 type Scores = { perf: number; seo: number; a11y: number; bp: number; lcp: number | null; shot: string | null };
@@ -58,6 +61,7 @@ function Ring({ n, label }: { n: number; label: string }) {
 }
 
 export default function AuditBox() {
+  const lang = useSite()?.lang ?? "sq";
   const [url, setUrl] = useState("");
   const [host, setHost] = useState("");
   const [urlErr, setUrlErr] = useState("");
@@ -120,6 +124,7 @@ export default function AuditBox() {
           phone: pref === "Email" ? "" : v,
           website: host,
           contact_pref: pref,
+          language: lang,
           answers: d
             ? {
                 "Google: shpejtësia (telefon)": `${d.perf}/100`,
@@ -141,7 +146,7 @@ export default function AuditBox() {
   };
 
   const d = check.data;
-  const first = name.trim().split(/\s+/)[0];
+  const first = firstName(name);
 
   return (
     <div className="ab">
@@ -181,10 +186,10 @@ export default function AuditBox() {
 
       {none && (
         <div className="ab-none">
-          <span>Pa uebfaqe, Google u tregon klientëve konkurrentët tuaj. Paketa Start ju nxjerr online për 7 ditë, nga €390.</span>
-          <a className="ab-btn" href="/cmimet">
+          <span>Pa uebfaqe, Google u tregon klientëve konkurrentët tuaj. Paketa Start ju nxjerr online për 7 ditë, nga €290.</span>
+          <A className="ab-btn" href="/cmimet">
             Shiko paketën Start
-          </a>
+          </A>
         </div>
       )}
 

@@ -23,6 +23,16 @@ MAX_CODE_ATTEMPTS = 5
 FILE_BASE = "/api/portal"
 
 
+def _who(user: ClientUser) -> str:
+    """The name shown on messages, files and approvals: the user's name, else the contact's when it is their email."""
+    if user.name:
+        return user.name
+    c = user.client
+    if c.contact_name and user.email.lower() == (c.email or "").lower():
+        return c.contact_name
+    return user.email
+
+
 class RequestCodeIn(BaseModel):
     email: EmailStr
 
@@ -72,7 +82,7 @@ def verify_code(body: VerifyIn, request: Request, response: Response, db: Sessio
     token = new_token()
     db.add(PortalSession(token_hash=hash_token(token), client_user_id=user.id, expires_at=utcnow() + PORTAL_MAX))
     user.last_login_at = user.last_seen_at = utcnow()
-    db.add(ClientActivity(client_id=user.client_id, text=f"{user.name or user.email} signed in to the portal"))
+    db.add(ClientActivity(client_id=user.client_id, text=f"{_who(user)} signed in to the portal"))
     audit(db, f"client:{user.id}", "portal.login", f"{user.email} signed in", ip=client_ip(request))
     db.commit()
     set_cookie(response, PORTAL_COOKIE, token, PORTAL_MAX)
@@ -118,7 +128,7 @@ def decide(approval_id: int, body: DecisionIn, user: ClientUser = Depends(curren
     a.status = body.decision
     a.comment = body.comment.strip()
     a.decided_at = utcnow()
-    a.decided_by = user.name or user.email
+    a.decided_by = _who(user)
     verb = "approved" if body.decision == "approved" else "asked for changes on"
     db.add(ClientActivity(client_id=user.client_id, text=f"{a.decided_by} {verb} “{a.title}”"))
     db.commit()
@@ -140,7 +150,7 @@ class MessageIn(BaseModel):
 @router.post("/messages")
 def send_message(body: MessageIn, user: ClientUser = Depends(current_client_user), db: Session = Depends(get_db)):
     rate_limit(db, f"pmsg:{user.id}", 30, 3600)
-    m = Message(client_id=user.client_id, sender="client", author_name=user.name or user.email, body=body.body.strip())
+    m = Message(client_id=user.client_id, sender="client", author_name=_who(user), body=body.body.strip())
     db.add(m)
     db.commit()
     notify.owner(db, "message", f"Mesazh nga {user.client.name}", "Mesazh i ri në portal", notify.E.p(m.body[:1500]), "/admin/portal")
@@ -170,7 +180,7 @@ async def upload(file: UploadFile = File(...), user: ClientUser = Depends(curren
         storage=kind,
         storage_key=key,
         uploaded_by="client",
-        uploader_name=user.name or user.email,
+        uploader_name=_who(user),
     )
     db.add(f)
     db.add(ClientActivity(client_id=user.client_id, text=f"{f.uploader_name} uploaded {f.name}"))

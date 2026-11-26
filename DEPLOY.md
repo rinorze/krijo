@@ -23,13 +23,18 @@ How to put krijo.studio into production. The site (Next.js, `frontend/`) and the
 | `RESEND_API_KEY` | from Resend |
 | `EMAIL_FROM` | `Krijo Studio <hello@krijo.studio>` (this is the default) |
 | `NOTIFY_EMAIL` | the inbox that gets new leads and bookings |
-| `ANTHROPIC_API_KEY` | from Anthropic. Without it the chat falls back to scripted answers. |
+| `GEMINI_API_KEY` | from Google AI Studio, with billing on so chats are not used to train Google's models. The chat's main model. |
+| `GROQ_API_KEY` | from console.groq.com. First backup when Gemini fails. |
+| `ANTHROPIC_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY` | optional (Cerebras needs a paid plan). If set, Anthropic is tried first, then Gemini, Groq, Cerebras and Mistral. Add them to the processors list on /privatesia too. Without any AI key the chat falls back to scripted answers. |
 | `AI_DAILY_CAP` | optional, default `500` model replies per day. Once the cap is reached, the chat switches to scripted answers. |
 | `CRON_SECRET` | a long random string. Vercel sends it to `/api/cron/reminders` every day at 07:00 UTC. |
 | `REVALIDATE_SECRET` | a long random string. Text you publish in admin refreshes the site. |
 | `IP_SALT` | a long random string, used to hash visitor IPs |
 | `ADMIN_LOGIN_PATH` | a secret path such as `hyr-7c2e91`. Admin sign-in opens only at `/hyr-7c2e91`. Without it, sign-in stays closed in production. |
 | `NEXT_PUBLIC_PAGESPEED_KEY` | optional Google PageSpeed key for the audit box. Restrict it to the domain. |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | for iPhone and Android alerts on new leads and chats. Run `uv run python -m app.cli vapid` once in `backend/` and paste both lines. Keep the pair: with a new pair, each phone has to turn alerts on again. |
+
+The build runs `node scripts/i18n.mjs` first. It writes the English and German pages from the Albanian source and the dictionaries in `frontend/src/i18n/`. After you change Albanian text in `src/dc`, `src/components` or `src/content`, run `npm run i18n -- --check` in `frontend/` and add any new lines it lists to `en.json` and `de.json`. Pages: `/en`, `/de` and their sub-pages. The blog and legal pages stay Albanian.
 
 Generate the random strings with:
 

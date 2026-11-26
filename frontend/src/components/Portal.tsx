@@ -8,7 +8,7 @@ import InvoiceDoc, { type InvoiceData } from "@/components/InvoiceDoc";
 import type { Invoice } from "@/admin/types";
 import { api, ApiError } from "@/lib/api";
 import { money } from "@/lib/fmt";
-import { MONTHS } from "@/lib/sq";
+import { firstName, MONTHS } from "@/lib/sq";
 import "./Portal.css";
 
 type Project = { id: number; name: string; due_date: string | null; status: string; pct: number; current_phase: string; phases: string[] };
@@ -247,7 +247,7 @@ function SignIn({ onDone, initialErr }: { onDone: () => void; initialErr: string
 function Dashboard({ me, reload }: { me: Me; reload: () => Promise<void> }) {
   const [invoice, setInvoice] = useState<InvoiceData | null>(null);
   const [err, setErr] = useState("");
-  const first = (me.user.name || me.client.contact_name || "").split(" ")[0];
+  const first = firstName(me.user.name || me.client.contact_name);
   const pending = me.approvals.filter((a) => a.status === "pending");
   const decided = me.approvals.filter((a) => a.status !== "pending");
 

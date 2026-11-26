@@ -189,19 +189,14 @@ export class Logic extends DCLogic {
     const pk = [tier.name, tier.eur, tier.monthly];
     const net = val - pk[2];
     const months = net > 0 ? Math.max(1, Math.ceil(pk[1] / net)) : 0;
+    const saved = net.toLocaleString("de-DE");
+    // whole sentences, so a translation can put the numbers where its grammar wants them
     const verdict =
-      net > 0
-        ? "Me " +
-          st.msg +
-          " mesazhe në ditë, paketa " +
-          pk[0] +
-          " kthen koston e ngritjes për rreth " +
-          months +
-          (months === 1 ? " muaj" : " muaj") +
-          " dhe pastaj kursen rreth €" +
-          net.toLocaleString("de-DE") +
-          " në muaj."
-        : "Me këtë volum, asistenti nuk ia vlen ende. Një përgjigje automatike në WhatsApp mjafton, dhe jua ngremë falas me uebfaqen.";
+      net <= 0
+        ? "Me këtë volum, asistenti nuk ia vlen ende. Një përgjigje automatike në WhatsApp mjafton, dhe jua ngremë falas me uebfaqen."
+        : months === 1
+          ? `Me ${st.msg} mesazhe në ditë, paketa ${pk[0]} kthen koston e ngritjes brenda një muaji dhe pastaj kursen rreth €${saved} në muaj.`
+          : `Me ${st.msg} mesazhe në ditë, paketa ${pk[0]} kthen koston e ngritjes për rreth ${months} muaj dhe pastaj kursen rreth €${saved} në muaj.`;
     const F = (arr) => arr.map((t) => ({ t }));
     const icon = {
       eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
@@ -380,7 +375,7 @@ export default function Ai(props: any) {
   return (
     <div className="pg-ai" style={{ display: "contents" }}>
       <div className="k">
-        <SiteNav current="ai" />{" "}
+        <SiteNav current="services" />{" "}
         <main id="main" className="wrap">
           <section
             style={{

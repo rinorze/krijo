@@ -11,6 +11,7 @@ import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 import { PR, eur } from "@/content/prices";
 import "./Main.css";
+import { ToolMarquee } from "@/components/Tools";
 
 export class Logic extends DCLogic {
   constructor(props) {
@@ -1195,43 +1196,7 @@ export default function Main(props: any) {
               {$v.tab.cap}
             </span>
           </section>{" "}
-          <section
-            style={{
-              marginTop: "56px",
-              padding: "36px var(--gutter)",
-              borderTop: "1px solid #E6E8EC",
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "20px 40px",
-            }}
-          >
-            <span className="xs" style={{ maxWidth: "220px" }}>
-              Mjetet me të cilat ndërtojmë
-            </span>{" "}
-            <div
-              style={{
-                flex: "1",
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "space-between",
-                gap: "16px 32px",
-                fontSize: "18px",
-                fontWeight: "600",
-                letterSpacing: "-.02em",
-                color: "#A3A9B2",
-              }}
-            >
-              <span>Figma</span>
-              <span>WordPress</span>
-              <span>Next.js</span>
-              <span>WooCommerce</span>
-              <span>Google</span>
-              <span>WhatsApp</span>
-              <span>Cloudflare</span>
-            </div>
-          </section>{" "}
+          <ToolMarquee />{" "}
           <section className="sec">
             <div
               style={{

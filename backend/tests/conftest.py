@@ -21,7 +21,9 @@ def _load_test_url() -> str:
 # Point the app at the test database before it is imported.
 os.environ["DATABASE_URL"] = _load_test_url()
 os.environ.pop("RESEND_API_KEY", None)
-os.environ.pop("ANTHROPIC_API_KEY", None)
+# No real AI calls in tests: the chat must answer from its scripted replies.
+for _key in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY", "MISTRAL_API_KEY"):
+    os.environ.pop(_key, None)
 os.environ.pop("BLOB_READ_WRITE_TOKEN", None)
 os.environ["CRON_SECRET"] = "test-cron-secret"
 os.environ["UPLOAD_DIR"] = str(Path(__file__).resolve().parent / ".uploads")

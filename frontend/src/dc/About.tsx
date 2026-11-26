@@ -8,6 +8,7 @@ import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 import "./About.css";
+import { ToolGrid } from "@/components/Tools";
 
 export class Logic extends DCLogic {
   renderVals() {
@@ -39,7 +40,7 @@ export class Logic extends DCLogic {
         { n: "06", h: "Thjesht para se të bukur", p: "Një faqe e bukur që askush nuk e kupton nuk sjell klientë. Fillojmë nga qartësia." },
       ],
       cmp: [
-        { k: "Çmimi", a: "Fiks, me shkrim, nga €390", b: "I lartë, shpesh me orë", c: "I ulët, shpesh i paqartë" },
+        { k: "Çmimi", a: "Fiks, me shkrim, nga €290", b: "I lartë, shpesh me orë", c: "I ulët, shpesh i paqartë" },
         { k: "Kush punon", a: "Personi me të cilin flisni", b: "Ekip junior pas shitjes", c: "Një person, pa proces të shkruar" },
         { k: "Afati", a: "7–21 ditë pune", b: "6–12 javë", c: "Varet nga ngarkesa" },
         { k: "Pas lansimit", a: "30–90 ditë mbështetje falas", b: "Me kontratë mirëmbajtjeje", c: "Rrallë" },
@@ -66,7 +67,6 @@ export class Logic extends DCLogic {
           m: "Online · Me shkrim",
         },
       ],
-      tools: ["Figma", "Next.js", "WordPress", "WooCommerce", "Cloudflare", "Google Business", "WhatsApp Business"].map((n) => ({ n })),
     };
   }
 }
@@ -102,7 +102,7 @@ export default function About(props: any) {
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
-            <div className="rule" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
+            <div className="rule nums" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
               {($v.nums ?? []).map((n: any, n$i: number) => (
                 <Fragment key={n$i}>
                   <div
@@ -274,26 +274,7 @@ export default function About(props: any) {
               </div>
             </div>
           </section>{" "}
-          <section
-            style={{
-              borderTop: "1px solid #E6E8EC",
-              padding: "36px var(--gutter)",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "14px 40px",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span className="xs" style={{ fontWeight: "500" }}>
-              Mjetet tona
-            </span>
-            {($v.tools ?? []).map((t: any, t$i: number) => (
-              <Fragment key={t$i}>
-                <span style={{ fontSize: "16px", fontWeight: "600", letterSpacing: "-0.02em", color: "#4A5059" }}>{t.n}</span>
-              </Fragment>
-            ))}
-          </section>{" "}
+          <ToolGrid />{" "}
           <section
             className="sec"
             style={{ display: "flex", flexWrap: "wrap", gap: "20px", justifyContent: "space-between", alignItems: "center" }}

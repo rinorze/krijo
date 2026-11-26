@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // English and German copies written by scripts/i18n.mjs; the Albanian sources are linted.
+    "src/i18n/gen/**",
   ]),
 ]);
 

@@ -3,6 +3,8 @@
 // Each canvas board has a logic class with `state`, `setState` and `renderVals()`; useDC runs it inside React.
 import Link from "next/link";
 import { useReducer, useRef, type AnchorHTMLAttributes } from "react";
+import { useSite } from "@/components/SiteProvider";
+import { localHref } from "@/lib/i18n";
 
 type State = Record<string, any>;
 type Patch = State | ((prev: State) => State);
@@ -54,8 +56,9 @@ export function on(v: unknown): boolean {
   return Boolean(v) && v !== "false";
 }
 
-/** <a> that uses client-side navigation for internal links. */
+/** <a> that uses client-side navigation for internal links, and keeps English and German visitors on their language. */
 export function A({ href = "", ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  if (href.startsWith("/") && !href.startsWith("/api")) return <Link href={href} {...rest} />;
+  const lang = useSite()?.lang;
+  if (href.startsWith("/") && !href.startsWith("/api")) return <Link href={localHref(href, lang)} {...rest} />;
   return <a href={href} {...rest} />;
 }

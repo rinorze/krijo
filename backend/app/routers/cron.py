@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from .. import notify
 from ..config import get_settings
 from ..db import get_db, utcnow
-from ..models import Booking, ChatConversation, Invoice, Lead, PortalCode, RateHit
+from ..models import ChatConversation, Invoice, Lead, PortalCode, RateHit
 from ..security import audit
 
 router = APIRouter(prefix="/api/cron", tags=["cron"])
@@ -39,20 +39,6 @@ def _check(request: Request) -> None:
 def reminders(request: Request, db: Session = Depends(get_db)):
     _check(request)
     now = utcnow()
-    due = db.scalars(
-        select(Booking).where(
-            Booking.status == "upcoming",
-            Booking.reminder_sent_at.is_(None),
-            Booking.starts_at > now,
-            Booking.starts_at <= now + timedelta(hours=26),
-        )
-    )
-    sent = 0
-    for b in list(due):
-        if notify.booking_reminder(db, b):
-            b.reminder_sent_at = now
-            db.commit()  # record each send at once, so a failure later in the run can't repeat it tomorrow
-            sent += 1
     invoice_reminders = 0
     today = now.date()
     overdue = db.scalars(
@@ -75,11 +61,8 @@ def reminders(request: Request, db: Session = Depends(get_db)):
     # retention: AI chats after 90 days; enquiries that never became a client 12 months after the last change
     chats = db.execute(delete(ChatConversation).where(ChatConversation.updated_at < now - timedelta(days=CHAT_DAYS))).rowcount
     stale = now - timedelta(days=LEAD_DAYS)
-    db.execute(
-        delete(Booking).where(Booking.client_id.is_(None), Booking.starts_at < stale, Booking.status != "upcoming")
-    )
     leads = db.execute(
         delete(Lead).where(Lead.client_id.is_(None), Lead.won_at.is_(None), Lead.updated_at < stale)
     ).rowcount
     db.commit()
-    return {"reminders_sent": sent, "invoice_reminders": invoice_reminders, "chats_deleted": chats, "leads_deleted": leads}
+    return {"invoice_reminders": invoice_reminders, "chats_deleted": chats, "leads_deleted": leads}
