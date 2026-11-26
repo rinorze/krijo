@@ -86,7 +86,7 @@ export class Logic extends DCLogic {
             !isPlaceholder(biz.email) && [biz.email, "mailto:" + biz.email],
             !isPlaceholder(biz.whatsapp) && ["WhatsApp", waLink(biz.whatsapp)],
             !isPlaceholder(biz.viber) && ["Viber", viberLink(biz.viber)],
-            ["Prishtinë, Kosovë", "/kontakt"],
+            ["Vushtrri, Kosovë", "/kontakt"],
             ["Na shkruani", "/kontakt"],
           ]),
         },
@@ -188,7 +188,7 @@ export default function SiteFooter(props: any) {
                   Krijo Studio
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
-                  Uebsajte, brend dhe AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Nga Prishtina.
+                  Uebsajte, brend dhe AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Nga Vushtrria.
                 </span>
                 {on($v.notJoined) && (
                   <>
@@ -290,7 +290,7 @@ export default function SiteFooter(props: any) {
                 color: "#69717D",
               }}
             >
-              <span>© <Year /> Krijo Studio{$v.nrb && <> · NRB {$v.nrb}</>} · Prishtinë</span>{" "}
+              <span>© <Year /> Krijo Studio{$v.nrb && <> · NRB {$v.nrb}</>} · Vushtrri</span>{" "}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", alignItems: "center" }}>
                 <A className="kf-a" href="/privatesia" style={{ fontSize: "12px", lineHeight: "20px" }}>
                   Privatësia

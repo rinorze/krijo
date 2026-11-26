@@ -87,7 +87,7 @@ export class Logic extends DCLogic {
             !isPlaceholder(biz.email) && [biz.email, "mailto:" + biz.email],
             !isPlaceholder(biz.whatsapp) && ["WhatsApp", waLink(biz.whatsapp)],
             !isPlaceholder(biz.viber) && ["Viber", viberLink(biz.viber)],
-            ["Prishtina, Kosovo", "/kontakt"],
+            ["Vushtrri, Kosovo", "/kontakt"],
             ["Write to us", "/kontakt"],
           ]),
         },
@@ -189,7 +189,7 @@ export default function SiteFooter(props: any) {
                   Krijo Studio
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
-                  Websites, branding and AI for businesses in Kosovo, Albania and North Macedonia. From Prishtina.
+                  Websites, branding and AI for businesses in Kosovo, Albania and North Macedonia. From Vushtrri.
 </span>
                 {on($v.notJoined) && (
                   <>
@@ -291,7 +291,7 @@ export default function SiteFooter(props: any) {
                 color: "#69717D",
               }}
             >
-              <span>© <Year /> Krijo Studio{$v.nrb && <> · Business no. {$v.nrb}</>} · Prishtina</span>{" "}
+              <span>© <Year /> Krijo Studio{$v.nrb && <> · Business no. {$v.nrb}</>} · Vushtrri</span>{" "}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", alignItems: "center" }}>
                 <A className="kf-a" href="/privatesia" style={{ fontSize: "12px", lineHeight: "20px" }}>
                   Privacy

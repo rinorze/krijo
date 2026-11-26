@@ -77,7 +77,7 @@ export class Logic extends DCLogic {
           a: "Nothing special. If you have a logo, photos or sites you like, send them in a message. They help us understand your taste.",
         },
         {
-          q: "Do you work with businesses outside Prishtina?",
+          q: "Do you work with businesses outside Vushtrri?",
           a: "Yes. We work online, so we take projects from all of Kosovo, Albania and North Macedonia.",
         },
         {

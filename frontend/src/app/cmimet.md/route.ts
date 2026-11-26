@@ -9,7 +9,7 @@ export async function GET() {
   const n = (v: number) => v.toLocaleString("de-DE");
   const md = `# Krijo Studio: çmimet
 
-Studio e vogël në Prishtinë. Uebsajte, dyqane online, brend dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut.
+Studio e vogël në Vushtrri. Uebsajte, dyqane online, brend dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut.
 Çmimet janë fikse, në euro, pa TVSH. Punojmë vetëm me shkrim: WhatsApp, Viber, email ose formulari te ${SITE_URL}/kontakt. Pa thirrje.
 
 ## Uebsajte (pagesë një herë)

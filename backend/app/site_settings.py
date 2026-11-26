@@ -16,7 +16,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "phone": "[NUMRI I TELEFONIT]",
         "whatsapp": "+383 45 964 715",
         "viber": "+383 45 964 715",
-        "address": "[ADRESA], Prishtinë, Kosovë",
+        "address": "Vushtrri, Kosovë",
         "bank": "[BANKA · IBAN]",
     },
     "money": {

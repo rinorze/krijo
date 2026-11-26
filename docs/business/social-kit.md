@@ -6,7 +6,7 @@ Studio flet gjithmonë si "ne". Nuk përmendet asnjë emër personi, asnjë ekip
 
 Teksti që studio përdor për veten:
 
-> Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.
+> Studio e vogël nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.
 
 ## Rregulla për çdo postim
 
@@ -105,7 +105,7 @@ Profili: `avatar-1080.png` kudo. Kopertinat: `facebook-cover-1640x624.png`, `lin
 **Bio** (kufiri: 150 karaktere; ky tekst ka rreth 140):
 
 ```
-Uebsajte, brende dhe asistentë AI nga Prishtina.
+Uebsajte, brende dhe asistentë AI nga Vushtrria.
 Çmim fiks, afat i shkruar: 7 deri 21 ditë.
 Vetëm me chat. Auditim falas ↓
 ```
@@ -332,13 +332,13 @@ Fillojeni në krijo.studio/kontakt ose në WhatsApp.
 **Bio / Intro** (kufiri që kemi përdorur: 101 karaktere; nuk jemi të sigurt, Facebook e ndryshon herë pas here; ky tekst ka rreth 95):
 
 ```
-Uebsajte, brende dhe AI nga Prishtina. Çmim fiks, afat i shkruar. Vetëm me chat.
+Uebsajte, brende dhe AI nga Vushtrria. Çmim fiks, afat i shkruar. Vetëm me chat.
 ```
 
 **Përshkrimi i gjatë (About), nëse ka fushë:**
 
 ```
-Studio e vogël nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës. Punojmë vetëm me chat: WhatsApp, Viber dhe email. Auditimi i faqes ekzistuese është falas.
+Studio e vogël nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës. Punojmë vetëm me chat: WhatsApp, Viber dhe email. Auditimi i faqes ekzistuese është falas.
 ```
 
 **Kategoria:** Web Designer. Kategori e dytë, nëse lejohet: Graphic Designer (për brendet).
@@ -632,7 +632,7 @@ Rregullat e Google janë kontrolluar më 2026-11-25 në faqet e listuara te "Bur
 **Përshkrimi** (kufiri: 750 karaktere; ky tekst ka rreth 520). Google nuk lejon lidhje, HTML, oferta ose çmime promocionale në përshkrim, prandaj këtu nuk ka çmime.
 
 ```
-Krijo Studio është studio e vogël nga Prishtina. Ndërtojmë uebsajte, e-shope, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çdo projekt ka çmim fiks dhe afat të shkruar në ofertë, nga 7 deri 21 ditë sipas paketës. Punojmë vetëm me shkrim: WhatsApp, Viber dhe email. Projekti fillon me një pyetësor të shkurtër, pastaj merrni ofertën me shkrim. Auditimi i faqes ekzistuese është falas dhe pa obligim.
+Krijo Studio është studio e vogël nga Vushtrria. Ndërtojmë uebsajte, e-shope, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çdo projekt ka çmim fiks dhe afat të shkruar në ofertë, nga 7 deri 21 ditë sipas paketës. Punojmë vetëm me shkrim: WhatsApp, Viber dhe email. Projekti fillon me një pyetësor të shkurtër, pastaj merrni ofertën me shkrim. Auditimi i faqes ekzistuese është falas dhe pa obligim.
 ```
 
 **Fotot e kopertinës (ide):** logoja në sfond të qetë; grafika "Çmim fiks, afat i shkruar"; ekran koncepti me etiketën "Koncept".
@@ -726,7 +726,7 @@ Websites, brands and AI assistants. Fixed price, written deadline. We work by ch
 **About / Overview** (kufiri: 2.000 karaktere [nuk jemi plotësisht të sigurt]; ky tekst ka rreth 700):
 
 ```
-Krijo Studio is a small web studio in Prishtina, Kosovo. We build websites, online shops, brand identities and AI assistants for businesses in Kosovo, Albania, North Macedonia, and for Albanian-owned and European businesses abroad.
+Krijo Studio is a small web studio in Vushtrri, Kosovo. We build websites, online shops, brand identities and AI assistants for businesses in Kosovo, Albania, North Macedonia, and for Albanian-owned and European businesses abroad.
 
 Every project has a fixed price and a written deadline, set in a written offer before any work starts. Delivery takes 7 to 21 days, depending on the package.
 

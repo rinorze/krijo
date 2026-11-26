@@ -21,7 +21,7 @@ export default async function Page() {
       <section>
         <h2>Kush jemi</h2>
         <p>
-          Faqja krijo.studio mbahet nga {b.name || "Krijo Studio"}, Prishtinë, Kosovë. Na shkruani te <a href={`mailto:${email}`}>{email}</a>.
+          Faqja krijo.studio mbahet nga {b.name || "Krijo Studio"}, Vushtrri, Kosovë. Na shkruani te <a href={`mailto:${email}`}>{email}</a>.
         </p>
       </section>
 

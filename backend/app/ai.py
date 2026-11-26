@@ -20,7 +20,7 @@ from .config import Settings, get_settings
 log = logging.getLogger("krijo.ai")
 
 KRIJO_FACTS = """
-Krijo Studio është një studio e vogël në Prishtinë që ndërton uebfaqe, identitet vizual dhe asistentë AI (chatbot)
+Krijo Studio është një studio e vogël në Vushtrri që ndërton uebfaqe, identitet vizual dhe asistentë AI (chatbot)
 për biznese të vogla në Kosovë, Shqipëri dhe Maqedoninë e Veriut. Flet si "ne". Nuk ka kontratë vjetore; kodi,
 domain-i dhe llogaritë janë të klientit.
 
@@ -105,7 +105,7 @@ FALLBACK_RULES: list[tuple[str, str]] = [
     (r"audit", "Auditimi është falas: na dërgoni linkun e faqes ose profilit tuaj te krijo.studio/kontakt dhe brenda 2 ditëve pune ju dërgojmë 5 gjëra konkrete për t'i përmirësuar."),
     (r"logo|brend|identitet", "Logo kushton €120 dhe identiteti i plotë (logo, ngjyra, fonte, udhëzues) €290."),
     (r"seo|google", "Përfshijmë SEO bazë në çdo uebfaqe. Profili Google Business dhe optimizimi lokal kushtojnë €80."),
-    (r"ku jeni|adres|where|prishtin|zyr", "Jemi në Prishtinë dhe punojmë me biznese në Kosovë, Shqipëri dhe Maqedoninë e Veriut, kryesisht online."),
+    (r"ku jeni|adres|where|prishtin|vushtrri|zyr", "Jemi në Vushtrri dhe punojmë me biznese në Kosovë, Shqipëri dhe Maqedoninë e Veriut, kryesisht online."),
     (r"pershendetje|tung|hello|hi\b|mirdita|miredita", "Përshëndetje! Jam asistenti virtual i Krijo Studio. Ju ndihmoj me çmime, afate ose si të na shkruani. Çfarë ju intereson?"),
 ]
 

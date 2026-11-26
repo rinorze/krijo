@@ -14,7 +14,7 @@ NAVY = "#0B2A5C"
 
 
 def _layout(title: str, body_html: str, footer: str = "") -> str:
-    footer = footer or "Krijo Studio · Prishtinë · krijo.studio"
+    footer = footer or "Krijo Studio · Vushtrri · krijo.studio"
     return f"""<!doctype html><html lang="sq"><body style="margin:0;background:#F4F5F7;padding:24px 12px;
 font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#111318">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">

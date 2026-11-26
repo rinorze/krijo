@@ -170,7 +170,7 @@ Kërkoni auditimin falas në krijo.studio ose shkruani te hello@krijo.studio.`,
       {
         label: "Description",
         max: 750,
-        text: `Krijo Studio është studio dizajni dhe zhvillimi nga Prishtina. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla në Kosovë, Shqipëri dhe Maqedoni të Veriut.
+        text: `Krijo Studio është studio dizajni dhe zhvillimi nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla në Kosovë, Shqipëri dhe Maqedoni të Veriut.
 
 Bëjmë uebsajte që gjenden në Google dhe sjellin rezervime e mesazhe, dyqane online, logo dhe identitet vizual, si dhe asistentë AI për WhatsApp, Instagram dhe uebsajt që përgjigjen shqip, anglisht dhe maqedonisht.
 
