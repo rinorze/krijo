@@ -54,6 +54,42 @@ Të njëjtat 12 tema përdoren në çdo platformë. Teksti përshtatet për seci
 | 11 | Pagesat me kartelë në e-shop | /cmimet |
 | 12 | Pyetësori në vend të takimit | /kontakt |
 
+## Pamjet gati dhe dy javët e para
+
+Pamjet janë te `frontend/public/brand/social/` dhe në admin → Brand kit. Çdo pamje është 1080×1350 (4:5), madhësia që Instagram e shfaq më të madhe.
+
+| Tema | Pamja |
+|---|---|
+| Hapja e profilit | `post-1-hapja.png` |
+| 1. Paketat | `post-3-cmimet.png` |
+| 2. Vetëm chat | `post-4-chat.png` |
+| 3. Çmim fiks | `post-5-cmim-fiks.png` |
+| 4. Auditimi falas | `post-2-auditim.png` |
+| 5. Koncept | `post-6-koncept.png` + ekranet nga /punet |
+| 6. Para dhe pas | ekranet e konceptit, me etiketën "Koncept" |
+| 7. Asistenti AI | `post-7-ai.png` |
+| 8. Pagesa 50/50 | `post-8-pagesa.png` |
+| 9. Lista për uebsajtin | `post-9-lista.png` |
+| 10. Google Business | `post-10-google.png` |
+| 11. Kartela në e-shop | `post-11-kartela.png` |
+| 12. Pyetësori | `post-12-pyetesori.png` |
+
+Profili: `avatar-1080.png` kudo. Kopertinat: `facebook-cover-1640x624.png`, `linkedin-cover-2256x382.png`, `x-header-1500x500.png`.
+
+**Dita e parë.** Hape profilin në Instagram dhe Facebook, vendos foton, bio-n dhe lidhjen. Posto tri pamjet e para njëra pas tjetrës (hapja, çmimet, auditimi), që profili të mos duket bosh kur dikush e hap nga mesazhi.
+
+**Pastaj** një postim çdo 2 deri 3 ditë, sipas radhës së tabelës. Instagram dhe Facebook marrin të njëjtin postim të njëjtën ditë. Me këtë ritëm, 12 temat zgjasin rreth katër javë.
+
+| Kanali | Sa shpesh | Shënim |
+|---|---|---|
+| Instagram | 2 deri 3 postime në javë, Story kur poston | Lidhja shkon në bio, jo në tekst |
+| Facebook | i njëjti postim si në Instagram | Lidhja mund të jetë në tekst |
+| LinkedIn | 1 deri 2 herë në javë | Lidhjen vendose në komentin e parë |
+| Google Business | 1 postim në javë | Butoni "Send message", jo "Call" |
+| TikTok | kur ka video gati | Mos hap TikTok pa të paktën 3 video gati |
+
+**Çdo ditë, 15 minuta.** Përgjigju çdo komenti dhe mesazhi në kanalin ku erdhi. Kur dikush pyet për çmim, dërgoji lidhjen e /cmimet dhe pyete çka i duhet.
+
 ---
 
 ## Instagram
@@ -162,17 +198,17 @@ Kërkojeni në krijo.studio/kontakt.
 ```
 
 **5. Projekti koncept** · Karusel, 6 sllajde
-Pamja: ekranet e konceptit [EMRI I KONCEPTIT] nga /punet. Etiketa "Koncept" në çdo sllajd, në cep.
+Pamja: `post-6-koncept.png` si sllajdi i parë, pastaj ekranet e konceptit Restorant Liqeni nga /punet. Etiketa "Koncept" në çdo sllajd, në cep.
 
 ```
-Koncept: [EMRI I KONCEPTIT].
+Koncept: Restorant Liqeni (emër i shpikur).
 
-Ky është shembull që e kemi bërë vetë. Nuk është projekt për klient. E bëmë për të treguar si mendojmë një faqe për [LLOJI I BIZNESIT].
+Ky është shembull që e kemi bërë vetë. Nuk është projekt për klient. E bëmë për të treguar si mendojmë një faqe për një restorant pranë liqenit.
 
 Çka synon faqja:
-• [QËLLIMI 1]
-• [QËLLIMI 2]
-• [QËLLIMI 3]
+• Menu në 3 gjuhë për turistët
+• Rezervim tavoline online
+• Porosi për marrje
 
 Numrat në koncept janë qëllime. Nuk janë rezultate.
 
@@ -366,7 +402,7 @@ Kërkojeni këtu: https://krijo.studio/kontakt
 **5. Projekti koncept** · Album
 
 ```
-Koncept: [EMRI I KONCEPTIT]. Shembull që e kemi bërë vetë, për të treguar si e mendojmë një faqe për [LLOJI I BIZNESIT]. Nuk është projekt për klient.
+Koncept: Restorant Liqeni (emër i shpikur). Shembull që e kemi bërë vetë, për të treguar si e mendojmë një faqe për një restorant pranë liqenit. Nuk është projekt për klient.
 
 Numrat brenda konceptit janë qëllime. Nuk janë rezultate të matura.
 
@@ -494,7 +530,7 @@ Kërkojeni falas te krijo.studio/kontakt
 ```
 
 **5. Koncept** · Reel 20 s, lëvizje nëpër faqe
-Fjalia e parë: "Koncept që e kemi bërë vetë për [LLOJI I BIZNESIT]." Etiketa "Koncept" gjatë gjithë videos.
+Fjalia e parë: "Koncept që e kemi bërë vetë për një restorant pranë liqenit." Etiketa "Koncept" gjatë gjithë videos.
 
 ```
 Koncept. Nuk është projekt klienti. Numrat janë qëllime. krijo.studio/punet
@@ -627,7 +663,7 @@ Auditim falas i faqes suaj: shpejtësia në telefon, qartësia, kontakti, Google
 ```
 5. **Koncept** · Ekran me etiketën "Koncept" · Buton: Learn more → /punet
 ```
-Koncept: [EMRI I KONCEPTIT]. Shembull që e kemi bërë vetë për [LLOJI I BIZNESIT]. Nuk është projekt klienti. Numrat në të janë qëllime.
+Koncept: Restorant Liqeni (emër i shpikur). Shembull që e kemi bërë vetë për një restorant pranë liqenit. Nuk është projekt klienti. Numrat në të janë qëllime.
 ```
 6. **Para dhe pas** · Dy ekrane me etiketën "Koncept" · Buton: Learn more → /punet
 ```
@@ -766,9 +802,9 @@ No obligation. Request it at krijo.studio/kontakt
 **5. Concept project** · Document post, label "Concept" on every page
 
 ```
-Concept: [CONCEPT NAME].
+Concept: Restorant Liqeni (a made-up name).
 
-This is an example we made ourselves to show how we would approach a site for [TYPE OF BUSINESS]. It is not client work. The numbers in it are goals. They are not measured results.
+This is an example we made ourselves to show how we would approach a site for a lakeside restaurant. It is not client work. The numbers in it are goals. They are not measured results.
 
 More concepts: krijo.studio/punet
 ```
