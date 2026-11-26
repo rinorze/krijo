@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Security</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="security" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Security</h1>
+<span style="font-size: 14px; color: #6E7580;">Who can get in, from where, and what they did.</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<section style="flex: 1 1 260px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<span style="font-size: 13px; color: #6E7580;">Security score</span>
+<span style="font-size: 44px; font-weight: 600; letter-spacing: -0.03em; color: {{scoreColor}};">{{score}}<span style="font-size: 20px; color: #6E7580; font-weight: 600;"> / 10</span></span>
+<span style="height: 8px; border-radius: 4px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{scoreW}}; background: {{scoreColor}};"></span></span>
+<span style="font-size: 14px; line-height: 1.5;">{{scoreNote}}</span>
+<sc-if value="{{codesOpen}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{storeCodes}}" style="height: 42px; border: 0; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer;">Mark recovery codes as stored</button>
+</sc-if>
+</section>
+<section style="flex: 2 1 420px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
+<h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 600;">Checks</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px;">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="10">
+<div style="display: flex; gap: 10px; align-items: flex-start; min-height: 34px; padding: 4px 0; font-size: 14px; line-height: 1.4;">
+<span style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{c.bg}}; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.fg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.path}}"></path></svg>
+</span>
+<span style="color: {{c.color}};">{{c.t}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<section style="border: 1px solid #E6E8EC; border-radius: 12px; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 20px;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Active sessions</h2><span style="font-size: 13px; color: #6E7580;">{{sessCount}}</span></div>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px;">
+<thead><tr style="text-align: left; color: #6E7580; font-size: 12px; background: #FAFAFB;"><th style="padding: 10px 20px; font-weight: 500;">Device</th><th style="padding: 10px 8px; font-weight: 500;">Location</th><th style="padding: 10px 8px; font-weight: 500;">Signed in with</th><th style="padding: 10px 8px; font-weight: 500;">Last active</th><th style="padding: 10px 20px; font-weight: 500; text-align: right;"></th></tr></thead>
+<tbody>
+<sc-for list="{{sessions}}" as="s" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #EFF1F3;">
+<td style="padding: 12px 20px; font-weight: 500;">{{s.d}}</td>
+<td style="padding: 12px 8px; color: #6E7580;">{{s.loc}}</td>
+<td style="padding: 12px 8px; color: #6E7580;">{{s.m}}</td>
+<td style="padding: 12px 8px;">{{s.a}}</td>
+<td style="padding: 8px 20px; text-align: right;">
+<sc-if value="{{s.isThis}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 600; color: #17784F; background: #E1F4EA; padding: 3px 8px; border-radius: 6px;">This device</span></sc-if>
+<sc-if value="{{s.other}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{s.out}}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DCE1; background: #FFFFFF; color: #B3261E; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">Sign out</button></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<section style="flex: 1 1 300px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Passkeys</h2><button type="button" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DCE1; background: #FFFFFF; color: #111318; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">+ Add passkey</button></div>
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 10px; background: #FAFAFB; font-size: 14px;">
+<span style="display: flex; align-items: center; gap: 10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L19 4M16 7l2 2M14 9l2 2"></path></svg>{{k.n}}</span>
+<span style="font-size: 12px; color: #6E7580;">{{k.d}}</span>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #6E7580;">Backup: authenticator app (TOTP), added 2 Sep</span>
+</section>
+<section style="flex: 2 1 420px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600;">Audit log</h2>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #EFF1F3; font-size: 14px; line-height: 1.45;">
+<span style="color: #6E7580; font-size: 13px;">{{l.t}}</span>
+<span>{{l.e}}<span style="color: {{l.c}}; font-size: 13px;"> {{l.x}}</span></span>
+</div>
+</sc-for>
+<span style="font-size: 12px; color: #6E7580; margin-top: 6px;">Append-only. Entries cannot be edited or deleted, even by the owner.</span>
+</section>
+</div>
+
+<section style="border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Backups · last 14 days</h2><span style="font-size: 13px; color: #6E7580;">Nightly at 03:00 · encrypted · stored in the EU · last restore test 1 Nov</span></div>
+<div style="display: flex; gap: 6px; align-items: flex-end; height: 48px;" role="img" aria-label="13 of 14 nightly backups succeeded; 9 November failed and was retried">
+<sc-for list="{{backups}}" as="b" hint-placeholder-count="14">
+<span title="{{b.t}}" style="flex: 1; height: 100%; border-radius: 4px; background: {{b.c}};"></span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #6E7580;"><span>5 Nov</span><span>9 Nov: failed, retry OK at 03:20</span><span>18 Nov</span></div>
+</section>
+
+<section style="border-radius: 12px; padding: 20px; background: #F4F5F7; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600;">How the panel is protected</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+<sc-for list="{{arch}}" as="a" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E6E8EC;">
+<b style="font-size: 14px; font-weight: 600;">{{a.t}}</b>
+<span style="font-size: 13px; line-height: 1.5; color: #6E7580;">{{a.d}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { codes: false, out: [] }; }
+  renderVals() {
+    const st = this.state;
+    const ok = 'M5 12l5 5L19 7';
+    const warn = 'M12 7v6M12 17h.01';
+    const checks = [
+      ['Panel behind Cloudflare Access', true], ['Passkey sign-in for the owner', true], ['Authenticator code as backup', true],
+      ['Login rate limit: 5 tries, 15-min lock', true], ['Only 1 admin account', true], ['Row-level security on every table', true],
+      ['Nightly encrypted backups', true], ['Restore tested in the last 30 days', true], ['HTTPS and HSTS on all domains', true],
+      ['Recovery codes stored offline', st.codes]
+    ];
+    const score = checks.filter((c) => c[1]).length;
+    const sessions = [
+      ['Windows laptop · Chrome', 'Prishtinë, KS', 'Passkey', 'Now', true],
+      ['iPhone · Safari', 'Prishtinë, KS', 'Passkey', '2 hours ago', false],
+      ['iPad · Safari', 'Tiranë, AL', 'Authenticator code', '3 days ago', false]
+    ].map(([d, loc, m, a, isThis], i) => ({ i, d, loc, m, a, isThis })).filter((s) => !st.out.includes(s.i));
+    return {
+      score, scoreW: score * 10 + '%', scoreColor: score === 10 ? '#17784F' : '#0B2A5C',
+      scoreNote: st.codes ? 'All checks pass. Review again after adding a team member.' : 'One step left: store your 10 recovery codes somewhere offline, like a printed copy in a safe place.',
+      codesOpen: !st.codes,
+      storeCodes: () => this.setState({ codes: true }),
+      checks: checks.map(([t, pass]) => ({ t, path: pass ? ok : warn, bg: pass ? '#E1F4EA' : '#FCEFD6', fg: pass ? '#17784F' : '#9A5D06', color: pass ? '#111318' : '#9A5D06' })),
+      sessCount: sessions.length + ' signed in',
+      sessions: sessions.map((s) => ({ ...s, other: !s.isThis, out: () => this.setState({ out: st.out.concat(s.i) }) })),
+      keys: [['Windows Hello · laptop', 'Added 2 Sep'], ['iPhone · iCloud Keychain', 'Added 2 Sep'], ['YubiKey 5C · in the safe', 'Added 14 Sep']].map(([n, d]) => ({ n, d })),
+      log: [
+        ['Today 18:42', 'Signed in with passkey · Windows laptop', '', '#6E7580'],
+        ['Today 17:10', 'Published page “Çmimet”', '', '#6E7580'],
+        ['Today 09:05', 'Marked invoice KRJ-2026-0013 as paid', '', '#6E7580'],
+        ['Yesterday', 'Failed sign-in from an unknown device', '· blocked by Access', '#B3261E'],
+        ['16 Nov', 'Exported client list (CSV)', '', '#6E7580'],
+        ['14 Nov', 'Changed lead stage: Vila Panorama → Proposal', '', '#6E7580']
+      ].map(([t, e, x, c]) => ({ t, e, x, c })),
+      backups: Array.from({ length: 14 }, (_, i) => ({ c: i === 4 ? '#F2B8B2' : '#C9D6EC', t: (5 + i) + ' Nov · ' + (i === 4 ? 'failed, retried OK' : 'OK') })),
+      arch: [
+        ['Cloudflare Access', 'The panel URL is blocked before it loads unless the device is approved.'],
+        ['Passkeys + TOTP', 'No passwords to steal. A code from an authenticator app is the backup.'],
+        ['Row-level security', 'The database checks every read and write against your account.'],
+        ['Encrypted EU backups', 'Nightly copies, encrypted, kept 30 days, restore tested monthly.'],
+        ['Append-only audit log', 'Every sign-in, export and publish is recorded and cannot be changed.']
+      ].map(([t, d]) => ({ t, d }))
+    };
+  }
+}
+</script>
+</body>
+</html>

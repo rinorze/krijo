@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Sa kushton një uebsajt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.art{max-width:680px}
+.art h2{margin:56px 0 16px;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;scroll-margin-top:24px}
+.art h2:first-child{margin-top:0}
+.art p{margin:0 0 20px;font-size:17px;line-height:1.75;color:#2A2E35}
+.art ul{margin:0 0 22px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.toc{display:flex;align-items:center;gap:10px;width:100%;padding:7px 0 7px 12px;border:0;border-left:2px solid #E6E8EC;background:transparent;color:#6E7580;font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;line-height:1.35}
+.toc:hover{color:#111318}
+.toc[aria-current="true"]{border-left-color:#0B2A5C;color:#111318;font-weight:600}
+.sh{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:8px;background:#F4F5F7;color:#4A5059;font-size:12.5px;font-weight:600;cursor:pointer}
+.sh:hover{background:#EFF1F3;color:#111318}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.rel{grid-template-columns:1fr}.art p{font-size:16px}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="journal" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 80px 48px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <a href="Journal.dc.html">Blogu</a> / <span style="color: #111318;">Çmime</span></nav>
+<span class="tag">Çmime</span>
+<h1 class="h1" style="max-width: 880px; font-size: clamp(38px, 5vw, 64px);">Sa kushton një uebsajt në Kosovë në 2026?</h1>
+<p class="lead" style="max-width: 620px;">Çfarë përcakton çmimin, cilat kosto harrohen dhe si t’i krahasoni ofertat pa u mashtruar nga numri i parë.</p>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #E6E8EC; color: #6E7580; font-size: 12px; font-weight: 600;">KS</span><span style="display: flex; flex-direction: column; gap: 1px; text-align: left;"><span style="font-size: 14px; font-weight: 600;">[EMRI DHE MBIEMRI]</span><span class="xs">12 nëntor 2026 · 8 min lexim</span></span></div>
+</section>
+
+<section style="padding: 0 48px 64px;">
+<div style="height: 360px; border-radius: 16px; background: radial-gradient(70% 90% at 50% 100%, #D6E0FA 0%, #EEF2FD 45%, #F7F8FC 75%); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 24px;">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="4"><div class="sheet" style="width: 220px; padding: 18px; display: flex; flex-direction: column; gap: 6px; text-align: left;"><span class="xs">{{t.n}}</span><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.03em;">{{t.r}}</span><span style="height: 4px; border-radius: 2px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{t.w}}; background: #386BE5;"></span></span></div></sc-for>
+</div>
+</section>
+
+<section style="padding: 0 48px 112px;">
+<div class="two" style="display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start;">
+<aside class="hidem" style="position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px;">
+<span class="xs" style="font-weight: 600; color: #111318;">Në këtë artikull</span>
+<div style="display: flex; flex-direction: column;"><sc-for list="{{toc}}" as="t" hint-placeholder-count="6"><button type="button" class="toc" aria-current="{{t.on}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="xs">Lexuar {{pct}}%</span><span style="height: 3px; border-radius: 2px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{pct}}%; background: #0B2A5C;"></span></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 18px; border-top: 1px solid #EFF1F3;"><button type="button" class="sh" onClick="{{copy}}">{{copyLabel}}</button><button type="button" class="sh">LinkedIn</button><button type="button" class="sh">WhatsApp</button></div>
+</aside>
+
+<article class="art">
+<h2 id="shkurt">Përgjigja e shkurtër</h2>
+<p>Një uebsajt i mirë për një biznes të vogël në Kosovë kushton zakonisht nga <b>€400 deri në €1.500</b>. Një dyqan online fillon rreth €1.200. Gjithçka nën €200 është pothuajse gjithmonë një model i gatshëm, ndërsa projektet mbi €3.000 përfshijnë sisteme me llogari, integrime ose shumë gjuhë.</p>
+<p>Por çmimi i parë që ju japin rrallë është çmimi që paguani në fund. Ja si ta lexoni një ofertë.</p>
+
+<h2 id="faktoret">Çfarë përcakton çmimin</h2>
+<p>Katër gjëra e lëvizin çmimin më shumë se gjithçka tjetër:</p>
+<ul><sc-for list="{{factors}}" as="f" hint-placeholder-count="4"><li class="ck"><span><b>{{f.h}}.</b> {{f.p}}</span></li></sc-for></ul>
+
+<h2 id="nivelet">Tre nivele çmimesh</h2>
+<p>Në ofertat që shohim çdo javë, çmimet bien zakonisht në këto intervale:</p>
+<div style="margin: 0 0 24px; border: 1px solid #E6E8EC; border-radius: 12px; overflow: hidden;">
+<table class="tbl"><thead><tr><th>Lloji</th><th>Çmimi tipik</th><th>Për kë</th></tr></thead><tbody>
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="4"><tr><td style="font-weight: 600;">{{t.n}}</td><td style="white-space: nowrap;">{{t.r}}</td><td style="color: #6E7580;">{{t.f}}</td></tr></sc-for>
+</tbody></table>
+</div>
+<div style="margin: 0 0 24px; padding: 20px 22px; border-radius: 12px; background: #F5F8FF; box-shadow: inset 0 0 0 1px #CFD9F8; display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 13px; font-weight: 600; color: #2458B3;">Këshillë</span><span style="font-size: 15px; line-height: 1.6; color: #2A2E35;">Kërkoni gjithmonë çmimin me shkrim, të ndarë sipas faqeve dhe funksioneve. Nëse dikush nuk jua ndan, nuk e di as vetë sa do të kushtojë.</span></div>
+
+<h2 id="harrohen">Kostot që harrohen</h2>
+<p>Pjesa më e madhe e surprizave vjen pas lansimit. Para se të pranoni një ofertë, pyesni për këto:</p>
+<ul><sc-for list="{{hidden}}" as="h" hint-placeholder-count="5"><li class="ck"><span>{{h.t}}</span></li></sc-for></ul>
+
+<h2 id="krahasimi">Si të krahasoni dy oferta</h2>
+<p>Mos krahasoni numrin final. Krahasoni çfarë merrni për të. Një ofertë €600 pa tekste, pa SEO dhe pa mbështetje mund të kushtojë më shumë se një ofertë €800 që i përfshin të gjitha.</p>
+<blockquote style="margin: 0 0 24px; padding: 4px 0 4px 20px; border-left: 2px solid #0B2A5C; font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; color: #111318;">Pyetja e duhur nuk është “sa kushton?”, por “sa klientë më sjell dhe sa kushton secili?”</blockquote>
+
+<h2 id="perfundimi">Përfundimi</h2>
+<p>Për shumicën e bizneseve të vogla, një faqe e personalizuar nga €400 deri në €800, me tekste të mira dhe Google Business të plotësuar, sjell më shumë se një faqe e shtrenjtë që askush nuk e gjen. Filloni të vogël, matni, dhe rriteni kur e shihni që funksionon.</p>
+
+<a href="Pricing.dc.html#llogaritesi" class="sheet hov" style="margin: 36px 0 0; padding: 24px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center;">
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600;">Llogaritni çmimin për biznesin tuaj</span><span class="sm">Zgjidhni faqet, gjuhët dhe shtesat. Çmimi del menjëherë.</span></span>
+<span class="btn">Hap llogaritësin</span>
+</a>
+
+<div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #EFF1F3; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+<sc-if value="{{noFb}}" hint-placeholder-val="{{true}}"><span style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><span class="sm" style="color: #111318; font-weight: 500;">A ju ndihmoi ky artikull?</span><button type="button" class="sh" onClick="{{yes}}">Po</button><button type="button" class="sh" onClick="{{no}}">Jo shumë</button></span></sc-if>
+<sc-if value="{{hasFb}}" hint-placeholder-val="{{false}}"><span class="sm" style="color: #1F9D61; font-weight: 500;">{{fbText}}</span></sc-if>
+<span class="xs">Përditësuar më 12 nëntor 2026</span>
+</div>
+</article>
+</div>
+</section>
+
+<section class="sec">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px;"><span class="h3">Lexoni më tej</span><a class="lnk" href="Journal.dc.html">Të gjithë artikujt →</a></div>
+<div class="rel">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="3">
+<a href="Journal.dc.html" style="display: flex; flex-direction: column; gap: 12px;"><div class="hov" style="aspect-ratio: 16 / 9; border-radius: 12px; background: {{p.bg}}; display: flex; align-items: flex-end; justify-content: flex-end; padding: 18px;"><span style="font-size: 56px; line-height: .8; font-weight: 600; letter-spacing: -0.05em; color: {{p.fg}};">{{p.g}}</span></div><span class="xs">{{p.c}} · {{p.m}} min</span><span style="font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em;">{{p.t}}</span></a>
+</sc-for>
+</div>
+</section>
+
+</div>
+<dc-import name="SiteFooter" hint-size="100%,990px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sec: 0, copied: false, fb: '' }; }
+  renderVals() {
+    const st = this.state;
+    const T = [['shkurt', 'Përgjigja e shkurtër'], ['faktoret', 'Çfarë përcakton çmimin'], ['nivelet', 'Tre nivele çmimesh'], ['harrohen', 'Kostot që harrohen'], ['krahasimi', 'Si të krahasoni dy oferta'], ['perfundimi', 'Përfundimi']];
+    return {
+      tiers: [
+        { n: 'Model i gatshëm', r: '€150–400', f: 'Kur ju duhet vetëm një kartëvizitë online', w: '18%' },
+        { n: 'Faqe biznesi', r: '€500–1.500', f: 'Shumica e bizneseve të vogla dhe të mesme', w: '45%' },
+        { n: 'Dyqan online', r: '€1.200–4.000', f: 'Kur shitni produkte me pagesë online', w: '70%' },
+        { n: 'Platformë me porosi', r: 'nga €3.000', f: 'Llogari, integrime, shumë gjuhë', w: '95%' }
+      ],
+      toc: T.map(([id, l], i) => ({ l, on: st.sec === i ? 'true' : 'false', pick: () => { this.setState({ sec: i }); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })),
+      pct: Math.round(((st.sec + 1) / T.length) * 100),
+      copy: () => this.setState({ copied: true }),
+      copyLabel: st.copied ? 'U kopjua (demo)' : 'Kopjo linkun',
+      factors: [
+        { h: 'Numri i faqeve', p: 'Çdo faqe ka dizajn, tekst dhe testim. Një faqe me 5 seksione kushton shumë më pak se 15.' },
+        { h: 'Dizajni', p: 'Një model i gatshëm i përshtatur është i lirë. Dizajni unik kërkon kohë, por ju dallon.' },
+        { h: 'Funksionet', p: 'Rezervimet, pagesat, gjuhët dhe paneli i administrimit janë punë më vete.' },
+        { h: 'Teksti dhe fotot', p: 'Nëse duhet t’i shkruajë dikush tjetër, ky është shpesh zëri më i madh.' }
+      ],
+      hidden: ['Domain-i: rreth €10–20 në vit', 'Hosting-u: €60–200 në vit, sipas trafikut', 'Ndryshimet pas lansimit: falas apo me orë?', 'Licencat e shtojcave ose të temës, që rinovohen çdo vit', 'Kush është pronari i domain-it dhe i llogarive'].map((t) => ({ t })),
+      noFb: !st.fb, hasFb: !!st.fb,
+      fbText: st.fb === 'yes' ? 'Faleminderit! Kjo na ndihmon të shkruajmë më shumë si ky.' : 'Faleminderit. Na shkruani çfarë mungonte dhe e shtojmë.',
+      yes: () => this.setState({ fb: 'yes' }), no: () => this.setState({ fb: 'no' }),
+      related: [
+        { t: 'Çmimet në faqe: t’i shfaqni apo jo?', c: 'Çmime', m: 5, g: '%', bg: '#F4F5F7', fg: '#0B2A5C' },
+        { t: 'Google Business: 10 minuta që ju sjellin klientë', c: 'Google dhe SEO', m: 5, g: 'G', bg: '#F4F5F7', fg: '#0B2A5C' },
+        { t: 'Domain .com, .al apo .mk? Çfarë të zgjidhni', c: 'Uebsajte', m: 4, g: '.al', bg: '#F4F5F7', fg: '#0B2A5C' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

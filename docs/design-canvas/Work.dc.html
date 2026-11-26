@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Krijo Studio · Punët</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+.wk{display:flex;flex-direction:column;gap:18px}
+.wk:hover .wk-t{text-decoration:underline;text-underline-offset:3px}
+.kon{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#EFF1F3;color:#4A5059;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;box-shadow:inset 0 0 0 1px #E6E8EC;color:#4A5059;font-size:12px;font-weight:500}
+.lrow{display:grid;grid-template-columns:2fr 1.2fr 1fr 2fr 24px;gap:16px;align-items:center;padding:18px 20px;border-top:1px solid #EFF1F3;font-size:14px}
+.lrow:hover{background:#FAFAFB}
+@media (max-width:900px){.wgrid{grid-template-columns:1fr}.lrow{grid-template-columns:1fr 1fr}.lrow .hidem{display:none}}
+</style>
+</helmet>
+<div class="k">
+<dc-import name="SiteNav" current="work" hint-size="100%,96px"></dc-import>
+<div class="wrap">
+
+<section style="padding: 88px 48px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+<nav class="crumb" aria-label="Ku jeni"><a href="Main.dc.html">Ballina</a> / <span style="color: #111318;">Punët</span></nav>
+<h1 class="h1" style="max-width: 940px;">Punë që mund ta shihni.<br><span class="g">Dhe pse funksionon.</span></h1>
+<p class="lead" style="max-width: 640px;">Jemi studio e re, pa portofol të fryrë. Këto janë koncepte që i ndërtuam për biznese tipike të rajonit, me të njëjtin standard që marrin klientët.</p>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: #FAFAFB; box-shadow: inset 0 0 0 1px #E6E8EC; font-size: 13px; color: #4A5059;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #B7791F;"></span>Të gjitha projektet më poshtë janë koncepte. Klientët e parë shtohen këtu me lejen e tyre.</span>
+</section>
+
+<section style="padding: 0 48px 88px;">
+<a href="Case.dc.html" class="card hov two" style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); overflow: hidden;">
+<div style="background: #E6F2F0; padding: 40px 0 0 40px; display: flex;">
+<div class="sheet" style="flex: 1; border-radius: 12px 0 0 0; display: flex; flex-direction: column; overflow: hidden; min-height: 400px;">
+<div style="height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #EFF1F3;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E6E8EC;"></span><span style="margin-left: 10px; font-size: 11px; color: #8A919C; padding: 3px 10px; border-radius: 6px; background: #F4F5F7;">vitadental-ks.com</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 24px;"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #0F766E;"><span style="width: 18px; height: 18px; border-radius: 5px; background: #0F766E;"></span>Vita Dental</span><span style="display: flex; gap: 16px; font-size: 11px; color: #6E7580;"><span>Shërbimet</span><span>Ekipi</span><span>Çmimet</span><span style="color: #FFFFFF; background: #0F766E; padding: 5px 10px; border-radius: 6px; font-weight: 600;">Rezervo</span></span></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; padding: 18px 24px 0; flex: 1;">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px;"><span style="font-size: 34px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em;">Buzëqeshje e shëndetshme, pa pritje.</span><span style="font-size: 13px; color: #6E7580; line-height: 1.5;">Rezervoni online brenda 30 sekondash. Flasim shqip, English, Deutsch.</span><span style="display: flex; gap: 8px; margin-top: 4px;"><span style="padding: 8px 12px; border-radius: 7px; background: #0F766E; color: #FFFFFF; font-size: 12px; font-weight: 600;">Rezervo termin</span><span style="padding: 8px 12px; border-radius: 7px; box-shadow: inset 0 0 0 1px #D9DCE1; font-size: 12px; font-weight: 600;">Çmimet</span></span></div>
+<div style="border-radius: 10px 10px 0 0; background: linear-gradient(160deg, #0F766E 0%, #5EB8AA 100%); position: relative;"><span style="position: absolute; left: -16px; bottom: 28px; padding: 10px 12px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(17,19,24,.14); font-size: 11px; line-height: 1.35;"><b style="display: block; font-size: 12px;">E mërkurë, 10:30</b>Termini u rezervua</span></div>
+</div>
+</div>
+</div>
+<div style="padding: 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+<div style="display: flex; gap: 8px; align-items: center;"><span class="kon">Koncept</span><span class="tag">Rast studimi</span></div>
+<span class="h2" style="font-size: 36px;">Vita Dental</span>
+<span class="p">Klinikë dentare në Prishtinë që merr shumicën e pacientëve me telefon. Ndërtuam ballinën, rezervimet online dhe një asistent që përgjigjet natën në tre gjuhë.</span>
+<div class="rule" style="grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 10px; margin-top: 6px;">
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">30 s</span><span class="xs">për një rezervim</span></div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">3</span><span class="xs">gjuhë</span></div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">24/7</span><span class="xs">përgjigje</span></div>
+</div>
+<span class="lnk" style="margin-top: 6px;">Lexo rastin e plotë →</span>
+</div>
+</a>
+</section>
+
+<section style="padding: 0 48px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Filtro sipas industrisë">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button type="button" class="chip" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.l}} <span>{{f.n}}</span></button></sc-for>
+</div>
+<div class="seg" role="group" aria-label="Pamja"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.l}}</button></sc-for></div>
+</section>
+
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
+<section style="padding: 0 48px 112px;">
+<div class="wgrid">
+<sc-for list="{{items}}" as="w" hint-placeholder-count="7">
+<a class="wk" href="Contact.dc.html">
+<div class="hov" style="aspect-ratio: 16 / 10; border-radius: 12px; background: {{w.tint}}; padding: 28px 28px 0; overflow: hidden; display: flex;">
+<div class="sheet" style="flex: 1; border-radius: 10px 10px 0 0; display: flex; flex-direction: column; overflow: hidden;">
+<div style="height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #EFF1F3;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #E6E8EC;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #E6E8EC;"></span><span style="margin-left: 8px; font-size: 10px; color: #8A919C; padding: 2px 8px; border-radius: 5px; background: #F4F5F7;">{{w.url}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;"><span style="display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: {{w.c}};"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{w.c}};"></span>{{w.n}}</span><span style="display: flex; gap: 8px; align-items: center;"><span style="width: 26px; height: 4px; border-radius: 2px; background: #E6E8EC;"></span><span style="width: 26px; height: 4px; border-radius: 2px; background: #E6E8EC;"></span><span style="padding: 4px 8px; border-radius: 5px; background: {{w.c}}; color: #FFFFFF; font-size: 9px; font-weight: 600;">{{w.btn}}</span></span></div>
+<div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; padding: 8px 18px 0; flex: 1;">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px;"><span style="font-size: 21px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #111318;">{{w.hl}}</span><span style="font-size: 10.5px; color: #6E7580; line-height: 1.45;">{{w.sub}}</span><span style="align-self: flex-start; margin-top: 4px; padding: 6px 10px; border-radius: 6px; background: {{w.c}}; color: #FFFFFF; font-size: 10px; font-weight: 600;">{{w.btn}}</span></div>
+<div style="border-radius: 8px 8px 0 0; background: linear-gradient(160deg, {{w.c}} 0%, {{w.c2}} 100%);"></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span class="wk-t" style="font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">{{w.n}}</span><span class="kon">Koncept</span></div>
+<span class="sm">{{w.ind}} · {{w.city}} — {{w.d}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;"><sc-for list="{{w.tags}}" as="t" hint-placeholder-count="3"><span class="pill">{{t.t}}</span></sc-for></div>
+</div>
+</a>
+</sc-for>
+<a href="Contact.dc.html" class="wk">
+<div class="hov" style="aspect-ratio: 16 / 10; border-radius: 12px; border: 1.5px dashed #CFD4DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; background: #FAFAFB;">
+<span class="ico" style="width: 44px; height: 44px; border-radius: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">Projekti juaj këtu</span>
+<span class="sm" style="max-width: 320px;">10 klientët e parë marrin 20% zbritje dhe shfaqen këtu, me lejen e tyre.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><span class="wk-t" style="font-size: 19px; font-weight: 600; letter-spacing: -0.015em;">Bëhuni klienti i parë</span><span class="sm">Auditim falas · Ofertë fikse brenda 24 orësh</span></div>
+</a>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<section style="padding: 0 48px 112px;">
+<div class="card" style="overflow: hidden;">
+<div class="lrow" style="border-top: 0; font-size: 12px; font-weight: 600; color: #8A919C; background: #FAFAFB;"><span>Projekti</span><span>Industria</span><span class="hidem">Qyteti</span><span class="hidem">Çfarë ndërtuam</span><span></span></div>
+<sc-for list="{{items}}" as="w" hint-placeholder-count="7">
+<a class="lrow" href="Contact.dc.html"><span style="display: flex; align-items: center; gap: 10px; font-weight: 600;"><span style="width: 12px; height: 12px; border-radius: 4px; background: {{w.c}};"></span>{{w.n}}<span class="kon">Koncept</span></span><span style="color: #4A5059;">{{w.ind}}</span><span class="hidem" style="color: #4A5059;">{{w.city}}</span><span class="hidem" style="color: #6E7580;">{{w.tagline}}</span><span style="color: #9AA0A9;">→</span></a>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section class="sec">
+<div class="two" style="display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span class="tag" style="align-self: flex-start;">Standardi</span>
+<h2 class="h2" style="font-size: 40px;">Çdo projekt kalon <span class="g">të njëjtin kontroll.</span></h2>
+<p class="p">Para se të lansojmë, matim. Nëse një faqe nuk i kalon këto shifra, nuk del online.</p>
+</div>
+<div class="rule" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+<sc-for list="{{std}}" as="s" hint-placeholder-count="4">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 2px 0 0 #386BE5;"><span style="font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">{{s.v}}</span><span style="font-size: 15px; font-weight: 600;">{{s.h}}</span><span class="sm">{{s.p}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+</div>
+<dc-import name="SiteFooter" hint-size="100%,990px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', view: 'grid' }; }
+  renderVals() {
+    const st = this.state;
+    const IND = { food: 'Ushqim', travel: 'Turizëm', shop: 'Dyqane', beauty: 'Bukuri', pro: 'Shërbime' };
+    const W = [
+      { n: 'Restorant Liqeni', k: 'food', city: 'Ohër', url: 'restorantiliqeni.mk', c: '#B4532A', c2: '#E6A57E', tint: '#FBF1EA', hl: 'Shije nga liqeni, që nga 1998.', sub: 'Menu në 3 gjuhë, rezervim tavoline dhe porosi për marrje.', btn: 'Rezervo', d: 'Menu, rezervime dhe porosi për turistët', tags: ['Uebsajt', 'Rezervime', '3 gjuhë'] },
+      { n: 'Apartamentet Deti', k: 'travel', city: 'Sarandë', url: 'apartamentetdeti.al', c: '#0369A1', c2: '#7CC3E8', tint: '#EAF4FA', hl: 'Pamje nga deti. Pa komision.', sub: 'Rezervoni direkt, paguani kaparin online, merrni çelësat pa pritje.', btn: 'Kontrollo datat', d: 'Rezervime direkte me kalendar dhe kapar', tags: ['Uebsajt', 'Rezervime', 'AI chatbot'] },
+      { n: 'Moda Store', k: 'shop', city: 'Tiranë', url: 'modastore.al', c: '#4338CA', c2: '#A5A1F0', tint: '#EFEFFC', hl: 'Koleksioni i ri i vjeshtës.', sub: 'Pagesë me kartë ose në dorë. Dërgesa në 24 orë në Tiranë.', btn: 'Bli tani', d: 'Dyqan veshjesh me pagesë dhe dërgesa', tags: ['Dyqan online', 'Instagram', 'Pagesa'] },
+      { n: 'Studio Ela', k: 'beauty', city: 'Shkup', url: 'studioela.mk', c: '#BE185D', c2: '#F3A0C4', tint: '#FCEFF5', hl: 'Termini juaj, me një prekje.', sub: 'Zgjidhni shërbimin, stilisten dhe orën. Kujtuesi vjen vetë.', btn: 'Rezervo', d: 'Sallon me rezervime dhe kujtues me SMS', tags: ['Uebsajt', 'Rezervime', 'SMS'] },
+      { n: 'Zyra Ligjore Lexa', k: 'pro', city: 'Prishtinë', url: 'lexa-ks.com', c: '#334155', c2: '#94A3B8', tint: '#F1F3F6', hl: 'Këshilla ligjore të qarta.', sub: 'E drejta e biznesit, pronës dhe punës. Konsultë e parë online.', btn: 'Kërko konsultë', d: 'Faqe profesionale me formular konsulte', tags: ['Uebsajt', 'Blog', 'SEO'] },
+      { n: 'Furra Ëmbëlsira', k: 'food', city: 'Prizren', url: 'furraembelsira.com', c: '#A16207', c2: '#E7C27A', tint: '#FBF5E8', hl: 'Torta me porosi, të freskëta çdo ditë.', sub: 'Zgjidhni tortën, datën dhe mbishkrimin. E merrni të gatshme.', btn: 'Porosit', d: 'Porosi tortash online me datë marrjeje', tags: ['Dyqan online', 'Porosi', 'Logo'] },
+      { n: 'Fitness Puls', k: 'pro', city: 'Tetovë', url: 'fitnesspuls.mk', c: '#15803D', c2: '#86D19E', tint: '#ECF7EF', hl: 'Stërvitu me plan, jo me fat.', sub: 'Orari i klasave, anëtarësimi online dhe trajnerët tanë.', btn: 'Provo falas', d: 'Anëtarësime, orare dhe chatbot në WhatsApp', tags: ['Uebsajt', 'AI chatbot', 'WhatsApp'] }
+    ];
+    const keys = ['all', 'food', 'travel', 'shop', 'beauty', 'pro'];
+    const items = W.filter((w) => st.f === 'all' || w.k === st.f).map((w) => ({ ...w, ind: IND[w.k], tags: w.tags.map((t) => ({ t })), tagline: w.d }));
+    return {
+      filters: keys.map((k) => ({ l: k === 'all' ? 'Të gjitha' : IND[k], n: k === 'all' ? W.length : W.filter((w) => w.k === k).length, on: st.f === k ? 'true' : 'false', pick: () => this.setState({ f: k }) })),
+      views: [['grid', 'Rrjetë'], ['list', 'Listë']].map(([k, l]) => ({ l, on: st.view === k ? 'true' : 'false', pick: () => this.setState({ view: k }) })),
+      isGrid: st.view === 'grid', isList: st.view === 'list',
+      items,
+      std: [
+        { v: '< 2 s', h: 'Ngarkim në celular', p: 'Matur në rrjet 4G, sepse aty janë shumica e klientëve tuaj.' },
+        { v: '90+', h: 'Rezultat në Lighthouse', p: 'Për shpejtësi, aksesueshmëri dhe SEO, në çdo faqe kryesore.' },
+        { v: 'AA', h: 'Kontrast dhe lexueshmëri', p: 'Tekst që lexohet në diell, butona që shtypen lehtë me gisht.' },
+        { v: '3', h: 'Gjuhë kur ju duhen', p: 'Shqip, anglisht dhe maqedonisht, të shkruara nga njerëz.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

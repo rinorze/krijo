@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+input{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="clients" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Clients</h1>
+<span style="font-size: 14px; color: #6E7580;">{{summary}}</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; max-width: 360px;">Search clients
+<input type="search" value="{{q}}" onInput="{{search}}" placeholder="Name or city" style="height: 42px; padding: 0 14px; border: 1px solid #D9DCE1; border-radius: 10px; font-size: 14px;"></label>
+<div style="border: 1px solid #E6E8EC; border-radius: 12px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px;">
+<thead><tr style="text-align: left; color: #6E7580; font-size: 12px; background: #FAFAFB;"><th style="padding: 10px 20px; font-weight: 500;">Client</th><th style="padding: 10px 8px; font-weight: 500;">Location</th><th style="padding: 10px 8px; font-weight: 500;">Services</th><th style="padding: 10px 8px; font-weight: 500; text-align: right;">MRR</th><th style="padding: 10px 8px; font-weight: 500;">Status</th><th style="padding: 10px 8px; font-weight: 500;">Since</th><th style="padding: 10px 20px; font-weight: 500;">Contact</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="c" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #EFF1F3;">
+<td style="padding: 14px 20px; font-weight: 500;">{{c.name}}</td>
+<td style="padding: 14px 8px;"><span style="font-size: 11px; font-weight: 600; color: #6E7580; margin-right: 6px;">{{c.cc}}</span>{{c.city}}</td>
+<td style="padding: 14px 8px; color: #2458B3;">{{c.svc}}</td>
+<td style="padding: 14px 8px; text-align: right; font-variant-numeric: tabular-nums;">{{c.mrr}}</td>
+<td style="padding: 14px 8px;"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: {{c.sc}}; background: {{c.sb}};">{{c.status}}</span></td>
+<td style="padding: 14px 8px; color: #6E7580;">{{c.since}}</td>
+<td style="padding: 14px 20px; color: #6E7580;">{{c.contact}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 24px 20px; font-size: 14px; color: #6E7580;">No clients match that search.</p></sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '' }; }
+  renderVals() {
+    const all = [
+      ['Vita Dental', 'Prishtinë', 'KS', 'Website, Chatbot', 108, 'Active', 'Sep 2026', 'Dr. Arben K.'],
+      ['Restorant Liqeni', 'Ohër', 'MK', 'Chatbot, Social', 319, 'Active', 'Sep 2026', 'Goran P.'],
+      ['Furra e Gjyshes', 'Tiranë', 'AL', 'Brand, Website', 49, 'Active', 'Oct 2026', 'Mira L.'],
+      ['AutoPro Servis', 'Prizren', 'KS', 'Website, SEO', 19, 'Active', 'Oct 2026', 'Nexhat B.'],
+      ['Apartamentet Deti', 'Durrës', 'AL', 'Chatbot', 79, 'Onboarding', 'Nov 2026', 'Elira M.'],
+      ['Kafe Rruga', 'Shkup', 'MK', 'Social', 440, 'Active', 'Aug 2026', 'Blerim A.'],
+      ['Studio Ela', 'Shkup', 'MK', 'Website, Social', 0, 'Onboarding', 'Nov 2026', 'Ela G.'],
+      ['Zyra Ligjore Lexa', 'Prishtinë', 'KS', 'Brand', 0, 'Paused', 'Jul 2026', 'Av. Dardan B.']
+    ].map(([name, city, cc, svc, mrr, status, since, contact]) => ({ name, city, cc, svc, mrr, status, since, contact }));
+    const pill = { Active: ['#17784F', '#E1F4EA'], Onboarding: ['#2458B3', '#EDF2FF'], Paused: ['#6E7580', '#EFF1F3'] };
+    const q = this.state.q.toLowerCase();
+    const list = all.filter((c) => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q));
+    return {
+      q: this.state.q,
+      search: (e) => this.setState({ q: e.target.value }),
+      summary: list.length + ' clients · €' + list.reduce((a, c) => a + c.mrr, 0).toLocaleString('de-DE') + ' MRR',
+      rows: list.map((c) => ({ ...c, mrr: c.mrr ? '€' + c.mrr : '–', sc: pill[c.status][0], sb: pill[c.status][1] })),
+      empty: list.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

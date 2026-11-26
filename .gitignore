@@ -1,0 +1,27 @@
+# secrets and local env
+.env
+.env.*
+!.env.example
+backend/.env.db
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+backend/uploads/
+backend/tests/.uploads/
+
+# node / next
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# vercel and tools
+.vercel/
+.impeccable/
+.DS_Store
+Thumbs.db

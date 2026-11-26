@@ -1,0 +1,542 @@
+"use client";
+// Leads: a pipeline board from website forms and hand-added leads. Click a card to see, edit, move or convert it.
+import { useRouter } from "next/navigation";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { adminApi } from "@/components/AdminProvider";
+import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
+import { ago, date, eur } from "@/lib/fmt";
+
+// The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
+type Estimate = {
+  type?: string;
+  pages?: number | null;
+  languages?: string[] | string | null;
+  options?: string[];
+  total_eur?: number;
+  monthly_eur?: number;
+  shown_total?: string;
+  currency?: string;
+  days?: number;
+  rush?: boolean;
+};
+type LeadDetails = { contact_pref?: string; estimate?: Estimate; answers?: Record<string, string>; [key: string]: unknown };
+
+type Lead = {
+  id: number;
+  created_at: string;
+  stage: Stage;
+  source: string;
+  kind: string;
+  business: string;
+  contact_name: string;
+  email: string;
+  phone: string;
+  city: string;
+  country: string;
+  service: string;
+  value_eur: number;
+  budget: string;
+  timeline: string;
+  website: string;
+  message: string;
+  details: LeadDetails;
+  notes: string;
+  client_id: number | null;
+  activity?: { at: string; text: string }[];
+};
+type Stage = "new" | "contacted" | "audit" | "proposal" | "won" | "lost";
+
+const STAGES: [Stage, string][] = [
+  ["new", "New"],
+  ["contacted", "Contacted"],
+  ["audit", "Audit sent"],
+  ["proposal", "Proposal"],
+  ["won", "Won"],
+  ["lost", "Lost"],
+];
+const STAGE_NAME = Object.fromEntries(STAGES) as Record<Stage, string>;
+const COUNTRY_NAME: Record<string, string> = Object.fromEntries(COUNTRIES);
+// Questions from the /kontakt step form are stored in Albanian; show them in English here.
+const ANSWER_LABEL: Record<string, string> = { "Lloji i biznesit": "Business type", "Klientët sot": "Customers come from", "Pengesa kryesore": "Main problem" };
+
+const SOURCES = ["Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Google", "LinkedIn", "Referral", "Phone", "Other"];
+const EDITABLE = ["business", "contact_name", "email", "phone", "city", "country", "service", "value_eur", "source", "notes"] as const;
+type Form = Record<(typeof EDITABLE)[number], string>;
+
+/** The form takes "biznesi.com" or an Instagram handle like "@biznesi". */
+const siteHref = (w: string) =>
+  /^https?:/i.test(w) ? w : w.startsWith("@") ? `https://instagram.com/${encodeURIComponent(w.slice(1))}` : `https://${w}`;
+const name = (l: Lead) => l.business || l.contact_name || `Lead #${l.id}`;
+const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Referral", notes: "" };
+const toForm = (l: Lead): Form => ({ ...blank, ...Object.fromEntries(EDITABLE.map((k) => [k, String(l[k] ?? "")])) }) as Form;
+const fromForm = (f: Form) => ({ ...f, value_eur: Math.max(0, Math.round(Number(f.value_eur) || 0)) });
+
+export default function Leads() {
+  const router = useRouter();
+  const [cc, setCc] = useState("all");
+  const [q, setQ] = useState("");
+  const [query, setQuery] = useState("");
+  const [showLost, setShowLost] = useState(false);
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [adding, setAdding] = useState(false);
+  useQueryChange("id", (v) => setOpenId(Number(v)));
+  useQueryChange("new", () => setAdding(true));
+
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(q.trim()), 250);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  const params = new URLSearchParams();
+  if (cc !== "all") params.set("country", cc);
+  if (query) params.set("q", query);
+  const list = useLoad<Lead[]>("/api/admin/leads" + (params.size ? "?" + params : ""));
+  const leads = useMemo(() => list.data ?? [], [list.data]);
+  const openLeads = leads.filter((l) => !["won", "lost"].includes(l.stage));
+  const cols = STAGES.filter(([k]) => k !== "lost" || showLost);
+
+  const upsert = (l: Lead) => list.set((ls) => (ls ? (ls.some((x) => x.id === l.id) ? ls.map((x) => (x.id === l.id ? l : x)) : [l, ...ls]) : [l]));
+
+  return (
+    <Shell current="leads">
+      <Head title="Leads" sub="From the website forms, price estimates, audits and leads you add by hand. Click a card to open it.">
+        <button type="button" className="ad-btn" onClick={() => setAdding(true)}>
+          + Add lead
+        </button>
+      </Head>
+
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <Seg label="Country" value={cc} options={[["all", "All"], ...COUNTRIES]} onChange={setCc} />
+        <input className="ad-input ad-search" type="search" placeholder="Search name, email, city…" aria-label="Search leads" value={q} onChange={(e) => setQ(e.target.value)} />
+        <label className="ad-check">
+          <input type="checkbox" checked={showLost} onChange={(e) => setShowLost(e.target.checked)} /> Show lost
+        </label>
+        <span className="ad-small ad-muted">
+          {openLeads.length} open · {eur(openLeads.reduce((a, l) => a + l.value_eur, 0))} in pipeline
+        </span>
+      </div>
+      <Err>{list.err}</Err>
+
+      <div className="ad-split">
+        <div className="list" style={{ overflowX: "auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols.length}, minmax(200px, 1fr))`, gap: 12, minWidth: cols.length * 212 }}>
+            {cols.map(([k, n]) => {
+              const items = leads.filter((l) => l.stage === k);
+              return (
+                <div key={k} style={{ display: "flex", flexDirection: "column", gap: 8, padding: 10, borderRadius: 12, background: "#FAFAFB" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", padding: "2px 4px 6px", fontSize: 13, fontWeight: 600 }}>
+                    <span>{n}</span>
+                    <span style={{ fontWeight: 500, color: "#6E7580" }}>
+                      {items.length} · {eur(items.reduce((a, l) => a + l.value_eur, 0))}
+                    </span>
+                  </div>
+                  {items.map((l) => (
+                    <button
+                      key={l.id}
+                      type="button"
+                      onClick={() => setOpenId(l.id)}
+                      aria-pressed={l.id === openId}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                        textAlign: "left",
+                        padding: 12,
+                        borderRadius: 10,
+                        border: `1.5px solid ${l.id === openId ? "#0B2A5C" : "#E6E8EC"}`,
+                        background: "#FFFFFF",
+                        color: "#111318",
+                        fontSize: 13,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <b style={{ fontSize: 14, fontWeight: 600, overflowWrap: "anywhere" }}>{name(l)}</b>
+                      {l.service && <Pill tone="blue">{l.service}</Pill>}
+                      <span style={{ display: "flex", justifyContent: "space-between", gap: 6, color: "#6E7580", fontSize: 12 }}>
+                        <span>{[l.country, l.city, l.source].filter(Boolean).join(" · ")}</span>
+                        <b style={{ color: "#111318", fontWeight: 600 }}>{eur(l.value_eur)}</b>
+                      </span>
+                      <span style={{ color: "#8A919C", fontSize: 12 }}>{ago(l.created_at)}</span>
+                    </button>
+                  ))}
+                  {!items.length && <span style={{ padding: "8px 4px", fontSize: 12, color: "#8A919C" }}>{list.loading ? "Loading…" : "Nothing here"}</span>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        {openId != null && (
+          <LeadPanel
+            key={openId}
+            id={openId}
+            onClose={() => setOpenId(null)}
+            onChange={upsert}
+            onDelete={(id) => {
+              list.set((ls) => ls?.filter((x) => x.id !== id) ?? null);
+              setOpenId(null);
+            }}
+            onClient={(cid) => router.push(`/admin/clients?id=${cid}`)}
+          />
+        )}
+      </div>
+
+      {adding && (
+        <AddLead
+          onClose={() => setAdding(false)}
+          onAdded={(l) => {
+            upsert(l);
+            setAdding(false);
+            setOpenId(l.id);
+          }}
+        />
+      )}
+    </Shell>
+  );
+}
+
+function LeadPanel({
+  id,
+  onClose,
+  onChange,
+  onDelete,
+  onClient,
+}: {
+  id: number;
+  onClose: () => void;
+  onChange: (l: Lead) => void;
+  onDelete: (id: number) => void;
+  onClient: (clientId: number) => void;
+}) {
+  const one = useLoad<Lead>(`/api/admin/leads/${id}`);
+  const act = useAction();
+  const [edit, setEdit] = useState<Form | null>(null);
+  const l = one.data;
+
+  const save = async (patch: Record<string, unknown>, ok: string) => {
+    const r = await act.run(() => adminApi<Lead>(`/api/admin/leads/${id}`, { method: "PATCH", body: patch }), ok);
+    if (r) {
+      one.set(r);
+      onChange(r);
+    }
+    return r;
+  };
+
+  if (!l)
+    return (
+      <aside className="ad-panel">
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <span className="ad-muted">{one.err || "Loading…"}</span>
+          <button type="button" className="ad-x" aria-label="Close details" onClick={onClose}>
+            ×
+          </button>
+        </div>
+      </aside>
+    );
+
+  const est = l.details?.estimate;
+  const answers = Object.entries(l.details?.answers ?? {});
+  return (
+    <aside className="ad-panel" aria-label={`Lead ${name(l)}`}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <h2>{name(l)}</h2>
+          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <Pill tone={l.stage === "won" ? "green" : l.stage === "lost" ? "red" : "navy"}>{STAGE_NAME[l.stage]}</Pill>
+            <Pill>{l.source}</Pill>
+          </span>
+        </div>
+        <button type="button" className="ad-x" aria-label="Close details" onClick={onClose}>
+          ×
+        </button>
+      </div>
+
+      {edit ? (
+        <form
+          className="ad-form"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (await save(fromForm(edit), "Lead saved")) setEdit(null);
+          }}
+        >
+          <LeadFields f={edit} set={setEdit} />
+          <Err>{act.err}</Err>
+          <div className="ad-actions">
+            <button type="submit" className="ad-btn sm" disabled={act.busy}>
+              Save
+            </button>
+            <button type="button" className="ad-btn sm sec" onClick={() => setEdit(null)}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <dl className="ad-kv">
+            <dt>Contact</dt>
+            <dd>{l.contact_name || "—"}</dd>
+            <dt>Email</dt>
+            <dd>{l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : "—"}</dd>
+            <dt>Phone</dt>
+            <dd>{l.phone ? <a href={`tel:${l.phone.replace(/\s/g, "")}`}>{l.phone}</a> : "—"}</dd>
+            <dt>Location</dt>
+            <dd>{[l.city, COUNTRY_NAME[l.country] ?? l.country].filter(Boolean).join(", ") || "—"}</dd>
+            <dt>Service</dt>
+            <dd>{l.service || "—"}</dd>
+            <dt>Value</dt>
+            <dd>{eur(l.value_eur)}</dd>
+            {l.website && (
+              <>
+                <dt>Website</dt>
+                <dd>
+                  <a href={siteHref(l.website)} target="_blank" rel="noreferrer noopener">
+                    {l.website}
+                  </a>
+                </dd>
+              </>
+            )}
+            {l.budget && (
+              <>
+                <dt>Budget</dt>
+                <dd>{l.budget}</dd>
+              </>
+            )}
+            {l.timeline && (
+              <>
+                <dt>Timeline</dt>
+                <dd>{l.timeline}</dd>
+              </>
+            )}
+            {l.details?.contact_pref && (
+              <>
+                <dt>Prefers</dt>
+                <dd>{l.details.contact_pref}</dd>
+              </>
+            )}
+            <dt>Received</dt>
+            <dd>{date(l.created_at)}</dd>
+          </dl>
+          {l.message && (
+            <div className="ad-sep">
+              <h3>Message</h3>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{l.message}</p>
+            </div>
+          )}
+          {answers.length > 0 && (
+            <div className="ad-sep">
+              <h3>Form answers</h3>
+              <dl className="ad-kv">
+                {answers.map(([q, a]) => (
+                  <Fragment key={q}>
+                    <dt>{ANSWER_LABEL[q] ?? q}</dt>
+                    <dd>{a}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            </div>
+          )}
+          {est && (
+            <div className="ad-sep">
+              <h3>Price estimate</h3>
+              <dl className="ad-kv">
+                <dt>Type</dt>
+                <dd>{est.type}</dd>
+                {est.pages != null && (
+                  <>
+                    <dt>Pages</dt>
+                    <dd>{est.pages}</dd>
+                  </>
+                )}
+                {est.languages != null && (
+                  <>
+                    <dt>Languages</dt>
+                    <dd>{Array.isArray(est.languages) ? est.languages.join(", ") : est.languages}</dd>
+                  </>
+                )}
+                {Array.isArray(est.options) && est.options.length > 0 && (
+                  <>
+                    <dt>Extras</dt>
+                    <dd>{est.options.join(", ")}</dd>
+                  </>
+                )}
+                <dt>Total</dt>
+                <dd>
+                  {eur(est.total_eur)}
+                  {est.monthly_eur ? ` + ${eur(est.monthly_eur)}/month` : ""}
+                  {est.shown_total && est.currency !== "EUR" ? ` (shown as ${est.shown_total})` : ""}
+                </dd>
+                {est.days && (
+                  <>
+                    <dt>Delivery</dt>
+                    <dd>
+                      {est.days} days{est.rush ? " · rush" : ""}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </div>
+          )}
+          <div className="ad-sep">
+            <h3>Notes</h3>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", color: l.notes ? "#111318" : "#8A919C" }}>
+              {l.notes || "No notes yet."}
+            </p>
+          </div>
+          <div className="ad-actions">
+            <button type="button" className="ad-btn sm sec" onClick={() => setEdit(toForm(l))}>
+              Edit
+            </button>
+            {l.email && (
+              <a className="ad-btn sm sec" href={`mailto:${l.email}`}>
+                Email
+              </a>
+            )}
+          </div>
+        </>
+      )}
+
+      <div className="ad-sep">
+        <h3>Move to</h3>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {STAGES.filter(([k]) => k !== l.stage).map(([k, n]) => (
+            <button key={k} type="button" className="ad-btn sm sec" disabled={act.busy} onClick={() => save({ stage: k }, `Moved to ${n}`)}>
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="ad-sep">
+        {l.client_id ? (
+          <>
+            <button type="button" className="ad-btn" onClick={() => onClient(l.client_id!)}>
+              Open client
+            </button>
+            <a className="ad-btn sec" href={`/admin/templates?client=${l.client_id}`}>
+              Start a project from a template
+            </a>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="ad-btn"
+            disabled={act.busy}
+            onClick={async () => {
+              const r = await act.run(() => adminApi<{ client_id: number }>(`/api/admin/leads/${id}/convert`, { method: "POST" }), "Client created");
+              if (r) onClient(r.client_id);
+            }}
+          >
+            Convert to client
+          </button>
+        )}
+        {!edit && <Err>{act.err}</Err>}
+      </div>
+
+      {!!l.activity?.length && (
+        <div className="ad-sep">
+          <h3>Activity</h3>
+          {[...l.activity].reverse().map((a, i) => (
+            <span key={i} style={{ fontSize: 13, lineHeight: 1.45 }}>
+              {a.text}
+              <br />
+              <span className="ad-muted">{ago(a.at)}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      <button
+        type="button"
+        className="ad-btn sm danger"
+        style={{ alignSelf: "flex-start" }}
+        disabled={act.busy}
+        onClick={async () => {
+          if (!window.confirm(`Delete ${name(l)}? This removes the lead and its activity for good.`)) return;
+          const r = await act.run(() => adminApi(`/api/admin/leads/${id}`, { method: "DELETE" }), "Lead deleted");
+          if (r) onDelete(id);
+        }}
+      >
+        Delete lead
+      </button>
+      {act.Toast}
+    </aside>
+  );
+}
+
+function LeadFields({ f, set }: { f: Form; set: (f: Form) => void }) {
+  const bind = (k: keyof Form) => ({ value: f[k], onChange: (e: { target: { value: string } }) => set({ ...f, [k]: e.target.value }) });
+  return (
+    <>
+      <div className="ad-grid2">
+        <Field label="Business">
+          <input className="ad-input" maxLength={160} {...bind("business")} />
+        </Field>
+        <Field label="Contact person">
+          <input className="ad-input" maxLength={120} {...bind("contact_name")} />
+        </Field>
+        <Field label="Email">
+          <input className="ad-input" type="email" maxLength={254} {...bind("email")} />
+        </Field>
+        <Field label="Phone">
+          <input className="ad-input" type="tel" maxLength={40} {...bind("phone")} />
+        </Field>
+        <Field label="City">
+          <input className="ad-input" maxLength={80} {...bind("city")} />
+        </Field>
+        <Field label="Country">
+          <select className="ad-input" {...bind("country")}>
+            <option value="">—</option>
+            {COUNTRIES.map(([k, n]) => (
+              <option key={k} value={k}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Service">
+          <input className="ad-input" maxLength={120} placeholder="Website, Chatbot…" {...bind("service")} />
+        </Field>
+        <Field label="Value (€)">
+          <input className="ad-input" type="number" min={0} step={10} {...bind("value_eur")} />
+        </Field>
+        <Field label="Source">
+          <select className="ad-input" {...bind("source")}>
+            {[...new Set([f.source, ...SOURCES])].filter(Boolean).map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </Field>
+      </div>
+      <Field label="Notes">
+        <textarea className="ad-input" maxLength={4000} {...bind("notes")} />
+      </Field>
+    </>
+  );
+}
+
+function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Lead) => void }) {
+  const [f, setF] = useState<Form>(blank);
+  const act = useAction();
+  return (
+    <Modal title="Add a lead" onClose={onClose}>
+      <form
+        className="ad-form"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const r = await act.run(() => adminApi<Lead>("/api/admin/leads", { body: fromForm(f) }), "Lead added");
+          if (r) onAdded(r);
+        }}
+      >
+        <LeadFields f={f} set={setF} />
+        <Err>{act.err}</Err>
+        <div className="ad-actions">
+          <button type="submit" className="ad-btn" disabled={act.busy}>
+            {act.busy ? "Adding…" : "Add lead"}
+          </button>
+          <button type="button" className="ad-btn sec" onClick={onClose}>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

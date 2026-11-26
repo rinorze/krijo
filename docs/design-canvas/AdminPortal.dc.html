@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Client portal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EFF1F3;font-size:14px}
+.row:first-child{border-top:0}
+.st{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EFF1F3}
+.set:first-of-type{border-top:0}
+</style>
+</helmet>
+<div class="k" style="display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;"><dc-import current="portal" name="AdminSide" hint-size="248px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px;">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Client portal</h1><span class="sm">What each client sees when they sign in: progress, approvals, files, invoices and messages.</span></div>
+<div style="display: flex; gap: 8px; align-items: center;"><span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span><button type="button" class="btn">+ Invite client</button></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><span class="xs" style="margin-right: 4px;">Preview as</span><sc-for list="{{clients}}" as="c" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: {{c.c}}; opacity: 1;"></span>{{c.n}}</button></sc-for></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+<div style="flex: 3 1 620px; min-width: 0; border-radius: 16px; background: #F4F5F7; padding: 20px;">
+<div class="sheet" style="overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #EFF1F3;">
+<span style="display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B2A5C"></rect><circle cx="11" cy="16" r="4.4" fill="#FFFFFF"></circle><circle cx="21" cy="16" r="4.4" fill="#FFFFFF"></circle><rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF"></rect></svg>Krijo Studio <span style="font-weight: 500; color: #9AA0A9;">/ {{cl.n}}</span></span>
+<span style="display: flex; align-items: center; gap: 8px;"><span class="xs">Shqip</span><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: {{cl.c}}; color: #FFFFFF; font-size: 12px; font-weight: 600;">{{cl.ini}}</span></span>
+</div>
+<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;"><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.03em;">Mirë se vini, {{cl.who}}</span><span class="sm">{{cl.proj}}</span></span><span style="font-size: 13px; font-weight: 600; color: #2458B3;">{{cl.eta}}</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600;">Progresi</span><span style="color: #6E7580;">{{cl.pct}}%</span></div>
+<span style="height: 6px; border-radius: 3px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{cl.pctW}}; background: #0B2A5C;"></span></span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;"><sc-for list="{{phases}}" as="p" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: {{p.w}}; color: {{p.c}};"><span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 10px; font-weight: 700;">{{p.m}}</span>{{p.l}}</span></sc-for></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 15px; font-weight: 600;">Pret miratimin tuaj <span class="st" style="background: {{apprBg}}; color: {{apprFg}}; margin-left: 6px;">{{apprCount}}</span></span>
+<sc-for list="{{approvals}}" as="a" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E6E8EC;">
+<span style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 600;">{{a.t}}</span><span class="xs">{{a.d}} · {{a.when}}</span></span>
+<sc-if value="{{a.open}}" hint-placeholder-val="{{true}}"><span style="display: flex; gap: 6px;"><button type="button" class="btn w" style="height: 34px; padding: 0 12px; font-size: 13px;" onClick="{{a.change}}">Kërko ndryshime</button><button type="button" class="btn" style="height: 34px; padding: 0 12px; font-size: 13px;" onClick="{{a.ok}}">Mirato</button></span></sc-if>
+<sc-if value="{{a.closed}}" hint-placeholder-val="{{false}}"><span class="st" style="background: {{a.sbg}}; color: {{a.sfg}};">{{a.sl}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;">
+<div style="padding: 16px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E6E8EC;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;"><span style="font-size: 15px; font-weight: 600;">Skedarët</span><span class="lnk" style="font-size: 13px;">+ Ngarko</span></div>
+<sc-for list="{{cl.files}}" as="f" hint-placeholder-count="4"><div class="row"><span style="display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #EFF1F3; color: #6E7580;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 1px;"><span style="font-weight: 500;">{{f.n}}</span><span class="xs">{{f.s}} · nga {{f.by}}</span></span></div></sc-for>
+</div>
+<div style="padding: 16px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E6E8EC;">
+<div style="margin-bottom: 4px;"><span style="font-size: 15px; font-weight: 600;">Faturat</span></div>
+<sc-for list="{{cl.inv}}" as="i" hint-placeholder-count="2"><div class="row"><span style="flex: 1; display: flex; flex-direction: column; gap: 1px;"><span style="font-weight: 500;">{{i.d}}</span><span class="xs">{{i.no}} · {{i.date}}</span></span><span style="font-weight: 600;">{{i.a}}</span><span class="st" style="background: {{i.sbg}}; color: {{i.sfg}};">{{i.s}}</span></div></sc-for>
+</div>
+</div>
+
+<div style="padding: 16px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E6E8EC; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-size: 15px; font-weight: 600;">Mesazhet</span>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="3"><div style="align-self: {{m.al}}; max-width: 78%; display: flex; flex-direction: column; gap: 3px;"><span class="xs" style="text-align: {{m.ta}};">{{m.by}} · {{m.at}}</span><span style="padding: 9px 12px; border-radius: {{m.br}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 13.5px; line-height: 1.45;">{{m.t}}</span></div></sc-for>
+<form onSubmit="{{send}}" style="display: flex; gap: 8px;"><input class="fld" type="text" value="{{draft}}" onInput="{{setDraft}}" placeholder="Shkruani një mesazh për {{cl.who}}…" style="height: 40px;"><button type="submit" class="btn">Dërgo</button></form>
+</div>
+</div>
+</div>
+</div>
+
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 15px; font-weight: 600; margin-bottom: 6px;">Portal settings · {{cl.n}}</span>
+<sc-for list="{{sets}}" as="s" hint-placeholder-count="5"><div class="set"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 500;">{{s.l}}</span><span class="xs">{{s.d}}</span></span><button type="button" class="sw" role="switch" aria-checked="{{s.on}}" aria-label="{{s.l}}" onClick="{{s.tog}}"></button></div></sc-for>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-size: 15px; font-weight: 600;">Access</span>
+<div style="display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #FAFAFB; box-shadow: inset 0 0 0 1px #E6E8EC;"><span style="flex: 1; font-size: 13px; color: #4A5059; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">portal.krijo.studio/{{cl.slug}}</span><button type="button" class="btn w" style="height: 30px; padding: 0 10px; font-size: 12.5px;" onClick="{{copy}}">{{copyLabel}}</button></div>
+<span class="xs">Sign-in with a one-time email code. No passwords to remember.</span>
+<div style="display: flex; justify-content: space-between; font-size: 13px; padding-top: 10px; border-top: 1px solid #EFF1F3;"><span style="color: #6E7580;">Last seen</span><span style="font-weight: 600;">{{cl.last}}</span></div>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 15px; font-weight: 600; margin-bottom: 6px;">Activity</span>
+<sc-for list="{{cl.log}}" as="l" hint-placeholder-count="4"><div style="display: flex; gap: 10px; padding: 8px 0; font-size: 13px;"><span style="flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #B8BEC7;"></span><span style="flex: 1; color: #2A2E35;">{{l.t}}</span><span class="xs">{{l.at}}</span></div></sc-for>
+</div>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { client: 'vita', appr: {}, extra: {}, draft: '', set: {}, copied: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const C = {
+      vita: { n: 'Vita Dental', who: 'Arta', ini: 'V', c: '#0F766E', slug: 'vita-dental', proj: 'Uebsajt Biznes + AI Rezervime', phase: 2, pct: 62, eta: 'Lansimi: 4 dhjetor', last: '2 hours ago',
+        appr: [['a1', 'Dizajni i ballinës, versioni 2', 'Figma · 3 ekrane', 'dërguar dje'], ['a2', 'Teksti i çmimeve (SQ, EN, DE)', 'Dokument · 2 faqe', 'dërguar sot']],
+        files: [['Udhëzuesi i brendit.pdf', '2,4 MB', 'Krijo'], ['Fotot e klinikës', '24 skedarë', 'Arta'], ['Kontrata e nënshkruar.pdf', '310 KB', 'Krijo'], ['Brief-i.pdf', '180 KB', 'Krijo']],
+        inv: [['KRJ-2026-0014', 'Kapari 50%', '€690', 'Paguar', '12 nëntor'], ['KRJ-2026-0019', 'Pjesa finale 50%', '€690', 'Në lansim', '4 dhjetor']],
+        msgs: [['them', 'Arta', 'A mund ta shtojmë gjermanishten edhe te faqja e çmimeve?', '10:12'], ['me', 'Krijo Studio', 'Po, është në plan. Do ta shihni në raundin e ardhshëm të dizajnit.', '10:20']],
+        log: [['Arta opened the homepage design', '2 h'], ['Invoice KRJ-2026-0014 paid', '7 days'], ['Arta uploaded 24 photos', '8 days'], ['Contract signed', '9 days']] },
+      moda: { n: 'Moda Store', who: 'Blerta', ini: 'M', c: '#4338CA', slug: 'moda-store', proj: 'Dyqan online · 50 produkte', phase: 1, pct: 35, eta: 'Lansimi: 18 dhjetor', last: 'Yesterday',
+        appr: [['b1', 'Faqja e produktit, dizajni', 'Figma · desktop dhe celular', 'dërguar 2 ditë më parë']],
+        files: [['Lista e produkteve.xlsx', '96 KB', 'Blerta'], ['Fotot e koleksionit', '118 skedarë', 'Blerta'], ['Kontrata e nënshkruar.pdf', '305 KB', 'Krijo']],
+        inv: [['AL-2026-006', 'Kapari 50%', '€745', 'Paguar', '4 nëntor'], ['AL-2026-011', 'Pjesa finale 50%', '€745', 'Në lansim', '18 dhjetor']],
+        msgs: [['them', 'Blerta', 'Fotot e reja i ngarkova sot. A mjaftojnë?', '09:41']],
+        log: [['Blerta uploaded 118 photos', '1 day'], ['Design review call', '3 days'], ['Invoice AL-2026-006 paid', '15 days']] },
+      deti: { n: 'Apartamentet Deti', who: 'Genta', ini: 'D', c: '#0369A1', slug: 'apartamentet-deti', proj: 'Uebsajt + rezervime direkte', phase: 3, pct: 92, eta: 'Lansimi: 20 nëntor', last: '20 minutes ago',
+        appr: [['c1', 'Kontrolli final para lansimit', 'Lista me 18 pika', 'dërguar sot']],
+        files: [['Kalendari i rezervimeve.ics', '12 KB', 'Genta'], ['Fotot e apartamenteve', '36 skedarë', 'Krijo'], ['Tekstet në anglisht.docx', '64 KB', 'Krijo']],
+        inv: [['AL-2026-003', 'Kapari 50%', '€520', 'Paguar', '22 tetor'], ['AL-2026-015', 'Pjesa finale 50%', '€520', 'Për t’u paguar', '20 nëntor']],
+        msgs: [['them', 'Genta', 'Linku i kaparit funksionon. Faleminderit!', '11:05'], ['me', 'Krijo Studio', 'Shkëlqyeshëm. Nesër në 10:00 e hapim për publikun.', '11:12']],
+        log: [['Genta tested the deposit link', '20 min'], ['Final invoice sent', '1 day'], ['English texts approved', '3 days']] }
+    };
+    const k = st.client;
+    const cl = C[k];
+    const PH = ['Brief', 'Dizajni', 'Ndërtimi', 'Lansimi'];
+    const sv = (id, v) => (st.appr[id] ? st.appr[id] : v);
+    const approvals = cl.appr.map(([id, t, d, when]) => {
+      const s = st.appr[id] || '';
+      return { t, d, when, open: !s, closed: !!s, sl: s === 'ok' ? 'Miratuar' : 'Ndryshime të kërkuara', sbg: s === 'ok' ? '#EAF6EF' : '#FBF3E4', sfg: s === 'ok' ? '#17704A' : '#8A5A12',
+        ok: () => this.setState({ appr: { ...st.appr, [id]: 'ok' } }), change: () => this.setState({ appr: { ...st.appr, [id]: 'chg' } }) };
+    });
+    const openCount = approvals.filter((a) => a.open).length;
+    const extra = st.extra[k] || [];
+    const msgs = cl.msgs.concat(extra).map(([w, by, t, at]) => (w === 'me'
+      ? { by, t, at, al: 'flex-end', ta: 'right', br: '12px 12px 4px 12px', bg: '#0B2A5C', fg: '#FFFFFF' }
+      : { by, t, at, al: 'flex-start', ta: 'left', br: '12px 12px 12px 4px', bg: '#F4F5F7', fg: '#111318' }));
+    const SET = [['inv', 'Show invoices', 'Client sees and downloads invoices'], ['upl', 'Allow uploads', 'Photos, logos and documents'], ['appr', 'Approvals required', 'Designs wait for client approval'], ['mail', 'Email updates', 'A short email at every phase'], ['wa', 'WhatsApp updates', 'Same updates on WhatsApp']];
+    const setOn = (id) => (st.set[k + id] === undefined ? id !== 'wa' : st.set[k + id]);
+    void sv;
+    return {
+      clients: Object.keys(C).map((id) => ({ n: C[id].n, c: C[id].c, on: k === id ? 'true' : 'false', pick: () => this.setState({ client: id, draft: '', copied: false }) })),
+      cl: { ...cl, pctW: cl.pct + '%', files: cl.files.map(([n, s, by]) => ({ n, s, by })),
+        inv: cl.inv.map(([no, d, a, s, date]) => ({ no, d, a, s, date, sbg: s === 'Paguar' ? '#EAF6EF' : '#FBF3E4', sfg: s === 'Paguar' ? '#17704A' : '#8A5A12' })),
+        log: cl.log.map(([t, at]) => ({ t, at })) },
+      phases: PH.map((l, i) => ({ l, m: i < cl.phase ? '✓' : String(i + 1), bg: i < cl.phase ? '#0B2A5C' : i === cl.phase ? '#EDF2FF' : '#EFF1F3', fg: i < cl.phase ? '#FFFFFF' : i === cl.phase ? '#0B2A5C' : '#9AA0A9', c: i <= cl.phase ? '#111318' : '#9AA0A9', w: i === cl.phase ? 600 : 500 })),
+      approvals, apprCount: openCount ? openCount + ' të hapura' : 'Asnjë', apprBg: openCount ? '#FBF3E4' : '#EAF6EF', apprFg: openCount ? '#8A5A12' : '#17704A',
+      msgs, draft: st.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      send: (e) => { e.preventDefault(); const t = st.draft.trim(); if (!t) return; this.setState({ draft: '', extra: { ...st.extra, [k]: extra.concat([['me', 'Krijo Studio', t, 'tani · demo']]) } }); },
+      sets: SET.map(([id, l, d]) => ({ l, d, on: setOn(id) ? 'true' : 'false', tog: () => this.setState({ set: { ...st.set, [k + id]: !setOn(id) } }) })),
+      copy: () => this.setState({ copied: true }), copyLabel: st.copied ? 'Copied (demo)' : 'Copy'
+    };
+  }
+}
+</script>
+</body>
+</html>

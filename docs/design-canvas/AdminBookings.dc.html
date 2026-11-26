@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Bookings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+.k{font-family:Inter,system-ui,sans-serif;color:#111318;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+.k a{color:inherit;text-decoration:none}
+.k input,.k textarea,.k select,.k button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;border-left:1px solid #E6E8EC;border-right:1px solid #E6E8EC}
+.sec{padding:112px 48px;border-top:1px solid #E6E8EC}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#EDF2FF;color:#2458B3;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.h1{margin:0;font-size:clamp(44px,5.8vw,76px);line-height:1;font-weight:600;letter-spacing:-.048em}
+.h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.042em}
+.h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.g{color:#878E99}
+.lead{margin:0;font-size:19px;line-height:1.5;font-weight:500;color:#6E7580;letter-spacing:-.01em}
+.p{margin:0;font-size:16px;line-height:1.65;color:#6E7580}
+.sm{font-size:14px;line-height:1.55;color:#6E7580}
+.xs{font-size:13px;line-height:1.45;color:#8A919C}
+.crumb{font-size:13px;color:#8A919C}
+.crumb a:hover{color:#111318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:0;background:#0B2A5C;color:#FFFFFF !important;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#081F47}
+.btn.w{background:#FFFFFF;color:#111318 !important;box-shadow:inset 0 0 0 1px #D9DCE1}
+.btn.w:hover{background:#F4F5F7}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{color:#2458B3 !important;font-weight:600;font-size:15px}
+.lnk:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:.14em;padding:0 .16em .05em .12em;border-radius:.2em;background:#EDF2FF;color:#0B2A5C}
+.mk i{width:.18em;height:.18em;border-radius:50%;background:#2458B3;display:inline-block}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:14px}
+.sheet{background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(17,19,24,.07),0 2px 4px rgba(17,19,24,.04),0 24px 56px rgba(17,19,24,.10)}
+.rule{display:grid;gap:1px;background:#E6E8EC;border:1px solid #E6E8EC;border-radius:14px;overflow:hidden}
+.rule>*{background:#FFFFFF}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#EFF1F3}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#6E7580;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#111318;box-shadow:0 1px 2px rgba(17,19,24,.12)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid #D9DCE1;background:#FFFFFF;color:#4A5059;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#B8BEC7;color:#111318}
+.chip[aria-pressed="true"]{background:#111318;border-color:#111318;color:#FFFFFF}
+.chip span{opacity:.55}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#EDF2FF;color:#2458B3}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2A2E35}
+.ck::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232458B3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L19 7'/></svg>")}
+.ck.no::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8BEC7' stroke-width='2.4' stroke-linecap='round'><path d='M7 7l10 10M17 7L7 17'/></svg>")}
+.ck.no{color:#6E7580}
+.fld{width:100%;height:44px;padding:0 12px;border:1px solid #D9DCE1;border-radius:9px;background:#FFFFFF;color:#111318;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld:focus{border-color:#2458B3;box-shadow:0 0 0 3px #EDF2FF}
+textarea.fld{height:auto;padding:11px 12px;line-height:1.5;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2A2E35}
+.sw{position:relative;width:34px;height:20px;border-radius:10px;border:0;background:#D9DCE1;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:#0B2A5C}
+.sw[aria-checked="true"]::after{left:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;text-align:left;padding:14px 16px;border-bottom:1px solid #E6E8EC;font-size:13px;color:#6E7580}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EFF1F3;vertical-align:top}
+.faq{border-top:1px solid #EFF1F3}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9AA0A9;font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#6E7580;max-width:62ch}
+.cell{transition:background .15s}
+.cell:hover{background:#FAFAFB !important}
+.hov{transition:transform .2s ease}
+.hov:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sec{padding:80px 20px}.wrap{border:0}.two{grid-template-columns:1fr !important}.hidem{display:none !important}}
+
+.ev{position:absolute;left:4px;right:4px;display:flex;flex-direction:column;gap:1px;padding:5px 8px;border:0;border-radius:7px;text-align:left;font-size:12px;line-height:1.25;cursor:pointer;overflow:hidden}
+.ev b{font-weight:600}
+.daych{display:inline-flex;align-items:center;justify-content:center;width:40px;height:32px;border:0;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #D9DCE1;color:#6E7580;font-size:12.5px;font-weight:600;cursor:pointer}
+.daych[aria-pressed="true"]{background:#0B2A5C;box-shadow:none;color:#FFFFFF}
+.st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600}
+</style>
+</helmet>
+<div class="k" style="display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;"><dc-import current="bookings" name="AdminSide" hint-size="248px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px;">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Bookings</h1><span class="sm">Intro calls and client meetings, from the Contact page, the AI assistant and WhatsApp.</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+<div class="seg"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.l}}</button></sc-for></div>
+<button type="button" class="btn">+ New booking</button>
+</div>
+</div>
+
+<div class="rule" style="grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;"><span class="xs">{{k.l}}</span><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.025em;">{{k.v}}</span><span style="font-size: 12px; color: {{k.c}};">{{k.d}}</span></div></sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<div style="flex: 3 1 600px; min-width: 0;">
+
+<sc-if value="{{isWeek}}" hint-placeholder-val="{{true}}">
+<div class="card" style="overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #E6E8EC;"><span style="display: flex; align-items: center; gap: 8px;"><button type="button" class="btn w" style="height: 30px; padding: 0 10px;" aria-label="Previous week">‹</button><button type="button" class="btn w" style="height: 30px; padding: 0 10px;" aria-label="Next week">›</button><span style="font-size: 15px; font-weight: 600; margin-left: 6px;">16 – 20 November 2026</span></span><span class="xs">Europe/Belgrade · CET</span></div>
+<div style="display: grid; grid-template-columns: 52px repeat(5, minmax(0, 1fr));">
+<span style="border-bottom: 1px solid #E6E8EC;"></span>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="5"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0; border-bottom: 1px solid #E6E8EC; border-left: 1px solid #EFF1F3; background: {{d.bg}};"><span style="font-size: 11px; font-weight: 600; color: #8A919C;">{{d.w}}</span><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: 600; background: {{d.nbg}}; color: {{d.nfg}};">{{d.n}}</span></span></sc-for>
+<div style="position: relative; height: 504px;"><sc-for list="{{hours}}" as="h" hint-placeholder-count="9"><span style="position: absolute; right: 8px; top: {{h.top}}; font-size: 11px; color: #9AA0A9;">{{h.l}}</span></sc-for></div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+<div style="position: relative; height: 504px; border-left: 1px solid #EFF1F3; background: {{d.bg}}; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 55px, #EFF1F3 55px, #EFF1F3 56px);">
+<sc-for list="{{d.ev}}" as="e" hint-placeholder-count="2"><button type="button" class="ev" onClick="{{e.pick}}" style="top: {{e.top}}; height: {{e.h}}; background: {{e.bg}}; color: {{e.fg}}; box-shadow: inset 3px 0 0 {{e.bl}}, {{e.ring}}; text-decoration: {{e.deco}};"><b style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.c}}</b><sc-if value="{{e.long}}" hint-placeholder-val="{{true}}"><span style="opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.time}} · {{e.t}}</span></sc-if></button></sc-for>
+<sc-if value="{{d.today}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 0; right: 0; top: 205px; height: 2px; background: #B3261E;"><span style="position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #B3261E;"></span></span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<div class="card" style="overflow-x: auto;">
+<table class="tbl" style="min-width: 720px;">
+<thead><tr><th>When</th><th>Client</th><th>Meeting</th><th>Channel</th><th>Source</th><th>Status</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9"><tr onClick="{{r.pick}}" style="cursor: pointer; background: {{r.rowBg}};"><td style="white-space: nowrap; font-weight: 500;">{{r.when}}</td><td><span style="font-weight: 600;">{{r.c}}</span><br><span class="xs">{{r.who}}</span></td><td>{{r.t}}</td><td>{{r.ch}}</td><td style="color: #6E7580;">{{r.src}}</td><td><span class="st" style="background: {{r.sbg}}; color: {{r.sfg}};">{{r.sl}}</span></td></tr></sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="st" style="background: {{sel.sbg}}; color: {{sel.sfg}};">{{sel.sl}}</span><span class="xs">{{sel.src}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 600; letter-spacing: -0.02em;">{{sel.t}} · {{sel.c}}</span><span class="sm">{{sel.day}}, {{sel.time}} · {{sel.ch}}</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; background: #FAFAFB;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #EDF2FF; color: #0B2A5C; font-size: 13px; font-weight: 600;">{{sel.ini}}</span><span style="display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{sel.who}}</span><span class="xs">[EMAIL] · [TELEFONI]</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="xs" style="font-weight: 600; color: #4A5059;">Notes from the form</span><span class="sm" style="color: #2A2E35;">{{sel.note}}</span></div>
+<sc-if value="{{sel.isUp}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="btn">{{sel.joinLabel}}</button><button type="button" class="btn w">Reschedule</button><button type="button" class="btn w" onClick="{{markNo}}">No-show</button><button type="button" class="btn w" onClick="{{cancel}}" style="color: #B3261E !important;">Cancel</button></div></sc-if>
+<sc-if value="{{sel.isNo}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><button type="button" class="btn" onClick="{{follow}}">{{followLabel}}</button><span class="xs">A WhatsApp message with a new booking link.</span></div></sc-if>
+<sc-if value="{{sel.isDone}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 8px;"><a class="btn" href="AdminLeads.dc.html">Open lead</a><button type="button" class="btn w">Send offer</button></div></sc-if>
+<sc-if value="{{sel.isCancel}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; align-items: center;"><button type="button" class="btn w" onClick="{{restore}}">Restore booking</button><span class="xs">Demo: nobody was notified.</span></div></sc-if>
+</div>
+
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 15px; font-weight: 600;">Availability</span><span class="xs">Used by the Contact page</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{avail}}" as="a" hint-placeholder-count="7"><button type="button" class="daych" aria-pressed="{{a.on}}" onClick="{{a.tog}}">{{a.l}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><label class="lbl">From<input class="fld" type="text" value="09:00" style="height: 38px;"></label><label class="lbl">To<input class="fld" type="text" value="18:00" style="height: 38px;"></label></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><span class="sm" style="color: #2A2E35;">Buffer between calls</span><span class="seg"><sc-for list="{{buffers}}" as="b" hint-placeholder-count="3"><button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}">{{b.l}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><span class="sm" style="color: #2A2E35;">Max calls per day</span><span class="seg"><sc-for list="{{maxes}}" as="b" hint-placeholder-count="3"><button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}">{{b.l}}</button></sc-for></span></div>
+<div style="display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #FAFAFB; box-shadow: inset 0 0 0 1px #E6E8EC;"><span style="flex: 1; font-size: 13px; color: #4A5059;">krijo.studio/bisede</span><button type="button" class="btn w" style="height: 30px; padding: 0 10px; font-size: 12.5px;" onClick="{{copy}}">{{copyLabel}}</button></div>
+</div>
+</aside>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'week', sel: 'b6', status: {}, followed: {}, avail: { Mon: true, Tue: true, Wed: true, Thu: true, Fri: true, Sat: false, Sun: false }, buffer: '10 min', max: '4', copied: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const D = [['Mon', '16'], ['Tue', '17'], ['Wed', '18'], ['Thu', '19'], ['Fri', '20']];
+    const DL = ['Monday 16 Nov', 'Tuesday 17 Nov', 'Wednesday 18 Nov', 'Thursday 19 Nov', 'Friday 20 Nov'];
+    const TODAY = 3;
+    const E = [
+      ['b1', 0, 10, 10.33, 'Intro call', 'Restorant Liqeni', 'Driton M.', 'Video', 'Website', 'done', 'Wants table bookings and a menu in three languages. Busy in summer.'],
+      ['b2', 0, 15, 16, 'Design review', 'Moda Store', 'Blerta H.', 'Office', 'Client', 'done', 'Second round of product page designs.'],
+      ['b3', 1, 11.5, 11.83, 'Intro call', 'Fitness Puls', 'Ardit S.', 'Phone', 'AI chatbot', 'noshow', 'Asked the assistant about memberships and booked a call at night.'],
+      ['b4', 2, 9.5, 10.5, 'Kickoff', 'Studio Ela', 'Ela R.', 'Video', 'Client', 'done', 'Deposit paid. Collect photos and the service list.'],
+      ['b5', 2, 16, 16.33, 'Intro call', 'Zyra Ligjore Lexa', 'Besnik L.', 'Video', 'WhatsApp', 'done', 'Needs a professional site with a consultation form and blog.'],
+      ['b6', 3, 14, 14.33, 'Intro call', 'Vita Dental', 'Arta K.', 'Video', 'Website', 'up', 'Clinic in Prishtina. Most bookings by phone today. Interested in online booking and the AI assistant. Budget €1.000–2.500.'],
+      ['b7', 3, 16.5, 17.5, 'Launch check', 'Apartamentet Deti', 'Genta P.', 'Video', 'Client', 'up', 'Final review before launch: calendar, deposit link, English texts.'],
+      ['b8', 4, 10, 10.33, 'Intro call', 'Furra Ëmbëlsira', 'Mira D.', 'Office', 'Website', 'up', 'Wants cake orders online with a pick-up date.'],
+      ['b9', 4, 13, 14, 'Content workshop', 'Moda Store', 'Blerta H.', 'Office', 'Client', 'up', 'Write the About page and product category texts together.']
+    ];
+    const S = {
+      up: ['Upcoming', '#EDF2FF', '#0B2A5C', '#2458B3', '#EDF2FF', '#2458B3', 'none'],
+      done: ['Done', '#F4F5F7', '#4A5059', '#B8BEC7', '#EFF1F3', '#4A5059', 'none'],
+      noshow: ['No-show', '#FBEFEF', '#8C1D18', '#B3261E', '#FBEFEF', '#B3261E', 'none'],
+      cancel: ['Cancelled', '#FAFAFB', '#9AA0A9', '#D9DCE1', '#EFF1F3', '#6E7580', 'line-through']
+    };
+    const fmt = (h) => { const hh = Math.floor(h); const mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
+    const ev = E.map(([id, d, s, e, t, c, who, ch, src, s0, note]) => {
+      const status = st.status[id] || s0; const m = S[status];
+      return { id, d, s, e, t, c, who, ch, src, note, status, time: fmt(s) + '–' + fmt(e), sl: m[0], bg: m[1], fg: m[2], bl: m[3], sbg: m[4], sfg: m[5], deco: m[6],
+        top: ((s - 9) * 56 + 2) + 'px', h: Math.max(26, (e - s) * 56 - 4) + 'px', long: (e - s) >= 0.75, ring: id === st.sel ? '0 0 0 2px #0B2A5C' : '0 0 0 0 transparent',
+        pick: () => this.setState({ sel: id }) };
+    });
+    const sel = ev.find((x) => x.id === st.sel) || ev[0];
+    const setStatus = (v) => this.setState({ status: { ...st.status, [sel.id]: v } });
+    const up = ev.filter((x) => x.status === 'up').length;
+    return {
+      views: [['week', 'Week'], ['list', 'List']].map(([k, l]) => ({ l, on: st.view === k ? 'true' : 'false', pick: () => this.setState({ view: k }) })),
+      isWeek: st.view === 'week', isList: st.view === 'list',
+      kpis: [
+        { l: 'This week', v: String(ev.filter((x) => x.status !== 'cancel').length), d: up + ' still to come', c: '#6E7580' },
+        { l: 'Booked from the website', v: '67%', d: '+12 pts vs. October', c: '#1F9D61' },
+        { l: 'Lead to first call', v: '1,8 days', d: 'Goal: under 2 days', c: '#6E7580' },
+        { l: 'No-shows (30 days)', v: String(ev.filter((x) => x.status === 'noshow').length), d: 'SMS reminder is on', c: '#6E7580' }
+      ],
+      days: D.map(([w, n], i) => ({ w, n, today: i === TODAY, bg: i === TODAY ? '#FBFCFF' : '#FFFFFF', nbg: i === TODAY ? '#0B2A5C' : 'transparent', nfg: i === TODAY ? '#FFFFFF' : '#111318', ev: ev.filter((x) => x.d === i) })),
+      hours: [9, 10, 11, 12, 13, 14, 15, 16, 17].map((h, i) => ({ l: h + ':00', top: (i * 56 - 6 + (i === 0 ? 8 : 0)) + 'px' })),
+      rows: ev.map((x) => ({ ...x, when: D[x.d][0] + ' ' + D[x.d][1] + ' · ' + fmt(x.s), rowBg: x.id === st.sel ? '#F5F8FF' : 'transparent' })),
+      sel: { ...sel, day: DL[sel.d], ini: sel.who[0], isUp: sel.status === 'up', isNo: sel.status === 'noshow', isDone: sel.status === 'done', isCancel: sel.status === 'cancel', joinLabel: sel.ch === 'Video' ? 'Join video call' : sel.ch === 'Phone' ? 'Call now' : 'Directions' },
+      markNo: () => setStatus('noshow'), cancel: () => setStatus('cancel'), restore: () => setStatus('up'),
+      follow: () => this.setState({ followed: { ...st.followed, [sel.id]: true } }),
+      followLabel: st.followed[sel.id] ? 'Follow-up sent (demo)' : 'Send follow-up',
+      avail: Object.keys(st.avail).map((k) => ({ l: k, on: st.avail[k] ? 'true' : 'false', tog: () => this.setState({ avail: { ...st.avail, [k]: !st.avail[k] } }) })),
+      buffers: ['0 min', '10 min', '15 min'].map((l) => ({ l, on: st.buffer === l ? 'true' : 'false', pick: () => this.setState({ buffer: l }) })),
+      maxes: ['3', '4', '6'].map((l) => ({ l, on: st.max === l ? 'true' : 'false', pick: () => this.setState({ max: l }) })),
+      copy: () => this.setState({ copied: true }), copyLabel: st.copied ? 'Copied (demo)' : 'Copy link'
+    };
+  }
+}
+</script>
+</body>
+</html>

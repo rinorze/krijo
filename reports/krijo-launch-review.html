@@ -1,0 +1,436 @@
+<title>Krijo Launch Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+<style>
+/* Layout: one reading column (760px) with a verdict strip, then findings grouped by urgency, each finding a ruled row with a status chip. */
+:root {
+  --bg: #ffffff;
+  --panel: #f4f6f9;
+  --ink: #0b1b33;
+  --muted: #56636f;
+  --line: #dde2e8;
+  --accent: #0b2a5c;
+  --block: #b3261e;  --block-bg: #fbeceb;
+  --soon: #8a5300;   --soon-bg: #fdf1df;
+  --ok: #19704a;     --ok-bg: #e7f4ec;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --text: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1422; --panel: #121e31; --ink: #e9eef5; --muted: #a3afbd; --line: #26364d; --accent: #8fb4ff;
+  --block: #ff8f86; --block-bg: #3a1b1b; --soon: #f2bd6b; --soon-bg: #362a14; --ok: #7fd6a7; --ok-bg: #143224; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1422; --panel: #121e31; --ink: #e9eef5; --muted: #a3afbd; --line: #26364d; --accent: #8fb4ff;
+  --block: #ff8f86; --block-bg: #3a1b1b; --soon: #f2bd6b; --soon-bg: #362a14; --ok: #7fd6a7; --ok-bg: #143224; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--text); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 760px; margin: 0 auto; padding-block: 56px 96px; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.08; }
+h2 { font-size: 28px; line-height: 1.2; }
+h3 { font-family: var(--text); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, .path { font-family: var(--mono); font-size: 0.86em; background: var(--panel); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 14px; }
+.lead { font-size: 19px; line-height: 1.55; color: var(--ink); }
+header { display: flex; flex-direction: column; gap: 16px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.sub { color: var(--muted); }
+
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.verdict div { background: var(--panel); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.verdict b { font: 500 30px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.verdict span { font-size: 14px; color: var(--muted); }
+@media (max-width: 560px) { .verdict { grid-template-columns: 1fr; } }
+
+.items { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.items > li { border-bottom: 1px solid var(--line); padding-block: 18px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+.items > li > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+@media (max-width: 560px) { .items > li { grid-template-columns: 1fr; gap: 8px; } }
+.chip { justify-self: start; align-self: start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+.chip.block { color: var(--block); background: var(--block-bg); }
+.chip.soon { color: var(--soon); background: var(--soon-bg); }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.items ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fix { font-size: 15px; }
+.fix b { font-weight: 600; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; background: var(--panel); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.diff { color: var(--block); font-weight: 600; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.steps li::before { content: counter(s); font: 500 18px/30px var(--display); width: 30px; height: 30px; text-align: center; border-radius: 8px; background: var(--panel); color: var(--accent); }
+.note { background: var(--panel); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.sources { font-size: 14px; color: var(--muted); }
+.sources ul { padding-left: 18px; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; }
+</style>
+
+<main>
+<header>
+  <p class="meta">Krijo Studio · launch review · first published 19 November 2026 · status updated 24 November 2026</p>
+  <h1>The site is ready in code. Going live now waits on accounts and a few decisions only you can make.</h1>
+  <p class="lead">On 19 November this review found 6 launch blockers and 12 first-week fixes. All 6 blockers and 10 of the 12 fixes are now done in the code on branch <code>feat/studio-site-and-admin</code>. That work is not committed or deployed yet. What's left is setting up the accounts, filling in your business details, two decisions, and a native proofread.</p>
+  <div class="verdict">
+    <div><b>6 / 6</b><span>launch blockers fixed</span></div>
+    <div><b>10 / 12</b><span>first-week fixes done</span></div>
+    <div><b>42 / 42</b><span>backend tests pass</span></div>
+  </div>
+  <p class="meta">Checked on 24 November: production build, type check and lint pass. 13 pages were checked at 10 widths (320–1920px), and none scrolls sideways. krijo.studio still shows the coming-soon page.</p>
+</header>
+
+<section>
+  <h2>Status on 24 November</h2>
+  <ul class="items">
+    <li><span class="chip ok">Done</span><div>
+      <h3>All six blockers</h3>
+      <ul>
+        <li>The team section and founder placeholder are gone, and the site speaks as "ne".</li>
+        <li>Unconfirmed claims are removed: office, reply times, hours, card payments, the "Top 3" ranking and the speed promises.</li>
+        <li><code>/privatesia</code> and <code>/kushtet</code> are live in Albanian. They follow Law No. 06/L-082 and list each processor and how long data is kept.</li>
+        <li>WhatsApp appears in the header, on /kontakt and in the footer once the number is set in admin.</li>
+        <li><code>/portal</code> works for clients: sign-in by code, progress, approvals, messages, files and invoices.</li>
+        <li><code>DEPLOY.md</code> lists every production setting, and <code>python -m app.cli check</code> reports what's still missing.</li>
+      </ul>
+    </div></li>
+    <li><span class="chip ok">Done</span><div>
+      <h3>First-week fixes</h3>
+      <ul>
+        <li><b>Prices:</b> the site is now the single source of truth. The AI assistant quotes the same list, and <code>PRODUCT.md</code> was updated to match. Care plans are named the same everywhere (Bazë €19, Standard €49, Plus €99).</li>
+        <li><b>Leads:</b>
+          <ul>
+            <li>Every "Auditim falas" button goes to the one audit form.</li>
+            <li>The plan buttons on /cmimet carry the chosen plan into the contact form and the lead.</li>
+            <li>/kontakt now has a "Bisedë 20 min" card at the top that jumps to the calendar.</li>
+            <li>The multi-step form stays, because you asked for it.</li>
+          </ul></li>
+        <li><b>Access:</b> one <code>&lt;main&gt;</code> per page, a skip link, valid tab roles, and grey text darkened to pass contrast.</li>
+        <li><b>Phone:</b> nothing scrolls sideways, the offer bar fits on one line, and legal tables stack on small screens.</li>
+        <li><b>SEO:</b>
+          <ul>
+            <li>Every page shares a 1200×630 image.</li>
+            <li>Structured data is added: ProfessionalService and WebSite on every page, Article on the blog post.</li>
+            <li>Vercel Analytics is added; it sets no cookies.</li>
+            <li>FAQ markup was left out on purpose: since 2023 Google only shows FAQ results for government and health sites.</li>
+          </ul></li>
+        <li><b>Copy:</b> "Top 3 in Google Maps" is replaced with a goal you control.</li>
+        <li><b>Design:</b> <code>DESIGN.md</code> now describes the K3 build (Inter, navy, rules) instead of the rejected Onest/Literata draft.</li>
+        <li><b>Cost:</b> the site chat switches to scripted answers after 500 AI replies a day.</li>
+        <li><b>Backend:</b>
+          <ul>
+            <li>Uploads are checked by type and extension, read in chunks and capped at 4 MB, which fits Vercel's limit.</li>
+            <li>Reminders are recorded as they're sent, so none repeats.</li>
+            <li>Overdue invoices get an automatic reminder 3 days after the due date, then weekly, until 30 days.</li>
+            <li>The rate limiter counts a request before checking it.</li>
+            <li>Portal codes are refused in production until email is set up.</li>
+            <li>Chats are deleted after 90 days, and stale leads after 12 months.</li>
+          </ul></li>
+        <li><b>Code:</b> lint and type check are clean.</li>
+      </ul>
+    </div></li>
+    <li><span class="chip soon">Left</span><div>
+      <h3>Two fixes that need launch day or a person</h3>
+      <ul>
+        <li><b>Coming-soon markup:</b> the broken <code>&lt;divaria-label&gt;</code> on the live page goes away when the new site replaces it.</li>
+        <li><b>Proofread:</b> have a native Albanian speaker read all pages, plus a Macedonian speaker before you sell Macedonian chatbots.</li>
+      </ul>
+    </div></li>
+    <li><span class="chip block">You</span><div>
+      <h3>What only you can do</h3>
+      <ul>
+        <li><b>Decide the Work page demos.</b> Either redesign real local businesses and show them only after each owner agrees, or use fictional brands only. Both stay labelled "Koncept".</li>
+        <li><b>Confirm the offer terms:</b> 20% off for the first 10 clients, the +30% rush fee and 3 instalments above €790.</li>
+        <li><b>Register the business at ARBK</b> and find an accountant. Then fill in admin → Settings → Business with your NRB, WhatsApp, phone and IBAN. The site shows each detail only once it's real.</li>
+        <li><b>Create the accounts:</b> Vercel Pro, Neon, Vercel Blob, Resend (verify the domain) and Anthropic (with a monthly spend limit). Then set the variables in <code>DEPLOY.md</code>.</li>
+        <li><b>Approve the launch:</b> merge the branch into <code>main</code> and point the domain. Both are steps I'll only take when you say so.</li>
+      </ul>
+    </div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Business setup, from the 24 November research</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Topic</th><th>What applies to Krijo</th></tr></thead>
+    <tbody>
+      <tr><td>Legal form</td><td>An individual business (biznes individual) registered at ARBK is the simplest start. ARBK registers it with the tax office (ATK) automatically. You set up EDI access yourself, for tax returns and payments.</td></tr>
+      <tr><td>Income tax</td><td>Individual businesses with gross income up to €50,000 a year can pay a simplified tax on turnover: 9% for services, with a minimum of €37.50 a quarter. Above that, or by choice, they're taxed on real profit.</td></tr>
+      <tr><td>VAT</td><td>Registration is required once turnover passes €30,000 in a calendar year. Below that, don't add 18% VAT to invoices. Turnover is tracked during the year, and crossing the line without registering creates a back-dated debt plus a fine.</td></tr>
+      <tr><td>Fiscal receipts</td><td>A Kosovo source says no fiscal coupon is issued when the client pays by card, POS or bank transfer. Krijo takes bank transfers only, so it issues invoices with the NRB. Ask your accountant to confirm this, since Administrative Instruction 01/2026 on fiscal devices is new.</td></tr>
+      <tr><td>Clients in Albania and North Macedonia</td><td>Payments from abroad can face withholding tax in the client's country. Ask your accountant before the first invoice outside Kosovo.</td></tr>
+      <tr><td>Email (Resend)</td><td>The free plan covers 3,000 emails a month and 100 a day, which is plenty at launch. Pro costs $20 a month for 50,000.</td></tr>
+      <tr><td>Database (Neon)</td><td>The free plan has 100 compute-hours and 1 GB of storage per project, which is enough to start. The database sleeps when idle, so the first request after a quiet spell is slightly slower.</td></tr>
+      <tr><td>Hosting (Vercel)</td><td>The Hobby plan is for non-commercial use only. A studio site needs Pro, at US$20 a month per seat plus usage.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Original findings (19 November)</h2>
+  <p class="sub">Kept as they were written, for reference. Everything marked done above is fixed in the code.</p>
+  <h3 style="font-size:20px">Fix before launch</h3>
+  <ul class="items">
+    <li><span class="chip block">Blocker</span><div>
+      <h3>The About page shows a team of three. Krijo is one person with no face shown.</h3>
+      <p><code>/rreth-nesh</code> shows a founder card and a "Ekipi" section with three people: strategy and design, web and AI development, and copy and SEO. Each has the placeholder "[EMRI DHE MBIEMRI]" and the caption "Foto së shpejti". The copy also says "Një ekip i vogël në Prishtinë", "Një ekip, një faturë" (home) and "Gjashtë shërbime. Një ekip…" (services). On 18 November the decision was a solo founder speaking as a studio, with no face. Three people who don't exist count as invented proof.</p>
+      <p class="fix"><b>Fix:</b> remove the team grid and the founder card. Keep "ne" (we) as the studio voice, change "ekip" to "studio", and keep the true line "1 person për projektin, nga fillimi në fund".</p>
+    </div></li>
+
+    <li><span class="chip block">Blocker</span><div>
+      <h3>The copy states business facts that aren't decided yet</h3>
+      <ul>
+        <li><code>/cmimet</code>: "Faturë zyrtare · Biznes i regjistruar, me faturë për çdo pagesë". Business registration is still listed as undecided in PRODUCT.md.</li>
+        <li><code>/rreth-nesh</code>: "Faturë me NRB dhe TVSH 18%" and "Takime në zyrë në Prishtinë". The booking form also offers an "Në zyrë" (in the office) option. Krijo has no confirmed office.</li>
+        <li>Reply-time promises: "Përgjigjemi brenda 24 orësh" (contact headline, About rule 02, footer CTA), "Brenda 48 orësh pas bisedës", and on /ai "korrigjojmë brenda 24 orësh". PRODUCT.md says reply times stay as placeholders until confirmed.</li>
+        <li>Footer hours "E hënë–e premte, 09–18", payment "në 3 këste pa kosto shtesë", and "Punojmë me bashkëpunëtorë të jashtëm".</li>
+        <li>Speed promises nobody has measured yet (<code>/sherbimet</code>): "8 nga 10 klientë" are on a phone, "Ngarkim nën 2 sekonda" and "Shpejtësi nën 2 sekonda". These are fine as goals but read as guarantees.</li>
+        <li>Offer terms that are your call but not yet in PRODUCT.md: the 20% founding offer for 10 clients, the +30% rush fee, and the chatbot overage of €10 per 100 conversations. Either confirm each one or remove it.</li>
+      </ul>
+      <p>Tax research: in Kosovo, VAT registration is required only once turnover passes €30,000 a year. Below that you don't charge 18% VAT, and you can only issue a business invoice once the business is registered.</p>
+      <p class="fix"><b>Fix:</b> replace each one with a bracketed placeholder or remove it until it's true. Only once you're registered, put the registration back as "Biznes i regjistruar në ARBK, NRB [numri]". Switch off the "Në zyrë" booking option.</p>
+    </div></li>
+
+    <li><span class="chip block">Blocker</span><div>
+      <h3>The Privacy and Terms pages are missing (404)</h3>
+      <p>The footer links to <code>/privatesia</code>, <code>/kushtet</code> and <code>/privatesia#cookies</code>, and all three return 404. The site collects names, phone numbers, emails, booking details and AI chat messages. Kosovo's Law No. 06/L-082 on Protection of Personal Data is GDPR-style and has applied since 13 February 2019. It requires telling people who collects their data, why, how long it's kept and how to have it deleted. The Information and Privacy Agency (AIP) enforces it.</p>
+      <p class="fix"><b>Fix:</b> add both pages in Albanian. The privacy page should name the controller (with your registration details once you have them), list what each form collects, how long it's kept, and how to ask for deletion. It should name the processors: Vercel, Neon, Resend and Anthropic for the chat. It should also say that Vercel Analytics sets no cookies, which is why the site has no cookie banner. The contact FAQ already promises deletion on request, so the privacy page should say the same. The same FAQ says "Nuk i ndajmë me askënd" (we share it with nobody). That isn't accurate, since Resend handles the emails and Anthropic handles the chat, so change it to "We only share it with the services that run the site, listed in the privacy page."</p>
+    </div></li>
+
+    <li><span class="chip block">Blocker</span><div>
+      <h3>There is no WhatsApp button or phone number anywhere</h3>
+      <p>The crawl found zero <code>wa.me</code> links and zero <code>tel:</code> links on all ten pages. The only contact link is <code>mailto:hello@krijo.studio</code>. PRODUCT.md says clients first reach out over WhatsApp or Instagram DMs, and the site sells WhatsApp integration to clients. Every competitor checked (Hostinkos, PorositWeb, Webfaqe-ks) puts a WhatsApp link in the first screen and the FAQ.</p>
+      <p class="fix"><b>Fix:</b> add a WhatsApp action to the nav, the hero, the contact page and the footer, with a pre-filled Albanian message (<code>wa.me/383…?text=Përshëndetje…</code>). The number can stay as a setting until you have a business number.</p>
+    </div></li>
+
+    <li><span class="chip block">Blocker</span><div>
+      <h3>The client portal exists in the backend but has no pages</h3>
+      <p>The backend has the full portal API: <code>/api/portal/auth/request</code>, verify, approvals, messages, files and invoices. The spec says clients sign in at <code>/portal</code>, and <code>robots.txt</code> already blocks it. But the frontend has no portal pages, so <code>/portal</code> returns 404. The admin "Client portal" screen previews it, but a client has nowhere to sign in.</p>
+      <p class="fix"><b>Fix:</b> build the client pages (code request, code entry, project view), or hide any promise of a client portal until they exist. This doesn't block launch on day one if nothing public mentions it. It does block the first client.</p>
+    </div></li>
+
+    <li><span class="chip block">Blocker</span><div>
+      <h3>Production settings and hosting plan</h3>
+      <ul>
+        <li>Vercel's Hobby plan is for non-commercial, personal use only. A studio site is commercial, so it needs Pro (US$20 per seat per month, plus usage beyond the included credit).</li>
+        <li>If <code>ADMIN_LOGIN_PATH</code> is empty, admin sign-in is switched off in production. That's the safe default, but you'd be locked out.</li>
+        <li>If <code>RESEND_API_KEY</code> is empty, lead and booking emails go only to the server log, and you won't hear about new leads.</li>
+        <li>If <code>ANTHROPIC_API_KEY</code> is empty, the /ai demo uses scripted answers. But the page says "përgjigjet asistenti i vërtetë" (the real assistant answers), so the key must be set or that line changed.</li>
+        <li><code>CRON_SECRET</code>, <code>IP_SALT</code>, <code>REVALIDATE_SECRET</code> and <code>BLOB_READ_WRITE_TOKEN</code> must all be set. The Neon database needs <code>alembic upgrade head</code>, and the owner account has to be created from the command line.</li>
+      </ul>
+    </div></li>
+  </ul>
+</section>
+
+<section>
+  <h3 style="font-size:20px">Fix in the first weeks</h3>
+  <ul class="items">
+    <li><span class="chip soon">Prices</span><div>
+      <h3>Several site prices disagree with PRODUCT.md</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Item</th><th>PRODUCT.md</th><th>Site</th></tr></thead>
+        <tbody>
+          <tr><td>Online shop</td><td>from €1,290</td><td class="diff">€1,490 ("Dyqan")</td></tr>
+          <tr><td>Website Pro</td><td>€1,490</td><td class="diff">not offered; "Me porosi" from €2,500 instead</td></tr>
+          <tr><td>Logo</td><td>Logo Start €250, Identity €690</td><td class="diff">from €190; €190 add-on in the calculator</td></tr>
+          <tr><td>Social media</td><td>Setup €190, Prezencë €290 / month</td><td class="diff">€240 / month</td></tr>
+          <tr><td>Google profile kit</td><td>€99</td><td class="diff">from €120</td></tr>
+          <tr><td>Care plans</td><td>€19, €39 or €89 / month</td><td class="diff">€49 / month in the calculator; "from €19" on the Biznes card</td></tr>
+          <tr><td>Identity</td><td>€690</td><td class="diff">€490 ("identitet i plotë")</td></tr>
+          <tr><td>Chatbot Biznes</td><td>€590 + €99 / month</td><td class="diff">"Rezervime" €590 + €79 / month</td></tr>
+          <tr><td>Chatbot Pro</td><td>€990 + €189 / month</td><td class="diff">€990 + €149 / month</td></tr>
+          <tr><td>Redesign</td><td>not in PRODUCT.md</td><td>€490</td></tr>
+        </tbody>
+      </table></div>
+      <p>The AI chat's instructions in <code>backend/app/ai.py</code> carry the site's price list, so the bot on /ai will quote these prices to visitors.</p>
+      <p class="fix"><b>Fix:</b> pick one price list and update it in four places: the page cards, the calculator, the chatbot instructions in <code>ai.py</code> and PRODUCT.md.</p>
+    </div></li>
+
+    <li><span class="chip soon">Leads</span><div>
+      <h3>Getting in touch takes too many steps on a phone</h3>
+      <ul>
+        <li>The contact form is 8 steps, and you answer six questions about your business before you can type your name and number. Ask for name, a contact (WhatsApp or email) and one line first, then make the rest optional.</li>
+        <li>"Auditim falas" goes to two different places: the home hero opens the audit form, but the nav and footer send it to the general contact form. Point all of them at one audit form.</li>
+        <li>The "Zgjidh Start / Biznes / Dyqan" buttons on /cmimet go to the contact page without carrying the chosen package, so the visitor has to pick it again.</li>
+        <li>On a phone the booking calendar comes after the long form, so most visitors won't scroll down to it.</li>
+      </ul>
+    </div></li>
+
+    <li><span class="chip soon">Access</span><div>
+      <h3>Accessibility scan: grey text too light, no main landmark</h3>
+      <ul>
+        <li>The small grey text (<code>#8a919c</code> on white) has 3.2:1 contrast, below the 4.5:1 minimum. Breadcrumbs, captions and reassurance lines all use it. That's 53 failures on the home page and 14–39 on every other page. Darkening it to about <code>#69717d</code> fixes all of them.</li>
+        <li>No page has a <code>&lt;main&gt;</code> element, so screen-reader users can't skip the nav.</li>
+        <li>The home hero tabs use <code>role="tab"</code> with <code>aria-pressed</code>, which is invalid (4 critical). Use <code>aria-selected</code>.</li>
+        <li>Smaller ones: empty table headers on /cmimet and /rreth-nesh, a skipped heading level on /kontakt, and a scrollable box on the case page that keyboard users can't reach.</li>
+      </ul>
+    </div></li>
+
+    <li><span class="chip soon">Phone</span><div>
+      <h3>Two pages scroll sideways on a phone</h3>
+      <p>At 390px wide, <code>/ai</code> is 417px wide and <code>/punet/vita-dental</code> is 396px, and the case-study stats row ("30 s · 3 · 24/7") is cut off. The announcement bar wraps to three lines on a phone. The home page is about 12,700px tall on a phone, roughly fifteen screens, so a few sections could go.</p>
+    </div></li>
+
+    <li><span class="chip soon">SEO</span><div>
+      <h3>Shared links have no image, and there's no structured data</h3>
+      <p>Every page has a good Albanian title and description, a canonical URL and a sitemap entry. But no page has an <code>og:image</code>. The site sets the large-image card type, so a link shared on WhatsApp, Facebook or LinkedIn shows up blank. No page has JSON-LD either, though the spec promised it.</p>
+      <p class="fix"><b>Fix:</b> add an <code>opengraph-image</code> per page (Next.js can generate one), and add JSON-LD:
+        <ul>
+          <li><code>ProfessionalService</code> with area served Kosovo, Albania and North Macedonia;</li>
+          <li><code>Offer</code> entries on /cmimet;</li>
+          <li><code>FAQPage</code> on /kontakt and /cmimet;</li>
+          <li><code>Article</code> on the blog post.</li>
+        </ul>
+        Leave out an address and rating until they're real.</p>
+    </div></li>
+
+    <li><span class="chip soon">Copy</span><div>
+      <h3>The concept case study promises a Google ranking</h3>
+      <p>The Vita Dental goals are clearly labelled as targets, not results ("Shifrat janë synimet… jo rezultate të matura"), which is right. But "Top 3 në Google Maps për 'dentist Prishtinë' brenda 90 ditëve" is a ranking you can't control. A real clinic owner will read it as a promise. Replace it with something you control, such as "Profili në Google i plotë dhe i verifikuar".</p>
+    </div></li>
+
+    <li><span class="chip soon">Design</span><div>
+      <h3>The build and DESIGN.md describe two different systems</h3>
+      <p>The site follows the "K3" canvas: Inter only, navy <code>#0B2A5C</code>, 1px rules. <code>DESIGN.md</code> in the repo still describes the Onest and Literata system from 18 November. Earlier notes also list Inter as part of the rejected c847f85 look. If the K3 look is your choice, rewrite DESIGN.md to match the build so future work doesn't drift back. Otherwise the site needs a type pass.</p>
+    </div></li>
+
+    <li><span class="chip soon">Cost</span><div>
+      <h3>The AI chat has no daily spending cap</h3>
+      <p>Each visitor is limited to 30 messages an hour, with 400-token replies and the last 12 messages as context. That's reasonable, but there's no overall daily limit. Many visitors, or one visitor rotating IPs, could keep the Anthropic bill growing. Add a daily site-wide cap that switches to the scripted replies when reached, and set a spending limit in the Anthropic console.</p>
+    </div></li>
+
+    <li><span class="chip soon">Backend</span><div>
+      <h3>Backend fixes before real clients use the portal</h3>
+      <ul>
+        <li>The daily cron sends booking reminders, but the overdue-invoice reminders the spec describes aren't there. It also sends each email before recording it, so a failure partway through can send the same reminder twice the next day.</li>
+        <li>File uploads read the whole file into memory before checking the 20 MB limit, and they trust the file type the browser reports. Check the size as the file arrives and allow only a list of file types.</li>
+        <li>The rate limiter counts requests and records each new one in two separate steps. Several requests at the same moment can slip past a limit. That's rare, but it applies to sign-in and the chat too.</li>
+        <li>With no Resend key, the portal's one-time sign-in codes go to the server log and the site still reports "sent". Make the portal refuse sign-ins in production until email is configured.</li>
+      </ul>
+      <p class="meta">Codex found these in its review. I checked the cron one myself; the rest are line references from its read.</p>
+    </div></li>
+
+    <li><span class="chip soon">Code</span><div>
+      <h3>The linter reports 28 errors</h3>
+      <p><code>pnpm lint</code> fails with 28 errors and 1 warning. Most are <code>any</code> types, plus <code>react-hooks/refs</code> in <code>src/dc/runtime.tsx</code>, which passes a ref during render. TypeScript errors only in stale generated files under <code>.next/types</code>. None of this breaks the pages today, but fix the lint errors before CI is switched on.</p>
+    </div></li>
+
+    <li><span class="chip soon">Dev</span><div>
+      <h3>The stray markup on the live coming-soon page</h3>
+      <p>The live page at krijo.studio has <code>&lt;divaria-label="krijo."&gt;</code>, which is missing a space, so the wordmark isn't read properly. It goes away when the new site replaces it, but it's what Google shows today.</p>
+    </div></li>
+
+    <li><span class="chip soon">Lang</span><div>
+      <h3>Get a native speaker to proofread before launch</h3>
+      <p>The site promises "Shqip i mirë, jo i përkthyer" (good Albanian, not translated). One native read of all ten pages is cheap insurance for that promise. The site also advertises a Macedonian chatbot and three working languages, but the Macedonian translator is still undecided, so have someone check the Macedonian replies before you promise them. Codex flagged a few spots worth checking:</p>
+      <ul>
+        <li>"Dita 3–12" should be "Ditët 3–12".</li>
+        <li>"hapet për nën 2 sekonda" reads better as "hapet në më pak se 2 sekonda".</li>
+        <li>"Transfer bankar" should be "transfertë bankare".</li>
+        <li>"Backup javor" can become "kopje rezervë javore".</li>
+        <li>"do dyfishoni" needs the clitic: "do t’i dyfishoni".</li>
+      </ul>
+    </div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the market research changes</h2>
+  <div class="note">
+    <h3>"We publish fixed prices" no longer sets Krijo apart</h3>
+    <p>PRODUCT.md says Krijo publishes fixed prices and local competitors don't. That's no longer true in Prishtina:</p>
+    <ul>
+      <li>Hostinkos publishes fixed packages: Web Nisje <b>€390</b> (up to 3 pages) and Web Biznes <b>€595</b> (up to 10 pages). Both include the first year of domain, hosting, email and maintenance. It also shows 4.9 on Trustpilot from 139+ reviews and has an office in Ulpianë.</li>
+      <li>PorositWeb publishes starting prices: €500 presentation, €1,500 business, €3,000 shop. It builds on Next.js and lists Mon–Fri 09:00–18:00 support.</li>
+      <li>Albanian guides put a small business site at €300–1,000 (involveus.al) or €400–1,800 (grow.al). That fits the blog post's €400–1,500 range.</li>
+    </ul>
+    <p>Krijo Start costs the same €390 as Hostinkos but leaves out hosting and domain, and Krijo Biznes costs €195 more. Price and transparency won't win on their own. What Krijo has that the others don't show is:</p>
+    <ul>
+      <li>a written delivery date;</li>
+      <li>a working Albanian chatbot you can try on the page;</li>
+      <li>Macedonian as a working language;</li>
+      <li>full ownership in the client's name;</li>
+      <li>a free PageSpeed audit.</li>
+    </ul>
+    <p>Lead with those, and consider including the first year of hosting in Start, or say clearly that it isn't included.</p>
+  </div>
+  <div class="note">
+    <h3>Meta is putting its own AI agent into WhatsApp Business</h3>
+    <p>Meta Business Agent answers questions about prices, products, payment and shipping, recommends products, collects customer details and hands hard cases to a person. It works inside the WhatsApp Business app, is live in some markets, and Meta says more are "launching soon". Meta's page doesn't give a price. When it reaches Kosovo and Albania, a basic WhatsApp FAQ bot gets cheaper to replace. Krijo's chatbot plans should sell what Meta's agent won't do:</p>
+    <ul>
+      <li>setting it up and tuning it in Albanian;</li>
+      <li>booking into the business's real calendar;</li>
+      <li>one assistant across the website, Instagram and WhatsApp;</li>
+      <li>someone local to call.</li>
+    </ul>
+    <p>At least one local page on Facebook already advertises a 24/7 AI chatbot for €99 a month, so Krijo's €49 a month is competitive.</p>
+  </div>
+  <div class="note">
+    <h3>Trust without fake proof</h3>
+    <p>Competitors lead with numbers Krijo doesn't have: "500+ biznese" (Uebkos), "400+ projekte" (PorositWeb), Trustpilot ratings (Hostinkos). Krijo is right not to make up its own. What it can offer instead is proof a visitor can check on the spot:</p>
+    <ul>
+      <li>the live chatbot demo;</li>
+      <li>the free audit, which already gives a real PageSpeed score;</li>
+      <li>a written quote with a delivery date;</li>
+      <li>the founding offer for the first 10 clients.</li>
+    </ul>
+    <p>The fastest way to real proof is one real, permissioned project for the first case study, to replace "Vita Dental".</p>
+  </div>
+</section>
+
+<section>
+  <h2>What is already good</h2>
+  <ul class="items">
+    <li><span class="chip ok">Solid</span><div><p>Admin security is careful:
+      <ul>
+        <li>passwords hashed with argon2id, plus an authenticator-app (TOTP) code and recovery codes;</li>
+        <li>only hashes of session tokens are stored, with idle and maximum lifetimes;</li>
+        <li>accounts lock after repeated failed sign-ins, on top of per-IP limits;</li>
+        <li>admin and portal requests must carry a custom header, which blocks cross-site requests;</li>
+        <li>the sign-in address is hidden, and every admin change goes to an audit log;</li>
+        <li>public forms have a hidden honeypot field and rate limits.</li>
+      </ul>
+      All 37 backend tests pass.</p></div></li>
+    <li><span class="chip ok">Solid</span><div><p>All ten pages load with no console errors, have one clear Albanian <code>h1</code>, sensible titles and descriptions, a sitemap and robots.txt. The pages fall back to built-in copy if the API is down.</p></div></li>
+    <li><span class="chip ok">Solid</span><div><p>Sample work is labelled honestly ("Koncept", "Demo me biznese të shpikura", "synime, jo rezultate"). The price calculator shows EUR, ALL and MKD, and the founding-offer counter comes from the database, not hard-coded text.</p></div></li>
+    <li><span class="chip ok">Solid</span><div><p>The visual design is polished and consistent: calm white pages, a strong hero, readable pricing cards, and a real chat demo on /ai. Phone layouts stack cleanly apart from the two overflows above.</p></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Launch order</h2>
+  <ol class="steps">
+    <li><p>Fix the copy: remove the team, replace the unconfirmed facts with placeholders, and drop the Google ranking promise. About an hour.</p></li>
+    <li><p>Add WhatsApp to the nav, hero, contact page and footer, and add the Privacy and Terms pages.</p></li>
+    <li><p>Settle one price list and update the site and PRODUCT.md together.</p></li>
+    <li><p>Darken the muted grey, add <code>&lt;main&gt;</code>, fix the tab ARIA and the two phone overflows.</p></li>
+    <li><p>Add the Open Graph images and JSON-LD.</p></li>
+    <li><p>Decide on Vercel Pro, set every production secret, run the migration and create the owner account. Send a real test lead and booking, and check the email arrives.</p></li>
+    <li><p>Deploy, then run PageSpeed on the live URL from a phone over mobile data.</p></li>
+    <li><p>Build the client portal pages before the first client signs.</p></li>
+  </ol>
+</section>
+
+<section class="sources">
+  <h2 style="font-size:20px">What I could not check</h2>
+  <p>I only had the dev server, so I didn't measure speed on a production build; a dev build says nothing useful about load times. I didn't sign in to the admin panel, send a real email, or test the chat with a live AI key. I also didn't do a native proofread of the Albanian. Codex read the copy and backend as a second reviewer. Where it found something new, I checked the most important points in the code before adding them.</p>
+  <h2 style="font-size:20px;margin-top:12px">Sources</h2>
+  <ul>
+    <li>Law No. 06/L-082 on Protection of Personal Data: <a href="https://www.dlapiperdataprotection.com/?t=law&c=XK">DLA Piper summary</a>, <a href="https://aip.rks-gov.net/en/about-us/">Information and Privacy Agency</a></li>
+    <li>Kosovo VAT threshold of €30,000: <a href="https://taxsummaries.pwc.com/kosovo/corporate/other-taxes">PwC Worldwide Tax Summaries</a></li>
+    <li>Vercel Hobby is non-commercial: <a href="https://vercel.com/docs/plans/hobby">Vercel docs</a></li>
+    <li>Competitor prices: <a href="https://hostinkos.com/website-packages-kosova">Hostinkos packages</a>, <a href="https://porositweb.com/">PorositWeb</a>, <a href="https://uebkos.com/">Uebkos</a>, <a href="https://involveus.al/sq/sa-kushton-nje-faqe-webi-ne-shqiperi/">involveus.al</a>, <a href="https://grow.al/category/faqe-interneti/">grow.al</a></li>
+    <li>Meta Business Agent on WhatsApp: <a href="https://whatsappbusiness.com/products/business-app-ai-agent/">WhatsApp for Business</a></li>
+    <li>Local crawl: Playwright with Chrome at 1280px and 390px, and axe-core 4.10.2, on localhost:3020</li>
+  </ul>
+</section>
+</main>

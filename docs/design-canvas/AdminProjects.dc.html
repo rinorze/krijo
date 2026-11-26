@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="projects" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Projects</h1>
+<span style="font-size: 14px; color: #6E7580;">6 active · 2 waiting on client review</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+<a href="AdminTemplates.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none;">+ New from template</a>
+</div>
+</div>
+<div style="border: 1px solid #E6E8EC; border-radius: 12px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 780px;">
+<thead><tr style="text-align: left; color: #6E7580; font-size: 12px; background: #FAFAFB;"><th style="padding: 10px 20px; font-weight: 500;">Project</th><th style="padding: 10px 8px; font-weight: 500;">Template</th><th style="padding: 10px 8px; font-weight: 500; width: 200px;">Progress</th><th style="padding: 10px 8px; font-weight: 500;">Due</th><th style="padding: 10px 20px; font-weight: 500;">Stage</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="p" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #EFF1F3;">
+<td style="padding: 14px 20px; font-weight: 500;">{{p.name}}</td>
+<td style="padding: 14px 8px; color: #6E7580;">{{p.tpl}}</td>
+<td style="padding: 14px 8px;"><div style="display: flex; align-items: center; gap: 10px;"><span style="flex: 1; height: 8px; border-radius: 4px; background: #EFF1F3; overflow: hidden;"><span style="display: block; height: 100%; width: {{p.w}}; background: #0B2A5C;"></span></span><span style="font-size: 12px; color: #6E7580; width: 34px;">{{p.w}}</span></div></td>
+<td style="padding: 14px 8px;">{{p.due}}</td>
+<td style="padding: 14px 20px;"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: {{p.sc}}; background: {{p.sb}};">{{p.st}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<section style="border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;"><h2 style="margin: 0; font-size: 16px; font-weight: 600;">Studio Ela · Website Biznes</h2><span style="font-size: 13px; color: #6E7580;">Due 2 Dec · 35% · from “Website · Biznes”</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 10px; background: #FAFAFB;">
+<span style="font-size: 12px; font-weight: 600; color: {{ph.c}};">{{ph.s}}</span>
+<span style="font-size: 14px; font-weight: 500;">{{ph.n}}</span>
+<span style="font-size: 12px; color: #6E7580;">{{ph.t}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pill = { Design: ['#2458B3', '#EDF2FF'], Build: ['#2458B3', '#EDF2FF'], 'Client review': ['#9A5D06', '#FCEFD6'], Content: ['#2458B3', '#EDF2FF'] };
+    return {
+      rows: [
+        ['Studio Ela · Website Biznes', 'Website · Biznes', 35, '2 Dec', 'Design'],
+        ['Apartamentet Deti · Booking chatbot', 'Chatbot · Booking', 70, '25 Nov', 'Build'],
+        ['Furra e Gjyshes · Website Start', 'Website · Start', 85, '21 Nov', 'Client review'],
+        ['Restorant Liqeni · Chatbot v2', 'Chatbot · Restaurant', 55, '28 Nov', 'Build'],
+        ['Kafe Rruga · December posts', 'Social · Monthly', 20, '1 Dec', 'Content'],
+        ['AutoPro Servis · Google Business', 'SEO · Google Business', 90, '19 Nov', 'Client review']
+      ].map(([name, tpl, p, due, st]) => ({ name, tpl, w: p + '%', due, st, sc: pill[st][0], sb: pill[st][1] })),
+      phases: [
+        ['Discovery', 'Done', '5 / 5 tasks', '#17784F'],
+        ['Design', 'In progress', '6 / 8 tasks', '#0B2A5C'],
+        ['Build', 'Next', '0 / 11 tasks', '#6E7580'],
+        ['Content and SEO', 'Next', '0 / 5 tasks', '#6E7580'],
+        ['Launch', 'Next', '0 / 3 tasks', '#6E7580']
+      ].map(([n, s, t, c]) => ({ n, s, t, c }))
+    };
+  }
+}
+</script>
+</body>
+</html>

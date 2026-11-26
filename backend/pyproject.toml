@@ -1,0 +1,31 @@
+[project]
+name = "krijo-api"
+version = "0.1.0"
+description = "Krijo Studio API: leads, bookings, CRM, invoices, client portal"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165,<1",
+    "sqlalchemy>=2.1,<3",
+    "psycopg[binary]>=3.3,<4",
+    "alembic>=1.20,<2",
+    "pydantic-settings>=2.16,<3",
+    "email-validator>=2.4,<3",
+    "argon2-cffi>=25.1",
+    "pyotp>=2.12,<3",
+    "httpx>=0.28,<1",
+    "python-multipart>=0.0.34",
+    "anthropic>=2.10,<3",
+    "vercel>=0.13",
+    "tzdata>=2026.6",
+    "pywebpush>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "uvicorn[standard]>=0.54",
+    "pytest>=9.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

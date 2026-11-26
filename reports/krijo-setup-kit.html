@@ -1,0 +1,287 @@
+<title>Krijo Studio Setup Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 760px reading column in Krijo's own look (Inter, navy, hairline rules); tables scroll inside themselves on phones */
+:root{
+  --bg:#ffffff; --surface:#f6f7f9; --ink:#111318; --muted:#5d6470; --rule:#e6e8ec;
+  --navy:#0b2a5c; --accent:#2458b3; --good:#157347; --warn:#9a5b00; --bad:#b3261e;
+  --good-bg:#e8f4ee; --warn-bg:#fbf1e1; --bad-bg:#fbeceb; --accent-bg:#eaf0fb;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --surface:#161a21; --ink:#e8eaee; --muted:#9aa2ae; --rule:#262b34;
+  --navy:#9db8ec; --accent:#7ea4ec; --good:#5fc48d; --warn:#e0a54a; --bad:#f08a80;
+  --good-bg:#14261d; --warn-bg:#2a2214; --bad-bg:#2b1716; --accent-bg:#172238; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --surface:#161a21; --ink:#e8eaee; --muted:#9aa2ae; --rule:#262b34;
+  --navy:#9db8ec; --accent:#7ea4ec; --good:#5fc48d; --warn:#e0a54a; --bad:#f08a80;
+  --good-bg:#14261d; --warn-bg:#2a2214; --bad-bg:#2b1716; --accent-bg:#172238; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding-block:56px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.02em}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;font-weight:700}
+h2{font-size:24px;line-height:1.25;font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.pick{border:1px solid var(--rule);border-left:3px solid var(--navy);border-radius:10px;padding:20px 22px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.pick strong{color:var(--navy)}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.good{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.info{background:var(--accent-bg);color:var(--accent)}
+ul.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+ul.list li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ul.list li b{font-weight:600}
+ul.list li span{color:var(--muted)}
+@media (max-width:560px){ul.list li{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--muted)}
+.callout{border-radius:10px;padding:16px 18px;font-size:15px}
+.callout.bad{background:var(--bad-bg)}
+.callout.warn{background:var(--warn-bg)}
+.callout b{font-weight:600}
+pre{margin:0;overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;font-family:var(--mono);font-size:13px;line-height:1.7}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--navy);font-weight:500;padding-top:2px}
+ol.steps li div{display:flex;flex-direction:column;gap:2px}
+ol.steps li span{color:var(--muted);font-size:15px}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.cost > div{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cost .total{font-size:28px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.cost dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.cost dt{color:var(--muted)}
+.cost dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.src{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin:0;padding-left:18px}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}
+.kit a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.kit .thumb{aspect-ratio:4/3;border:1px solid var(--rule);border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.kit img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.kit .cap{font-size:13px;line-height:1.4;display:flex;flex-direction:column}
+.kit .cap small{color:var(--muted);font-size:12px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.docs a{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.docs a b{color:var(--accent);font-weight:600}
+.docs a span{font-size:14px;color:var(--muted)}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Krijo Studio · before launch</span>
+  <h1>Krijo Studio Setup Kit</h1>
+  <p class="lead">Business email on krijo.studio, plus everything else a solo studio needs to look and run like a premium agency: getting paid, registering, being findable, and staying safe.</p>
+  <div class="meta"><span>Researched 19 Nov 2026</span><span>Ready-made kit added 24 Nov 2026</span><span>Prices are list prices that day; check again at signup</span><span>No accounts have been created</span></div>
+</header>
+
+<section>
+  <span class="eyebrow">0 · Ready-made kit</span>
+  <h2>Everything to fill your accounts on day one</h2>
+  <p>Made on 24 November from the site's own logo, colours and Inter. Tap a file to save it to your device. The same files, the email signature with copy buttons, and every profile text are in your admin panel under <b>Website → Brand kit</b>. To change a text on an image, edit <code>brand/build.py</code> and run it.</p>
+
+  <h3>Documents, in Albanian</h3>
+  <div class="docs">
+    <a href="https://claude.ai/artifact/DrHFPwNAUjJhd7CvifRBet" target="_blank" rel="noopener"><b>Marrëveshje për shërbime</b><span>Service agreement: 16 articles plus Annex A for scope, price and dates. Fill the [BRACKETS] per client.</span></a>
+    <a href="https://claude.ai/artifact/HxNWXi4qZ45TQaip1zkfaN" target="_blank" rel="noopener"><b>Ofertë</b><span>Proposal: their problem, the package, dates, price, payment plan and next step. Send as PDF within a day.</span></a>
+    <a href="https://claude.ai/artifact/FaRrSG6YMxyXmYZdFHay8C" target="_blank" rel="noopener"><b>Pyetësori i projektit</b><span>Client brief and materials checklist, plus your own onboarding checklist from signing to launch.</span></a>
+  </div>
+  <p class="note">Each document can be edited, shared and exported to Word or PDF. Have a lawyer or accountant in Kosovo read the agreement once before the first client; it is a template, not legal advice.</p>
+
+  <h3>Texts to paste</h3>
+  <ul class="list">
+    <li><b><a href="kit/text/profiles.md" data-save>Profile texts</a></b><span>Bios within each limit for Instagram, Facebook, LinkedIn, TikTok and X; the Google Business Profile description, categories and services; WhatsApp Business greeting, away message, 7 quick replies (/cmimet, /auditim, /takim…) and labels; captions for the first 3 posts.</span></li>
+    <li><b><a href="kit/text/email-signature.html" data-save>Email signature</a></b><span>For hello@ in Lark Mail, with step-by-step setup. The logo loads from krijo.studio, so it shows once the site is live. The WhatsApp line stays hidden until you have the business number.</span></li>
+  </ul>
+
+  <h3>Logo</h3>
+  <div class="kit"><a href="kit/logo/krijo-logo-on-white.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-on-white.png" alt="Logo on white" loading="lazy"></span><span class="cap">Logo on white<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-logo-on-navy.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-on-navy.png" alt="Logo on navy" loading="lazy"></span><span class="cap">Logo on navy<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-logo-transparent.png" data-save><span class="thumb"><img src="kit/logo/krijo-logo-transparent.png" alt="Logo, transparent" loading="lazy"></span><span class="cap">Logo, transparent<small>1440×400 PNG</small></span></a><a href="kit/logo/krijo-mark-1024.png" data-save><span class="thumb"><img src="kit/logo/krijo-mark-1024.png" alt="Mark" loading="lazy"></span><span class="cap">Mark<small>1024 PNG · also 512</small></span></a><a href="kit/logo/krijo-mark-white-512.png" data-save><span class="thumb"><img src="kit/logo/krijo-mark-white-512.png" alt="Mark, white" loading="lazy"></span><span class="cap">Mark, white<small>512 PNG</small></span></a><a href="kit/logo/krijo-mark.svg" data-save><span class="thumb"><img src="kit/logo/krijo-mark.svg" alt="Mark, vector" loading="lazy"></span><span class="cap">Mark, vector<small>SVG · also white</small></span></a></div>
+
+  <h3>Social images</h3>
+  <div class="kit"><a href="kit/social/avatar-1080.png" data-save><span class="thumb"><img src="kit/social/avatar-1080.png" alt="Profile picture" loading="lazy"></span><span class="cap">Profile picture<small>1080×1080 · every platform</small></span></a><a href="kit/social/facebook-cover-1640x624.png" data-save><span class="thumb"><img src="kit/social/facebook-cover-1640x624.png" alt="Facebook cover" loading="lazy"></span><span class="cap">Facebook cover<small>1640×624</small></span></a><a href="kit/social/linkedin-cover-2256x382.png" data-save><span class="thumb"><img src="kit/social/linkedin-cover-2256x382.png" alt="LinkedIn cover" loading="lazy"></span><span class="cap">LinkedIn cover<small>2256×382</small></span></a><a href="kit/social/x-header-1500x500.png" data-save><span class="thumb"><img src="kit/social/x-header-1500x500.png" alt="X header" loading="lazy"></span><span class="cap">X header<small>1500×500</small></span></a><a href="kit/social/post-1-hapja.png" data-save><span class="thumb"><img src="kit/social/post-1-hapja.png" alt="Post 1: opening" loading="lazy"></span><span class="cap">Post 1: opening<small>1080×1350</small></span></a><a href="kit/social/post-2-auditim.png" data-save><span class="thumb"><img src="kit/social/post-2-auditim.png" alt="Post 2: free audit" loading="lazy"></span><span class="cap">Post 2: free audit<small>1080×1350</small></span></a><a href="kit/social/post-3-cmimet.png" data-save><span class="thumb"><img src="kit/social/post-3-cmimet.png" alt="Post 3: prices" loading="lazy"></span><span class="cap">Post 3: prices<small>1080×1350</small></span></a></div>
+  <p class="note">The same mark is now on the site too: the share image, the About page, the home page letter and the client portal header.</p>
+</section>
+
+
+<section>
+  <span class="eyebrow">1 · Email</span>
+  <h2>hello@krijo.studio</h2>
+  <div class="pick">
+    <h3><span class="chip good">Done 24 Nov</span> Running on <strong>Lark Mail</strong>, free Starter plan.</h3>
+    <p>It is real email hosting on your domain, with its own signing key (DKIM), so mail from hello@ shows krijo.studio and not "via gmail.com". Read and send in the Lark app (desktop, phone or web), under Mail. The free plan covers up to 20 users and about 450 sent emails a day, which is far more than one studio needs.</p>
+  </div>
+
+  <h3>Your addresses</h3>
+  <ul class="list">
+    <li><b>hello@krijo.studio</b><span>The mailbox itself, and the one public address on the site, the signature and the documents.</span></li>
+    <li><b>info@krijo.studio</b><span>A mailing list that delivers into hello@. It keeps the old address working and receives the DMARC reports. Anyone can write to it.</span></li>
+    <li><b>fatura@krijo.studio</b><span>Also delivers into hello@. Give it to clients' accountants for invoices and payments. Anyone can write to it.</span></li>
+    <li><b>hello@krijo.studio (sent by Resend)</b><span>Booking, form and portal emails still go out from hello@ through Resend. Resend's bounce records sit on the <code>send</code> subdomain and its key at <code>resend._domainkey</code>, so they don't clash with Lark's records.</span></li>
+  </ul>
+  <p class="note">Replies to mail that came in through info@ or fatura@ go out from hello@. That's fine for a one-person studio.</p>
+
+  <h3>DNS records on Cloudflare (now live)</h3>
+<pre>MX    @                          mx1.larksuite.com (1), mx2 (5), mx3 (10)
+TXT   @                          v=spf1 +include:spf.onlarksuite.com -all
+TXT   @                          verification-code-site-App_lark=…
+TXT   lark2611241530._domainkey  v=DKIM1; k=rsa; p=…   (Lark's key)
+TXT   _dmarc                     v=DMARC1; p=none; rua=mailto:info@krijo.studio
+                                 → after 2–4 clean weeks: p=quarantine</pre>
+  <p class="note">Cloudflare Email Routing, which used to forward info@ to Gmail, is switched off, and the old Zoho verification record is gone. The Vercel and Resend records were not touched.</p>
+</section>
+
+<section>
+  <span class="eyebrow">2 · Getting paid</span>
+  <h2>Stripe isn't an option from Kosovo</h2>
+  <div class="callout warn"><b>Checked on Stripe's country list today:</b> Kosovo, Albania, North Macedonia, Serbia and Montenegro are all unsupported. Plan around bank transfer, and don't build card checkout into the site yet.</div>
+  <ul class="list">
+    <li><b>Business bank account</b><span>Primary method. A Kosovo IBAN in the business name, printed on every invoice. Most local clients pay by transfer anyway.</span></li>
+    <li><b>Invoices</b><span>Your admin already has an invoices module. Add the business number (NUI) from ARBK, the IBAN, due date and "Not VAT registered" until you pass the threshold.</span></li>
+    <li><b>Clients abroad (diaspora, EU)</b><span>Payoneer or Paysera can give you EUR receiving details. Check that each one accepts a Kosovo business before you rely on it. I didn't confirm their current eligibility.</span></li>
+    <li><b>Deposits</b><span>Take 50% upfront by transfer before work starts. This is normal for studios, and the transfer itself screens out clients who aren't serious.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">3 · Registering and tax</span>
+  <h2>Be a real business before the site says so</h2>
+  <ul class="list">
+    <li><b>Register at ARBK</b><span>A sole trader (biznes individual) is enough to start. You apply online at rbk.rks-gov.net. You get a business number for invoices and the footer.</span></li>
+    <li><b>Tax under €30,000 a year</b><span>The tax office lists 9% of gross income for service activities, paid quarterly, instead of profit tax.</span></li>
+    <li><b>VAT</b><span>Registration is required once turnover passes €30,000 in a calendar year, or if you import/export. The standard rate is 18%.</span></li>
+    <li><b>Accountant</b><span>Talk to a local accountant (kontabilist) once before your first invoice. They can confirm the regime above for your case and file the quarterly returns. Don't take this page as tax advice.</span></li>
+    <li><b>Then update the site</b><span>Once you're registered, swap the bracketed placeholders on /rreth-nesh and /kontakt for the real legal name and number, and publish /privatesia and /kushtet. These are three of the six launch blockers.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">4 · Being found and reached</span>
+  <h2>Where clients look before they write</h2>
+  <ul class="list">
+    <li><b>Google Business Profile</b><span>Free. Set it up as a service-area business covering Kosovo, Albania and North Macedonia, so no office address is shown. Use hello@ and the site link, and plan for Google's verification (often a short video).</span></li>
+    <li><b>WhatsApp Business</b><span>Free app. Put it on its own SIM/number, with a catalogue of your packages, quick replies and an away message. This also clears the "no WhatsApp link" launch blocker.</span></li>
+    <li><b>LinkedIn company page</b><span>A Krijo Studio page, not a personal profile, which fits the no-face rule. Post concept work clearly labelled "Koncept".</span></li>
+    <li><b>Instagram</b><span>Before/after redesign concepts and short screen recordings. Keep it to one channel you can actually keep up.</span></li>
+    <li><b>Email signature</b><span>Ready in the kit above: mark, "Krijo Studio", hello@ and the site, with the WhatsApp line waiting for your number. No photo, and no claims you can't back yet.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">5 · Running it safely</span>
+  <h2>Things that save you on a bad day</h2>
+  <ul class="list">
+    <li><b>Password manager</b><span>Bitwarden (free). Every account gets its own password, plus 2FA through an authenticator app on Cloudflare, Vercel, GitHub, Neon, Resend, Lark and the domain registrar.</span></li>
+    <li><b>Domain</b><span>Auto-renew on, transfer lock on, and a payment card that won't expire soon. If krijo.studio lapses, the site and the email both stop.</span></li>
+    <li><b>Database backups</b><span>Neon keeps a short restore window. Add a weekly export (<code>pg_dump</code>) to cloud storage you control. The CRM and invoices are your business.</span></li>
+    <li><b>Uptime alerts</b><span>A free monitor (UptimeRobot or Better Stack) on krijo.studio and the API health route, sending alerts to hello@ and your phone.</span></li>
+    <li><b>Errors</b><span>Sentry's free plan on the Next.js app and the FastAPI service, so you hear about a broken booking form before a client does.</span></li>
+    <li><b>Analytics</b><span>Vercel Web Analytics. It's cookie-free, so the site needs no cookie banner, which suits the privacy page.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">6 · Premium touches</span>
+  <h2>What makes a one-person studio feel like an agency</h2>
+  <ul class="list">
+    <li><b>Proposal template</b><span>Two to three pages: the problem in the client's words, package, price, timeline, and what you need from them. Send it as a PDF from hello@ within a day of the call.</span></li>
+    <li><b>Contract + e-signature</b><span>One short service agreement (scope, payment schedule, revisions, ownership, support window), signed online. Documenso and DocuSeal both have free plans for low volume.</span></li>
+    <li><b>Onboarding page</b><span>A single page per client with logins needed, content checklist, dates and how to reach you. Your planned /portal can grow into this.</span></li>
+    <li><b>Branded invoice PDF</b><span>Same wordmark, navy and Inter as the site. Clients notice it when an invoice looks like it came from the same studio as the website.</span></li>
+    <li><b>Reply promise you can keep</b><span>Only publish "replies within 24 hours" once you're sure you can always meet it. Until then, "within one working day" is safer.</span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Monthly running cost</span>
+  <h2>What this costs</h2>
+  <div class="cost">
+    <div>
+      <span class="eyebrow">Lean start</span>
+      <span class="total">≈ $20 / mo</span>
+      <dl>
+        <dt>Vercel Pro (commercial use)</dt><dd>$20</dd>
+        <dt>Lark Mail Starter</dt><dd>€0</dd>
+        <dt>Bitwarden, Sentry, uptime, GBP, WhatsApp</dt><dd>€0</dd>
+        <dt>Domain renewal</dt><dd>yearly, separate</dd>
+      </dl>
+    </div>
+    <div>
+      <span class="eyebrow">Comfortable</span>
+      <span class="total">≈ $28 / mo</span>
+      <dl>
+        <dt>Vercel Pro</dt><dd>$20</dd>
+        <dt>Google Workspace Starter (annual), if you outgrow Lark</dt><dd>€6.80</dd>
+        <dt>Everything else above</dt><dd>€0</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">Leaves out the accountant, bank fees and the yearly domain renewal. Ask your accountant and bank for those figures.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Order of work</span>
+  <h2>Do it in this order</h2>
+  <ol class="steps">
+    <li><div><b>Register the business at ARBK</b><span>Everything else (bank, invoices, legal pages) needs the name and number.</span></div></li>
+    <li><div><b>Open the business bank account</b><span>The IBAN goes on invoices and the contract.</span></div></li>
+    <li><div><b><span class="chip good">Done</span> Business email and DNS records</b><span>hello@, info@ and fatura@ on Lark Mail. Send yourself a test from Gmail and reply once.</span></div></li>
+    <li><div><b>Secure accounts</b><span>Bitwarden, then 2FA everywhere, then domain auto-renew and lock.</span></div></li>
+    <li><div><b>WhatsApp Business and Google Business Profile</b><span>Then put the real number and profile link on the site.</span></div></li>
+    <li><div><b>Fix the remaining launch blockers and deploy</b><span>Legal pages, real business details, the team section, /portal, production env, Vercel Pro.</span></div></li>
+    <li><div><b>Proposal, contract and invoice templates</b><span>Ready before the first enquiry, not after.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Sources</span>
+  <ul class="src">
+    <li>Lark Starter plan limits and mail DNS records: larksuite.com pricing and the Lark admin console's domain setup</li>
+    <li>Google Workspace EUR prices: knowledge.workspace.google.com (Flexible vs Annual plans)</li>
+    <li>Microsoft 365 and Proton prices: exclaimer.com and dupple.com 2026 comparisons, citing vendor pages</li>
+    <li>Cloudflare Email Routing: cloudflare.com/products/email-routing; DMARC issues: community.cloudflare.com threads</li>
+    <li>Stripe availability: stripe.com/global (checked 19 Nov 2026)</li>
+    <li>Kosovo tax: atk-ks.org general tax information (9% services); PwC Worldwide Tax Summaries, Kosovo (VAT €30,000, CIT)</li>
+    <li>Business registration: rbk.rks-gov.net (ARBK online)</li>
+  </ul>
+</section>
+
+<script>
+// Kit files are saved through the viewer's downloads capability; plain download links are blocked in the artifact viewer.
+(async () => {
+  let downloads = null;
+  try { downloads = await window.claude?.use?.("downloads"); } catch (e) { downloads = null; }
+  document.querySelectorAll("a[data-save]").forEach((a) => {
+    if (!downloads) { a.target = "_blank"; a.rel = "noopener"; return; }
+    a.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      const name = a.getAttribute("href").split("/").pop();
+      try {
+        const res = await fetch(a.getAttribute("href"));
+        if (!res.ok) throw new Error(String(res.status));
+        await downloads.save({ filename: name, data: await res.blob() });
+      } catch (err) {
+        if (err && err.code === "declined") return;
+        a.target = "_blank"; a.rel = "noopener";
+      }
+    });
+  });
+})();
+</script>
+</main>

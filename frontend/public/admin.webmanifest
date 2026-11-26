@@ -1,0 +1,16 @@
+{
+  "name": "Krijo Studio · Paneli",
+  "short_name": "Krijo",
+  "description": "Leads, chats, clients and invoices for Krijo Studio.",
+  "id": "/admin",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#FAFAFB",
+  "theme_color": "#0B2A5C",
+  "icons": [
+    { "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

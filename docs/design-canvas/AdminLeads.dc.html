@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krijo Panel · Leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2A5C}a:hover{color:#2458B3}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 100vh;">
+<div style="flex: 1 1 232px; max-width: 248px;">
+<dc-import current="leads" name="AdminSide" hint-size="248px,900px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em;">Leads</h1>
+<span style="font-size: 14px; color: #6E7580;">From the website form, Instagram, WhatsApp and referrals. Click a card to open it.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<span style="font-size: 12px; font-weight: 600; color: #2458B3; background: #EDF2FF; padding: 4px 10px; border-radius: 999px;">Sample data</span>
+<button type="button" style="height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer;">+ Add lead</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<div role="group" aria-label="Country" style="display: inline-flex; padding: 3px; border-radius: 10px; background: #EFF1F3;">
+<sc-for list="{{ccs}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: {{c.bg}}; color: {{c.color}}; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer;">{{c.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 14px; color: #6E7580;">{{summary}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<div style="flex: 3 1 640px; min-width: 0; overflow-x: auto;">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; min-width: 1040px;">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: #FAFAFB;">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 6px; font-size: 13px; font-weight: 600;"><span>{{col.n}}</span><span style="font-weight: 500; color: #6E7580;">{{col.count}} · {{col.sum}}</span></div>
+<sc-for list="{{col.items}}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{l.open}}" style="display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 12px; border-radius: 10px; border: 1.5px solid {{l.border}}; background: #FFFFFF; color: #111318; font: 400 13px Inter, system-ui, sans-serif; cursor: pointer;">
+<b style="font-size: 14px; font-weight: 600;">{{l.biz}}</b>
+<span style="width: max-content; font-size: 12px; font-weight: 500; color: #2458B3; background: #EDF2FF; padding: 2px 8px; border-radius: 6px;">{{l.svc}}</span>
+<span style="display: flex; justify-content: space-between; gap: 6px; color: #6E7580; font-size: 12px;"><span>{{l.cc}} · {{l.city}} · {{l.src}}</span><b style="color: #111318; font-weight: 600;">{{l.val}}</b></span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{sel}}" hint-placeholder-val="{{true}}">
+<aside style="flex: 1 1 300px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">{{cur.biz}}</h2>
+<button type="button" onClick="{{close}}" aria-label="Close details" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: #EFF1F3; color: #111318; font-size: 18px; cursor: pointer;">×</button>
+</div>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; font-size: 14px;">
+<span style="color: #6E7580;">Contact</span><span>{{cur.contact}}</span>
+<span style="color: #6E7580;">Location</span><span>{{cur.city}}, {{cur.cc}}</span>
+<span style="color: #6E7580;">Source</span><span>{{cur.src}}</span>
+<span style="color: #6E7580;">Value</span><span>{{cur.val}}</span>
+<span style="color: #6E7580;">Stage</span><span style="font-weight: 600; color: #0B2A5C;">{{cur.stageName}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 13px; font-weight: 600;">Move to</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="4">
+<button type="button" onClick="{{m.go}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DCE1; background: #FFFFFF; color: #111318; font: 500 13px Inter, system-ui, sans-serif; cursor: pointer;">{{m.n}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px; border-top: 1px solid #EFF1F3;">
+<span style="font-size: 13px; font-weight: 600;">Activity</span>
+<span style="font-size: 13px; line-height: 1.45;">Lead created from {{cur.src}}<br><span style="color: #6E7580;">{{cur.age}} ago</span></span>
+<span style="font-size: 13px; line-height: 1.45;">Auto-reply sent on WhatsApp with a booking link<br><span style="color: #6E7580;">1 min later</span></span>
+</div>
+<a href="AdminTemplates.dc.html" style="display: flex; justify-content: center; align-items: center; height: 42px; border-radius: 10px; background: #0B2A5C; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none;">Create proposal from template</a>
+</aside>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      cc: 'all', open: 1,
+      leads: [
+        [1, 'Hotel Kroni', 'Vlorë', 'AL', 'Chatbot', 590, 'Instagram', '2h', 'new', 'Ardit M.'],
+        [2, 'Farmacia Shëndeti', 'Gjilan', 'KS', 'Website', 790, 'Website form', '5h', 'new', 'Lirie K.'],
+        [3, 'Ëmbëlsira Ana', 'Tetovë', 'MK', 'Brand + Social', 730, 'Referral', '1d', 'new', 'Ana S.'],
+        [4, 'Klinika Fizio+', 'Tiranë', 'AL', 'Website', 790, 'Google', '1d', 'new', 'Dr. Elda P.'],
+        [5, 'Agro Dukagjini', 'Pejë', 'KS', 'Online store', 1490, 'LinkedIn', '2d', 'new', 'Besnik R.'],
+        [6, 'Pasticeria Lule', 'Prishtinë', 'KS', 'Website', 390, 'Instagram', '3d', 'contacted', 'Lule H.'],
+        [7, 'Gym Forca', 'Mitrovicë', 'KS', 'Social', 240, 'TikTok', '3d', 'contacted', 'Driton V.'],
+        [8, 'Taxi Bora', 'Shkup', 'MK', 'Chatbot', 590, 'Website form', '4d', 'contacted', 'Agron I.'],
+        [9, 'Ortodonti Smile', 'Gjakovë', 'KS', 'Website', 790, 'Google', '5d', 'contacted', 'Dr. Mimoza B.'],
+        [10, 'Restorant Ura', 'Prizren', 'KS', 'Website + Chatbot', 1380, 'Referral', '6d', 'audit', 'Faton D.'],
+        [11, 'Libraria Fjala', 'Tiranë', 'AL', 'Online store', 1490, 'Instagram', '7d', 'audit', 'Erion T.'],
+        [12, 'Auto Sallon Drita', 'Ferizaj', 'KS', 'Website', 790, 'Facebook', '8d', 'audit', 'Ilir Z.'],
+        [13, 'Vila Panorama', 'Ohër', 'MK', 'Website + Chatbot', 1380, 'Website form', '9d', 'proposal', 'Marija N.'],
+        [14, 'Kontabiliteti Pro', 'Prishtinë', 'KS', 'Website', 790, 'LinkedIn', '10d', 'proposal', 'Valon Q.'],
+        [15, 'Studio Ela', 'Shkup', 'MK', 'Website + Social', 1030, 'Instagram', '12d', 'won', 'Ela G.'],
+        [16, 'Apartamentet Deti', 'Durrës', 'AL', 'Chatbot', 590, 'Referral', '14d', 'won', 'Elira M.']
+      ].map(([id, biz, city, cc, svc, val, src, age, stage, contact]) => ({ id, biz, city, cc, svc, val, src, age, stage, contact }))
+    };
+  }
+  renderVals() {
+    const eur = (v) => '€' + v.toLocaleString('de-DE');
+    const stages = [['new', 'New'], ['contacted', 'Contacted'], ['audit', 'Audit sent'], ['proposal', 'Proposal'], ['won', 'Won']];
+    const st = this.state;
+    const list = st.leads.filter((l) => st.cc === 'all' || l.cc === st.cc);
+    const open = list.filter((l) => l.stage !== 'won');
+    const cur = st.leads.find((l) => l.id === st.open);
+    return {
+      summary: open.length + ' open · ' + eur(open.reduce((a, l) => a + l.val, 0)) + ' in pipeline',
+      ccs: [['all', 'All'], ['KS', 'Kosovo'], ['AL', 'Albania'], ['MK', 'N. Macedonia']].map(([k, label]) => ({
+        label, on: k === st.cc ? 'true' : 'false', bg: k === st.cc ? '#FFFFFF' : 'transparent', color: k === st.cc ? '#0B2A5C' : '#6E7580',
+        pick: () => this.setState({ cc: k })
+      })),
+      cols: stages.map(([k, n]) => {
+        const items = list.filter((l) => l.stage === k);
+        return {
+          n, count: items.length, sum: eur(items.reduce((a, l) => a + l.val, 0)),
+          items: items.map((l) => ({ ...l, val: eur(l.val), border: l.id === st.open ? '#0B2A5C' : '#E6E8EC', open: () => this.setState({ open: l.id }) }))
+        };
+      }),
+      sel: !!cur,
+      cur: cur ? { ...cur, val: eur(cur.val), stageName: stages.find((s) => s[0] === cur.stage)[1] } : {},
+      close: () => this.setState({ open: null }),
+      moves: cur ? stages.filter((s) => s[0] !== cur.stage).map(([k, n]) => ({
+        n, go: () => this.setState({ leads: st.leads.map((l) => (l.id === cur.id ? { ...l, stage: k } : l)) })
+      })) : []
+    };
+  }
+}
+</script>
+</body>
+</html>
