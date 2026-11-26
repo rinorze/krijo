@@ -50,10 +50,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   work: {
     h: "Arbeit, die man sehen kann.|Und warum sie funktioniert.",
-    sub: "Wir sind ein neues Studio, ohne aufgeblähtes Portfolio. Das sind Konzepte für echte Unternehmen im Kosovo: wie wir ihre Website bauen würden, mit ihren eigenen Logos und Fotos.",
+    sub: "Wir sind ein neues Studio, ohne aufgeblähtes Portfolio. Das sind Konzepte, die wir für typische Unternehmen der Region gebaut haben, im selben Standard, den unsere Kunden bekommen.",
     cta: "",
     seoT: "Projekte · Krijo Studio",
-    seoD: "Website-Konzepte für Hotels, Restaurants, Fitnessstudios und Büros im Kosovo, mit den echten Logos und Fotos der Unternehmen.",
+    seoD: "Website-Konzepte für Kliniken, Restaurants, Apartments und Läden in der Region, mit Erklärung, warum sie funktionieren.",
   },
   case: {
     h: "Vita Dental.|Weniger Anrufe, mehr Patienten.",

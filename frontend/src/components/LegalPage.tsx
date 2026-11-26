@@ -5,7 +5,7 @@ import SiteFooter from "@/dc/SiteFooter";
 import SiteNav from "@/dc/SiteNav";
 import "./Legal.css";
 
-export const LEGAL_UPDATED = "19 nëntor 2026";
+export const LEGAL_UPDATED = "26 nëntor 2026";
 
 export default function LegalPage({ title, lead, crumb, children }: { title: string; lead: string; crumb: string; children: ReactNode }) {
   return (

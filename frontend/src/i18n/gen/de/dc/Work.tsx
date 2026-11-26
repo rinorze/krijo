@@ -4,7 +4,6 @@
  
 // Generated from docs/design-canvas/Work.dc.html, then edited by hand where the page talks to the API.
 import Arrow from "@/components/Arrow";
-import Image from "next/image";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "@/dc/runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -19,78 +18,111 @@ export class Logic extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const IND = { travel: "Tourismus", food: "Gastronomie", pro: "Dienstleistungen", sport: "Sport" };
-    // Real businesses, redesigned without being asked. Screenshots in /public/koncepte, sites on Vercel.
+    const IND = { food: "Gastronomie", travel: "Tourismus", shop: "Shops", beauty: "Beauty", pro: "Dienstleistungen" };
+    // Invented businesses. Concepts for real businesses are shown only to their owners, privately.
     const W = [
       {
-        n: "Hotel Amazona",
-        k: "travel",
-        city: "Prishtina",
-        url: "https://krijo-koncept-hotel-amazona.vercel.app",
-        img: "/koncepte/hotel-amazona.webp",
-        d: "Redesign ohne Vorlagentext: Zimmer, Restaurant und Säle, in drei Sprachen",
-        tags: ["Redesign", "Albanisch", "Englisch", "Deutsch"],
-      },
-      {
-        n: "Kulla Dula",
-        k: "travel",
-        city: "Gjakova",
-        url: "https://krijo-koncept-kulla-dula.vercel.app",
-        img: "/koncepte/kulla-dula.webp",
-        d: "Erste Website: was eine Kulla ist, die Zimmer und Direktbuchung per Telefon",
-        tags: ["Neue Website", "Albanisch", "Englisch"],
-      },
-      {
-        n: "Prior Hotel",
-        k: "travel",
-        city: "Prizren",
-        url: "https://krijo-koncept-prior-hotel.vercel.app",
-        img: "/koncepte/prior-hotel.webp",
-        d: "Redesign mit den eigenen Fotos des Hotels, HTTPS und Anruf per Tippen",
-        tags: ["Redesign", "Albanisch", "Englisch"],
-      },
-      {
-        n: "Flo's Restaurant",
+        n: "Restorant Liqeni",
         k: "food",
-        city: "Peja",
-        url: "https://krijo-koncept-flos.vercel.app",
-        img: "/koncepte/flos.webp",
-        d: "Redesign: beide Bereiche des Restaurants, klare Öffnungszeiten und die richtige Nummer",
-        tags: ["Redesign", "Albanisch", "Englisch"],
+        city: "Ohrid",
+        url: "restorantiliqeni.mk",
+        c: "#B4532A",
+        c2: "#E6A57E",
+        tint: "#FBF1EA",
+        hl: "Geschmack vom See, seit 1998.",
+        sub: "Speisekarte in 3 Sprachen, Tischreservierung und Bestellung zum Mitnehmen.",
+        btn: "Buchen",
+        d: "Speisekarte, Reservierungen und Bestellungen für Touristen",
+        tags: ["Website", "Termine", "3 Sprachen"],
       },
       {
-        n: "ACC Accounting",
+        n: "Apartamentet Deti",
+        k: "travel",
+        city: "Saranda",
+        url: "apartamentetdeti.al",
+        c: "#0369A1",
+        c2: "#7CC3E8",
+        tint: "#EAF4FA",
+        hl: "Meerblick. Ohne Provision.",
+        sub: "Direkt buchen, Anzahlung online zahlen, Schlüssel ohne Warten bekommen.",
+        btn: "Termine prüfen",
+        d: "Direktbuchungen mit Kalender und Anzahlung",
+        tags: ["Website", "Termine", "KI-Chatbot"],
+      },
+      {
+        n: "Moda Store",
+        k: "shop",
+        city: "Tirana",
+        url: "modastore.al",
+        c: "#4338CA",
+        c2: "#A5A1F0",
+        tint: "#EFEFFC",
+        hl: "Die neue Herbstkollektion.",
+        sub: "Kartenzahlung oder Nachnahme. Lieferung in Tirana innerhalb von 24 Stunden.",
+        btn: "Jetzt kaufen",
+        d: "Modegeschäft mit Zahlung und Lieferung",
+        tags: ["Onlineshop", "Instagram", "Zahlung"],
+      },
+      {
+        n: "Studio Ela",
+        k: "beauty",
+        city: "Skopje",
+        url: "studioela.mk",
+        c: "#BE185D",
+        c2: "#F3A0C4",
+        tint: "#FCEFF5",
+        hl: "Ihr Termin, mit einem Tippen.",
+        sub: "Leistung, Stylistin und Uhrzeit wählen. Die Erinnerung kommt von selbst.",
+        btn: "Buchen",
+        d: "Salon mit Buchungen und SMS-Erinnerungen",
+        tags: ["Website", "Termine", "SMS"],
+      },
+      {
+        n: "Zyra Ligjore Lexa",
         k: "pro",
         city: "Prishtina",
-        url: "https://krijo-koncept-acc.vercel.app",
-        img: "/koncepte/acc.webp",
-        d: "Redesign: die Leistungen auf einer schnellen Seite, ohne Formular, das Daten sammelt",
-        tags: ["Redesign", "Albanisch"],
+        url: "lexa-ks.com",
+        c: "#334155",
+        c2: "#94A3B8",
+        tint: "#F1F3F6",
+        hl: "Klare Rechtsberatung.",
+        sub: "Wirtschafts-, Immobilien- und Arbeitsrecht. Erstberatung online.",
+        btn: "Beratung anfragen",
+        d: "Professionelle Seite mit Beratungsformular",
+        tags: ["Website", "Blog", "SEO"],
       },
       {
-        n: "Intertini",
+        n: "Furra Ëmbëlsira",
+        k: "food",
+        city: "Prizren",
+        url: "furraembelsira.com",
+        c: "#A16207",
+        c2: "#E7C27A",
+        tint: "#FBF5E8",
+        hl: "Torten auf Bestellung, jeden Tag frisch.",
+        sub: "Torte, Datum und Aufschrift wählen. Fertig abholen.",
+        btn: "Bestellen",
+        d: "Online-Tortenbestellung mit Abholdatum",
+        tags: ["Onlineshop", "Bestellungen", "Logo"],
+      },
+      {
+        n: "Fitness Puls",
         k: "pro",
-        city: "Ferizaj",
-        url: "https://krijo-koncept-intertini.vercel.app",
-        img: "/koncepte/intertini.webp",
-        d: "Erste Website: Teile, Service, alle drei Telefonnummern und die Adresse an einem Ort",
-        tags: ["Neue Website", "Albanisch"],
-      },
-      {
-        n: "Elite Gym",
-        k: "sport",
-        city: "Mitrovica",
-        url: "https://krijo-koncept-elite-gym.vercel.app",
-        img: "/koncepte/elite-gym.webp",
-        d: "Erste Website: Öffnungszeiten, neue Geräte und Adresse, mit eigenen Fotos des Studios",
-        tags: ["Neue Website", "Albanisch"],
+        city: "Tetovo",
+        url: "fitnesspuls.mk",
+        c: "#15803D",
+        c2: "#86D19E",
+        tint: "#ECF7EF",
+        hl: "Trainieren mit Plan, nicht mit Glück.",
+        sub: "Kursplan, Online-Mitgliedschaft und unsere Trainer.",
+        btn: "Kostenlos testen",
+        d: "Mitgliedschaften, Kurspläne und WhatsApp-Chatbot",
+        tags: ["Website", "KI-Chatbot", "WhatsApp"],
       },
     ];
-    const keys = ["all", "travel", "food", "pro", "sport"];
+    const keys = ["all", "food", "travel", "shop", "beauty", "pro"];
     const items = W.filter((w) => st.f === "all" || w.k === st.f).map((w) => ({
       ...w,
-      host: w.url.replace("https://", ""),
-      alt: `Startseite des Konzepts für ${w.n}`,
       ind: IND[w.k],
       tags: w.tags.map((t) => ({ t })),
       tagline: w.d,
@@ -166,7 +198,7 @@ export default function Work(props: any) {
               }}
             >
               <span style={{ flex: "none", width: "6px", height: "6px", borderRadius: "50%", background: "#B7791F" }} />
-              Konzepte für echte Unternehmen, ohne Auftrag erstellt. Wir sind nicht mit ihnen verbunden. Unsere ersten Kunden kommen mit ihrer Erlaubnis hierher.
+              Alle Projekte unten sind Konzepte mit erfundenen Namen. Konzepte für echte Unternehmen zeigen wir nur deren Inhabern, privat. Unsere ersten Kunden kommen mit ihrer Erlaubnis hierher.
 </span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 88px" }}>
@@ -358,14 +390,14 @@ export default function Work(props: any) {
                 <div className="wgrid">
                   {($v.items ?? []).map((w: any, w$i: number) => (
                     <Fragment key={w$i}>
-                      <a className="wk" href={w.url} target="_blank" rel="noopener noreferrer">
+                      <A className="wk" href="/kontakt">
                         <div
                           className="hov"
                           style={{
                             aspectRatio: "16 / 10",
                             borderRadius: "12px",
-                            background: "#F1F3F6",
-                            padding: "24px 24px 0",
+                            background: `${w.tint}`,
+                            padding: "28px 28px 0",
                             overflow: "hidden",
                             display: "flex",
                           }}
@@ -403,17 +435,60 @@ export default function Work(props: any) {
                                   background: "#F4F5F7",
                                 }}
                               >
-                                {w.host}
+                                {w.url}
                               </span>
                             </div>{" "}
-                            <Image
-                              src={w.img}
-                              alt={w.alt}
-                              width={1200}
-                              height={750}
-                              sizes="(max-width: 760px) 100vw, 560px"
-                              style={{ width: "100%", height: "auto", display: "block" }}
-                            />
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 18px" }}>
+                              <span
+                                style={{ display: "flex", alignItems: "center", gap: "7px", fontSize: "12px", fontWeight: "700", color: `${w.c}` }}
+                              >
+                                <span style={{ width: "14px", height: "14px", borderRadius: "4px", background: `${w.c}` }} />
+                                {w.n}
+                              </span>
+                              <span style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                                <span style={{ width: "26px", height: "4px", borderRadius: "2px", background: "#E6E8EC" }} />
+                                <span style={{ width: "26px", height: "4px", borderRadius: "2px", background: "#E6E8EC" }} />
+                                <span
+                                  style={{
+                                    padding: "4px 8px",
+                                    borderRadius: "5px",
+                                    background: `${w.c}`,
+                                    color: "#FFFFFF",
+                                    fontSize: "9px",
+                                    fontWeight: "600",
+                                  }}
+                                >
+                                  {w.btn}
+                                </span>
+                              </span>
+                            </div>{" "}
+                            <div
+                              style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: "16px", padding: "8px 18px 0", flex: "1" }}
+                            >
+                              <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingTop: "10px" }}>
+                                <span
+                                  style={{ fontSize: "21px", fontWeight: "700", lineHeight: "1.05", letterSpacing: "-0.03em", color: "#111318" }}
+                                >
+                                  {w.hl}
+                                </span>
+                                <span style={{ fontSize: "10.5px", color: "#6E7580", lineHeight: "1.45" }}>{w.sub}</span>
+                                <span
+                                  style={{
+                                    alignSelf: "flex-start",
+                                    marginTop: "4px",
+                                    padding: "6px 10px",
+                                    borderRadius: "6px",
+                                    background: `${w.c}`,
+                                    color: "#FFFFFF",
+                                    fontSize: "10px",
+                                    fontWeight: "600",
+                                  }}
+                                >
+                                  {w.btn}
+                                </span>
+                              </div>{" "}
+                              <div style={{ borderRadius: "8px 8px 0 0", background: `linear-gradient(160deg, ${w.c} 0%, ${w.c2} 100%)` }} />
+                            </div>
                           </div>
                         </div>{" "}
                         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -437,11 +512,8 @@ export default function Work(props: any) {
                               </Fragment>
                             ))}
                           </div>
-                          <span className="lnk" style={{ marginTop: "4px" }}>
-                            Konzept öffnen <Arrow />
-                          </span>
                         </div>
-                      </a>
+                      </A>
                     </Fragment>
                   ))}
                   <A href="/kontakt" className="wk">
@@ -507,8 +579,9 @@ export default function Work(props: any) {
                   </div>
                   {($v.items ?? []).map((w: any, w$i: number) => (
                     <Fragment key={w$i}>
-                      <a className="lrow" href={w.url} target="_blank" rel="noopener noreferrer">
+                      <A className="lrow" href="/kontakt">
                         <span style={{ display: "flex", alignItems: "center", gap: "10px", fontWeight: "600" }}>
+                          <span style={{ width: "12px", height: "12px", borderRadius: "4px", background: `${w.c}` }} />
                           {w.n}
                           <span className="kon">Konzept</span>
                         </span>
@@ -520,7 +593,7 @@ export default function Work(props: any) {
                           {w.tagline}
                         </span>
                         <span style={{ color: "#9AA0A9" }}><Arrow /></span>
-                      </a>
+                      </A>
                     </Fragment>
                   ))}
                 </div>

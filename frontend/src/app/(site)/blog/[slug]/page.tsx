@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Article from "@/components/Article";
 import { POSTS, postBySlug } from "@/content/posts";
 import { SITE_URL } from "@/lib/site-data";
+import { jsonLd } from "@/lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -41,7 +42,7 @@ export default async function Page({ params }: Props) {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <Article post={post} />
     </>
   );

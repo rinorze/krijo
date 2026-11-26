@@ -50,10 +50,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   work: {
     h: "Work you can see.|And why it works.",
-    sub: "We're a new studio, without a padded portfolio. These are concepts for real businesses in Kosovo: how we would build their site, with their own logos and photos.",
+    sub: "We're a new studio, without a padded portfolio. These are concepts we built for typical businesses in the region, to the same standard our clients get.",
     cta: "",
     seoT: "Work · Krijo Studio",
-    seoD: "Website concepts for hotels, restaurants, gyms and offices in Kosovo, with the businesses' real logos and photos.",
+    seoD: "Website concepts for clinics, restaurants, apartments and shops in the region, with an explanation of why they work.",
   },
   case: {
     h: "Vita Dental.|Fewer calls, more patients.",

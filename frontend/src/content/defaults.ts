@@ -49,10 +49,10 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
   },
   work: {
     h: "Punë që mund ta shihni.|Dhe pse funksionon.",
-    sub: "Jemi studio e re, pa portofol të fryrë. Këto janë koncepte për biznese të vërteta në Kosovë: si do t’ua ndërtonim faqen, me logot dhe fotot e tyre.",
+    sub: "Jemi studio e re, pa portofol të fryrë. Këto janë koncepte që i ndërtuam për biznese tipike të rajonit, me të njëjtin standard që marrin klientët.",
     cta: "",
     seoT: "Punët · Krijo Studio",
-    seoD: "Koncepte uebsajtesh për hotele, restorante, palestra dhe zyra në Kosovë, me logot dhe fotot e vërteta të bizneseve.",
+    seoD: "Koncepte uebsajtesh për klinika, restorante, apartamente dhe dyqane në rajon, me shpjegimin pse funksionojnë.",
   },
   case: {
     h: "Vita Dental.|Më pak telefonata, më shumë pacientë.",

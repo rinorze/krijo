@@ -8,6 +8,7 @@ import { localHref, type Lang } from "@/lib/i18n";
 import { DEFAULTS_BY_LANG } from "@/lib/meta";
 import { isPlaceholder, waLink } from "@/lib/sq";
 import { PR, eur } from "@/content/prices";
+import { jsonLd } from "@/lib/jsonld";
 
 const ABOUT: Record<Lang, { description: string; from: string; countries: string[] }> = {
   sq: {
@@ -61,7 +62,7 @@ export default async function SiteShell({ lang, Chat, children }: { lang: Lang; 
   };
   const body = (
     <SiteProvider content={content} site={site} lang={lang} defaults={DEFAULTS_BY_LANG[lang]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <ScrollTop />
       {children}
       <Chat />

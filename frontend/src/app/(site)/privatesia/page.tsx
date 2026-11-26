@@ -75,6 +75,35 @@ export default async function Page() {
         </p>
       </section>
 
+      <section id="kontakti">
+        <h2>Kur ju shkruajmë ne të parët</h2>
+        <p>
+          Ndonjëherë u shkruajmë bizneseve që nuk kanë uebsajt ose që kanë një faqe të vjetër, me një ofertë vetëm për to. Kjo vlen vetëm për
+          biznese, jo për persona privatë.
+        </p>
+        <ul>
+          <li>
+            Përdorim vetëm emrin e biznesit dhe kontaktin që biznesi vetë e ka publikuar në Google Maps, Instagram, Facebook ose në faqen e vet.
+          </li>
+          <li>
+            Shkruajmë një mesazh personal me email ose në faqen e biznesit në Instagram ose Facebook. Në WhatsApp ose Viber shkruajmë vetëm kur
+            biznesi e jep atë numër për klientët. Nuk dërgojmë mesazhe masive.
+          </li>
+          <li>Nëse nuk përgjigjeni, ju shkruajmë më së shumti edhe dy herë, pastaj ndalemi.</li>
+          <li>
+            Nëse na thoni “jo” ose “mos na shkruani”, ndalemi menjëherë dhe e fshijmë kontaktin brenda 8 ditësh. Mbajmë vetëm emrin e biznesit
+            në listën “mos kontakto”, që të mos ju shkruajmë përsëri.
+          </li>
+          <li>Kontaktet e bizneseve që nuk përgjigjen i fshijmë 3 muaj pas mesazhit të fundit.</li>
+          <li>Konceptin që mund ta bëjmë për biznesin tuaj ua tregojmë vetëm juve. Nuk e publikojmë pa lejen tuaj me shkrim.</li>
+        </ul>
+        <p>
+          E bëjmë këtë sepse kemi interes të ligjshëm t’u ofrojmë shërbimet bizneseve që mund të kenë nevojë për to. Mund ta kundërshtoni në çdo
+          kohë duke iu përgjigjur mesazhit ose te <a href={`mailto:${email}`}>{email}</a>. Ankesë mund të bëni edhe te Agjencia për Informim dhe
+          Privatësi (AIP).
+        </p>
+      </section>
+
       <section>
         <h2>Sa kohë i mbajmë</h2>
         <ul>
