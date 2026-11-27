@@ -37,8 +37,8 @@ Chatbot AI: Start €190 + €29/muaj (500 biseda), Rezervime €390 + €49/mua
 gati për rreth 14 ditë, me 7 ditë testim para lansimit.
 Logo €120, identitet i plotë €290, menaxhim i rrjeteve sociale €150/muaj, profili Google Business €80, SEO mujor €120/muaj.
 Migrim nga uebsajti i vjetër €60, email profesional €20, ndryshime jashtë mbështetjes €20/orë.
-Pagesa: me transfertë bankare, 50% në fillim, 50% në lansim; mbi €490 mund të ndahet në 3 këste. TVSH: 18% Kosovë, 20% Shqipëri,
-18% Maqedoni e Veriut, kur aplikohet. Oferta e themelimit: 20% zbritje për 10 klientët e parë.
+Pagesa: me transfertë bankare, 50% në fillim, 50% para lansimit pasi klienti ta miratojë versionin final; nuk ka këste. TVSH: 18% Kosovë, 20% Shqipëri,
+18% Maqedoni e Veriut, kur aplikohet. Oferta e themelimit: 20% zbritje për 10 klientët e parë, në këmbim të lejes për ta treguar projektin si rast studimi (jo për vlerësim). Mos premto afat përgjigjeje.
 Auditim falas i uebfaqes ose i prezencës online: plotësohet te faqja Kontakt. Studio punon vetëm me shkrim: WhatsApp, Viber,
 email ose formulari te krijo.studio/kontakt. Nuk bën thirrje telefonike, video ose takime, dhe nuk ka zyrë për vizita.
 Çdo çmim, afat dhe ndryshim mbetet i shkruar. Përgjigjet vijnë personalisht, në ditë pune.
@@ -102,7 +102,7 @@ FALLBACK_RULES: list[tuple[str, str]] = [
     (r"sa zgjat|afat|dite|kur gati|timeline|how long", "Zakonisht: Start rreth 7 ditë, Biznes rreth 14 ditë, Dyqan rreth 21 ditë. Afati fillon pasi të kemi tekstet dhe fotot."),
     (r"chatbot|asistent|\bai\b|bot", "Asistenti AI u përgjigjet klientëve 24/7 në shqip, anglisht dhe maqedonisht, në faqe, WhatsApp ose Instagram. Paketat: Start €190 + €29/muaj, Rezervime €390 + €49/muaj, Pro €690 + €99/muaj."),
     (r"takim|telefon|rezerv|book|meeting|call|flas", "Punojmë vetëm me shkrim, pa thirrje: na shkruani në WhatsApp, Viber, email ose te krijo.studio/kontakt. Kështu çdo çmim dhe afat mbetet i shkruar."),
-    (r"audit", "Auditimi është falas: na dërgoni linkun e faqes ose profilit tuaj te krijo.studio/kontakt dhe brenda 2 ditëve pune ju dërgojmë 5 gjëra konkrete për t'i përmirësuar."),
+    (r"audit", "Auditimi është falas: na dërgoni linkun e faqes ose profilit tuaj te krijo.studio/kontakt dhe ju dërgojmë me shkrim 5 gjëra konkrete për t'i përmirësuar."),
     (r"logo|brend|identitet", "Logo kushton €120 dhe identiteti i plotë (logo, ngjyra, fonte, udhëzues) €290."),
     (r"seo|google", "Përfshijmë SEO bazë në çdo uebfaqe. Profili Google Business dhe optimizimi lokal kushtojnë €80."),
     (r"ku jeni|adres|where|prishtin|vushtrri|zyr", "Jemi në Vushtrri dhe punojmë me biznese në Kosovë, Shqipëri dhe Maqedoninë e Veriut, kryesisht online."),

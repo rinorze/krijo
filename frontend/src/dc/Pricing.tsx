@@ -320,8 +320,8 @@ export class Logic extends DCLogic {
       terms: [
         {
           k: "Pagesa",
-          h: "50% në fillim, 50% në lansim",
-          p: "Për projekte mbi " + fmt(PR.web.biznes.eur) + " mund të paguani në 3 këste pa kosto shtesë.",
+          h: "50% në fillim, 50% para lansimit",
+          p: "Gjysmën e dytë e paguani pasi ta keni miratuar versionin final. Pagesa bëhet me transfer bankar.",
         },
         { k: "TVSH", h: "Çmimet janë pa TVSH", p: "Kur aplikohet, shtohet sipas vendit: 18% Kosovë, 20% Shqipëri, 18% Maqedoni e Veriut." },
         {
@@ -348,11 +348,11 @@ export class Logic extends DCLogic {
         },
         {
           q: "Si funksionon oferta e themelimit?",
-          a: `${so.total} klientët e parë marrin ${pct}% zbritje në çdo paketë. Në këmbim kërkojmë lejen për ta treguar projektin në faqen tonë dhe një vlerësim të sinqertë pas lansimit.`,
+          a: `${so.total} klientët e parë marrin ${pct}% zbritje në çdo paketë. Në këmbim kërkojmë vetëm lejen për ta treguar projektin në faqen tonë si rast studimi.`,
         },
         {
           q: "A mund të paguaj me këste?",
-          a: "Po. Për projekte mbi " + fmt(PR.web.biznes.eur) + ", pagesa mund të ndahet në 3 këste: në fillim, në miratimin e dizajnit dhe në lansim.",
+          a: "Jo. Pagesa ndahet në dy pjesë: 50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final.",
         },
         {
           q: "Sa kushtojnë ndryshimet pas lansimit?",

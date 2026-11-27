@@ -268,7 +268,7 @@ Kërkojeni në krijo.studio ose na shkruani në DM.
         text: `Çmime të publikuara, pa surpriza.
 
 Start €290 · Biznes €490 · Dyqan €790
-50% në fillim, 50% në lansim.
+50% në fillim, 50% para lansimit.
 Çmimi që pranoni është final.
 
 Të gjitha detajet: krijo.studio/cmimet

@@ -56,7 +56,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                 "id": "cmimi",
                 "q": "Sa kushton një uebsajt?",
                 "a": "Paketat tona për uebsajte:\n• Start €290, deri në 5 faqe\n• Biznes €490, deri në 10 faqe dhe 2 gjuhë\n"
-                "• Dyqan €790, deri në 50 produkte\nÇmimet janë pa TVSH. Pagesa: 50% në fillim, 50% në lansim. "
+                "• Dyqan €790, deri në 50 produkte\nÇmimet janë pa TVSH. Pagesa: 50% në fillim, 50% para lansimit. "
                 "Të gjitha detajet: krijo.studio/cmimet",
             },
             {

@@ -108,7 +108,6 @@ Afati: **[7 / 10 / 14 / 21] ditë pune** nga dita kur arrijnë paradhënia dhe m
   - IBAN: [IBAN]
   - BIC/SWIFT: [BIC]
   - Referenca: numri i faturës
-- [Opsion, sipas faqes /cmimet: për projekte mbi 490 € mund të paguani në 3 këste pa kosto shtesë: [SHUMA] € në fillim, [SHUMA] € pas miratimit të dizajnit, [SHUMA] € para lansimit. Fshijeni këtë rresht nëse nuk e ofroni.]
 - Planet mujore faturohen në fillim të muajit.
 - Transferet brenda Kosovës zakonisht nuk kanë tarifë hyrëse. Secila palë paguan tarifat e bankës së vet.
 

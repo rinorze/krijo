@@ -399,7 +399,7 @@ export class Logic extends DCLogic {
           "Wem gehören Domain und Website?",
           "Ihnen. Die Domain wird auf Ihren Namen registriert und Sie bekommen vollen Zugang. Wenn Sie gehen, bleibt alles Ihres.",
         ],
-        ["Wie wird bezahlt?", "50 % zu Beginn und 50 % beim Launch, mit schriftlicher Vereinbarung. Die Zahlung erfolgt per Banküberweisung."],
+        ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, nachdem Sie die finale Version freigegeben haben. Die Zahlung erfolgt per Banküberweisung."],
         [
           "Arbeiten Sie mit Unternehmen in Albanien und Nordmazedonien?",
           "Ja. Wir arbeiten online, per Nachricht, und stellen in Euro, Lek oder Denar in Rechnung. Die Website schreiben wir auf Albanisch und Englisch; für Mazedonisch fragen Sie uns vor dem Angebot.",

@@ -398,7 +398,7 @@ export class Logic extends DCLogic {
           "Kush e zotëron domenin dhe uebsajtin?",
           "Ju. Domeni regjistrohet në emrin tuaj dhe ju japim qasje të plotë. Nëse largoheni, gjithçka mbetet e juaja.",
         ],
-        ["Si paguhet?", "50% në fillim dhe 50% në lansim, me marrëveshje me shkrim. Pagesa bëhet me transfertë bankare."],
+        ["Si paguhet?", "50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final. Pagesa bëhet me transfertë bankare."],
         [
           "A punoni me biznese në Shqipëri dhe Maqedoni?",
           "Po. Punojmë online, me mesazhe, dhe faturojmë në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",

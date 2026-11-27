@@ -22,7 +22,7 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 ### Vendime
 - [ ] **Aprovoni listën e çmimeve BE** (te `outreach.md` dhe `proposal-en.md`) ose ndryshojeni në të dy skedarët.
 - [ ] **Vendosni çmimet e planit të mirëmbajtjes**, pastaj plotësojini në ofertë.
-- [ ] **Këstet:** faqja /cmimet thotë se projektet mbi 490 € mund të paguhen në 3 këste, ndërsa kontrata dhe oferta përdorin 50/50. Zgjidhni njërën dhe rregulloni faqen ose dokumentet. Oferta SQ ka një rresht opsional për këstet.
+- [x] **Këstet:** vendosur më 27 nëntor 2026: vetëm 50/50, pa këste. Faqja /cmimet dhe oferta SQ u rregulluan.
 - [ ] Vendosni sa ditë mbështetje ka paketa Ridizajn (në ofertë është `[X]`).
 
 ### Ligjore dhe financiare

@@ -321,8 +321,8 @@ export class Logic extends DCLogic {
       terms: [
         {
           k: "Pagesa",
-          h: "50 % zu Beginn, 50 % beim Launch",
-          p: "Bei Projekten über " + fmt(PR.web.biznes.eur) + " können Sie ohne Aufpreis in 3 Raten zahlen.",
+          h: "50 % zu Beginn, 50 % vor dem Launch",
+          p: "Die zweite Hälfte zahlen Sie, nachdem Sie die finale Version freigegeben haben. Die Zahlung erfolgt per Banküberweisung.",
         },
         { k: "TVSH", h: "Preise ohne MwSt.", p: "Wo sie anfällt, kommt sie je nach Land hinzu: 18 % Kosovo, 20 % Albanien, 18 % Nordmazedonien." },
         {
@@ -349,11 +349,11 @@ export class Logic extends DCLogic {
         },
         {
           q: "Wie funktioniert das Gründungsangebot?",
-          a: `Die ersten ${so.total} Kunden bekommen ${pct} % Rabatt auf jedes Paket. Im Gegenzug bitten wir darum, das Projekt auf unserer Website zeigen zu dürfen, und um eine ehrliche Bewertung nach dem Launch.`,
+          a: `Die ersten ${so.total} Kunden bekommen ${pct} % Rabatt auf jedes Paket. Im Gegenzug bitten wir nur darum, das Projekt auf unserer Website als Fallstudie zeigen zu dürfen.`,
         },
         {
           q: "Kann ich in Raten zahlen?",
-          a: "Ja. Bei Projekten über " + fmt(PR.web.biznes.eur) + "kann die Zahlung in 3 Raten aufgeteilt werden: zu Beginn, bei der Freigabe des Designs und beim Launch.",
+          a: "Nein. Die Zahlung wird in zwei Teile aufgeteilt: 50 % zu Beginn und 50 % vor dem Launch, nachdem Sie die finale Version freigegeben haben.",
         },
         {
           q: "Was kosten Änderungen nach dem Launch?",

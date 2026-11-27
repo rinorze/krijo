@@ -60,7 +60,7 @@ def new_lead(db: Session, lead: Lead) -> None:
         first = first_name(lead.contact_name) or "ju"
         if lead.kind == "audit":
             body = E.p(f"Faleminderit, {first}. E morëm kërkesën për auditim falas.") + E.p(
-                "Brenda 2 ditëve pune ju dërgojmë me email 5 gjëra konkrete që do t'i përmirësonim, pa asnjë detyrim."
+                "Ju dërgojmë me email 5 gjëra konkrete që do t'i përmirësonim, pa asnjë detyrim."
             )
         elif lead.kind == "estimate":
             body = E.p(f"Faleminderit, {first}. E morëm vlerësimin tuaj.") + E.p(

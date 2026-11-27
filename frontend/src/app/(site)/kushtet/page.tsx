@@ -41,7 +41,7 @@ export default async function Page() {
       <section>
         <h2>Pagesat</h2>
         <p>
-          Afatet e pagesës shkruhen në marrëveshje. Zakonisht 50% paguhet në fillim dhe 50% në lansim, me transfertë bankare. Puna fillon pasi të
+          Afatet e pagesës shkruhen në marrëveshje. 50% paguhet në fillim dhe 50% para lansimit, pasi klienti ta ketë miratuar versionin final, me transfertë bankare. Puna fillon pasi të
           arrijë pagesa e parë.
         </p>
       </section>

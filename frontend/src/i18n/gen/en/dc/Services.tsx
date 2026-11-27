@@ -308,8 +308,7 @@ export class Logic extends DCLogic {
           ["Speed optimisation and a monthly SEO check", 1],
           ["4 Google Business posts / month", 1],
           ["Updates to the chatbot's answers", 1],
-          ["Reply within 1 working day", 1],
-          ["A written review every 3 months on next steps", 1],
+          ["A written report every 3 months on next steps", 1],
         ],
       ],
     ];

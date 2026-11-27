@@ -115,7 +115,7 @@ IMAGES += [
     ),
     post(
         "3-cmimet", "Çmimet", "Nga €290.", "Pa TVSH.",
-        ["Start €290 · Biznes €490 · Dyqan €790", "50% në fillim, 50% në lansim", "Gati për 7 deri 21 ditë"],
+        ["Start €290 · Biznes €490 · Dyqan €790", "50% në fillim, 50% para lansimit", "Gati për 7 deri 21 ditë"],
         "krijo.studio/cmimet",
     ),
     # posts 4 to 12: the rest of the first 12 topics in docs/business/social-kit.md
@@ -140,7 +140,7 @@ IMAGES += [
         "Nga €190 · krijo.studio/ai",
     ),
     post(
-        "8-pagesa", "Pagesa", "50% në fillim.", "50% në lansim.",
+        "8-pagesa", "Pagesa", "50% në fillim.", "50% para lansimit.",
         ["Marrëveshje me shkrim para punës", "Pagesë me transfer bankar", "Çmimet pa TVSH, të shkruara qartë"],
         "krijo.studio/cmimet",
     ),

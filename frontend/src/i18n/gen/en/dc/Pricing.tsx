@@ -321,8 +321,8 @@ export class Logic extends DCLogic {
       terms: [
         {
           k: "Pagesa",
-          h: "50% at the start, 50% at launch",
-          p: "For projects over " + fmt(PR.web.biznes.eur) + " you can pay in 3 instalments at no extra cost.",
+          h: "50% at the start, 50% before launch",
+          p: "You pay the second half once you have approved the final version. Payment is by bank transfer.",
         },
         { k: "TVSH", h: "Prices exclude VAT", p: "Where it applies, it is added by country: 18% Kosovo, 20% Albania, 18% North Macedonia." },
         {
@@ -349,11 +349,11 @@ export class Logic extends DCLogic {
         },
         {
           q: "How does the founding offer work?",
-          a: `The first ${so.total} clients get ${pct}% off any package. In return we ask for permission to show the project on our site and an honest review after launch.`,
+          a: `The first ${so.total} clients get ${pct}% off any package. In return we only ask for permission to show the project on our site as a case study.`,
         },
         {
           q: "Can I pay in instalments?",
-          a: "Yes. For projects over " + fmt(PR.web.biznes.eur) + ", payment can be split into 3 instalments: at the start, when the design is approved and at launch.",
+          a: "No. Payment is split into two parts: 50% at the start and 50% before launch, once you have approved the final version.",
         },
         {
           q: "How much do changes cost after launch?",

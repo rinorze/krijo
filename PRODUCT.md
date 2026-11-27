@@ -49,24 +49,24 @@ The site is the source of truth for prices: `frontend/src/dc/Pricing.tsx`, `Serv
 
 | Service | Price |
 |---|---|
-| Website Start (up to 5 pages, about 7 days) | €390 |
-| Website Biznes (up to 10 pages, 2 languages, about 14 days) | €790 |
-| Online shop "Dyqan" (up to 50 products, about 21 days) | €1,490 |
-| Custom "Me porosi" | from €2,500 |
-| Redesign | €490 |
-| Extras | €40 per extra page, €90 per extra language, €150 for online booking, €120 for a blog, €25 per page of copywriting, €150 for photography |
-| Logo / full identity | €190 / €490 |
-| Social media management | €240 / month |
-| Google Business and local SEO | €120 |
-| AI chatbot Start | €290 + €49 / month |
-| AI chatbot Rezervime | €590 + €79 / month |
-| AI chatbot Pro | €990 + €149 / month |
-| Care plans (Bazë / Standard / Plus) | €19 / €49 / €99 per month |
+| Website Start (up to 5 pages, about 7 days) | €290 |
+| Website Biznes (up to 10 pages, 2 languages, about 14 days) | €490 |
+| Online shop "Dyqan" (up to 50 products, about 21 days) | €790 |
+| Custom "Me porosi" | from €1,200 |
+| Redesign | €290 |
+| Extras | €30 per extra page, €60 per extra language, €90 for online booking, €80 for a blog, €15 per page of copywriting, €120 for photography, €60 for migration, €20 for business email, +30% for a rush job |
+| Logo / full identity | €120 / €290 |
+| Social media management | €150 / month |
+| Google Business and local SEO | €80, then €120 / month for SEO |
+| AI chatbot Start | €190 + €29 / month |
+| AI chatbot Rezervime | €390 + €49 / month |
+| AI chatbot Pro | €690 + €99 / month |
+| Care plans (Bazë / Standard / Plus) | €25 / €49 / €99 per month |
 
 Offer terms, pending the owner's confirmation:
 - 20% off for the first 10 clients, who agree to be shown as a case study (decided 27 Nov 2026: the discount is never tied to a review; every client is asked for a review the same way, with nothing in return);
 - +30% for a rush deadline;
-- payment by bank transfer, 50% at the start and 50% at launch.
+- payment by bank transfer, 50% at the start and 50% before launch, once the client approves the final version (no instalments).
 
 Languages: Albanian first, then English and Macedonian.
 
