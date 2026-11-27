@@ -10,7 +10,7 @@ Teksti që studio përdor për veten:
 
 ## Rregulla për çdo postim
 
-- **Vetëm chat.** Kontakti bëhet në WhatsApp, Viber, email (hello@krijo.studio) ose përmes formave në faqe. Asnjë postim nuk shkruan "na telefononi", "rezervo një takim" apo "video thirrje". Në vend të takimit dërgojmë pyetësor me shkrim. Në vend të trajnimit dërgojmë video udhëzime. Në vend të takimit mujor dërgojmë raport me shkrim.
+- **Vetëm chat.** Kontakti bëhet në WhatsApp, Viber, email (info@krijo.studio) ose përmes formave në faqe. Asnjë postim nuk shkruan "na telefononi", "rezervo një takim" apo "video thirrje". Në vend të takimit dërgojmë pyetësor me shkrim. Në vend të trajnimit dërgojmë video udhëzime. Në vend të takimit mujor dërgojmë raport me shkrim.
 - **Asnjë pretendim i shpikur.** Pa klientë, dëshmi, vlerësime, statistika, vite përvojë, "100+ projekte", çmime fituese, "kompani e regjistruar", adresë zyre ose premtime për kohën e përgjigjes. Studio është e re dhe ende nuk ka punë publike për klientë.
 - **Konceptet kanë etiketën "Koncept".** Etiketa duket në pamje dhe shkruhet në tekst. Konceptet janë shembuj që i kemi bërë vetë për të treguar si punojmë. Numrat brenda tyre janë qëllime. Nuk janë rezultate.
 - **Çmimet janë pa TVSH.** Oferta me shkrim është ajo që vlen. Kalkulatori në faqe jep vetëm vlerësim.
@@ -31,7 +31,7 @@ Teksti që studio përdor për veten:
 | Asistenti AI | https://krijo.studio/ai |
 | WhatsApp | https://wa.me/38345964715 |
 | Viber | +383 45 964 715 |
-| Email | hello@krijo.studio |
+| Email | info@krijo.studio |
 
 Për të parë nga vijnë vizitorët mund t'i shtosh lidhjes një etiketë, p.sh. `https://krijo.studio/cmimet?utm_source=instagram`. Kjo është opsionale.
 
@@ -343,7 +343,7 @@ Studio e vogël nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI p�
 
 **Kategoria:** Web Designer. Kategori e dytë, nëse lejohet: Graphic Designer (për brendet).
 
-**Lidhjet:** faqja https://krijo.studio, WhatsApp https://wa.me/38345964715, email hello@krijo.studio. Butoni kryesor: "Send WhatsApp message" ose "Send message". Mos zgjidh "Call now" ose "Book now".
+**Lidhjet:** faqja https://krijo.studio, WhatsApp https://wa.me/38345964715, email info@krijo.studio. Butoni kryesor: "Send WhatsApp message" ose "Send message". Mos zgjidh "Call now" ose "Book now".
 
 **Ide për kopertinën** (1640 × 856 px, pjesa e rëndësishme në mes sepse në telefon priten anët):
 

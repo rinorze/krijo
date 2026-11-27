@@ -56,7 +56,7 @@ export const SOCIAL_FILES: BrandFile[] = [
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /**
- * The email signature for hello@. Tables and inline styles only, so it survives Gmail, Outlook and Apple Mail.
+ * The email signature for info@. Tables and inline styles only, so it survives Gmail, Outlook and Apple Mail.
  * The WhatsApp line appears once the number is set in Settings → Business.
  */
 export function signatureHtml(whatsapp: string, logoUrl = "https://krijo.studio/brand/logo/krijo-mark-96.png"): string {
@@ -70,14 +70,14 @@ export function signatureHtml(whatsapp: string, logoUrl = "https://krijo.studio/
     `<td style="vertical-align:top;padding:0;">` +
     `<div style="font-size:15px;line-height:20px;font-weight:600;color:#111318;">Krijo Studio</div>` +
     `<div style="${line}color:#6E7580;">Uebsajte · Brende · Asistentë AI</div>` +
-    `<div style="${line}padding-top:6px;"><a href="mailto:hello@krijo.studio" style="${link}">hello@krijo.studio</a><span style="color:#B8BDC5;">&nbsp;·&nbsp;</span><a href="https://krijo.studio" style="${link}">krijo.studio</a></div>` +
+    `<div style="${line}padding-top:6px;"><a href="mailto:info@krijo.studio" style="${link}">info@krijo.studio</a><span style="color:#B8BDC5;">&nbsp;·&nbsp;</span><a href="https://krijo.studio" style="${link}">krijo.studio</a></div>` +
     wa +
     `</td></tr></table>`
   );
 }
 
 export function signatureText(whatsapp: string): string {
-  return ["--", "Krijo Studio", "Uebsajte · Brende · Asistentë AI", "hello@krijo.studio · krijo.studio", whatsapp ? "WhatsApp " + whatsapp : ""]
+  return ["--", "Krijo Studio", "Uebsajte · Brende · Asistentë AI", "info@krijo.studio · krijo.studio", whatsapp ? "WhatsApp " + whatsapp : ""]
     .filter(Boolean)
     .join("\n");
 }
@@ -137,7 +137,7 @@ Si punojmë:
 • Domain-i, kodi dhe llogaritë regjistrohen në emrin tuaj.
 • I njëjti person ju udhëheq nga mesazhi i parë deri në lansim.
 
-Kërkoni auditimin falas në krijo.studio ose shkruani te hello@krijo.studio.`,
+Kërkoni auditimin falas në krijo.studio ose shkruani te info@krijo.studio.`,
       },
       {
         label: "Specialties",
@@ -268,7 +268,7 @@ Kërkojeni në krijo.studio ose na shkruani në DM.
         text: `Çmime të publikuara, pa surpriza.
 
 Start €290 · Biznes €490 · Dyqan €790
-50% në fillim, 50% në lansim.
+50% në fillim, 50% para lansimit.
 Çmimi që pranoni është final.
 
 Të gjitha detajet: krijo.studio/cmimet

@@ -122,7 +122,7 @@ export default function Portal() {
         {state === "off" && (
           <div className="pt-card pt-narrow">
             <h1 className="pt-h1">Portali është i mbyllur</h1>
-            <p className="pt-muted">Portali për këtë llogari është çaktivizuar. Na shkruani te hello@krijo.studio nëse mendoni se është gabim.</p>
+            <p className="pt-muted">Portali për këtë llogari është çaktivizuar. Na shkruani te info@krijo.studio nëse mendoni se është gabim.</p>
           </div>
         )}
         {state === "in" && me && <Dashboard me={me} reload={load} />}

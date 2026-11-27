@@ -122,7 +122,7 @@ Mund t'ju dërgojmë falas një auditim të shkurtër të faqes suaj, me shkrim.
 Nëse ju intereson, mjafton të ktheni përgjigje me "po". Nëse jo, shkruani "jo" dhe nuk ju shkruajmë më.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Follow-up 1 (dita 3)**
@@ -303,7 +303,7 @@ Mund t'ju dërgojmë falas një auditim të shkurtër të faqes, me shkrim. Pa o
 Nëse ju intereson, kthejeni me "po". Nëse jo, një "jo" mjafton dhe nuk ju shkruajmë më.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Mesazhi i parë në gjermanisht** (DE, të kontrollohet nga një folës amtar)
@@ -322,7 +322,7 @@ Gern schicken wir Ihnen kostenlos einen kurzen schriftlichen Check Ihrer Website
 Wenn Sie kein Interesse haben, antworten Sie einfach mit „Nein“, und wir schreiben Ihnen nicht wieder.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Mesazhi i parë në anglisht** (për biznese që nuk janë shqiptare)
@@ -341,7 +341,7 @@ We'd be glad to send you a short written audit of your website, free and with no
 If you're not interested, just reply "no" and we won't write again.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Follow-up 1 (dita 3)**
@@ -617,7 +617,7 @@ Kjo nuk është këshillë ligjore. Kontrollo rregullat e vendit para se të shk
 - WhatsApp dhe Viber vetëm në numra biznesi që janë publikuar nga vetë biznesi (në Google, në faqen e tyre ose në profilin e biznesit). Kurrë në numra personalë që i ke gjetur diku tjetër.
 - Mos shto njerëz në grupe ose lista pa pëlqim.
 - Mos dërgo të njëjtin mesazh te shumë biznese njëkohësisht. WhatsApp mund ta bllokojë numrin.
-- Email-et dërgoji një nga një nga hello@. Plani falas i Lark Mail lejon deri në 200 marrës të jashtëm në ditë për anëtar dhe 500 për organizatën (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
+- Email-et dërgoji një nga një nga hello@ në Gmail (dërgohen përmes Brevo-s). Plani falas i Brevo-s lejon rreth 300 email-e në ditë (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
 - Në grupe në Facebook ndiq rregullat e grupit. Pa reklama aty ku nuk lejohen.
 - Mos thuaj kurrë që i njeh, që të ka rekomanduar dikush, ose që ke punuar me dikë, nëse nuk është e vërtetë.
 - Kur dikush kërkon që t'i fshish të dhënat, fshiji dhe konfirmoje me shkrim.

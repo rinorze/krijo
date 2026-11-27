@@ -11,7 +11,7 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 | [proposal-sq.md](proposal-sq.md) | Modeli i ofertës me çmimet e Kosovës, shtesat, afatin, kushtet e pagesës dhe vlefshmërinë | Klientët në Kosovë |
 | [proposal-en.md](proposal-en.md) | Modeli i ofertës me **çmimet BE/diasporë** dhe shtesat BE | Klientët jashtë vendit |
 | [payments.md](payments.md) | Hulumtim me burime: SEPA, tarifat e 5 bankave, pse Stripe/PayPal nuk funksionojnë, gateway-t për e-shop, Upwork/Fiverr/Contra | Ju |
-| [email-setup.md](email-setup.md) | Gjendja e Lark Mail, adresat e propozuara, hapat për aliaset, listat, DKIM dhe DMARC | Ju |
+| [email-setup.md](email-setup.md) | Email-i me Gmail, Cloudflare dhe Brevo: adresat, DNS-ja, testi me mail-tester, DMARC | Ju |
 | [social-kit.md](social-kit.md) | Instagram, Facebook, TikTok, Google Business Profile, LinkedIn: emrat e llogarive, bio, kategoritë, 12 postimet e para | Ju |
 | [outreach.md](outreach.md) | Dy rrugë për klientë (Kosovë dhe diasporë/BE), çmimet BE, mesazhet, follow-up-et, rutina javore, mesazhi për konceptin | Ju |
 
@@ -22,7 +22,7 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 ### Vendime
 - [ ] **Aprovoni listën e çmimeve BE** (te `outreach.md` dhe `proposal-en.md`) ose ndryshojeni në të dy skedarët.
 - [ ] **Vendosni çmimet e planit të mirëmbajtjes**, pastaj plotësojini në ofertë.
-- [ ] **Këstet:** faqja /cmimet thotë se projektet mbi 490 € mund të paguhen në 3 këste, ndërsa kontrata dhe oferta përdorin 50/50. Zgjidhni njërën dhe rregulloni faqen ose dokumentet. Oferta SQ ka një rresht opsional për këstet.
+- [x] **Këstet:** vendosur më 27 nëntor 2026: vetëm 50/50, pa këste. Faqja /cmimet dhe oferta SQ u rregulluan.
 - [ ] Vendosni sa ditë mbështetje ka paketa Ridizajn (në ofertë është `[X]`).
 
 ### Ligjore dhe financiare
@@ -33,12 +33,12 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 - [ ] **Pyesni kontabilistin** për TVSH-në te klientët BE (reverse charge) dhe për fiskalizimin e shitjeve online te e-shop-et e klientëve.
 
 ### Email (detajet te `email-setup.md`, pika 7)
-- [ ] Krijoni listën dmarc@ dhe ndryshoni rekordin `_dmarc`.
-- [ ] Shtoni aliaset projekte@/projects@ dhe vendosni për billing@.
-- [ ] Pas 2 deri 4 javësh, kaloni DMARC-un në `p=quarantine`.
+- [ ] Bëni testin me mail-tester me subjekt dhe tekst të vërtetë (synimi: 9 ose më shumë).
+- [ ] Vendosni nënshkrimin e ri në Gmail.
+- [ ] Pas 2 deri 3 javësh, kaloni DMARC-un në `p=quarantine` dhe SPF-në në `-all`.
 
 ### Rrjetet sociale dhe Google
-- [ ] Kontrolloni nëse emrat e llogarive janë të lirë, pastaj hapni llogaritë me hello@krijo.studio.
+- [ ] Kontrolloni nëse emrat e llogarive janë të lirë, pastaj hapni llogaritë me info@krijo.studio.
 - [ ] **Vendosni për Google Business Profile.** Rregulli i Google kërkon që biznesi ose të presë klientë në një vend, ose të shkojë te klientët. Një studio vetëm me chat mund të mos kualifikohet, dhe profili mund të refuzohet ose të pezullohet (shih `social-kit.md`). Nëse e hapni, regjistrojeni si **biznes me zonë shërbimi**, me adresë të vërtetë që Google e sheh por nuk e shfaq. Mos shkruani asgjë të pavërtetë për të kaluar verifikimin. Google mund të kërkojë video.
 - [ ] Përgatitni grafikat për 12 postimet e para. Postimet me koncepte duhet të kenë etiketën "Koncept".
 
@@ -52,5 +52,5 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 - data e çmimores së ProCredit-it dhe çmimorja e BKT-së, e cila është nga viti 2021;
 - tarifat e e-commerce të Raiffeisen-it dhe TEB-it, që nuk janë publike;
 - disponueshmëria e Upwork Direct to Local Bank dhe e pagesave të Contra-s për Kosovë;
-- rruga e saktë e menysë për listat postare në Lark;
+- kufiri ditor i dërgimit në planin falas të Brevo-s;
 - kur do të përfundojë procesi i SEPA-s, për të cilin nuk ka datë zyrtare.

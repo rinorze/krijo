@@ -399,7 +399,7 @@ export class Logic extends DCLogic {
           "Who owns the domain and the website?",
           "You do. The domain is registered in your name and we give you full access. If you leave, everything stays yours.",
         ],
-        ["How do I pay?", "50% at the start and 50% at launch, with a written agreement. Payment is by bank transfer."],
+        ["How do I pay?", "50% at the start and 50% before launch, once you have approved the final version. Payment is by bank transfer."],
         [
           "Do you work with businesses in Albania and North Macedonia?",
           "Yes. We work online, by message, and invoice in euros, lek or denars. We write the site in Albanian and English; for Macedonian, ask us before the quote.",

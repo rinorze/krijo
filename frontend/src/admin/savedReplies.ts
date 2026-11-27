@@ -7,7 +7,7 @@ export const SAVED_REPLIES: { label: string; text: string }[] = [
 • Biznes: €490, deri në 10 faqe dhe 2 gjuhë, rreth 14 ditë
 • Dyqan: €790, deri në 50 produkte, rreth 21 ditë
 
-Çmimet janë pa TVSH. Pagesa: 50% në fillim, 50% në lansim.
+Çmimet janë pa TVSH. Pagesa: 50% në fillim, 50% para lansimit.
 Të gjitha detajet: krijo.studio/cmimet`,
   },
   {
@@ -31,7 +31,7 @@ Mund të përgjigjeni edhe me mesazh zanor.`,
   },
   {
     label: "/pagesa",
-    text: `Pagesa bëhet me transfertë bankare: 50% në fillim të projektit dhe 50% në lansim. Për projekte mbi €490 mund të paguani edhe në 3 këste.
+    text: `Pagesa bëhet me transfertë bankare: 50% në fillim të projektit dhe 50% para lansimit, pasi ta keni miratuar versionin final.
 
 Të dhënat bankare janë në faturë. Puna fillon pasi të arrijë pagesa e parë.`,
   },

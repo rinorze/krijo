@@ -11,7 +11,7 @@
 [LEGAL NAME OF THE BUSINESS] ("Krijo Studio"), trading as Krijo Studio
 Business no. (NRB): [NRB] · Fiscal no.: [FISCAL NO.] · VAT no.: [VAT NO. or "not VAT-registered"]
 Address: [ADDRESS], Kosovo
-Email: hello@krijo.studio · WhatsApp/Viber: [NUMBER]
+Email: info@krijo.studio · WhatsApp/Viber: [NUMBER]
 Bank: [BANK] · IBAN: [IBAN] · BIC/SWIFT: [BIC]
 
 **Client**
@@ -39,7 +39,7 @@ Email: [EMAIL] · Phone/WhatsApp: [NUMBER]
 
 2.3. The Client names one contact person who gives approvals: [NAME]. If approvals from different people conflict, the contact person's message prevails.
 
-2.4. Krijo Studio replies to messages within [1] working day. Weekends and Kosovo public holidays are not working days.
+2.4. Krijo Studio replies to messages on working days. Weekends and Kosovo public holidays are not working days.
 
 ## 3. Timeline
 

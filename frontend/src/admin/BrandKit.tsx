@@ -97,7 +97,7 @@ export default function BrandKit() {
           </div>
         </div>
         <p className="ad-small ad-muted">
-          In Lark Mail: Settings → Signature → New signature, then paste, and set it as the default for hello@. The logo loads from krijo.studio, so in sent
+          In Gmail: Settings → General → Signature → Create new, then paste, and set it as the default for info@. The logo loads from krijo.studio, so in sent
           emails it shows once the site is live.{" "}
           {whatsapp ? "The WhatsApp line comes from Settings → Business." : "The WhatsApp line appears once you set the number in Settings → Business."}
         </p>

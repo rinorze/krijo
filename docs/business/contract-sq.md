@@ -11,7 +11,7 @@
 [EMRI LIGJOR I BIZNESIT] ("Krijo Studio"), që vepron me emrin Krijo Studio
 NRB: [NRB] · Nr. fiskal: [NR. FISKAL] · Nr. TVSH: [NR. TVSH ose "nuk është i regjistruar për TVSH"]
 Adresa: [ADRESA]
-Email: hello@krijo.studio · WhatsApp/Viber: [NUMRI]
+Email: info@krijo.studio · WhatsApp/Viber: [NUMRI]
 Llogaria bankare: [BANKA] · IBAN: [IBAN] · BIC/SWIFT: [BIC]
 
 **Klienti**
@@ -39,7 +39,7 @@ Email: [EMAIL] · Telefon/WhatsApp: [NUMRI]
 
 2.3. Klienti cakton një person kontakti që jep miratimet: [EMRI]. Nëse miratimet vijnë nga persona të ndryshëm dhe kundërshtohen mes vete, vlen mesazhi i personit të kontaktit.
 
-2.4. Krijo Studio u përgjigjet mesazheve në ditë pune, brenda [1] dite pune. Kjo nuk vlen për fundjavat dhe festat zyrtare në Kosovë.
+2.4. Krijo Studio u përgjigjet mesazheve në ditë pune. Fundjavat dhe festat zyrtare në Kosovë nuk janë ditë pune.
 
 ## 3. Afatet
 

@@ -7,7 +7,7 @@
 **Valid until:** [DD.MM.YYYY] (14 days from the proposal date)
 **For:** [CLIENT BUSINESS NAME], [CITY, COUNTRY]
 **Contact:** [CONTACT PERSON]
-**From:** Krijo Studio, Prishtina, Kosovo · hello@krijo.studio · krijo.studio
+**From:** Krijo Studio, Prishtina, Kosovo · info@krijo.studio · krijo.studio
 
 ---
 
