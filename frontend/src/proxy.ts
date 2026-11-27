@@ -19,9 +19,16 @@ async function isOwner(req: NextRequest): Promise<boolean> {
   try {
     // Ask the API through the site's own /api route. BACKEND_URL is not reachable from the proxy on Vercel
     // (every signed-in /admin request answered 404); /api goes to the backend on Vercel and to API_ORIGIN locally.
-    const r = await fetch(new URL("/api/auth/me", req.nextUrl.origin), {
+    // In production the origin is fixed, never taken from the Host or X-Forwarded-Host headers, so a forged header
+    // can't point this check at another server.
+    const origin =
+      process.env.NODE_ENV === "production"
+        ? (process.env.NEXT_PUBLIC_SITE_URL || "https://www.krijo.studio").replace(/\/$/, "")
+        : req.nextUrl.origin;
+    const r = await fetch(new URL("/api/auth/me", origin), {
       headers: { cookie: `${ADMIN_COOKIE}=${token}`, "x-krijo": "1", accept: "application/json" },
       cache: "no-store",
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
     });
     return r.ok;
