@@ -13,18 +13,16 @@ function loginPath(): string {
   return p && p !== "admin" && !p.startsWith("admin/") ? "/" + p : "";
 }
 
-function apiBase(): string {
-  return (process.env.BACKEND_URL || process.env.API_ORIGIN || "http://127.0.0.1:8020").replace(/\/$/, "");
-}
-
 async function isOwner(req: NextRequest): Promise<boolean> {
   const token = req.cookies.get(ADMIN_COOKIE)?.value;
   if (!token) return false;
   try {
-    const r = await fetch(apiBase() + "/api/auth/me", {
+    // Ask the API through the site's own /api route. BACKEND_URL is not reachable from the proxy on Vercel
+    // (every signed-in /admin request answered 404); /api goes to the backend on Vercel and to API_ORIGIN locally.
+    const r = await fetch(new URL("/api/auth/me", req.nextUrl.origin), {
       headers: { cookie: `${ADMIN_COOKIE}=${token}`, "x-krijo": "1", accept: "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(8000),
     });
     return r.ok;
   } catch {
