@@ -617,7 +617,7 @@ Kjo nuk është këshillë ligjore. Kontrollo rregullat e vendit para se të shk
 - WhatsApp dhe Viber vetëm në numra biznesi që janë publikuar nga vetë biznesi (në Google, në faqen e tyre ose në profilin e biznesit). Kurrë në numra personalë që i ke gjetur diku tjetër.
 - Mos shto njerëz në grupe ose lista pa pëlqim.
 - Mos dërgo të njëjtin mesazh te shumë biznese njëkohësisht. WhatsApp mund ta bllokojë numrin.
-- Email-et dërgoji një nga një nga hello@. Plani falas i Lark Mail lejon deri në 200 marrës të jashtëm në ditë për anëtar dhe 500 për organizatën (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
+- Email-et dërgoji një nga një nga hello@ në Gmail (dërgohen përmes Brevo-s). Plani falas i Brevo-s lejon rreth 300 email-e në ditë (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
 - Në grupe në Facebook ndiq rregullat e grupit. Pa reklama aty ku nuk lejohen.
 - Mos thuaj kurrë që i njeh, që të ka rekomanduar dikush, ose që ke punuar me dikë, nëse nuk është e vërtetë.
 - Kur dikush kërkon që t'i fshish të dhënat, fshiji dhe konfirmoje me shkrim.

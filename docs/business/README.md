@@ -11,7 +11,7 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 | [proposal-sq.md](proposal-sq.md) | Modeli i ofertës me çmimet e Kosovës, shtesat, afatin, kushtet e pagesës dhe vlefshmërinë | Klientët në Kosovë |
 | [proposal-en.md](proposal-en.md) | Modeli i ofertës me **çmimet BE/diasporë** dhe shtesat BE | Klientët jashtë vendit |
 | [payments.md](payments.md) | Hulumtim me burime: SEPA, tarifat e 5 bankave, pse Stripe/PayPal nuk funksionojnë, gateway-t për e-shop, Upwork/Fiverr/Contra | Ju |
-| [email-setup.md](email-setup.md) | Gjendja e Lark Mail, adresat e propozuara, hapat për aliaset, listat, DKIM dhe DMARC | Ju |
+| [email-setup.md](email-setup.md) | Email-i me Gmail, Cloudflare dhe Brevo: adresat, DNS-ja, testi me mail-tester, DMARC | Ju |
 | [social-kit.md](social-kit.md) | Instagram, Facebook, TikTok, Google Business Profile, LinkedIn: emrat e llogarive, bio, kategoritë, 12 postimet e para | Ju |
 | [outreach.md](outreach.md) | Dy rrugë për klientë (Kosovë dhe diasporë/BE), çmimet BE, mesazhet, follow-up-et, rutina javore, mesazhi për konceptin | Ju |
 
@@ -33,9 +33,9 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 - [ ] **Pyesni kontabilistin** për TVSH-në te klientët BE (reverse charge) dhe për fiskalizimin e shitjeve online te e-shop-et e klientëve.
 
 ### Email (detajet te `email-setup.md`, pika 7)
-- [ ] Krijoni listën dmarc@ dhe ndryshoni rekordin `_dmarc`.
-- [ ] Shtoni aliaset projekte@/projects@ dhe vendosni për billing@.
-- [ ] Pas 2 deri 4 javësh, kaloni DMARC-un në `p=quarantine`.
+- [ ] Bëni testin me mail-tester me subjekt dhe tekst të vërtetë (synimi: 9 ose më shumë).
+- [ ] Vendosni nënshkrimin e ri në Gmail.
+- [ ] Pas 2 deri 3 javësh, kaloni DMARC-un në `p=quarantine` dhe SPF-në në `-all`.
 
 ### Rrjetet sociale dhe Google
 - [ ] Kontrolloni nëse emrat e llogarive janë të lirë, pastaj hapni llogaritë me hello@krijo.studio.
@@ -52,5 +52,5 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 - data e çmimores së ProCredit-it dhe çmimorja e BKT-së, e cila është nga viti 2021;
 - tarifat e e-commerce të Raiffeisen-it dhe TEB-it, që nuk janë publike;
 - disponueshmëria e Upwork Direct to Local Bank dhe e pagesave të Contra-s për Kosovë;
-- rruga e saktë e menysë për listat postare në Lark;
+- kufiri ditor i dërgimit në planin falas të Brevo-s;
 - kur do të përfundojë procesi i SEPA-s, për të cilin nuk ka datë zyrtare.
