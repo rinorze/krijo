@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     site_url: str = "http://localhost:3020"
 
     resend_api_key: str | None = None
-    email_from: str = "Krijo Studio <hello@krijo.studio>"
+    email_from: str = "Krijo Studio <info@krijo.studio>"
     # Where new-lead and chat notifications go. Falls back to the business email in Settings.
     notify_email: str | None = None
 
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     # Web Push for the owner's phone. Generate once with `python -m app.cli vapid` and keep the pair together.
     vapid_public_key: str | None = None
     vapid_private_key: str | None = None
-    vapid_subject: str = "mailto:hello@krijo.studio"
+    vapid_subject: str = "mailto:info@krijo.studio"
 
     cron_secret: str | None = None
     revalidate_secret: str | None = None

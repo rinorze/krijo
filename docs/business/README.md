@@ -38,7 +38,7 @@ Dokumente pune për kontratat, pagesat, email-in, rrjetet sociale dhe gjetjen e 
 - [ ] Pas 2 deri 3 javësh, kaloni DMARC-un në `p=quarantine` dhe SPF-në në `-all`.
 
 ### Rrjetet sociale dhe Google
-- [ ] Kontrolloni nëse emrat e llogarive janë të lirë, pastaj hapni llogaritë me hello@krijo.studio.
+- [ ] Kontrolloni nëse emrat e llogarive janë të lirë, pastaj hapni llogaritë me info@krijo.studio.
 - [ ] **Vendosni për Google Business Profile.** Rregulli i Google kërkon që biznesi ose të presë klientë në një vend, ose të shkojë te klientët. Një studio vetëm me chat mund të mos kualifikohet, dhe profili mund të refuzohet ose të pezullohet (shih `social-kit.md`). Nëse e hapni, regjistrojeni si **biznes me zonë shërbimi**, me adresë të vërtetë që Google e sheh por nuk e shfaq. Mos shkruani asgjë të pavërtetë për të kaluar verifikimin. Google mund të kërkojë video.
 - [ ] Përgatitni grafikat për 12 postimet e para. Postimet me koncepte duhet të kenë etiketën "Koncept".
 

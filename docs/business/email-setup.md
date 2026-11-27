@@ -10,7 +10,7 @@ Kontrolluar më **27 nëntor 2026**: DNS-ja publike, cilësimet e Gmail-it (krij
 |---|---|---|
 | **Email-et hyrëse** | Cloudflare Email Routing | Çdo adresë @krijo.studio përcillet te **krijostudiohq@gmail.com** |
 | **Email-et që i shkruani vetë** | Gmail ("Send mail as") përmes **Brevo SMTP** (`smtp-relay.brevo.com`, porti 587, TLS) | Shkruani në Gmail, zgjidhni adresën te "From", Brevo e dërgon |
-| **Email-et e faqes** | Resend (`api.resend.com`) | Formularët, kodet e portalit, faturat. Dërguesi: `Krijo Studio <hello@krijo.studio>` (variabla `EMAIL_FROM`) |
+| **Email-et e faqes** | Resend (`api.resend.com`) | Formularët, kodet e portalit, faturat. Dërguesi: `Krijo Studio <info@krijo.studio>` (variabla `EMAIL_FROM`) |
 
 Adresat (të gjitha arrijnë në Gmail, secila me etiketën e vet nën **Krijo/**):
 

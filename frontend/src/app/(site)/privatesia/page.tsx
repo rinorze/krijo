@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const { business: b } = await getSite();
-  const email = isPlaceholder(b.email) ? "hello@krijo.studio" : b.email;
+  const email = isPlaceholder(b.email) ? "info@krijo.studio" : b.email;
   const nrb = isPlaceholder(b.nrb) ? "" : b.nrb;
   return (
     <LegalPage

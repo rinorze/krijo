@@ -42,7 +42,7 @@ def request_code(body: RequestCodeIn, request: Request, db: Session = Depends(ge
     email = str(body.email).lower()
     settings = get_settings()
     if settings.is_production and not settings.resend_api_key:
-        raise HTTPException(503, "Hyrja në portal nuk punon tani. Na shkruani te hello@krijo.studio.")
+        raise HTTPException(503, "Hyrja në portal nuk punon tani. Na shkruani te info@krijo.studio.")
     rate_limit(db, f"pcode:{ip_hash(request)}", 8, 3600)
     rate_limit(db, f"pcode-mail:{email}", 4, 3600)
     user = db.scalar(select(ClientUser).where(ClientUser.email == email))

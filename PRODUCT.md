@@ -41,7 +41,7 @@ Fixed, published prices with a delivery date, a free written audit, and a chat a
 - Delivery takes 7, 14 or 21 days.
 - Clients edit their own content in the CMS.
 - Chatbots run on monthly plans.
-- Payment in instalments may be offered.
+- Payment is 50% at the start and 50% after the client approves the site, before launch.
 
 ## Capabilities and Constraints
 
@@ -64,9 +64,8 @@ The site is the source of truth for prices: `frontend/src/dc/Pricing.tsx`, `Serv
 | Care plans (Bazë / Standard / Plus) | €19 / €49 / €99 per month |
 
 Offer terms, pending the owner's confirmation:
-- 20% off for the first 10 clients, who agree to be shown as a case study and to leave an honest review;
+- 20% off for the first 10 clients, who agree to be shown as a case study (decided 27 Nov 2026: the discount is never tied to a review; every client is asked for a review the same way, with nothing in return);
 - +30% for a rush deadline;
-- 3 instalments above €790;
 - payment by bank transfer, 50% at the start and 50% at launch.
 
 Languages: Albanian first, then English and Macedonian.

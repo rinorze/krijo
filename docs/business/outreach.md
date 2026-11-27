@@ -122,7 +122,7 @@ Mund t'ju dërgojmë falas një auditim të shkurtër të faqes suaj, me shkrim.
 Nëse ju intereson, mjafton të ktheni përgjigje me "po". Nëse jo, shkruani "jo" dhe nuk ju shkruajmë më.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Follow-up 1 (dita 3)**
@@ -303,7 +303,7 @@ Mund t'ju dërgojmë falas një auditim të shkurtër të faqes, me shkrim. Pa o
 Nëse ju intereson, kthejeni me "po". Nëse jo, një "jo" mjafton dhe nuk ju shkruajmë më.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Mesazhi i parë në gjermanisht** (DE, të kontrollohet nga një folës amtar)
@@ -322,7 +322,7 @@ Gern schicken wir Ihnen kostenlos einen kurzen schriftlichen Check Ihrer Website
 Wenn Sie kein Interesse haben, antworten Sie einfach mit „Nein“, und wir schreiben Ihnen nicht wieder.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Mesazhi i parë në anglisht** (për biznese që nuk janë shqiptare)
@@ -341,7 +341,7 @@ We'd be glad to send you a short written audit of your website, free and with no
 If you're not interested, just reply "no" and we won't write again.
 
 Krijo Studio
-krijo.studio · hello@krijo.studio
+krijo.studio · info@krijo.studio
 ```
 
 **Follow-up 1 (dita 3)**

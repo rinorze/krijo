@@ -12,7 +12,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "business": {
         "name": "Krijo Studio",
         "nrb": "[NUMRI I BIZNESIT]",
-        "email": "hello@krijo.studio",
+        "email": "info@krijo.studio",
         "phone": "[NUMRI I TELEFONIT]",
         "whatsapp": "+383 45 964 715",
         "viber": "+383 45 964 715",

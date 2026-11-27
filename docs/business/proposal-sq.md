@@ -7,7 +7,7 @@
 **Vlen deri:** [DD.MM.VVVV] (14 ditë nga data e ofertës)
 **Për:** [EMRI I BIZNESIT], [QYTETI]
 **Kontakti:** [EMRI I PERSONIT KONTAKT]
-**Nga:** Krijo Studio · hello@krijo.studio · krijo.studio
+**Nga:** Krijo Studio · info@krijo.studio · krijo.studio
 
 ---
 

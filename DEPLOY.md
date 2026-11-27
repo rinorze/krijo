@@ -9,7 +9,7 @@ How to put krijo.studio into production. The site (Next.js, `frontend/`) and the
 | Vercel **Pro** | Hosting, the daily cron, analytics | The Hobby plan is for non-commercial use only, so a paid studio site needs Pro. |
 | Neon Postgres | Database | Add it from the Vercel Marketplace. It sets `DATABASE_URL` for you. |
 | Vercel Blob | Files uploaded in the client portal | Storage → Create → Blob. It sets `BLOB_READ_WRITE_TOKEN`. |
-| Resend | Lead, booking, portal-code and invoice emails | Verify the `krijo.studio` domain. Resend gives you DNS records: DKIM at `resend._domainkey`, plus MX and SPF on the `send` subdomain for bounces. Emails still go out from `hello@krijo.studio`. |
+| Resend | Lead, booking, portal-code and invoice emails | Verify the `krijo.studio` domain. Resend gives you DNS records: DKIM at `resend._domainkey`, plus MX and SPF on the `send` subdomain for bounces. Emails still go out from `info@krijo.studio`. |
 | Anthropic | The AI assistant on /ai and in the site chat | Create an API key and **set a monthly spend limit** in the console. |
 
 ## 2. Environment variables (Vercel → Settings → Environment Variables, Production)
@@ -21,7 +21,7 @@ How to put krijo.studio into production. The site (Next.js, `frontend/`) and the
 | `DATABASE_URL` | set by Neon |
 | `BLOB_READ_WRITE_TOKEN` | set by Vercel Blob |
 | `RESEND_API_KEY` | from Resend |
-| `EMAIL_FROM` | `Krijo Studio <hello@krijo.studio>` (this is the default) |
+| `EMAIL_FROM` | `Krijo Studio <info@krijo.studio>` (this is the default) |
 | `NOTIFY_EMAIL` | the inbox that gets new leads and bookings |
 | `GEMINI_API_KEY` | from Google AI Studio, with billing on so chats are not used to train Google's models. The chat's main model. |
 | `GROQ_API_KEY` | from console.groq.com. First backup when Gemini fails. |
