@@ -1,6 +1,7 @@
 """Builds the Krijo Studio brand pack: logo files and social images.
 
-Run from the repo root:  python brand/build.py
+Run from the repo root:  python brand/build.py [output folder]
+The logo itself comes from the SVG masters in brand/logo/svg/ (made by brand/logo/build_logo.py).
 Needs Python Playwright with Chrome installed. Every PNG is drawn from the HTML in this file with Inter, so
 editing a line of text here and re-running regenerates the image.
 
@@ -8,30 +9,28 @@ The files land in frontend/public/brand/, so the site serves them: the admin "Br
 downloads them, and the email signature loads its logo from krijo.studio/brand/logo/krijo-mark-96.png.
 """
 
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-OUT = Path(__file__).resolve().parent.parent / "frontend" / "public" / "brand"
-NAVY, INK, BLUE, TINT, MUTED = "#0B2A5C", "#111318", "#2458B3", "#EDF2FF", "#6E7580"
+HERE = Path(__file__).resolve().parent
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "frontend" / "public" / "brand"
+NAVY, INK, BLUE, TINT = "#0B2A5C", "#111318", "#2458B3", "#EDF2FF"
 
 
-def mark(size: int, bg: str = NAVY, fg: str = "#FFFFFF") -> str:
-    """The Krijo mark: a rounded square with two linked circles (same geometry as src/app/icon.svg)."""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 32 32">'
-        f'<rect width="32" height="32" rx="8" fill="{bg}"/>'
-        f'<circle cx="11" cy="16" r="4.4" fill="{fg}"/><circle cx="21" cy="16" r="4.4" fill="{fg}"/>'
-        f'<rect x="11" y="14.7" width="10" height="2.6" fill="{fg}"/></svg>'
-    )
+def master(name: str) -> str:
+    return (HERE / "logo" / "svg" / f"{name}.svg").read_text(encoding="utf-8").strip()
 
 
-def lockup(h: int, ink: str = INK, bg: str = NAVY, fg: str = "#FFFFFF") -> str:
-    """Mark plus "Krijo Studio" wordmark, as it appears in the site nav."""
-    return (
-        f'<div style="display:flex;align-items:center;gap:{h * 0.42:.0f}px">{mark(h, bg, fg)}'
-        f'<span style="font:600 {h * 0.78:.0f}px/1 Inter;letter-spacing:-.035em;color:{ink}">Krijo Studio</span></div>'
-    )
+def art(name: str, height: int) -> str:
+    """A master logo file placed at a fixed height."""
+    return master(name).replace("<svg ", f'<svg style="display:block;height:{height}px;width:auto" ', 1)
+
+
+def mark(size: int, name: str = "krijo-icon") -> str:
+    """The icon: a tall K on a low bar, on a rounded tile."""
+    return art(name, size)
 
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8">
@@ -41,41 +40,45 @@ body{{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}}
 #c{{width:{w}px;height:{h}px;{style}}}</style></head><body><div id="c">{body}</div></body></html>"""
 
 CENTER = "display:flex;align-items:center;justify-content:center"
+COVER_1 = "Dizajnojmë faqe interneti për biznese të vogla."
+COVER_2 = "Çmimin dhe afatin i merrni me shkrim."
+
+
+
+def cover(size: int, small: int, bar: int) -> str:
+    """The approved Facebook intro, standing on the low bar from the icon. The text stays central for phone crops."""
+    if small:
+        text = (
+            f'<span style="font:600 {size}px/1.08 Inter;letter-spacing:-.045em;color:{NAVY}">Dizajnojmë faqe interneti<br>'
+            f'për biznese të vogla.</span><span style="font:500 {small}px Inter;color:{BLUE}">{COVER_2}</span>'
+        )
+    else:
+        text = f'<span style="font:600 {size}px/1.15 Inter;letter-spacing:-.035em;color:{NAVY}">{COVER_1}</span>'
+    return (
+        f'<div style="height:100%;display:flex;flex-direction:column"><div style="flex:1;{CENTER};flex-direction:column;'
+        f'gap:{small * 0.8:.0f}px;text-align:center">{text}</div><div style="height:{bar}px;background:{NAVY}"></div></div>'
+    )
+
 
 # name, width, height, scale, container style, inner HTML
 IMAGES = [
     # logo files
     ("logo/krijo-mark-512.png", 512, 512, 1, "", mark(512)),
     ("logo/krijo-mark-1024.png", 1024, 1024, 1, "", mark(1024)),
-    ("logo/krijo-mark-white-512.png", 512, 512, 1, "", mark(512, "#FFFFFF", NAVY)),
+    ("logo/krijo-mark-white-512.png", 512, 512, 1, "", mark(512, "krijo-icon-white")),
     ("logo/krijo-mark-96.png", 48, 48, 2, "", mark(48)),  # email signature, shown at 48px
-    ("logo/krijo-logo-on-white.png", 720, 200, 2, f"background:#fff;{CENTER}", lockup(72)),
-    ("logo/krijo-logo-on-navy.png", 720, 200, 2, f"background:{NAVY};{CENTER}", lockup(72, "#FFFFFF", "#FFFFFF", NAVY)),
-    ("logo/krijo-logo-transparent.png", 720, 200, 2, CENTER, lockup(72)),
+    ("logo/krijo-logo-on-white.png", 720, 200, 2, f"background:#fff;{CENTER}", art("krijo-logo-horizontal-navy", 64)),
+    ("logo/krijo-logo-on-navy.png", 720, 200, 2, f"background:{NAVY};{CENTER}", art("krijo-logo-horizontal-white", 64)),
+    ("logo/krijo-logo-transparent.png", 720, 200, 2, CENTER, art("krijo-logo-horizontal-navy", 64)),
+    ("logo/krijo-logo-stacked-on-white.png", 600, 500, 2, f"background:#fff;{CENTER}", art("krijo-logo-navy", 350)),
+    ("logo/krijo-logo-stacked-on-navy.png", 600, 500, 2, f"background:{NAVY};{CENTER}", art("krijo-logo-white", 350)),
     # profile picture: one file for Instagram, Facebook, LinkedIn, TikTok, WhatsApp Business and Google.
-    # The mark sits inside the circle crop every platform applies.
-    ("social/avatar-1080.png", 1080, 1080, 1, f"background:{NAVY};{CENTER}", mark(1000, NAVY, "#FFFFFF")),
+    # The logo sits inside the circle crop every platform applies.
+    ("social/avatar-1080.png", 1080, 1080, 1, f"background:{NAVY};{CENTER}", art("krijo-logo-white", 540)),
     # covers: text kept in the middle so it survives each platform's crop on phones
-    (
-        "social/linkedin-cover-2256x382.png", 1128, 191, 2,
-        f"background:#fff;border-bottom:1px solid #E6E8EC;{CENTER};gap:28px",
-        f'<span style="font:600 30px/1.1 Inter;letter-spacing:-.035em;color:{INK}">Uebsajte që sjellin klientë'
-        f'<span style="color:#878E99">, jo vetëm vizita.</span></span>',
-    ),
-    (
-        "social/facebook-cover-1640x624.png", 820, 312, 2,
-        f"background:#fff;{CENTER};flex-direction:column;gap:14px;text-align:center",
-        f'<span style="font:600 40px/1.05 Inter;letter-spacing:-.045em;color:{INK}">Uebsajte që sjellin klientë,<br>'
-        f'<span style="color:#878E99">jo vetëm vizita.</span></span>'
-        f'<span style="font:500 15px Inter;color:{MUTED}">Uebsajte · Brende · Asistentë AI · krijo.studio</span>',
-    ),
-    (
-        "social/x-header-1500x500.png", 1500, 500, 1,
-        f"background:#fff;{CENTER};flex-direction:column;gap:18px;text-align:center",
-        f'<span style="font:600 64px/1.05 Inter;letter-spacing:-.045em;color:{INK}">Uebsajte që sjellin klientë,<br>'
-        f'<span style="color:#878E99">jo vetëm vizita.</span></span>'
-        f'<span style="font:500 22px Inter;color:{MUTED}">Kosovë · Shqipëri · Maqedoni e Veriut</span>',
-    ),
+    ("social/linkedin-cover-2256x382.png", 1128, 191, 2, f"background:{TINT}", cover(30, 0, 34)),
+    ("social/facebook-cover-1640x624.png", 820, 312, 2, f"background:{TINT}", cover(40, 18, 58)),
+    ("social/x-header-1500x500.png", 1500, 500, 1, f"background:{TINT}", cover(62, 27, 92)),
 ]
 
 
@@ -89,15 +92,16 @@ def post(n: str, tag: str, title: str, grey: str, lines: list[str], foot: str) -
         for t in lines
     )
     body = (
-        f'<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:88px 84px">'
-        f"<div>{lockup(52)}</div>"
+        f'<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:84px 84px 0">'
+        f"<div>{art('krijo-logo-navy', 190)}</div>"
         f'<div style="display:flex;flex-direction:column;gap:34px">'
         f'<span style="align-self:flex-start;padding:10px 18px;border-radius:999px;background:{TINT};color:{BLUE};'
         f'font:600 20px Inter;letter-spacing:.05em;text-transform:uppercase">{tag}</span>'
         f'<span style="font:600 84px/1.02 Inter;letter-spacing:-.05em;color:{INK}">{title}<br>'
         f'<span style="color:#878E99">{grey}</span></span>'
         f'<div style="border-bottom:1px solid #E6E8EC">{items}</div></div>'
-        f'<span style="font:600 28px Inter;color:{NAVY}">{foot}</span></div>'
+        f'<div style="margin:0 -84px;height:150px;padding:0 84px;background:{NAVY};display:flex;align-items:center">'
+        f'<span style="font:600 32px Inter;color:#fff">{foot}</span></div></div>'
     )
     return (f"social/post-{n}.png", 1080, 1350, 1, "background:#fff", body)
 
@@ -170,9 +174,8 @@ IMAGES += [
 def main() -> None:
     (OUT / "logo").mkdir(parents=True, exist_ok=True)
     (OUT / "social").mkdir(parents=True, exist_ok=True)
-    # plain SVG logo files: drop only the <svg> size (count=1), the rect keeps its own width and height
-    (OUT / "logo/krijo-mark.svg").write_text(mark(32).replace('width="32" height="32" ', "", 1), encoding="utf-8")
-    (OUT / "logo/krijo-mark-white.svg").write_text(mark(32, "#FFFFFF", NAVY).replace('width="32" height="32" ', "", 1), encoding="utf-8")
+    (OUT / "logo/krijo-mark.svg").write_text(master("krijo-icon"), encoding="utf-8")
+    (OUT / "logo/krijo-mark-white.svg").write_text(master("krijo-icon-white"), encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
         for name, w, h, scale, style, body in IMAGES:

@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { WORDMARK_WHITE } from "@/components/logoPaths";
 
 export const alt = "Krijo Studio: uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut";
 export const size = { width: 1200, height: 630 };
@@ -27,15 +28,9 @@ export default async function Image() {
           color: "#FFFFFF",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <svg width="64" height="64" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="8" fill="#FFFFFF" />
-            <circle cx="11" cy="16" r="4.4" fill="#0B2A5C" />
-            <circle cx="21" cy="16" r="4.4" fill="#0B2A5C" />
-            <rect x="11" y="14.7" width="10" height="2.6" fill="#0B2A5C" />
-          </svg>
-          <div style={{ display: "flex", fontSize: 48, fontWeight: 600, letterSpacing: "-0.035em" }}>Krijo Studio</div>
-        </div>
+        <svg width={Math.round(64 * WORDMARK_WHITE.ratio)} height="64" viewBox={WORDMARK_WHITE.viewBox}>
+          <path fill="#FFFFFF" fillRule="evenodd" d={WORDMARK_WHITE.d} />
+        </svg>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.045em" }}>
             <span>Uebsajte që sjellin klientë,</span>

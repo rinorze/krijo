@@ -24,14 +24,16 @@ export const DOCS = [
 export type BrandFile = { file: string; name: string; size: string };
 
 export const LOGO_FILES: BrandFile[] = [
-  { file: "logo/krijo-logo-on-white.png", name: "Logo on white", size: "1440×400" },
-  { file: "logo/krijo-logo-on-navy.png", name: "Logo on navy", size: "1440×400" },
-  { file: "logo/krijo-logo-transparent.png", name: "Logo, transparent", size: "1440×400" },
-  { file: "logo/krijo-mark-1024.png", name: "Mark", size: "1024×1024" },
-  { file: "logo/krijo-mark-512.png", name: "Mark, small", size: "512×512" },
-  { file: "logo/krijo-mark-white-512.png", name: "Mark, white", size: "512×512" },
-  { file: "logo/krijo-mark.svg", name: "Mark, vector", size: "SVG" },
-  { file: "logo/krijo-mark-white.svg", name: "Mark, white vector", size: "SVG" },
+  { file: "logo/krijo-logo-on-white.png", name: "One-line logo on white", size: "1440×400" },
+  { file: "logo/krijo-logo-on-navy.png", name: "One-line logo on navy", size: "1440×400" },
+  { file: "logo/krijo-logo-transparent.png", name: "One-line logo, transparent", size: "1440×400" },
+  { file: "logo/krijo-logo-stacked-on-white.png", name: "Stacked logo on white", size: "1200×1000" },
+  { file: "logo/krijo-logo-stacked-on-navy.png", name: "Stacked logo on navy", size: "1200×1000" },
+  { file: "logo/krijo-mark-1024.png", name: "Icon", size: "1024×1024" },
+  { file: "logo/krijo-mark-512.png", name: "Icon, small", size: "512×512" },
+  { file: "logo/krijo-mark-white-512.png", name: "Icon, white", size: "512×512" },
+  { file: "logo/krijo-mark.svg", name: "Icon, vector", size: "SVG" },
+  { file: "logo/krijo-mark-white.svg", name: "Icon, white vector", size: "SVG" },
 ];
 
 export const SOCIAL_FILES: BrandFile[] = [

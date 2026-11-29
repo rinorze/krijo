@@ -1,6 +1,7 @@
 "use client";
 // Printable invoice, shared by the admin panel and the client portal. Print it, or save it as PDF from the print dialog.
 import type { Invoice } from "@/admin/types";
+import { Wordmark } from "@/components/Logo";
 import { money } from "@/lib/fmt";
 import { isPlaceholder, MONTHS } from "@/lib/sq";
 
@@ -99,15 +100,10 @@ export default function InvoiceDoc({ data, lang: forced }: { data: InvoiceData; 
         )}
         <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 24 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13, color: "#4A5059" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                <circle cx="11" cy="16" r="4.4" fill="#fff" />
-                <circle cx="21" cy="16" r="4.4" fill="#fff" />
-                <rect x="11" y="14.7" width="10" height="2.6" fill="#fff" />
-              </svg>
-              <b style={{ fontSize: 18, color: "#111318", letterSpacing: "-0.02em" }}>{b.name}</b>
+            <span style={{ marginBottom: 12 }}>
+              <Wordmark height={24} />
             </span>
+            <b style={{ fontSize: 14, color: "#111318" }}>{b.name}</b>
             {real(b.address) && <span>{b.address}</span>}
             {real(b.email) && <span>{b.email}</span>}
             {real(b.phone) && <span>{b.phone}</span>}

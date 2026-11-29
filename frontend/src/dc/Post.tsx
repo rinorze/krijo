@@ -3,6 +3,7 @@
  
 // Generated from docs/design-canvas/Post.dc.html, then edited by hand where the page talks to the API.
 import Arrow from "@/components/Arrow";
+import { LogoIcon } from "@/components/Logo";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
@@ -105,22 +106,7 @@ export default function Post(props: any) {
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "4px" }}>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "50%",
-                  background: "#E6E8EC",
-                  color: "#6E7580",
-                  fontSize: "12px",
-                  fontWeight: "600",
-                }}
-              >
-                KS
-              </span>
+              <LogoIcon size={36} />
               <span style={{ display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                 <span style={{ fontSize: "14px", fontWeight: "600" }}>Krijo Studio</span>
                 <span className="xs">19 nëntor 2026 · 8 min lexim</span>

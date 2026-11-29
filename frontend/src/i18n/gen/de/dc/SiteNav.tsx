@@ -4,6 +4,7 @@
  
 // Generated from docs/design-canvas/SiteNav.dc.html, then edited by hand where the page talks to the API.
 import Arrow from "@/components/Arrow";
+import { Wordmark } from "@/components/Logo";
 import { Fragment } from "react";
 import { A, DCLogic, on, useDC } from "@/dc/runtime";
 import { useSite } from "@/components/SiteProvider";
@@ -174,13 +175,7 @@ export default function SiteNav(props: any) {
                 flex: "none",
               }}
             >
-              <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-                <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-                <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-              </svg>
-              {" Krijo Studio"}
+              <Wordmark height={21} />
             </A>{" "}
             <div className="kn-links" style={{ flex: "1", display: "flex", justifyContent: "center", gap: "2px" }}>
               {($v.links ?? []).map((l: any, l$i: number) => (
