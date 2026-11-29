@@ -34,7 +34,7 @@ export class Logic extends DCLogic {
     const S = {
       web: {
         n: "Website",
-        p: "nga " + eur(PR.web.start.eur),
+        p: "from " + eur(PR.web.start.eur),
         quote: "Get a quote for a website",
         packsT: "Website packages",
         i: "M3 5h18v14H3zM3 9h18M7 7h.01",
@@ -71,7 +71,7 @@ export class Logic extends DCLogic {
       },
       shop: {
         n: "Online shop",
-        p: "nga " + eur(PR.web.dyqan.eur),
+        p: "from " + eur(PR.web.dyqan.eur),
         quote: "Get a quote for a shop",
         packsT: "Shop packages",
         i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
@@ -101,7 +101,7 @@ export class Logic extends DCLogic {
             ["Ready in 21 days", "We upload the first 50 products", "Video guide"],
             1,
           ),
-          P("Custom", "nga " + eur(PR.web.custom.fromEur), "by project", "Many products, integrations or special systems.", [
+          P("Custom", "from " + eur(PR.web.custom.fromEur), "by project", "Many products, integrations or special systems.", [
             "Connection to the till or ERP",
             "Several currencies and languages",
             "Loyalty programme",
@@ -111,20 +111,20 @@ export class Logic extends DCLogic {
         moreLabel: "Compare packages",
       },
       ai: {
-        n: "AI Chatbot",
-        p: "nga " + eur(PR.ai.start.eur),
+        n: "Chatbots and AI agents",
+        p: "from " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/month",
         quote: "Get a quote for an AI chatbot",
         packsT: "AI chatbot packages",
         i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "For businesses that get a lot of questions",
         title: "An assistant that answers around the clock",
-        d: "Trained on your prices, hours and rules. It replies on WhatsApp, Instagram and your website, books appointments and hands the conversation to your staff when needed.",
+        d: "Trained on your prices, opening hours and rules. The chatbot answers customers and hands the chat to your staff when needed. The AI agent, in the Bookings and Pro packages, also books appointments.",
         inc: [
           "Trained on your information",
-          "WhatsApp, Instagram and website",
-          "Bookings straight into the calendar",
+          "WhatsApp, Instagram or website, depending on the package",
+          "Calendar bookings with Bookings and Pro",
           "Hands over to your staff when needed",
-          "Albanian, English, Macedonian",
+          "2 or 3 languages, depending on the package",
           "Monthly report of the questions",
         ],
         ph: [
@@ -153,11 +153,11 @@ export class Logic extends DCLogic {
       },
       brand: {
         n: "Logo and brand",
-        p: "nga " + eur(PR.brand.logo),
+        p: "from " + eur(PR.brand.logo),
         quote: "Get a quote for a brand",
         packsT: "Brand packages",
         i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
-        who: "For new businesses or ones getting a refresh",
+        who: "For new businesses or a rebrand",
         title: "A brand people recognise from a distance",
         d: "A logo, colours and fonts that work the same on your sign, on Instagram and on your invoices. With a short guide anyone can use.",
         inc: [
@@ -226,7 +226,7 @@ export class Logic extends DCLogic {
       },
       seo: {
         n: "Google and SEO",
-        p: "nga " + eur(PR.google.start),
+        p: "from " + eur(PR.google.start),
         quote: "Get a quote for Google",
         packsT: "Google packages",
         i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -549,7 +549,7 @@ export default function Services(props: any) {
                   </Fragment>
                 ))}
                 <span className="xs" style={{ padding: "4px 4px 0" }}>
-                  Prices exclude VAT. VAT depends on the country: 18% KS, 20% AL, 18% MK.
+                  Prices exclude VAT. If VAT applies, you see it in the quote.
 </span>
               </div>
             </div>

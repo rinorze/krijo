@@ -34,7 +34,7 @@ export class Logic extends DCLogic {
     const S = {
       web: {
         n: "Website",
-        p: "nga " + eur(PR.web.start.eur),
+        p: "ab " + eur(PR.web.start.eur),
         quote: "Angebot für eine Website",
         packsT: "Website-Pakete",
         i: "M3 5h18v14H3zM3 9h18M7 7h.01",
@@ -71,7 +71,7 @@ export class Logic extends DCLogic {
       },
       shop: {
         n: "Onlineshop",
-        p: "nga " + eur(PR.web.dyqan.eur),
+        p: "ab " + eur(PR.web.dyqan.eur),
         quote: "Angebot für einen Shop",
         packsT: "Shop-Pakete",
         i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
@@ -101,7 +101,7 @@ export class Logic extends DCLogic {
             ["Fertig in 21 Tagen", "Wir pflegen die ersten 50 Produkte ein", "Videoanleitung"],
             1,
           ),
-          P("Individuell", "nga " + eur(PR.web.custom.fromEur), "je nach Projekt", "Viele Produkte, Integrationen oder besondere Systeme.", [
+          P("Individuell", "ab " + eur(PR.web.custom.fromEur), "je nach Projekt", "Viele Produkte, Integrationen oder besondere Systeme.", [
             "Anbindung an Kasse oder ERP",
             "Mehrere Währungen und Sprachen",
             "Treueprogramm",
@@ -111,20 +111,20 @@ export class Logic extends DCLogic {
         moreLabel: "Pakete vergleichen",
       },
       ai: {
-        n: "KI-Chatbot",
-        p: "nga " + eur(PR.ai.start.eur),
+        n: "Chatbots und KI-Agenten",
+        p: "ab " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/Monat",
         quote: "Angebot für einen KI-Chatbot",
         packsT: "KI-Chatbot-Pakete",
         i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "Für Unternehmen mit vielen Fragen",
         title: "Ein Assistent, der rund um die Uhr antwortet",
-        d: "Trainiert mit Ihren Preisen, Öffnungszeiten und Regeln. Antwortet auf WhatsApp, Instagram und der Website, bucht Termine und übergibt das Gespräch bei Bedarf an Ihr Team.",
+        d: "Trainiert mit Ihren Preisen, Öffnungszeiten und Regeln. Der Chatbot antwortet Kunden und übergibt den Chat bei Bedarf an Ihr Team. Der KI-Agent in den Paketen Termine und Pro bucht auch Termine.",
         inc: [
           "Mit Ihren Informationen trainiert",
-          "WhatsApp, Instagram und Website",
-          "Buchungen direkt in den Kalender",
+          "WhatsApp, Instagram oder Website, je nach Paket",
+          "Kalenderbuchungen mit Termine und Pro",
           "Übergibt bei Bedarf an Ihr Team",
-          "Albanisch, Englisch, Mazedonisch",
+          "2 oder 3 Sprachen, je nach Paket",
           "Monatlicher Bericht über die Fragen",
         ],
         ph: [
@@ -153,11 +153,11 @@ export class Logic extends DCLogic {
       },
       brand: {
         n: "Logo und Marke",
-        p: "nga " + eur(PR.brand.logo),
+        p: "ab " + eur(PR.brand.logo),
         quote: "Angebot für eine Marke",
         packsT: "Marken-Pakete",
         i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
-        who: "Für neue Unternehmen oder solche, die sich erneuern",
+        who: "Für neue Unternehmen oder ein Rebranding",
         title: "Eine Marke, die man von Weitem erkennt",
         d: "Logo, Farben und Schriften, die auf dem Schild, auf Instagram und auf der Rechnung gleich funktionieren. Mit einem kurzen Leitfaden, den jeder nutzen kann.",
         inc: [
@@ -226,7 +226,7 @@ export class Logic extends DCLogic {
       },
       seo: {
         n: "Google und SEO",
-        p: "nga " + eur(PR.google.start),
+        p: "ab " + eur(PR.google.start),
         quote: "Angebot für Google",
         packsT: "Google-Pakete",
         i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -549,7 +549,7 @@ export default function Services(props: any) {
                   </Fragment>
                 ))}
                 <span className="xs" style={{ padding: "4px 4px 0" }}>
-                  Preise ohne MwSt. Die MwSt. richtet sich nach dem Land: 18 % KS, 20 % AL, 18 % MK.
+                  Preise ohne MwSt. Falls MwSt. anfällt, sehen Sie das im Angebot.
 </span>
               </div>
             </div>

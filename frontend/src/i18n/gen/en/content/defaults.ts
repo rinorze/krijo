@@ -22,24 +22,24 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Websites that bring customers,|not just visits.",
-    sub: "A small studio from Vushtrri. We build websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia, with a fixed price and a written timeline: 7 to 21 days, depending on the package.",
+    sub: "A small studio from Vushtrri. We create websites, logos, rebrands, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia, with a fixed price and a written timeline: 7 to 21 days, depending on the package.",
     cta: "Get a free audit",
     seoT: "Krijo Studio · Websites, branding and AI for businesses",
-    seoD: "Websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia. Fixed price and a written timeline, from 7 days.",
+    seoD: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia. Fixed price, written timeline, from 7 days.",
   },
   services: {
     h: "Six services.|One studio that connects them all.",
     sub: "Choose only what you need. Every service has a fixed price, a written timeline and the same contact person from start to finish.",
     cta: "Get a quote",
     seoT: "Services: websites, online shops, branding and AI · Krijo Studio",
-    seoD: "Websites, online shops, AI chatbots, logo and branding, social media and Google. Fixed prices and written timelines.",
+    seoD: "Websites, online shops, logos, rebranding, chatbots and AI agents, social media and Google. Fixed prices and written timelines.",
   },
   ai: {
     h: "A receptionist who never sleeps.|On your site, WhatsApp and Instagram.",
-    sub: "The assistant replies within seconds, books appointments and hands the conversation to you when a person is needed. In Albanian, English and Macedonian.",
+    sub: "The chatbot answers your customers and hands you the chat when a person is needed. The AI agent also books appointments. Channels and languages depend on the package.",
     cta: "Try the demo",
-    seoT: "AI chatbot for businesses · Krijo Studio",
-    seoD: "An AI assistant that answers 24 hours a day on your website, WhatsApp and Instagram, and books appointments by itself. In Albanian, English and Macedonian.",
+    seoT: "Chatbots and AI agents for business · Krijo Studio",
+    seoD: "A chatbot that answers customers around the clock and an AI agent that books appointments. Channels and languages depend on the package.",
   },
   pricing: {
     h: "Clear prices.|No surprises.",

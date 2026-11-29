@@ -19,6 +19,7 @@ Studio e vogël në Vushtrri. Uebsajte, dyqane online, brend dhe asistentë AI p
 | ${w.start.name} | ${eur(w.start.eur)} | deri në ${w.start.pages} | ${w.start.langs} | rreth ${w.start.days} ditë | ${w.start.supportDays} ditë |
 | ${w.biznes.name} | ${eur(w.biznes.eur)} | deri në ${w.biznes.pages} | ${w.biznes.langs} | rreth ${w.biznes.days} ditë | ${w.biznes.supportDays} ditë |
 | ${w.dyqan.name} | ${eur(w.dyqan.eur)} | ${w.dyqan.pages} + ${w.dyqan.products} produkte | ${w.dyqan.langs} | rreth ${w.dyqan.days} ditë | ${w.dyqan.supportDays} ditë |
+| ${w.redesign.name} | ${eur(w.redesign.eur)} | deri në ${w.redesign.pages} | ${w.redesign.langs} | rreth ${w.redesign.days} ditë | me marrëveshje |
 | ${w.custom.name} | nga ${eur(w.custom.fromEur)} | sipas projektit | sipas projektit | sipas planit | me marrëveshje |
 
 Afati fillon pasi të kemi tekstet dhe fotot.
@@ -60,9 +61,7 @@ Gati për rreth ${a.days} ditë, me 7 ditë testim nga ju. Bisedat mbi limitin: 
 
 ## TVSH
 
-${Object.entries(PR.vat)
-  .map(([k, v]) => `- ${k}: ${v}%`)
-  .join("\n")}
+Nëse aplikohet TVSH, shkruhet në ofertë para se ta pranoni.
 
 Më shumë: ${SITE_URL}/cmimet
 `;

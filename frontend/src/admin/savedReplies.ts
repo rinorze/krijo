@@ -31,9 +31,9 @@ Mund të përgjigjeni edhe me mesazh zanor.`,
   },
   {
     label: "/pagesa",
-    text: `Pagesa bëhet me transfertë bankare: 50% në fillim të projektit dhe 50% para lansimit, pasi ta keni miratuar versionin final.
+    text: `Pagesa ndahet në dy pjesë: 50% në fillim të projektit dhe 50% para lansimit, pasi ta keni miratuar versionin final.
 
-Të dhënat bankare janë në faturë. Puna fillon pasi të arrijë pagesa e parë.`,
+Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë. Puna fillon pasi të arrijë pagesa e parë.`,
   },
   {
     label: "/materialet",

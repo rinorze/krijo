@@ -22,7 +22,7 @@ export class Logic extends DCLogic {
       type: "biz",
       pages: 10,
       langs: 2,
-      on: { care: true },
+      on: {},
       rush: false,
       sent: false,
       ask: false,
@@ -161,10 +161,10 @@ export class Logic extends DCLogic {
     const O = [
       ["book", "Online-Buchungen", "Kalender, Bestätigung per E-Mail und Erinnerungen", PR.addons.booking, 0, 2],
       ["blog", "Blog und News", "Selbst im Dashboard schreiben", PR.addons.blog, 0, 1],
-      ["ai", "KI-Chatbot", "Antwortet rund um die Uhr auf Albanisch, Englisch und Mazedonisch", PR.ai.start.eur, PR.ai.start.monthly, 3],
+      ["ai", "KI-Chatbot", "Paket Start: Antworten rund um die Uhr auf Albanisch und Englisch", PR.ai.start.eur, PR.ai.start.monthly, 3],
       ["copy", "Texterstellung", fmt(PR.addons.copyPerPage) + " pro Seite, nach einem kurzen Fragebogen", pages * PR.addons.copyPerPage, 0, 0],
       ["photo", "Professionelle Fotos", "Ein halber Tag bei Ihnen vor Ort", PR.addons.photo, 0, 1],
-      ["logo", "Logo und Identität", "Logo, Farben, Schriften und ein kurzer Leitfaden", PR.brand.logo, 0, 3],
+      ["logo", "Logo", "2 Konzepte und 2 Änderungsrunden", PR.brand.logo, 0, 3],
       ["care", "Wartung Standard", "Hosting, tägliches Backup, 2 Std. Änderungen und ein Bericht jeden Monat", 0, PR.care.standard, 0],
     ];
     const opts = O.map(([k, n, d, a, m, dd]) => {
@@ -179,7 +179,7 @@ export class Logic extends DCLogic {
         }
         days += dd;
       }
-      const p = a && m ? fmt(a) + " + " + fmt(m) + "/muaj" : m ? fmt(m) + "/muaj" : fmt(a);
+      const p = a && m ? fmt(a) + " + " + fmt(m) + "/Monat" : m ? fmt(m) + "/Monat" : fmt(a);
       return { n, d, p, on: on ? "true" : "false", tog: () => this.setState((s) => ({ on: { ...s.on, [k]: !s.on[k] } })) };
     });
     if (st.rush) {
@@ -320,13 +320,13 @@ export class Logic extends DCLogic {
       ],
       terms: [
         {
-          k: "Pagesa",
+          l: "Zahlung",
           h: "50 % zu Beginn, 50 % vor dem Launch",
-          p: "Die zweite Hälfte zahlen Sie, nachdem Sie die finale Version freigegeben haben. Die Zahlung erfolgt per Banküberweisung.",
+          p: "Die zweite Hälfte zahlen Sie, sobald Sie die finale Version freigegeben haben. Die Zahlungsart vereinbaren wir gemeinsam und schriftlich, bevor wir anfangen.",
         },
-        { k: "TVSH", h: "Preise ohne MwSt.", p: "Wo sie anfällt, kommt sie je nach Land hinzu: 18 % Kosovo, 20 % Albanien, 18 % Nordmazedonien." },
+        { l: "MwSt.", h: "Preise ohne MwSt.", p: "Falls MwSt. anfällt, sehen Sie das im Angebot, bevor Sie es annehmen." },
         {
-          k: "Garancia",
+          l: "Garantie",
           h: "Der vereinbarte Preis ist final",
           p: "Arbeit außerhalb der Vereinbarung wird separat angeboten und beginnt erst nach Ihrer Freigabe.",
         },
@@ -774,6 +774,7 @@ export default function Pricing(props: any) {
                 <span className="g">Zeile für Zeile.</span>
               </h2>
             </div>{" "}
+            <p className="xs swipe">Wischen Sie die Tabelle zur Seite, um alle Pakete zu sehen.</p>
             <div style={{ overflowX: "auto", border: "1px solid #E6E8EC", borderRadius: "14px" }}>
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
                 <thead>
@@ -827,7 +828,7 @@ export default function Pricing(props: any) {
                       className="xs"
                       style={{ fontWeight: "600", color: "#2458B3", textTransform: "uppercase", letterSpacing: ".05em" }}
                     >
-                      {t.k}
+                      {t.l}
                     </span>
                     <span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.01em" }}>{t.h}</span>
                     <span className="sm">{t.p}</span>

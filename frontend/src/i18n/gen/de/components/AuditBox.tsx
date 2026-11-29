@@ -191,6 +191,9 @@ export default function AuditBox() {
           <A className="ab-btn" href="/cmimet">
             Start-Paket ansehen
 </A>
+          <A className="ab-btn" href="/kontakt">
+            Schreiben Sie uns
+</A>
         </div>
       )}
 

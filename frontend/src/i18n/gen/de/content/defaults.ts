@@ -22,24 +22,24 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Websites, die Kunden bringen,|nicht nur Besucher.",
-    sub: "Ein kleines Studio aus Vushtrri. Wir bauen Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, mit Festpreis und schriftlichem Zeitplan: 7 bis 21 Tage, je nach Paket.",
+    sub: "Ein kleines Studio aus Vushtrri. Wir entwickeln Websites, Logos, Rebrandings, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, mit Festpreis und schriftlichem Zeitplan: 7 bis 21 Tage, je nach Paket.",
     cta: "Kostenloses Audit anfordern",
     seoT: "Krijo Studio · Websites, Branding und KI für Unternehmen",
-    seoD: "Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien. Festpreis und schriftlicher Zeitplan, ab 7 Tagen.",
+    seoD: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien. Festpreis und Zeitplan, ab 7 Tagen.",
   },
   services: {
     h: "Sechs Leistungen.|Ein Studio, das alles verbindet.",
     sub: "Wählen Sie nur, was Sie brauchen. Jede Leistung hat einen Festpreis, einen schriftlichen Zeitplan und dieselbe Ansprechperson von Anfang bis Ende.",
     cta: "Angebot anfragen",
     seoT: "Leistungen: Websites, Onlineshops, Branding und KI · Krijo Studio",
-    seoD: "Websites, Onlineshops, KI-Chatbots, Logo und Branding, Social Media und Google. Festpreise und schriftliche Zeitpläne.",
+    seoD: "Websites, Onlineshops, Logos, Rebranding, Chatbots und KI-Agenten, Social Media und Google. Festpreise und schriftliche Zeitpläne.",
   },
   ai: {
     h: "Eine Rezeption, die nie schläft.|Auf Ihrer Website, in WhatsApp und Instagram.",
-    sub: "Der Assistent antwortet in Sekunden, bucht Termine und übergibt Ihnen das Gespräch, wenn ein Mensch gebraucht wird. Auf Albanisch, Englisch und Mazedonisch.",
+    sub: "Der Chatbot antwortet Ihren Kunden und übergibt Ihnen den Chat, wenn ein Mensch gebraucht wird. Der KI-Agent bucht auch Termine. Kanäle und Sprachen hängen vom Paket ab.",
     cta: "Demo testen",
-    seoT: "KI-Chatbot für Unternehmen · Krijo Studio",
-    seoD: "Ein KI-Assistent, der rund um die Uhr auf Ihrer Website, in WhatsApp und Instagram antwortet und selbst Termine bucht. Auf Albanisch, Englisch und Mazedonisch.",
+    seoT: "Chatbot und KI-Agent für Unternehmen · Krijo Studio",
+    seoD: "Ein Chatbot, der Kunden rund um die Uhr antwortet, und ein KI-Agent, der Termine bucht. Kanäle und Sprachen hängen vom Paket ab.",
   },
   pricing: {
     h: "Klare Preise.|Keine Überraschungen.",

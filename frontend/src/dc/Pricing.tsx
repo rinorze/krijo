@@ -21,7 +21,7 @@ export class Logic extends DCLogic {
       type: "biz",
       pages: 10,
       langs: 2,
-      on: { care: true },
+      on: {},
       rush: false,
       sent: false,
       ask: false,
@@ -160,10 +160,10 @@ export class Logic extends DCLogic {
     const O = [
       ["book", "Rezervime online", "Kalendar, konfirmim me email dhe kujtues", PR.addons.booking, 0, 2],
       ["blog", "Blog dhe lajme", "Shkruani vetë nga paneli", PR.addons.blog, 0, 1],
-      ["ai", "AI chatbot", "Përgjigjet 24/7 në shqip, anglisht dhe maqedonisht", PR.ai.start.eur, PR.ai.start.monthly, 3],
+      ["ai", "AI chatbot", "Paketa Start: përgjigjet 24/7 në shqip dhe anglisht", PR.ai.start.eur, PR.ai.start.monthly, 3],
       ["copy", "Shkrim teksti", fmt(PR.addons.copyPerPage) + " për faqe, pas një pyetësori të shkurtër", pages * PR.addons.copyPerPage, 0, 0],
       ["photo", "Fotografi profesionale", "Gjysmë dite në lokalin tuaj", PR.addons.photo, 0, 1],
-      ["logo", "Logo dhe identitet", "Logo, ngjyra, fonte dhe udhëzues i shkurtër", PR.brand.logo, 0, 3],
+      ["logo", "Logo", "2 koncepte dhe 2 raunde ndryshimesh", PR.brand.logo, 0, 3],
       ["care", "Mirëmbajtje Standard", "Hosting, kopje rezervë ditore, 2 orë ndryshime dhe raport çdo muaj", 0, PR.care.standard, 0],
     ];
     const opts = O.map(([k, n, d, a, m, dd]) => {
@@ -319,13 +319,13 @@ export class Logic extends DCLogic {
       ],
       terms: [
         {
-          k: "Pagesa",
+          l: "Pagesa",
           h: "50% në fillim, 50% para lansimit",
-          p: "Gjysmën e dytë e paguani pasi ta keni miratuar versionin final. Pagesa bëhet me transfer bankar.",
+          p: "Gjysmën e dytë e paguani pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë.",
         },
-        { k: "TVSH", h: "Çmimet janë pa TVSH", p: "Kur aplikohet, shtohet sipas vendit: 18% Kosovë, 20% Shqipëri, 18% Maqedoni e Veriut." },
+        { l: "TVSH", h: "Çmimet janë pa TVSH", p: "Nëse aplikohet TVSH, e shihni në ofertë para se ta pranoni." },
         {
-          k: "Garancia",
+          l: "Garancia",
           h: "Çmimi i pranuar është final",
           p: "Çdo punë jashtë marrëveshjes ofertohet veçmas dhe fillon vetëm pas miratimit tuaj.",
         },
@@ -773,6 +773,7 @@ export default function Pricing(props: any) {
                 <span className="g">Rresht për rresht.</span>
               </h2>
             </div>{" "}
+            <p className="xs swipe">Rrëshqitni tabelën anash për t’i parë të gjitha paketat.</p>
             <div style={{ overflowX: "auto", border: "1px solid #E6E8EC", borderRadius: "14px" }}>
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
                 <thead>
@@ -826,7 +827,7 @@ export default function Pricing(props: any) {
                       className="xs"
                       style={{ fontWeight: "600", color: "#2458B3", textTransform: "uppercase", letterSpacing: ".05em" }}
                     >
-                      {t.k}
+                      {t.l}
                     </span>
                     <span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.01em" }}>{t.h}</span>
                     <span className="sm">{t.p}</span>

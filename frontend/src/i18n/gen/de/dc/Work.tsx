@@ -142,10 +142,10 @@ export class Logic extends DCLogic {
       isList: st.view === "list",
       items,
       std: [
-        { v: "< 2 s", h: "Ladezeit auf dem Handy", p: "Gemessen im 4G-Netz, denn dort sind die meisten Ihrer Kunden." },
-        { v: "90+", h: "Lighthouse-Wert", p: "Für Geschwindigkeit, Barrierefreiheit und SEO, auf jeder Hauptseite." },
+        { v: "< 2 s", h: "Unser Ziel für das Öffnen auf dem Handy", p: "Die Website soll auch auf dem Handy schnell öffnen." },
+        { v: "90+", h: "Unser Lighthouse-Ziel", p: "Für Tempo, Barrierefreiheit und SEO auf den wichtigsten Seiten." },
         { v: "AA", h: "Kontrast und Lesbarkeit", p: "Text, der in der Sonne lesbar ist, Buttons, die sich leicht mit dem Finger drücken lassen." },
-        { v: "2", h: "Sprachen, wenn Sie sie brauchen", p: "Albanisch und Englisch, von Menschen geschrieben." },
+        { v: "2", h: "Sprachen, wenn Sie sie brauchen", p: "Albanisch und Englisch, je nach Paket." },
       ],
     };
   }
@@ -326,7 +326,6 @@ export default function Work(props: any) {
               <div style={{ padding: "40px", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center" }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <span className="kon">Konzept</span>
-                  <span className="tag">Fallstudie</span>
                 </div>{" "}
                 <span className="h2" style={{ fontSize: "36px" }}>
                   Vita Dental
@@ -610,7 +609,7 @@ export default function Work(props: any) {
                   {"Jedes Projekt durchläuft "}
                   <span className="g">dieselbe Prüfung.</span>
                 </h2>{" "}
-                <p className="p">Vor dem Launch messen wir. Wenn eine Seite diese Werte nicht erreicht, geht sie nicht online.</p>
+                <p className="p">Diese Punkte prüfen wir vor dem Launch. Die Zahlen sind Ziele, keine Garantien.</p>
               </div>{" "}
               <div className="rule" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
                 {($v.std ?? []).map((s: any, s$i: number) => (

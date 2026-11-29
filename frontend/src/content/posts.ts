@@ -26,7 +26,7 @@ export const POSTS: PostData[] = [
       {
         p: [
           "Kur dikush shkruan në Google “dentist Prishtinë” ose “restorant afër meje”, rezultatet e para janë zakonisht harta me tre biznese. Ato vijnë nga Google Business Profile, një profil falas që e menaxhoni vetë.",
-          "Shumë biznese në Kosovë e kanë profilin, por gjysmë të plotësuar: pa orar, pa foto, me numër të vjetër. Këtu janë hapat që i bëjmë ne kur e rregullojmë për një klient.",
+          "Shumë biznese në Kosovë e kanë profilin, por gjysmë të plotësuar: pa orar, pa foto, me numër të vjetër. Ja si ta plotësoni, hap pas hapi.",
         ],
       },
       {

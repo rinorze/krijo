@@ -110,20 +110,20 @@ export class Logic extends DCLogic {
         moreLabel: "Krahaso paketat",
       },
       ai: {
-        n: "AI Chatbot",
-        p: "nga " + eur(PR.ai.start.eur),
+        n: "Chatbotë dhe agjentë AI",
+        p: "nga " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/muaj",
         quote: "Kërko ofertë për AI chatbot",
         packsT: "Paketat për AI chatbot",
         i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "Për biznese me shumë pyetje",
         title: "Një asistent që përgjigjet 24 orë",
-        d: "Trajnuar me çmimet, oraret dhe rregullat tuaja. Përgjigjet në WhatsApp, Instagram dhe uebsajt, rezervon termine dhe ia kalon bisedën stafit kur duhet.",
+        d: "Trajnuar me çmimet, oraret dhe rregullat tuaja. Chatboti u përgjigjet klientëve dhe ia kalon bisedën stafit kur duhet. Agjenti AI, në paketat Rezervime dhe Pro, edhe rezervon termine.",
         inc: [
           "Trajnuar me të dhënat tuaja",
-          "WhatsApp, Instagram dhe uebsajt",
-          "Rezervime direkt në kalendar",
+          "WhatsApp, Instagram ose uebsajt, sipas paketës",
+          "Rezervime në kalendar me Rezervime dhe Pro",
           "Kalon te stafi kur duhet",
-          "Shqip, anglisht, maqedonisht",
+          "2 ose 3 gjuhë, sipas paketës",
           "Raport i pyetjeve çdo muaj",
         ],
         ph: [
@@ -156,7 +156,7 @@ export class Logic extends DCLogic {
         quote: "Kërko ofertë për brend",
         packsT: "Paketat për brend",
         i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
-        who: "Për biznese të reja ose që rifreskohen",
+        who: "Për biznese të reja ose për rebrandim",
         title: "Një brend që njihet nga larg",
         d: "Logo, ngjyra dhe shkronja që funksionojnë njësoj në tabelë, në Instagram dhe në faturë. Me udhëzues të shkurtër që e përdor çdokush.",
         inc: [
@@ -548,7 +548,7 @@ export default function Services(props: any) {
                   </Fragment>
                 ))}
                 <span className="xs" style={{ padding: "4px 4px 0" }}>
-                  Çmimet pa TVSH. TVSH llogaritet sipas vendit: 18% KS, 20% AL, 18% MK.
+                  Çmimet pa TVSH. Nëse aplikohet TVSH, e shihni në ofertë.
                 </span>
               </div>
             </div>

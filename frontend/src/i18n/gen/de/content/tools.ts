@@ -78,7 +78,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
     t: "E-Mail, Zahlungen und Kommunikation",
     d: "Was das Geschäft nach dem Launch am Laufen hält.",
     items: [
-      { n: "Lark Mail", d: "E-Mail mit Ihrer eigenen Domain" },
+      { n: "Brevo", d: "E-Mails über Ihre eigene Domain senden" },
       { n: "Resend", d: "Automatische E-Mails von der Website" },
       { n: "Viber", d: "Kommunikation mit Kunden" },
       { n: "Paysera", d: "Kartenzahlung im Kosovo" },

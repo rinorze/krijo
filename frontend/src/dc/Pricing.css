@@ -63,9 +63,11 @@
 .pg-pricing .cell:hover{background:#FAFAFB !important}
 .pg-pricing .hov{transition:transform .2s ease}
 .pg-pricing .hov:hover{transform:translateY(-3px)}
+.pg-pricing .swipe{display:none;margin:0 0 12px}
 @media (max-width:900px){.pg-pricing .sec{padding:80px var(--gutter)}
 .pg-pricing .two{grid-template-columns:1fr !important}
 .pg-pricing .hidem{display:none !important}
+.pg-pricing .swipe{display:block}
 }
 .pg-pricing .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .pg-pricing span.sw{display:inline-block}

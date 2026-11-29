@@ -107,10 +107,10 @@ export class Logic extends DCLogic {
           ["AI në WhatsApp", "Përgjigje 24/7"],
           ["Ekipi", "4 stomatologë"],
         ],
-        pk: "Biznes + AI",
-        p: eur(PR.web.biznes.eur + PR.ai.start.eur),
+        pk: "Biznes + AI Rezervime",
+        p: eur(PR.web.biznes.eur + PR.ai.rezervime.eur) + " + " + eur(PR.ai.rezervime.monthly) + "/muaj",
         d: "14 ditë",
-        cta: "Shiko rastin e Vita Dental",
+        cta: "Shiko konceptin Vita Dental",
         h: "/punet/vita-dental",
       },
       apt: {
@@ -288,8 +288,8 @@ export class Logic extends DCLogic {
           i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         },
         {
-          t: "AI Chatbot",
-          d: "Përgjigjet në WhatsApp, Instagram dhe uebsajt 24 orë, dhe rezervon termine vetë.",
+          t: "Chatbotë dhe agjentë AI",
+          d: "Chatboti u përgjigjet klientëve 24 orë. Agjenti AI, në paketat Rezervime dhe Pro, edhe rezervon termine.",
           p: "nga " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/muaj",
           w: PR.ai.days + " ditë",
           h: "/ai",
@@ -297,7 +297,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Logo dhe brend",
-          d: "Logo, ngjyra, shkronja dhe udhëzues i shkurtër, gati për tabelë, Instagram dhe faturë.",
+          d: "Logo e re ose rebrandim. Identiteti i plotë ka edhe ngjyra, shkronja dhe udhëzues.",
           p: "nga " + eur(PR.brand.logo),
           w: "7–10 ditë",
           h: "/sherbimet",
@@ -398,10 +398,10 @@ export class Logic extends DCLogic {
           "Kush e zotëron domenin dhe uebsajtin?",
           "Ju. Domeni regjistrohet në emrin tuaj dhe ju japim qasje të plotë. Nëse largoheni, gjithçka mbetet e juaja.",
         ],
-        ["Si paguhet?", "50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final. Pagesa bëhet me transfertë bankare."],
+        ["Si paguhet?", "50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë."],
         [
           "A punoni me biznese në Shqipëri dhe Maqedoni?",
-          "Po. Punojmë online, me mesazhe, dhe faturojmë në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",
+          "Po. Punojmë online, me mesazhe, dhe çmimet mund t’i shihni në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",
         ],
         [
           "Çka ndodh pas lansimit?",
@@ -476,6 +476,9 @@ export default function Main(props: any) {
                 Shiko çmimet
               </A>
             </div>{" "}
+            <A className="xs" href="/kontakt" style={{ padding: "8px", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              Keni një pyetje? Na shkruani
+            </A>{" "}
             <span className="xs">Nga {eur(PR.web.start.eur)} · Pa kontratë vjetore · 30–90 ditë mbështetje falas pas lansimit</span>
           </section>{" "}
           <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>

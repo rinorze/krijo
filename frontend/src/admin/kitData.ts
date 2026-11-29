@@ -129,7 +129,7 @@ export const PLATFORMS: KitPlatform[] = [
 
 Çfarë bëjmë:
 • Uebsajte që gjenden në Google dhe sjellin rezervime e mesazhe, nga €290.
-• Logo dhe identitet vizual, nga €120.
+• Logo €120, identitet vizual €290. Edhe rebrandim.
 • Asistentë AI për WhatsApp, Instagram dhe uebsajt, që përgjigjen shqip, anglisht dhe maqedonisht.
 • Google Business dhe SEO lokale.
 

@@ -77,7 +77,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
     t: "Email, pagesa dhe komunikim",
     d: "Gjërat që e mbajnë biznesin në lëvizje pas lansimit.",
     items: [
-      { n: "Lark Mail", d: "Email me domain-in tuaj" },
+      { n: "Brevo", d: "Dërgimi i email-eve nga domain-i juaj" },
       { n: "Resend", d: "Email-et automatike nga faqja" },
       { n: "Viber", d: "Komunikim me klientët" },
       { n: "Paysera", d: "Pagesa me kartelë në Kosovë" },

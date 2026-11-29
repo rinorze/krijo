@@ -36,18 +36,18 @@ export class Logic extends DCLogic {
         { n: "04", h: "Keine Versprechen ohne Messung", p: "Wir sagen nicht „Sie verdoppeln Ihren Umsatz“. Wir setzen gemeinsam Ziele und messen sie nach 90 Tagen." },
         {
           n: "05",
-          h: "Echtes Albanisch, nicht maschinell übersetzt",
-          p: "Albanische Texte schreiben Menschen, die die Sprache jeden Tag sprechen, kein automatischer Übersetzer.",
+          h: "Klares Albanisch",
+          p: "Wir schreiben die Texte mit den Worten Ihrer Kunden.",
         },
         { n: "06", h: "Einfach vor schön", p: "Eine schöne Seite, die niemand versteht, bringt keine Kunden. Wir beginnen mit Klarheit." },
       ],
       cmp: [
-        { k: "Çmimi", a: "Fest, schriftlich, ab 290 €", b: "Hoch, oft nach Stunden", c: "Niedrig, oft unklar" },
-        { k: "Kush punon", a: "Die Person, mit der Sie sprechen", b: "Ein Junior-Team nach dem Verkauf", c: "Eine Person, ohne schriftlichen Ablauf" },
-        { k: "Afati", a: "7–21 Werktage", b: "6–12 Wochen", c: "Je nach Auslastung" },
-        { k: "Pas lansimit", a: "30–90 Tage kostenloser Support", b: "Mit Wartungsvertrag", c: "Selten" },
-        { k: "Pronësia", a: "Alles auf Ihren Namen", b: "Manchmal auf die Agentur", c: "Je nach Vereinbarung" },
-        { k: "Kontakti", a: "Schriftlich, per WhatsApp, Viber oder E-Mail", b: "Meetings und Telefonate", c: "Von Fall zu Fall" },
+        { l: "Preis", a: "Fest, schriftlich, ab 290 €", b: "Hoch, oft nach Stunden", c: "Niedrig, oft unklar" },
+        { l: "Wer die Arbeit macht", a: "Die Person, mit der Sie sprechen", b: "Ein Junior-Team nach dem Verkauf", c: "Eine Person, ohne schriftlichen Ablauf" },
+        { l: "Zeitrahmen", a: "7–21 Werktage", b: "6–12 Wochen", c: "Je nach Auslastung" },
+        { l: "Nach dem Launch", a: "30–90 Tage kostenloser Support", b: "Mit Wartungsvertrag", c: "Selten" },
+        { l: "Eigentum", a: "Alles auf Ihren Namen", b: "Manchmal auf die Agentur", c: "Je nach Vereinbarung" },
+        { l: "Kontakt", a: "Schriftlich, per WhatsApp, Viber oder E-Mail", b: "Meetings und Telefonate", c: "Von Fall zu Fall" },
       ],
       places: [
         {
@@ -208,7 +208,7 @@ export default function About(props: any) {
                   {($v.cmp ?? []).map((r: any, r$i: number) => (
                     <Fragment key={r$i}>
                       <tr>
-                        <td>{r.k}</td>
+                        <td>{r.l}</td>
                         <td>{r.a}</td>
                         <td style={{ color: "#4A5059" }}>{r.b}</td>
                         <td style={{ color: "#4A5059" }}>{r.c}</td>

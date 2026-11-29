@@ -108,10 +108,10 @@ export class Logic extends DCLogic {
           ["KI auf WhatsApp", "Antworten rund um die Uhr"],
           ["Team", "4 Zahnärzte"],
         ],
-        pk: "Business + KI",
-        p: eur(PR.web.biznes.eur + PR.ai.start.eur),
+        pk: "Business + KI Termine",
+        p: eur(PR.web.biznes.eur + PR.ai.rezervime.eur) + " + " + eur(PR.ai.rezervime.monthly) + "/Monat",
         d: "14 Tage",
-        cta: "Den Fall Vita Dental ansehen",
+        cta: "Das Konzept Vita Dental ansehen",
         h: "/punet/vita-dental",
       },
       apt: {
@@ -275,7 +275,7 @@ export class Logic extends DCLogic {
         {
           t: "Website",
           d: "Eine schnelle Seite, die sich auf dem Handy gut lesen lässt, mit verkaufsstarken Texten und Google ab dem ersten Tag verbunden.",
-          p: "nga " + eur(PR.web.start.eur),
+          p: "ab " + eur(PR.web.start.eur),
           w: "7–14 Tage",
           h: "/sherbimet",
           i: "M3 5h18v14H3zM3 9h18M7 7h.01",
@@ -283,23 +283,23 @@ export class Logic extends DCLogic {
         {
           t: "Onlineshop",
           d: "Produkte, Zahlung per Karte oder bar, Lieferung in Kosovo, Albanien und Nordmazedonien.",
-          p: "nga " + eur(PR.web.dyqan.eur),
+          p: "ab " + eur(PR.web.dyqan.eur),
           w: "21 Tage",
           h: "/sherbimet",
           i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         },
         {
-          t: "KI-Chatbot",
-          d: "Antwortet rund um die Uhr auf WhatsApp, Instagram und der Website und bucht selbst Termine.",
-          p: "nga " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/muaj",
+          t: "Chatbots und KI-Agenten",
+          d: "Der Chatbot antwortet Kunden rund um die Uhr. Der KI-Agent in den Paketen Termine und Pro bucht auch Termine.",
+          p: "ab " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/Monat",
           w: PR.ai.days + " Tage",
           h: "/ai",
           i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         },
         {
           t: "Logo und Marke",
-          d: "Logo, Farben, Schriften und ein kurzer Leitfaden, bereit für Schild, Instagram und Rechnung.",
-          p: "nga " + eur(PR.brand.logo),
+          d: "Ein neues Logo oder ein Rebranding. Zur kompletten Identität gehören auch Farben, Schriften und ein Leitfaden.",
+          p: "ab " + eur(PR.brand.logo),
           w: "7–10 Tage",
           h: "/sherbimet",
           i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
@@ -315,7 +315,7 @@ export class Logic extends DCLogic {
         {
           t: "Google und SEO",
           d: "Ihr Google-Maps-Profil, Bewertungen und die Seiten, die bei der Suche „in meiner Nähe“ erscheinen.",
-          p: "nga " + eur(PR.google.start),
+          p: "ab " + eur(PR.google.start),
           w: "5 Tage",
           h: "/sherbimet",
           i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -399,10 +399,10 @@ export class Logic extends DCLogic {
           "Wem gehören Domain und Website?",
           "Ihnen. Die Domain wird auf Ihren Namen registriert und Sie bekommen vollen Zugang. Wenn Sie gehen, bleibt alles Ihres.",
         ],
-        ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, nachdem Sie die finale Version freigegeben haben. Die Zahlung erfolgt per Banküberweisung."],
+        ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, sobald Sie die finale Version freigegeben haben. Die Zahlungsart vereinbaren wir gemeinsam und schriftlich, bevor wir anfangen."],
         [
           "Arbeiten Sie mit Unternehmen in Albanien und Nordmazedonien?",
-          "Ja. Wir arbeiten online, per Nachricht, und stellen in Euro, Lek oder Denar in Rechnung. Die Website schreiben wir auf Albanisch und Englisch; für Mazedonisch fragen Sie uns vor dem Angebot.",
+          "Ja. Wir arbeiten online, per Nachricht, und Sie können die Preise in Euro, Lek oder Denar ansehen. Die Website schreiben wir auf Albanisch und Englisch; für Mazedonisch fragen Sie uns vor dem Angebot.",
         ],
         [
           "Was passiert nach dem Launch?",
@@ -477,6 +477,9 @@ export default function Main(props: any) {
                 Preise ansehen
 </A>
             </div>{" "}
+            <A className="xs" href="/kontakt" style={{ padding: "8px", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              Haben Sie eine Frage? Schreiben Sie uns
+</A>{" "}
             <span className="xs">Ab {eur(PR.web.start.eur)} · Kein Jahresvertrag · 30–90 Tage kostenloser Support nach dem Launch</span>
           </section>{" "}
           <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>

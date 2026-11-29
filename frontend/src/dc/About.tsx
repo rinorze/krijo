@@ -35,18 +35,18 @@ export class Logic extends DCLogic {
         { n: "04", h: "Nuk premtojmë pa matur", p: "Nuk themi “do t’i dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh." },
         {
           n: "05",
-          h: "Shqip i mirë, jo i përkthyer",
-          p: "Tekstet shkruhen nga njerëz që e flasin gjuhën çdo ditë, jo nga një përkthyes automatik.",
+          h: "Shqip i qartë",
+          p: "I shkruajmë tekstet me fjalët që përdorin klientët tuaj.",
         },
         { n: "06", h: "Thjesht para se të bukur", p: "Një faqe e bukur që askush nuk e kupton nuk sjell klientë. Fillojmë nga qartësia." },
       ],
       cmp: [
-        { k: "Çmimi", a: "Fiks, me shkrim, nga €290", b: "I lartë, shpesh me orë", c: "I ulët, shpesh i paqartë" },
-        { k: "Kush punon", a: "Personi me të cilin flisni", b: "Ekip junior pas shitjes", c: "Një person, pa proces të shkruar" },
-        { k: "Afati", a: "7–21 ditë pune", b: "6–12 javë", c: "Varet nga ngarkesa" },
-        { k: "Pas lansimit", a: "30–90 ditë mbështetje falas", b: "Me kontratë mirëmbajtjeje", c: "Rrallë" },
-        { k: "Pronësia", a: "Gjithçka në emrin tuaj", b: "Ndonjëherë e agjencisë", c: "Varet nga marrëveshja" },
-        { k: "Kontakti", a: "Me shkrim, në WhatsApp, Viber ose email", b: "Takime dhe telefonata", c: "Sipas rastit" },
+        { l: "Çmimi", a: "Fiks, me shkrim, nga €290", b: "I lartë, shpesh me orë", c: "I ulët, shpesh i paqartë" },
+        { l: "Kush punon", a: "Personi me të cilin flisni", b: "Ekip junior pas shitjes", c: "Një person, pa proces të shkruar" },
+        { l: "Afati", a: "7–21 ditë pune", b: "6–12 javë", c: "Varet nga ngarkesa" },
+        { l: "Pas lansimit", a: "30–90 ditë mbështetje falas", b: "Me kontratë mirëmbajtjeje", c: "Rrallë" },
+        { l: "Pronësia", a: "Gjithçka në emrin tuaj", b: "Ndonjëherë e agjencisë", c: "Varet nga marrëveshja" },
+        { l: "Kontakti", a: "Me shkrim, në WhatsApp, Viber ose email", b: "Takime dhe telefonata", c: "Sipas rastit" },
       ],
       places: [
         {
@@ -210,7 +210,7 @@ export default function About(props: any) {
                   {($v.cmp ?? []).map((r: any, r$i: number) => (
                     <Fragment key={r$i}>
                       <tr>
-                        <td>{r.k}</td>
+                        <td>{r.l}</td>
                         <td>{r.a}</td>
                         <td style={{ color: "#4A5059" }}>{r.b}</td>
                         <td style={{ color: "#4A5059" }}>{r.c}</td>
