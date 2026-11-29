@@ -21,24 +21,24 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Uebsajte që sjellin klientë,|jo vetëm vizita.",
-    sub: "Studio e vogël nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
+    sub: "Studio e vogël nga Vushtrria. Krijojmë uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
     cta: "Kërko auditim falas",
     seoT: "Krijo Studio · Uebsajte, brend dhe AI për biznese",
-    seoD: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
+    seoD: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
   },
   services: {
     h: "Gjashtë shërbime.|Një studio që i lidh të gjitha.",
     sub: "Zgjidhni vetëm atë që ju duhet. Çdo shërbim ka çmim fiks, afat të shkruar dhe të njëjtin person kontakti nga fillimi në fund.",
     cta: "Kërko ofertë",
     seoT: "Shërbimet: uebsajte, e-shop, brend dhe AI · Krijo Studio",
-    seoD: "Uebsajte, dyqane online, AI chatbot, logo dhe brend, rrjete sociale dhe Google. Çmime fikse dhe afate të shkruara.",
+    seoD: "Uebsajte, dyqane online, logo, rebrandim, chatbotë dhe agjentë AI, rrjete sociale dhe Google. Çmime fikse dhe afate të shkruara.",
   },
   ai: {
     h: "Një recepsionist që nuk fle.|Në faqe, WhatsApp dhe Instagram.",
-    sub: "Asistenti përgjigjet brenda sekondash, rezervon termine dhe ju kalon bisedën kur duhet njeri. Në shqip, anglisht dhe maqedonisht.",
+    sub: "Chatboti u përgjigjet klientëve dhe ju kalon bisedën kur duhet njeri. Agjenti AI edhe rezervon termine. Kanalet dhe gjuhët varen nga paketa.",
     cta: "Provo demonstrimin",
-    seoT: "AI Chatbot për biznese · Krijo Studio",
-    seoD: "Asistent AI që përgjigjet 24 orë në uebsajt, WhatsApp dhe Instagram, dhe rezervon termine vetë. Në shqip, anglisht dhe maqedonisht.",
+    seoT: "Chatbot dhe agjent AI për biznese · Krijo Studio",
+    seoD: "Chatbot që u përgjigjet klientëve 24 orë dhe agjent AI që rezervon termine. Kanalet dhe gjuhët varen nga paketa.",
   },
   pricing: {
     h: "Çmime të qarta.|Pa surpriza.",

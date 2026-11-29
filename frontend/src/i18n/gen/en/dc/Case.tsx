@@ -37,10 +37,10 @@ export class Logic extends DCLogic {
     const F = (a) => a.map((t) => ({ t }));
     return {
       meta: [
-        { k: "Lloji", v: "Concept · dental clinic, Prishtina" },
-        { k: "Shërbimet", v: "Website · Bookings · AI" },
-        { k: "Afati", v: "14 working days" },
-        { k: "Paketa", v: "Business + AI Bookings" },
+        { l: "Type", v: "Concept · dental clinic, Prishtina" },
+        { l: "Services", v: "Website · Bookings · AI" },
+        { l: "Timeline", v: "14 working days" },
+        { l: "Package", v: "Business + AI Bookings" },
       ],
       pages: PG.map(([k, l]) => ({ l, on: st.pg === k ? "true" : "false", pick: () => this.setState({ pg: k }) })),
       devs: [
@@ -184,7 +184,6 @@ export default function Case(props: any) {
             </nav>{" "}
             <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
               <span className="kon">Concept</span>
-              <span className="tag">Case study</span>
             </div>{" "}
             <h1 className="h1" style={{ maxWidth: "1000px" }}>
 {ed("h") ? (<HeroTitle text={t("h")} />) : (<>Vita Dental.
@@ -196,7 +195,7 @@ export default function Case(props: any) {
               {($v.meta ?? []).map((m: any, m$i: number) => (
                 <Fragment key={m$i}>
                   <div style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "4px" }}>
-                    <span className="xs">{m.k}</span>
+                    <span className="xs">{m.l}</span>
                     <span style={{ fontSize: "15px", fontWeight: "600" }}>{m.v}</span>
                   </div>
                 </Fragment>

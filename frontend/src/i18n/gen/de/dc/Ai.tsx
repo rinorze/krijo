@@ -263,7 +263,7 @@ export class Logic extends DCLogic {
         {
           n: "04",
           h: "Launch und Bericht",
-          p: "Der Assistent startet mit Ihren Kunden. Jede Woche bekommen Sie die neuen Fragen und was wir verbessert haben.",
+          p: "Der Assistent startet bei Ihren Kunden. Den Bericht erhalten Sie je nach Paket monatlich oder wöchentlich.",
           d: "Nach Tag 14",
         },
       ],
@@ -940,7 +940,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Preise ohne MwSt. Chats über dem Limit: {eur(PR.ai.extraPer100)} pro 100 zusätzliche Chats. Das Gründungsangebot −20 % gilt auch hier.
+              Preise ohne MwSt. Chats über dem Limit: {eur(PR.ai.extraPer100)} je 100 zusätzliche Chats. Das Gründungsangebot von −20 % gilt für die Einrichtung, nicht für die Monatsgebühr.
 </p>
           </section>{" "}
           <section className="sec">

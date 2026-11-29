@@ -262,7 +262,7 @@ export class Logic extends DCLogic {
         {
           n: "04",
           h: "Lansim dhe raport",
-          p: "Asistenti fillon me klientët. Çdo javë merrni pyetjet e reja dhe çfarë përmirësuam.",
+          p: "Asistenti fillon me klientët. Raportin e merrni çdo muaj ose çdo javë, sipas paketës.",
           d: "Pas ditës 14",
         },
       ],
@@ -940,7 +940,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Çmimet pa TVSH. Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Ofertë themelimi −20% vlen edhe këtu.
+              Çmimet pa TVSH. Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Oferta e themelimit −20% vlen për koston e ngritjes, jo për pagesën mujore.
             </p>
           </section>{" "}
           <section className="sec">

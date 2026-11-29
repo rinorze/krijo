@@ -8,6 +8,7 @@ import { A, DCLogic, on, useDC } from "./runtime";
 import { api, honeypot } from "@/lib/api";
 import { useSite, Year } from "@/components/SiteProvider";
 import { isPlaceholder, viberLink, waLink } from "@/lib/sq";
+import { SOCIALS } from "@/lib/socials";
 
 import "./SiteFooter.css";
 
@@ -39,17 +40,6 @@ export class Logic extends DCLogic {
           this.setState({ busy: false, err: err.message });
         }
       },
-      // social accounts are not set up yet; add them here when they exist
-      socials: [],
-      socialIcons: [
-        {
-          n: "Instagram",
-          i: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.5 6.5h.01",
-        },
-        { n: "Facebook", i: "M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7a1 1 0 0 1 1-1h2z" },
-        { n: "LinkedIn", i: "M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v2a4 4 0 0 1 7 2v7h-4v-6a2 2 0 0 0-4 0v6h-3z" },
-        { n: "TikTok", i: "M14 3v11a4 4 0 1 1-4-4M14 3c.5 2.5 2.5 4.5 5 5" },
-      ],
       cols: [
         {
           t: "Shërbimet",
@@ -58,7 +48,7 @@ export class Logic extends DCLogic {
             ["Dyqan online", "/sherbimet"],
             ["Logo dhe brend", "/sherbimet"],
             ["Rrjete sociale", "/sherbimet"],
-            ["AI Chatbot", "/ai"],
+            ["Chatbotë dhe agjentë AI", "/ai"],
             ["Google dhe SEO", "/sherbimet"],
           ]),
         },
@@ -67,7 +57,7 @@ export class Logic extends DCLogic {
           l: L([
             ["Rreth nesh", "/rreth-nesh"],
             ["Punët", "/punet"],
-            ["Rast studimi", "/punet/vita-dental"],
+            ["Koncepti Vita Dental", "/punet/vita-dental"],
             ["Çmimet", "/cmimet"],
             ["Kontakt", "/kontakt"],
           ]),
@@ -179,7 +169,7 @@ export default function SiteFooter(props: any) {
                   <Wordmark height={20} />
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
-                  Uebsajte, brend dhe AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Nga Vushtrria.
+                  Uebsajte, logo, rebrandim dhe AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Nga Vushtrria.
                 </span>
                 {on($v.notJoined) && (
                   <>
@@ -232,9 +222,9 @@ export default function SiteFooter(props: any) {
                   </>
                 )}
                 <div style={{ display: "flex", gap: "2px", marginLeft: "-6px" }}>
-                  {($v.socials ?? []).map((s: any, s$i: number) => (
+                  {SOCIALS.map((s: any, s$i: number) => (
                     <Fragment key={s$i}>
-                      <A className="kf-s" href="#" aria-label={s.n}>
+                      <A className="kf-s" href={s.h} aria-label={s.n} target="_blank" rel="me noopener">
                         <svg
                           width="16"
                           height="16"

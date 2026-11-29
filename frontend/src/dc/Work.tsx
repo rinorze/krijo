@@ -141,10 +141,10 @@ export class Logic extends DCLogic {
       isList: st.view === "list",
       items,
       std: [
-        { v: "< 2 s", h: "Ngarkim në celular", p: "Matur në rrjet 4G, sepse aty janë shumica e klientëve tuaj." },
-        { v: "90+", h: "Rezultat në Lighthouse", p: "Për shpejtësi, aksesueshmëri dhe SEO, në çdo faqe kryesore." },
+        { v: "< 2 s", h: "Synimi për hapjen në celular", p: "Faqja duhet të hapet shpejt edhe në telefon." },
+        { v: "90+", h: "Synimi në Lighthouse", p: "Për shpejtësi, aksesueshmëri dhe SEO në faqet kryesore." },
         { v: "AA", h: "Kontrast dhe lexueshmëri", p: "Tekst që lexohet në diell, butona që shtypen lehtë me gisht." },
-        { v: "2", h: "Gjuhë kur ju duhen", p: "Shqip dhe anglisht, të shkruara nga njerëz." },
+        { v: "2", h: "Gjuhë kur ju duhen", p: "Shqip dhe anglisht, sipas paketës." },
       ],
     };
   }
@@ -325,7 +325,6 @@ export default function Work(props: any) {
               <div style={{ padding: "40px", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center" }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <span className="kon">Koncept</span>
-                  <span className="tag">Rast studimi</span>
                 </div>{" "}
                 <span className="h2" style={{ fontSize: "36px" }}>
                   Vita Dental
@@ -610,7 +609,7 @@ export default function Work(props: any) {
                   {"Çdo projekt kalon "}
                   <span className="g">të njëjtin kontroll.</span>
                 </h2>{" "}
-                <p className="p">Para se të lansojmë, matim. Nëse një faqe nuk i kalon këto shifra, nuk del online.</p>
+                <p className="p">Para publikimit i kontrollojmë këto pika. Shifrat janë synime, jo garanci.</p>
               </div>{" "}
               <div className="rule" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
                 {($v.std ?? []).map((s: any, s$i: number) => (

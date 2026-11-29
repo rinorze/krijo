@@ -190,6 +190,9 @@ export default function AuditBox() {
           <A className="ab-btn" href="/cmimet">
             Shiko paketën Start
           </A>
+          <A className="ab-btn" href="/kontakt">
+            Na shkruani
+          </A>
         </div>
       )}
 

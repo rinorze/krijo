@@ -45,8 +45,11 @@ const FILES = [
 const planNames = (names) =>
   [/export const PR = data;/, `export const PR = { ...data, web: { ...data.web, biznes: { ...data.web.biznes, name: "${names[0]}" }, dyqan: { ...data.web.dyqan, name: "${names[1]}" }, custom: { ...data.web.custom, name: "${names[2]}" }, redesign: { ...data.web.redesign, name: "${names[3]}" } }, ai: { ...data.ai, rezervime: { ...data.ai.rezervime, name: "${names[4]}" } } };`];
 const PATCHES = {
-  en: [[/toLocaleString\("de-DE"\)/g, 'toLocaleString("en-GB")'], planNames(["Business", "Shop", "Custom", "Redesign", "Bookings"])],
+  en: [[/"nga " \+ /g, '"from " + '], [/"\/muaj"/g, '"/month"'], [/l: "TVSH"/, 'l: "VAT"'], [/toLocaleString\("de-DE"\)/g, 'toLocaleString("en-GB")'], planNames(["Business", "Shop", "Custom", "Redesign", "Bookings"])],
   de: [
+    [/"nga " \+ /g, '"ab " + '],
+    [/"\/muaj"/g, '"/Monat"'],
+    [/l: "TVSH"/, 'l: "MwSt."'],
     planNames(["Business", "Shop", "Individuell", "Redesign", "Termine"]),
     [/return "€" \+ n\.toLocaleString\("de-DE"\);/g, 'return n.toLocaleString("de-DE") + " €";'],
     [/st\.cur === "EUR" \? "€" \+ n :/g, 'st.cur === "EUR" ? n + " €" :'],

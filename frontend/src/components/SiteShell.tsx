@@ -7,22 +7,23 @@ import { getContent, getSite, SITE_URL } from "@/lib/site-data";
 import { localHref, type Lang } from "@/lib/i18n";
 import { DEFAULTS_BY_LANG } from "@/lib/meta";
 import { isPlaceholder, waLink } from "@/lib/sq";
+import { SOCIALS } from "@/lib/socials";
 import { PR, eur } from "@/content/prices";
 import { jsonLd } from "@/lib/jsonld";
 
 const ABOUT: Record<Lang, { description: string; from: string; countries: string[] }> = {
   sq: {
-    description: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks me shkrim.",
+    description: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks me shkrim.",
     from: "nga ",
     countries: ["Kosovë", "Shqipëri", "Maqedoni e Veriut"],
   },
   en: {
-    description: "Websites, brands and AI assistants for businesses in Kosovo, Albania and North Macedonia, at a fixed price agreed in writing.",
+    description: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia, at a fixed price agreed in writing.",
     from: "from ",
     countries: ["Kosovo", "Albania", "North Macedonia"],
   },
   de: {
-    description: "Websites, Marken und KI-Assistenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, zum schriftlich vereinbarten Festpreis.",
+    description: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, zum schriftlich vereinbarten Festpreis.",
     from: "ab ",
     countries: ["Kosovo", "Albanien", "Nordmazedonien"],
   },
@@ -54,6 +55,7 @@ export default async function SiteShell({ lang, Chat, children }: { lang: Lang; 
           ...(isPlaceholder(b.whatsapp) ? {} : { url: waLink(b.whatsapp) }),
         },
         address: { "@type": "PostalAddress", addressLocality: "Vushtrri", addressCountry: "XK" },
+        sameAs: SOCIALS.map((s) => s.h),
         areaServed: about.countries.map((name) => ({ "@type": "Country", name })),
         availableLanguage: ["sq", "en", "de"],
         priceRange: about.from + eur(PR.web.start.eur),

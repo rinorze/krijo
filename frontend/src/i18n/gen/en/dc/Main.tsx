@@ -108,10 +108,10 @@ export class Logic extends DCLogic {
           ["AI on WhatsApp", "Replies 24/7"],
           ["Team", "4 dentists"],
         ],
-        pk: "Business + AI",
-        p: eur(PR.web.biznes.eur + PR.ai.start.eur),
+        pk: "Business + AI Bookings",
+        p: eur(PR.web.biznes.eur + PR.ai.rezervime.eur) + " + " + eur(PR.ai.rezervime.monthly) + "/month",
         d: "14 days",
-        cta: "See the Vita Dental case",
+        cta: "See the Vita Dental concept",
         h: "/punet/vita-dental",
       },
       apt: {
@@ -275,7 +275,7 @@ export class Logic extends DCLogic {
         {
           t: "Website",
           d: "A fast page that reads well on a phone, with copy that sells and Google connected from day one.",
-          p: "nga " + eur(PR.web.start.eur),
+          p: "from " + eur(PR.web.start.eur),
           w: "7–14 days",
           h: "/sherbimet",
           i: "M3 5h18v14H3zM3 9h18M7 7h.01",
@@ -283,23 +283,23 @@ export class Logic extends DCLogic {
         {
           t: "Online shop",
           d: "Products, card or cash payment, delivery in Kosovo, Albania and North Macedonia.",
-          p: "nga " + eur(PR.web.dyqan.eur),
+          p: "from " + eur(PR.web.dyqan.eur),
           w: "21 days",
           h: "/sherbimet",
           i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         },
         {
-          t: "AI Chatbot",
-          d: "Replies on WhatsApp, Instagram and your website 24 hours a day, and books appointments by itself.",
-          p: "nga " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/muaj",
+          t: "Chatbots and AI agents",
+          d: "The chatbot answers customers around the clock. The AI agent, in the Bookings and Pro packages, also books appointments.",
+          p: "from " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/month",
           w: PR.ai.days + " days",
           h: "/ai",
           i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         },
         {
           t: "Logo and brand",
-          d: "Logo, colours, fonts and a short guide, ready for your sign, Instagram and invoices.",
-          p: "nga " + eur(PR.brand.logo),
+          d: "A new logo or a rebrand. The full identity also includes colours, fonts and a guide.",
+          p: "from " + eur(PR.brand.logo),
           w: "7–10 days",
           h: "/sherbimet",
           i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
@@ -315,7 +315,7 @@ export class Logic extends DCLogic {
         {
           t: "Google and SEO",
           d: "Your Google Maps profile, reviews and the pages that come up when someone searches “near me”.",
-          p: "nga " + eur(PR.google.start),
+          p: "from " + eur(PR.google.start),
           w: "5 days",
           h: "/sherbimet",
           i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -399,10 +399,10 @@ export class Logic extends DCLogic {
           "Who owns the domain and the website?",
           "You do. The domain is registered in your name and we give you full access. If you leave, everything stays yours.",
         ],
-        ["How do I pay?", "50% at the start and 50% before launch, once you have approved the final version. Payment is by bank transfer."],
+        ["How do I pay?", "50% at the start and 50% before launch, once you have approved the final version. We agree how you pay together, in writing, before we start."],
         [
           "Do you work with businesses in Albania and North Macedonia?",
-          "Yes. We work online, by message, and invoice in euros, lek or denars. We write the site in Albanian and English; for Macedonian, ask us before the quote.",
+          "Yes. We work online, by message, and you can view prices in euros, lek or denars. We write the site in Albanian and English; for Macedonian, ask us before the quote.",
         ],
         [
           "What happens after launch?",
@@ -477,6 +477,9 @@ export default function Main(props: any) {
                 See prices
 </A>
             </div>{" "}
+            <A className="xs" href="/kontakt" style={{ padding: "8px", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              Have a question? Write to us
+</A>{" "}
             <span className="xs">From {eur(PR.web.start.eur)} · No annual contract · 30–90 days of free support after launch</span>
           </section>{" "}
           <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>

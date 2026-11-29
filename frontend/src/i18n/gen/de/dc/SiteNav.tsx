@@ -50,7 +50,7 @@ export class Logic extends DCLogic {
     const lang = this.props.lang ?? "sq";
     const wa = this.props.site?.business?.whatsapp;
     return {
-      wa: isPlaceholder(wa) ? "" : waLink(wa) + "?text=" + encodeURIComponent("Hallo Krijo Studio, ich möchte nach einer Website fragen."),
+      wa: isPlaceholder(wa) ? "" : waLink(wa) + "?text=" + encodeURIComponent("Hallo Krijo Studio, ich habe eine Frage zu einer Leistung."),
       showBar: st.bar && !!offer?.on && offer.left > 0,
       offerText: offer ? `${offer.pct} % Rabatt für die ersten ${offer.total} Kunden · ${offer.left} Plätze frei` : "",
       offerShort: offer ? `−${offer.pct} % für die ersten Kunden · ${offer.left} Plätze` : "",

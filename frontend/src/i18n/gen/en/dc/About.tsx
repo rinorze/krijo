@@ -36,18 +36,18 @@ export class Logic extends DCLogic {
         { n: "04", h: "We don't promise without measuring", p: "We don't say “you'll double your sales”. We set goals together and measure them after 90 days." },
         {
           n: "05",
-          h: "Real Albanian, not machine-translated",
-          p: "Albanian copy is written by people who speak the language every day, not by an automatic translator.",
+          h: "Clear Albanian",
+          p: "We write the text in the words your customers use.",
         },
         { n: "06", h: "Simple before beautiful", p: "A beautiful page nobody understands brings no customers. We start with clarity." },
       ],
       cmp: [
-        { k: "Çmimi", a: "Fixed, in writing, from €290", b: "High, often by the hour", c: "Low, often unclear" },
-        { k: "Kush punon", a: "The person you talk to", b: "A junior team after the sale", c: "One person, no written process" },
-        { k: "Afati", a: "7–21 working days", b: "6–12 weeks", c: "Depends on the workload" },
-        { k: "Pas lansimit", a: "30–90 days of free support", b: "With a maintenance contract", c: "Rarely" },
-        { k: "Pronësia", a: "Everything in your name", b: "Sometimes the agency's", c: "Depends on the agreement" },
-        { k: "Kontakti", a: "In writing, on WhatsApp, Viber or email", b: "Meetings and calls", c: "Case by case" },
+        { l: "Price", a: "Fixed, in writing, from €290", b: "High, often by the hour", c: "Low, often unclear" },
+        { l: "Who does the work", a: "The person you talk to", b: "A junior team after the sale", c: "One person, no written process" },
+        { l: "Timeline", a: "7–21 working days", b: "6–12 weeks", c: "Depends on the workload" },
+        { l: "After launch", a: "30–90 days of free support", b: "With a maintenance contract", c: "Rarely" },
+        { l: "Ownership", a: "Everything in your name", b: "Sometimes the agency's", c: "Depends on the agreement" },
+        { l: "Contact", a: "In writing, on WhatsApp, Viber or email", b: "Meetings and calls", c: "Case by case" },
       ],
       places: [
         {
@@ -208,7 +208,7 @@ export default function About(props: any) {
                   {($v.cmp ?? []).map((r: any, r$i: number) => (
                     <Fragment key={r$i}>
                       <tr>
-                        <td>{r.k}</td>
+                        <td>{r.l}</td>
                         <td>{r.a}</td>
                         <td style={{ color: "#4A5059" }}>{r.b}</td>
                         <td style={{ color: "#4A5059" }}>{r.c}</td>

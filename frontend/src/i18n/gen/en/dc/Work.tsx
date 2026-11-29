@@ -142,10 +142,10 @@ export class Logic extends DCLogic {
       isList: st.view === "list",
       items,
       std: [
-        { v: "< 2 s", h: "Load time on a phone", p: "Measured on a 4G network, because that's where most of your customers are." },
-        { v: "90+", h: "Lighthouse score", p: "For speed, accessibility and SEO, on every main page." },
+        { v: "< 2 s", h: "Our goal for opening on mobile", p: "The site should open fast on a phone too." },
+        { v: "90+", h: "Our Lighthouse goal", p: "For speed, accessibility and SEO on the main pages." },
         { v: "AA", h: "Contrast and readability", p: "Text you can read in the sun, buttons that are easy to press with a finger." },
-        { v: "2", h: "Languages when you need them", p: "Albanian and English, written by people." },
+        { v: "2", h: "Languages when you need them", p: "Albanian and English, depending on the package." },
       ],
     };
   }
@@ -326,7 +326,6 @@ export default function Work(props: any) {
               <div style={{ padding: "40px", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center" }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <span className="kon">Concept</span>
-                  <span className="tag">Case study</span>
                 </div>{" "}
                 <span className="h2" style={{ fontSize: "36px" }}>
                   Vita Dental
@@ -610,7 +609,7 @@ export default function Work(props: any) {
                   {"Every project goes through "}
                   <span className="g">the same checks.</span>
                 </h2>{" "}
-                <p className="p">Before we launch, we measure. If a page doesn't pass these numbers, it doesn't go online.</p>
+                <p className="p">We check these points before launch. The numbers are goals, not guarantees.</p>
               </div>{" "}
               <div className="rule" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
                 {($v.std ?? []).map((s: any, s$i: number) => (
