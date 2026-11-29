@@ -21,7 +21,10 @@
 .pg-sitenav nav .kn-g{display:none !important}
 .pg-sitenav .kn-b{padding:0 11px;font-size:13px}
 }
-@media (max-width:359px){.pg-sitenav .kn-w{display:none}}
+@media (max-width:359px){.pg-sitenav .kn-w{display:none}
+.pg-sitenav nav{gap:8px !important}
+.pg-sitenav .kn-b{padding:0 7px;font-size:12px}
+.pg-sitenav .kn-m{margin-left:0 !important}}
 /* skip link: hidden until focused with the keyboard */
 .pg-sitenav .kn-skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:8px;background:#0B2A5C;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}
 .pg-sitenav .kn-skip:focus{top:12px}
