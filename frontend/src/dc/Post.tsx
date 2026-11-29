@@ -106,7 +106,7 @@ export default function Post(props: any) {
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "4px" }}>
-              <LogoIcon size={36} />
+              <LogoIcon size={52} />
               <span style={{ display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                 <span style={{ fontSize: "14px", fontWeight: "600" }}>Krijo Studio</span>
                 <span className="xs">19 nëntor 2026 · 8 min lexim</span>

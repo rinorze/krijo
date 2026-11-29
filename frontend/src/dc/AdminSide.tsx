@@ -96,7 +96,7 @@ export default function AdminSide(props: any) {
         }}
       >
         <A href="/admin" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "6px 8px 14px" }}>
-          <LogoIcon size={26} />{" "}
+          <LogoIcon size={44} />{" "}
           <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
             <b style={{ fontSize: "14px", fontWeight: "600", letterSpacing: "-0.01em" }}>Krijo Studio</b>
             <span style={{ fontSize: "12px", color: "#8A919C" }}>Owner workspace</span>

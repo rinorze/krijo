@@ -49,10 +49,10 @@ def logos(browser):
         (out / "svg").mkdir(parents=True, exist_ok=True)
         (out / "png").mkdir(exist_ok=True)
         shutil.copy(f, out / "svg" / f.name)
-        width = 1024 if "icon" in f.stem or "mark" in f.stem else 2000
+        width = 1024 if "icon" in f.stem or "badge" in f.stem else 2000
         (out / "png" / f"{f.stem}.png").write_bytes(png(browser, f.stem, width))
     (out / "pdf").mkdir(exist_ok=True)
-    for name in ("krijo-logo-navy", "krijo-logo-black", "krijo-logo-horizontal-navy", "krijo-logo-horizontal-black", "krijo-mark-navy"):
+    for name in ("krijo-logo-navy", "krijo-logo-black", "krijo-logo-horizontal-navy", "krijo-logo-horizontal-black"):
         w = 600
         h = round(w / ratio(name)) + 1
         pg = browser.new_page()
@@ -85,7 +85,7 @@ def badge(browser):
     pg = browser.new_page(viewport={"width": 96, "height": 96})
     pg.set_content(
         "<style>html,body{margin:0;background:transparent;height:100%}body{display:grid;place-items:center}</style>"
-        + art("krijo-mark-white", "display:block;height:80px;width:auto")
+        + art("krijo-badge", "display:block;height:80px;width:auto")
     )
     pg.screenshot(path=str(KIT / "icons" / "badge-96.png"), omit_background=True)
     pg.close()
@@ -96,7 +96,7 @@ def email(browser):
     out.mkdir(parents=True, exist_ok=True)
     # shown at half size (96 px wide and 48 px square) so they stay sharp on phones
     (out / "krijo-signature-logo.png").write_bytes(png(browser, "krijo-logo-small-navy", 192))
-    (out / "krijo-mark-96.png").write_bytes(png(browser, "krijo-icon", 96, 96))
+    (out / "krijo-mark-96.png").write_bytes(png(browser, "krijo-icon-small", 96, 96))
 
 
 def guide(browser):
@@ -117,17 +117,17 @@ h2{{font:600 20px/1.2 Inter;letter-spacing:-.02em;color:{NAVY};margin:44px 0 14p
 small{{display:block;font-size:14px;color:#5B6472;margin-top:8px}}ul{{padding-left:20px}}li{{margin:3px 0}}
 .f{{position:absolute;left:0;top:1664px;width:1240px;height:90px;background:{NAVY};color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 72px;font-weight:600}}
 </style><div class="p"><h1>Krijo Studio logo guide</h1>
-<p style="margin-top:10px;max-width:800px">Tall KRIJO stands on low, wide STUDIO. Both lines are the same width, and the letters are custom-drawn. The icon makes the same point with a tall K on a low bar.</p>
+<p style="margin-top:10px;max-width:800px">Tall KRIJO stands on low, wide STUDIO. Both lines are the same width, and the letters are custom-drawn. Use the full logo. The K is used alone only in the browser tab and as the small notification badge.</p>
 <h2>Which version to use</h2>
 <div class="r" style="grid-template-columns:1.1fr 1.1fr 1.5fr .9fr">
 <div><div class="b" style="background:{TINT};height:290px"><div style="width:190px">{art("krijo-logo-navy", stack)}</div></div><small><b>Main logo.</b> Social profiles, posts, print. 120 px / 25 mm wide or more.</small></div>
 <div><div class="b" style="background:{TINT};height:290px"><div style="width:84px">{art("krijo-logo-small-navy", stack)}</div></div><small><b>Small logo.</b> 64 to 119 px / 14 to 24 mm wide. It has thinner strokes and wider gaps.</small></div>
 <div><div class="b" style="background:{NAVY};height:290px"><div style="width:280px">{art("krijo-logo-horizontal-white", stack)}</div></div><small><b>One-line logo.</b> Website header, invoices and other narrow spaces. 90 px / 22 mm wide or more.</small></div>
-<div><div class="b" style="background:{TINT};height:290px;gap:18px"><div style="width:96px">{art("krijo-icon", stack)}</div><div style="width:16px">{art("favicon", stack)}</div></div><small><b>Icon.</b> Browser tab, app icon, and small spots beside the name. Use the favicon file at 48 px or less.</small></div>
+<div><div class="b" style="background:{TINT};height:290px;gap:18px"><div style="width:96px">{art("krijo-icon", stack)}</div><div style="width:16px">{art("favicon", stack)}</div></div><small><b>Icons.</b> The app icon uses the full logo, 44 px or more. The K alone is only for the browser tab and the notification badge.</small></div>
 </div>
 <div class="r" style="grid-template-columns:1fr 1fr;gap:44px"><div><h2>Clear space</h2>
 <div class="b" style="background:{TINT};height:340px"><div style="border:1px dashed {BLUE};padding:40px"><div style="width:176px;outline:1px solid #A9BEE6">{art("krijo-logo-navy", stack)}</div></div></div>
-<small>Keep a gap on every side equal to the height of STUDIO (or of the bar, for the icon). For the one-line logo, use half its height.</small></div>
+<small>Keep a gap on every side equal to the height of STUDIO. For the one-line logo, use half its height.</small></div>
 <div><h2>Backgrounds</h2><div class="r" style="grid-template-columns:1fr 1fr;gap:12px">
 <div class="b" style="height:164px;border:1px solid #D5DAE3"><div style="width:104px">{art("krijo-logo-small-navy", stack)}</div></div>
 <div class="b" style="height:164px;background:{NAVY}"><div style="width:104px">{art("krijo-logo-small-white", stack)}</div></div>
@@ -207,7 +207,7 @@ body{{width:1800px;padding:48px;background:#fff;font:500 16px/1.5 Inter,sans-ser
 <div style="display:inline-flex;gap:10px;align-items:center;background:#fff;border-radius:9px 9px 0 0;padding:9px 60px 9px 14px;font-size:13px"><span style="width:16px">{art("favicon", full)}</span>Krijo Studio</div></div>{img("site-preview/desktop.png", "width:100%")}</div>
 <div class="c b" style="grid-column:span 2">{img("site-preview/phone.png", "width:228px;border:8px solid #111318;border-radius:30px")}</div>
 <div class="c" style="grid-column:span 3;height:514px;background:#fff;border:1px solid #DDE2EC"><div style="padding:26px 30px;display:flex;gap:24px;align-items:center">
-{img(social + "avatar-1080.png", "width:110px;border-radius:50%")}<div><b style="font-size:20px">krijostudio.ks</b><br><b>Krijo Studio</b><br><span style="font-size:14px;font-weight:400">Jemi një studio e vogël për faqe interneti dhe identitet vizual.<br>Domenin e regjistrojmë në emrin tuaj.</span></div></div>
+{img(social + "avatar-1080.png", "width:110px;border-radius:50%")}<div><b style="font-size:20px">krijostudio.ks</b><br><b>Krijo Studio</b><br><span style="font-size:14px;font-weight:400">Faqe interneti, dizajn, logo, rebrandim, chatbotë dhe agjentë AI. krijo.studio</span></div></div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#DDE2EC;border-top:1px solid #DDE2EC">{posts}</div></div>
 <div style="grid-column:span 3;display:grid;gap:24px;grid-template-rows:320px 170px"><div class="c" style="height:320px">{img(social + "facebook-cover-1640x624.png", "width:100%")}</div>
 <div class="c" style="height:170px;background:#fff;border:1px solid #DDE2EC;display:grid;grid-template-columns:1fr 1.3fr"><div class="b" style="background:{TINT}"><div style="width:112px">{art("krijo-icon", full)}</div></div>

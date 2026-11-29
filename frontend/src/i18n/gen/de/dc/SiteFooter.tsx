@@ -4,7 +4,7 @@
  
 // Generated from docs/design-canvas/SiteFooter.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
-import { LogoIcon, Wordmark } from "@/components/Logo";
+import { StackedLogo, Wordmark } from "@/components/Logo";
 import { A, DCLogic, on, useDC } from "@/dc/runtime";
 import { api, honeypot } from "@/lib/api";
 import { useSite, Year } from "@/components/SiteProvider";
@@ -109,7 +109,7 @@ export default function SiteFooter(props: any) {
                   textAlign: "center",
                 }}
               >
-                <LogoIcon size={48} />{" "}
+                <StackedLogo width={120} />{" "}
                 <h2
                   style={{
                     margin: "0",
