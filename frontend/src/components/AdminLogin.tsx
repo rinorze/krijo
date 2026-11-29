@@ -120,7 +120,7 @@ export default function AdminLogin() {
     >
       <main style={{ width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center" }}>
-          <LogoIcon size={32} />
+          <LogoIcon size={44} />
           <b style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em" }}>Krijo Panel</b>
         </div>
         <div

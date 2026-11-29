@@ -29,7 +29,7 @@ def art(name: str, height: int) -> str:
 
 
 def mark(size: int, name: str = "krijo-icon") -> str:
-    """The icon: a tall K on a low bar, on a rounded tile."""
+    """The app icon: the full logo on a rounded tile."""
     return art(name, size)
 
 
@@ -46,7 +46,7 @@ COVER_2 = "Çmimin dhe afatin i merrni me shkrim."
 
 
 def cover(size: int, small: int, bar: int) -> str:
-    """The approved Facebook intro, standing on the low bar from the icon. The text stays central for phone crops."""
+    """The approved Facebook intro, standing on a navy bar. The text stays central for phone crops."""
     if small:
         text = (
             f'<span style="font:600 {size}px/1.08 Inter;letter-spacing:-.045em;color:{NAVY}">Dizajnojmë faqe interneti<br>'
@@ -66,7 +66,7 @@ IMAGES = [
     ("logo/krijo-mark-512.png", 512, 512, 1, "", mark(512)),
     ("logo/krijo-mark-1024.png", 1024, 1024, 1, "", mark(1024)),
     ("logo/krijo-mark-white-512.png", 512, 512, 1, "", mark(512, "krijo-icon-white")),
-    ("logo/krijo-mark-96.png", 48, 48, 2, "", mark(48)),  # email signature, shown at 48px
+    ("logo/krijo-mark-96.png", 48, 48, 2, "", mark(48, "krijo-icon-small")),  # email signature, shown at 48px
     ("logo/krijo-logo-on-white.png", 720, 200, 2, f"background:#fff;{CENTER}", art("krijo-logo-horizontal-navy", 64)),
     ("logo/krijo-logo-on-navy.png", 720, 200, 2, f"background:{NAVY};{CENTER}", art("krijo-logo-horizontal-white", 64)),
     ("logo/krijo-logo-transparent.png", 720, 200, 2, CENTER, art("krijo-logo-horizontal-navy", 64)),

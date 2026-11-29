@@ -1,5 +1,5 @@
 // The Krijo Studio logo. The shapes come from brand/logo/build_logo.py; see brand/kit/krijo-logo-guide.pdf for usage.
-import { ICON, ICON_SMALL, WORDMARK } from "./logoPaths";
+import { ICON, LOGO, LOGO_SMALL, WORDMARK } from "./logoPaths";
 
 /** The one-line logo. Decorative: the link or text around it must carry the name. */
 export function Wordmark({ height = 21, color = "#0B2A5C" }: { height?: number; color?: string }) {
@@ -18,20 +18,37 @@ export function Wordmark({ height = 21, color = "#0B2A5C" }: { height?: number; 
   );
 }
 
-/** The icon: a tall K on a low bar. At 48px or less it uses the version drawn for small sizes. */
-export function LogoIcon({ size = 32 }: { size?: number }) {
-  const icon = size <= 48 ? ICON_SMALL : ICON;
+/** The full two-line logo. Under 120px wide it uses the version drawn for small sizes. Keep it at 64px or more. */
+export function StackedLogo({ width = 120, color = "#0B2A5C" }: { width?: number; color?: string }) {
+  const logo = width < 120 ? LOGO_SMALL : LOGO;
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${icon.size} ${icon.size}`}
+      width={width}
+      height={Math.round((width / logo.ratio) * 10) / 10}
+      viewBox={logo.viewBox}
+      fill={color}
       aria-hidden="true"
       focusable="false"
       style={{ display: "block", flex: "none" }}
     >
-      <rect width={icon.size} height={icon.size} rx={icon.radius} fill="#0B2A5C" />
-      <path transform={icon.transform} fillRule="evenodd" fill="#FFFFFF" d={icon.d} />
+      <path fillRule="evenodd" d={logo.d} />
+    </svg>
+  );
+}
+
+/** The full logo on a navy tile, for small spots beside the name. Keep it at 44px or more so STUDIO stays readable. */
+export function LogoIcon({ size = 44 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${ICON.size} ${ICON.size}`}
+      aria-hidden="true"
+      focusable="false"
+      style={{ display: "block", flex: "none" }}
+    >
+      <rect width={ICON.size} height={ICON.size} rx={ICON.radius} fill="#0B2A5C" />
+      <path transform={ICON.transform} fillRule="evenodd" fill="#FFFFFF" d={ICON.d} />
     </svg>
   );
 }
