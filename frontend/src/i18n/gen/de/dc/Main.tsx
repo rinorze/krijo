@@ -62,8 +62,8 @@ export class Logic extends DCLogic {
       "2-2": ["Aufhellung", "E. Berisha", "n"],
       "3-0": ["Füllung", "F. Gashi", "b"],
       "3-4": ["Kontrolle", "D. Morina", "n"],
-      "4-1": ["Reinigung", "Arta K. · neu", "g"],
-      "5-3": ["Kieferorthopädie", "B. Zeqiri", "b"],
+      "2-3": ["Reinigung", "Arta K. · neu", "g"],
+      "5-3": ["Zahnspange", "B. Zeqiri", "b"],
       "6-2": ["Kontrolle", "V. Rama", "n"],
     };
     const CL = { n: ["#EDF2FF", "#1C3F7A", "#2458B3"], b: ["#E8F5F6", "#0E5E66", "#0E7C86"], g: ["#E8F6EF", "#157347", "#1F9D61"] };
@@ -266,10 +266,10 @@ export class Logic extends DCLogic {
       ].map(([n, v, d]) => ({ n, v, d })),
       bars: [20, 34, 28, 46, 40, 58, 30, 52, 64, 48, 72, 60, 84, 70].map((v, i) => ({ h: v + "%", c: i === 12 ? "#0B2A5C" : "#C9D6F2" })),
       leads: [
-        ["AK", "Arta K. · Reinigung", "tani"],
+        ["AK", "Arta K. · Reinigung", "Jetzt"],
         ["BM", "Besa M. · Aufhellung", "22:48"],
-        ["LS", "Lira S. · Implantat", "dje"],
-        ["DH", "Driton H. · Kontrolle", "dje"],
+        ["LS", "Lira S. · Implantat", "Gestern"],
+        ["DH", "Driton H. · Kontrolle", "Gestern"],
       ].map(([i, n, s]) => ({ i, n, s })),
       services: [
         {
@@ -483,7 +483,7 @@ export default function Main(props: any) {
             <span className="xs">Ab {eur(PR.web.start.eur)} · Kein Jahresvertrag · 30–90 Tage kostenloser Support nach dem Launch</span>
           </section>{" "}
           <section style={{ padding: "64px var(--gutter) 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
-            <div className="seg" role="tablist" aria-label={"Was Sie bekommen"}>
+            <div className="seg demo-tabs" role="tablist" aria-label={"Was Sie bekommen"}>
               {($v.tabs ?? []).map((t: any, t$i: number) => (
                 <Fragment key={t$i}>
                   <button type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
@@ -492,15 +492,7 @@ export default function Main(props: any) {
                 </Fragment>
               ))}
             </div>{" "}
-            <div
-              style={{
-                width: "100%",
-                borderRadius: "20px 20px 0 0",
-                padding: "40px 40px 0",
-                background: "radial-gradient(70% 90% at 50% 100%, #D6E0FA 0%, #EEF2FD 45%, #F7F8FC 75%)",
-                overflow: "hidden",
-              }}
-            >
+            <div className="demo-stage" style={{ width: "100%", background: "radial-gradient(70% 90% at 50% 100%, #D6E0FA 0%, #EEF2FD 45%, #F7F8FC 75%)", overflow: "hidden" }}>
               <div className="sheet" style={{ overflow: "hidden", borderRadius: "12px 12px 0 0" }}>
                 <div
                   style={{
@@ -516,22 +508,7 @@ export default function Main(props: any) {
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />{" "}
-                  <span
-                    style={{
-                      margin: "0 auto",
-                      height: "24px",
-                      minWidth: "300px",
-                      padding: "0 12px",
-                      borderRadius: "6px",
-                      background: "#F1F2F4",
-                      fontSize: "12px",
-                      color: "#6E7580",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "6px",
-                    }}
-                  >
+                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#6E7580" }}>
                     <svg
                       width="11"
                       height="11"
@@ -545,11 +522,11 @@ export default function Main(props: any) {
                       <rect x="5" y="11" width="14" height="10" rx="2" />
                       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                     </svg>
-                    {$v.tab.url}
+                    <span className="demo-cut">{$v.tab.url}</span>
                   </span>{" "}
-                  <span style={{ width: "44px" }} />
+                  <span className="demo-spacer" />
                 </div>{" "}
-                <div style={{ height: "520px", position: "relative", overflow: "hidden", textAlign: "left" }}>
+                <div className="demo-body" style={{ position: "relative", overflow: "hidden", textAlign: "left" }}>
                   {on($v.tab.site) && (
                     <>
                       <div
@@ -560,7 +537,7 @@ export default function Main(props: any) {
                           flexDirection: "column",
                         }}
                       >
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 32px" }}>
+                        <div className="demo-site-nav" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                           <b style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", color: "#0E5E66" }}>
                             <span style={{ width: "20px", height: "20px", borderRadius: "6px", background: "#0E7C86" }} />
                             Vita Dental
@@ -587,17 +564,8 @@ export default function Main(props: any) {
                             Termin buchen
 </span>
                         </div>{" "}
-                        <div
-                          className="two"
-                          style={{
-                            display: "grid",
-                            gridTemplateColumns: "1.1fr 1fr",
-                            gap: "36px",
-                            padding: "24px 32px 0",
-                            alignItems: "start",
-                          }}
-                        >
-                          <div style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "24px" }}>
+                        <div className="demo-site" style={{ display: "grid" }}>
+                          <div className="demo-site-text" style={{ display: "flex", flexDirection: "column" }}>
                             <span
                               style={{
                                 fontSize: "12px",
@@ -609,13 +577,13 @@ export default function Main(props: any) {
                             >
                               Zahnklinik · Prishtina
 </span>{" "}
-                            <b style={{ fontSize: "44px", lineHeight: "1.02", letterSpacing: "-.035em", color: "#0A2A2E" }}>
+                            <b className="demo-site-h" style={{ lineHeight: "1.02", letterSpacing: "-.035em", color: "#0A2A2E" }}>
                               Ein gesundes Lächeln, ohne Wartezeit.
 </b>{" "}
-                            <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
+                            <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
                               Online buchen in 30 Sekunden. Bestätigung per SMS und WhatsApp, die Preise stehen schon vor dem Besuch fest.
 </span>{" "}
-                            <div style={{ display: "flex", gap: "8px" }}>
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
                                 style={{
                                   height: "38px",
@@ -647,20 +615,10 @@ export default function Main(props: any) {
                                 Preise ansehen
 </span>
                             </div>{" "}
-                            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", paddingTop: "18px" }}>
+                            <div className="demo-site-cards" style={{ display: "grid", gap: "8px" }}>
                               {($v.siteCards ?? []).map((c: any, c$i: number) => (
                                 <Fragment key={c$i}>
-                                  <div
-                                    style={{
-                                      border: "1px solid #D9ECEE",
-                                      borderRadius: "10px",
-                                      padding: "12px",
-                                      background: "#FFFFFF",
-                                      display: "flex",
-                                      flexDirection: "column",
-                                      gap: "2px",
-                                    }}
-                                  >
+                                  <div className="demo-site-card" style={{ border: "1px solid #D9ECEE", borderRadius: "10px", background: "#FFFFFF", display: "flex", flexDirection: "column", gap: "2px" }}>
                                     <b style={{ fontSize: "13px", color: "#0A2A2E" }}>{c.a}</b>
                                     <span style={{ fontSize: "12px", color: "#0E7C86", fontWeight: "600" }}>{c.b}</span>
                                   </div>
@@ -668,15 +626,7 @@ export default function Main(props: any) {
                               ))}
                             </div>
                           </div>{" "}
-                          <div
-                            style={{
-                              position: "relative",
-                              height: "380px",
-                              borderRadius: "16px",
-                              background: "linear-gradient(150deg, #CDEBEE 0%, #8FCDD3 100%)",
-                              overflow: "hidden",
-                            }}
-                          >
+                          <div className="demo-site-pic" style={{ position: "relative", borderRadius: "16px", background: "linear-gradient(150deg, #CDEBEE 0%, #8FCDD3 100%)", overflow: "hidden" }}>
                             <svg
                               width="100%"
                               height="100%"
@@ -692,21 +642,7 @@ export default function Main(props: any) {
                                 opacity=".92"
                               />
                             </svg>{" "}
-                            <div
-                              style={{
-                                position: "absolute",
-                                left: "18px",
-                                bottom: "18px",
-                                right: "18px",
-                                background: "#FFFFFF",
-                                borderRadius: "12px",
-                                padding: "14px 16px",
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "12px",
-                                boxShadow: "0 8px 24px rgba(10,42,46,.14)",
-                              }}
-                            >
+                            <div className="demo-site-slot" style={{ position: "absolute", background: "#FFFFFF", borderRadius: "12px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 8px 24px rgba(10,42,46,.14)" }}>
                               <span
                                 style={{
                                   width: "36px",
@@ -737,7 +673,7 @@ export default function Main(props: any) {
                                 <b style={{ fontSize: "13px", color: "#0A2A2E" }}>Erster freier Termin</b>
                                 <span style={{ fontSize: "12px", color: "#4A5666" }}>Heute, 14:30 · Kontrolle</span>
                               </span>{" "}
-                              <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "600", color: "#0E7C86" }}>Buchen <Arrow /></span>
+                              <span className="demo-wide" style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "600", color: "#0E7C86" }}>Buchen <Arrow /></span>
                             </div>
                           </div>
                         </div>
@@ -746,18 +682,9 @@ export default function Main(props: any) {
                   )}
                   {on($v.tab.book) && (
                     <>
-                      <div style={{ height: "100%", display: "grid", gridTemplateColumns: "1fr 290px" }}>
-                        <div
-                          style={{
-                            padding: "20px 24px",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "14px",
-                            borderRight: "1px solid #EFF1F3",
-                            minWidth: "0",
-                          }}
-                        >
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <div className="demo-book" style={{ height: "100%", display: "grid" }}>
+                        <div className="demo-cal" style={{ display: "flex", flexDirection: "column", gap: "14px", minWidth: "0" }}>
+                          <div className="demo-cal-top" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <b style={{ fontSize: "16px", letterSpacing: "-.01em" }}>17.–21. November</b>
                             <span
                               style={{
@@ -785,14 +712,7 @@ export default function Main(props: any) {
                               <span style={{ padding: "4px 10px" }}>Monat</span>
                             </span>
                           </div>{" "}
-                          <div
-                            style={{
-                              display: "grid",
-                              gridTemplateColumns: "48px repeat(5, minmax(0, 1fr))",
-                              fontSize: "12px",
-                              color: "#69717D",
-                            }}
-                          >
+                          <div className="demo-days" style={{ fontSize: "12px", color: "#69717D" }}>
                             <span />
                             {($v.calDays ?? []).map((d: any, d$i: number) => (
                               <Fragment key={d$i}>
@@ -803,34 +723,14 @@ export default function Main(props: any) {
                           <div style={{ display: "flex", flexDirection: "column" }}>
                             {($v.calRows ?? []).map((r: any, r$i: number) => (
                               <Fragment key={r$i}>
-                                <div
-                                  style={{
-                                    display: "grid",
-                                    gridTemplateColumns: "48px repeat(5, minmax(0, 1fr))",
-                                    height: "54px",
-                                    borderTop: "1px solid #EFF1F3",
-                                  }}
-                                >
+                                <div className="demo-days demo-row" style={{ borderTop: "1px solid #EFF1F3" }}>
                                   <span style={{ fontSize: "11px", color: "#9AA0A9", paddingTop: "4px" }}>{r.t}</span>
                                   {(r.c ?? []).map((c: any, c$i: number) => (
                                     <Fragment key={c$i}>
                                       <span style={{ padding: "3px", borderLeft: "1px solid #F4F5F7" }}>
-                                        <span
-                                          style={{
-                                            display: `${c.d}`,
-                                            height: "100%",
-                                            borderRadius: "6px",
-                                            padding: "5px 7px",
-                                            background: `${c.bg}`,
-                                            color: `${c.fg}`,
-                                            borderLeft: `3px solid ${c.edge}`,
-                                            fontSize: "11px",
-                                            lineHeight: "1.3",
-                                            overflow: "hidden",
-                                          }}
-                                        >
-                                          <b style={{ display: "block", fontWeight: "600" }}>{c.n}</b>
-                                          {c.s}
+                                        <span className="demo-ev" style={{ display: `${c.d}`, height: "100%", borderRadius: "6px", background: `${c.bg}`, color: `${c.fg}`, borderLeft: `3px solid ${c.edge}`, fontSize: "11px", lineHeight: "1.3", overflow: "hidden" }}>
+                                          <b className="demo-cut" style={{ display: "block", fontWeight: "600" }}>{c.n}</b>
+                                          <span className="demo-cut" style={{ display: "block" }}>{c.s}</span>
                                         </span>
                                       </span>
                                     </Fragment>
@@ -840,7 +740,7 @@ export default function Main(props: any) {
                             ))}
                           </div>
                         </div>{" "}
-                        <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "12px", background: "#FAFAFB" }}>
+                        <div className="demo-book-side" style={{ background: "#FAFAFB" }}>
                           <div
                             style={{
                               background: "#FFFFFF",
@@ -870,7 +770,8 @@ export default function Main(props: any) {
                             <b style={{ fontSize: "14px" }}>Arta K. · Professionelle Reinigung</b>{" "}
                             <span style={{ fontSize: "12px", color: "#6E7580" }}>Donnerstag, 20. November, 11:00 · über die Website</span>
                           </div>{" "}
-                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D", paddingTop: "6px" }}>Heute</span>
+                          <div className="demo-today">
+                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D" }}>Heute</span>
                           {($v.today ?? []).map((t: any, t$i: number) => (
                             <Fragment key={t$i}>
                               <div style={{ display: "flex", gap: "10px", alignItems: "center", fontSize: "13px" }}>
@@ -880,16 +781,8 @@ export default function Main(props: any) {
                               </div>
                             </Fragment>
                           ))}
-                          <div
-                            style={{
-                              marginTop: "auto",
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "10px",
-                              paddingTop: "12px",
-                              borderTop: "1px solid #EFF1F3",
-                            }}
-                          >
+                          </div>
+                          <div className="demo-opts" style={{ marginTop: "auto", flexDirection: "column", gap: "10px", paddingTop: "12px", borderTop: "1px solid #EFF1F3" }}>
                             {($v.bookOpts ?? []).map((o: any, o$i: number) => (
                               <Fragment key={o$i}>
                                 <div
@@ -933,17 +826,8 @@ export default function Main(props: any) {
                   )}
                   {on($v.tab.ai) && (
                     <>
-                      <div style={{ height: "100%", display: "grid", gridTemplateColumns: "270px 1fr" }}>
-                        <div
-                          style={{
-                            borderRight: "1px solid #EFF1F3",
-                            background: "#FAFAFB",
-                            padding: "14px 10px",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "2px",
-                          }}
-                        >
+                      <div className="demo-chat" style={{ height: "100%", display: "grid" }}>
+                        <div className="demo-convos" style={{ borderRight: "1px solid #EFF1F3", background: "#FAFAFB", padding: "14px 10px", flexDirection: "column", gap: "2px" }}>
                           <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D", padding: "4px 8px 8px" }}>
                             Chats · 3 neu
 </span>
@@ -1029,31 +913,11 @@ export default function Main(props: any) {
                               KI aktiv
 </span>
                           </div>{" "}
-                          <div
-                            style={{
-                              flex: "1",
-                              padding: "20px",
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "10px",
-                              background: "#FBFBFC",
-                            }}
-                          >
+                          <div className="demo-msgs" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "10px", background: "#FBFBFC" }}>
                             {($v.chat ?? []).map((m: any, m$i: number) => (
                               <Fragment key={m$i}>
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: `${m.al}`, gap: "3px" }}>
-                                  <span
-                                    style={{
-                                      maxWidth: "72%",
-                                      padding: "10px 13px",
-                                      borderRadius: `${m.br}`,
-                                      background: `${m.bg}`,
-                                      color: `${m.fg}`,
-                                      fontSize: "13px",
-                                      lineHeight: "1.5",
-                                      boxShadow: `${m.sh}`,
-                                    }}
-                                  >
+                                  <span className="demo-msg" style={{ padding: "10px 13px", borderRadius: `${m.br}`, background: `${m.bg}`, color: `${m.fg}`, fontSize: "13px", lineHeight: "1.5", boxShadow: `${m.sh}` }}>
                                     {m.t}
                                   </span>{" "}
                                   <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{m.meta}</span>
@@ -1062,33 +926,10 @@ export default function Main(props: any) {
                             ))}
                           </div>{" "}
                           <div style={{ display: "flex", gap: "8px", padding: "12px 16px", borderTop: "1px solid #EFF1F3" }}>
-                            <span
-                              style={{
-                                flex: "1",
-                                height: "36px",
-                                borderRadius: "8px",
-                                background: "#F4F5F7",
-                                fontSize: "13px",
-                                color: "#9AA0A9",
-                                display: "flex",
-                                alignItems: "center",
-                                padding: "0 12px",
-                              }}
-                            >
+                            <span className="demo-cut" style={{ flex: "1", height: "36px", borderRadius: "8px", background: "#F4F5F7", fontSize: "13px", color: "#69717D", padding: "0 12px", lineHeight: "36px" }}>
                               Nachricht schreiben…
 </span>
-                            <span
-                              style={{
-                                height: "36px",
-                                padding: "0 12px",
-                                borderRadius: "8px",
-                                boxShadow: "inset 0 0 0 1px #D9DCE1",
-                                fontSize: "12px",
-                                fontWeight: "600",
-                                display: "inline-flex",
-                                alignItems: "center",
-                              }}
-                            >
+                            <span className="demo-nowrap" style={{ height: "36px", padding: "0 12px", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #D9DCE1", fontSize: "12px", fontWeight: "600", display: "inline-flex", alignItems: "center" }}>
                               Chat übernehmen
 </span>
                           </div>
@@ -1098,29 +939,17 @@ export default function Main(props: any) {
                   )}
                   {on($v.tab.panel) && (
                     <>
-                      <div style={{ height: "100%", padding: "22px 26px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                      <div className="demo-panel" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                             <b style={{ fontSize: "18px", letterSpacing: "-.02em" }}>Guten Morgen, Vita Dental</b>
                             <span style={{ fontSize: "12px", color: "#69717D" }}>Ihr Dashboard · letzte 30 Tage</span>
                           </span>
-                          <span
-                            style={{
-                              height: "30px",
-                              padding: "0 10px",
-                              borderRadius: "8px",
-                              boxShadow: "inset 0 0 0 1px #E6E8EC",
-                              fontSize: "12px",
-                              fontWeight: "600",
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: "6px",
-                            }}
-                          >
+                          <span className="demo-wide demo-nowrap" style={{ height: "30px", padding: "0 10px", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #E6E8EC", fontSize: "12px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                             Bericht herunterladen
 </span>
                         </div>{" "}
-                        <div className="rule" style={{ gridTemplateColumns: "repeat(4, 1fr)", borderRadius: "10px" }}>
+                        <div className="rule demo-kpis" style={{ borderRadius: "10px" }}>
                           {($v.kpis ?? []).map((s: any, s$i: number) => (
                             <Fragment key={s$i}>
                               <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -1131,7 +960,7 @@ export default function Main(props: any) {
                             </Fragment>
                           ))}
                         </div>{" "}
-                        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: "14px", flex: "1", minHeight: "0" }}>
+                        <div className="demo-panel-grid" style={{ display: "grid", gap: "14px", flex: "1", minHeight: "0" }}>
                           <div
                             style={{
                               border: "1px solid #E6E8EC",
@@ -1174,7 +1003,7 @@ export default function Main(props: any) {
                                       borderRadius: "50%",
                                       background: "#EDF2FF",
                                       color: "#2458B3",
-                                      fontSize: "10px",
+                                      fontSize: "11px",
                                       fontWeight: "700",
                                       display: "inline-flex",
                                       alignItems: "center",
@@ -1196,7 +1025,7 @@ export default function Main(props: any) {
                 </div>
               </div>
             </div>{" "}
-            <span className="xs" style={{ paddingBottom: "0" }}>
+            <span className="xs" style={{ textAlign: "center" }}>
               {$v.tab.cap}
             </span>
           </section>{" "}
