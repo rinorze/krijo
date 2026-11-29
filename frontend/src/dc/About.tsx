@@ -3,6 +3,7 @@
 /* eslint-disable */
 // Generated from docs/design-canvas/About.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
+import { LogoIcon } from "@/components/Logo";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import SiteNav from "./SiteNav";
@@ -151,12 +152,7 @@ export default function About(props: any) {
                   borderTop: "1px solid #E6E8EC",
                 }}
               >
-                <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
-                  <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                  <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-                  <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-                  <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-                </svg>{" "}
+                <LogoIcon size={48} />{" "}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "15px", fontWeight: "600" }}>Krijo Studio</span>
                   <span className="sm">Vushtrri · që nga 2026</span>

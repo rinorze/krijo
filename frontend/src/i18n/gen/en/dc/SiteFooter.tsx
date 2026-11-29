@@ -4,6 +4,7 @@
  
 // Generated from docs/design-canvas/SiteFooter.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
+import { LogoIcon, Wordmark } from "@/components/Logo";
 import { A, DCLogic, on, useDC } from "@/dc/runtime";
 import { api, honeypot } from "@/lib/api";
 import { useSite, Year } from "@/components/SiteProvider";
@@ -118,12 +119,7 @@ export default function SiteFooter(props: any) {
                   textAlign: "center",
                 }}
               >
-                <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
-                  <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                  <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-                  <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-                  <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-                </svg>{" "}
+                <LogoIcon size={48} />{" "}
                 <h2
                   style={{
                     margin: "0",
@@ -171,6 +167,7 @@ export default function SiteFooter(props: any) {
               <div style={{ gridColumn: "span 2", minWidth: "260px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <A
                   href="/"
+                  aria-label={"Krijo Studio, home"}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -180,13 +177,7 @@ export default function SiteFooter(props: any) {
                     letterSpacing: "-0.02em",
                   }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-                    <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-                    <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-                    <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-                    <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-                  </svg>
-                  Krijo Studio
+                  <Wordmark height={20} />
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
                   Websites, branding and AI for businesses in Kosovo, Albania and North Macedonia. From Vushtrri.

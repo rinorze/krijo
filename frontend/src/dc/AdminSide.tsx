@@ -3,6 +3,7 @@
  
 // Generated from docs/design-canvas/AdminSide.dc.html, then edited by hand where the page talks to the API.
 import { Fragment } from "react";
+import { LogoIcon } from "@/components/Logo";
 import { A, DCLogic, on, useDC } from "./runtime";
 import { useAdmin } from "@/components/AdminProvider";
 import { initials } from "@/lib/fmt";
@@ -95,12 +96,7 @@ export default function AdminSide(props: any) {
         }}
       >
         <A href="/admin" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "6px 8px 14px" }}>
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-            <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-            <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-            <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-          </svg>{" "}
+          <LogoIcon size={26} />{" "}
           <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
             <b style={{ fontSize: "14px", fontWeight: "600", letterSpacing: "-0.01em" }}>Krijo Studio</b>
             <span style={{ fontSize: "12px", color: "#8A919C" }}>Owner workspace</span>

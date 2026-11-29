@@ -2,6 +2,7 @@
 // Client portal (client side). Sign in with a one-time code sent to the email, then see the project, approvals,
 // messages, files and invoices. Data: /api/portal/* (see backend/app/routers/portal.py).
 import Arrow from "@/components/Arrow";
+import { Wordmark } from "@/components/Logo";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type SubmitEvent } from "react";
 import InvoiceDoc, { type InvoiceData } from "@/components/InvoiceDoc";
@@ -98,13 +99,7 @@ export default function Portal() {
     <div className="pt">
       <header className="pt-top">
         <Link className="pt-mark" href="/" aria-label="Krijo Studio, ballina">
-          <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-            <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-            <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-            <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-          </svg>
-          Krijo Studio
+          <Wordmark height={20} />
         </Link>
         <span className="pt-tag">Portali i klientit</span>
         {state === "in" && me && (

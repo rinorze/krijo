@@ -2,6 +2,7 @@
 // Owner sign-in: email + password, then an authenticator code. First sign-in sets up the authenticator app and
 // shows recovery codes once. Visual style follows docs/design-canvas/AdminLogin.dc.html.
 import Arrow from "@/components/Arrow";
+import { LogoIcon } from "@/components/Logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
@@ -119,12 +120,7 @@ export default function AdminLogin() {
     >
       <main style={{ width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center" }}>
-          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#0B2A5C" />
-            <circle cx="11" cy="16" r="4.4" fill="#FFFFFF" />
-            <circle cx="21" cy="16" r="4.4" fill="#FFFFFF" />
-            <rect x="11" y="14.7" width="10" height="2.6" fill="#FFFFFF" />
-          </svg>
+          <LogoIcon size={32} />
           <b style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em" }}>Krijo Panel</b>
         </div>
         <div
