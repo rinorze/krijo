@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
 import { ago, date, eur, waHref } from "@/lib/fmt";
+import Jobs from "./Jobs";
 
 // The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
 type Estimate = {
@@ -241,6 +242,7 @@ function LeadPanel({
       </aside>
     );
 
+  const lang = l.details?.language;
   const est = l.details?.estimate;
   const answers = Object.entries(l.details?.answers ?? {});
   return (
@@ -410,6 +412,8 @@ function LeadPanel({
         </>
       )}
 
+      <Jobs owner={{ lead_id: id }} language={lang === "en" || lang === "de" ? lang : "sq"} />
+
       <div className="ad-sep">
         <h3>Move to</h3>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -472,7 +476,7 @@ function LeadPanel({
         style={{ alignSelf: "flex-start" }}
         disabled={act.busy}
         onClick={async () => {
-          if (!window.confirm(`Delete ${name(l)}? This removes the lead and its activity for good.`)) return;
+          if (!window.confirm(`Delete ${name(l)}? This removes the lead and its activity for good. ${l.client_id ? "The client and their work stay." : "Its work, answers and papers list are deleted too."}`)) return;
           const r = await act.run(() => adminApi(`/api/admin/leads/${id}`, { method: "DELETE" }), "Lead deleted");
           if (r) onDelete(id);
         }}

@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, EmailStr, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from .. import notify
@@ -17,6 +17,7 @@ from ..models import (
     ClientActivity,
     ClientUser,
     Invoice,
+    Job,
     Lead,
     LeadActivity,
     Project,
@@ -274,7 +275,7 @@ def convert_lead(lead_id: int, request: Request, body: ConvertIn | None = None, 
     """Turn a lead into a client (and mark it won). If clients share its email, the owner picks: anyone can type any
     email in the form, so a lead is never linked to a client by itself."""
     body = body or ConvertIn()
-    lead = db.get(Lead, lead_id) or _404()
+    lead = db.get(Lead, lead_id, with_for_update=True) or _404()  # so work being added now is moved too
     if lead.client_id:
         return {"client_id": lead.client_id}
     email = lead.email.strip().lower()
@@ -287,6 +288,7 @@ def convert_lead(lead_id: int, request: Request, body: ConvertIn | None = None, 
     else:
         c = _client_from(db, lead)
     lead.client_id = c.id
+    db.execute(update(Job).where(Job.lead_id == lead.id).values(lead_id=None, client_id=c.id))
     if lead.stage != "won":
         lead.stage = "won"
         lead.won_at = utcnow()

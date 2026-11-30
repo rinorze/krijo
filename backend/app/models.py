@@ -11,6 +11,7 @@ from sqlalchemy import (
     JSON,
     BigInteger,
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
@@ -352,6 +353,86 @@ class ProjectTemplate(Base):
     used_count: Mapped[int] = mapped_column(Integer, default=0)
     position: Mapped[int] = mapped_column(Integer, default=0)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class StartingPoint(Base):
+    """What to ask, check and deliver for one service. Adding it to a job saves a full copy."""
+
+    __tablename__ = "starting_points"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(20), unique=True)
+    name_en: Mapped[str] = mapped_column(String(80))
+    name_sq: Mapped[str] = mapped_column(String(80))
+    grp: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(10), default="brief")  # available | brief | ask | off
+    price_type: Mapped[str] = mapped_column(String(10), default="brief")  # fixed | from | brief
+    content: Mapped[dict] = mapped_column(JSON)
+    delivery: Mapped[dict] = mapped_column(JSON)  # what must be ready and ticked before "available"
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class JobCounter(Base):
+    """The last job number used each year. It never goes down, so a number is never used twice."""
+
+    __tablename__ = "job_counters"
+
+    year: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    last: Mapped[int] = mapped_column(Integer)
+
+
+class Job(Base):
+    """One piece of work under one reference. It belongs to a lead or a client, never both."""
+
+    __tablename__ = "jobs"
+    __table_args__ = (CheckConstraint("(lead_id IS NULL) <> (client_id IS NULL)", name="jobs_one_owner"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ref: Mapped[str] = mapped_column(String(20), unique=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+
+    services: Mapped[list["JobService"]] = relationship(order_by="JobService.id", back_populates="job")
+    papers: Mapped[list["JobPaper"]] = relationship(order_by="JobPaper.id", back_populates="job")
+
+
+class JobService(Base):
+    """A service on a job, with its own copy of the starting point. Later edits there never change it."""
+
+    __tablename__ = "job_services"
+    __table_args__ = (CheckConstraint("price_eur > 0", name="job_services_price_above_zero"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    key: Mapped[str] = mapped_column(String(20))
+    name_en: Mapped[str] = mapped_column(String(80))
+    name_sq: Mapped[str] = mapped_column(String(80))
+    version: Mapped[int] = mapped_column(Integer)
+    content: Mapped[dict] = mapped_column(JSON)
+    answers: Mapped[dict] = mapped_column(JSON, default=dict)  # {"questions:0": "..."}
+    ticks: Mapped[list] = mapped_column(JSON, default=list)  # ["checks:0", ...]
+    price_type: Mapped[str] = mapped_column(String(10))  # fixed | from | brief
+    price_eur: Mapped[int | None] = mapped_column(Integer)  # empty until the owner sets it, never 0
+    status: Mapped[str] = mapped_column(String(10), default="gathering")  # gathering | checking | ready | stopped
+
+    job: Mapped[Job] = relationship(back_populates="services")
+
+
+class JobPaper(Base):
+    """Where one client paper is. Part 1 only tracks it; nothing is written or sent."""
+
+    __tablename__ = "job_papers"
+    __table_args__ = (UniqueConstraint("job_id", "kind"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(10), default="not_sent")  # not_sent | sent | waiting | done
+    dates: Mapped[dict] = mapped_column(JSON, default=dict)  # {"sent": "2026-12-01", ...}
+
+    job: Mapped[Job] = relationship(back_populates="papers")
 
 
 class Project(Base):

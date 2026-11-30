@@ -50,6 +50,8 @@ Run these from `backend/`, with the production `DATABASE_URL` in the shell:
 uv run alembic upgrade head
 ```
 
+Vercel doesn't run this for you. When a new version adds files to `alembic/versions`, back up the database and run this **before** you deploy that version. Otherwise the new admin pages will fail.
+
 ```powershell
 uv run python -m app.cli create-owner --email hello@krijo.studio --name "Krijo Studio"
 ```

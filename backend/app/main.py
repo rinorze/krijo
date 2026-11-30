@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .config import get_settings
-from .routers import admin_billing, admin_chat, admin_crm, admin_push, admin_site, admin_work, auth, cron, portal, public
+from .routers import admin_billing, admin_chat, admin_crm, admin_jobs, admin_push, admin_site, admin_work, auth, cron, portal, public
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -35,7 +35,7 @@ def create_app() -> FastAPI:
         logging.getLogger("krijo").exception("Unhandled error on %s", request.url.path)
         return JSONResponse({"detail": "Something went wrong on our side. Please try again."}, status_code=500)
 
-    for r in (public, auth, portal, admin_crm, admin_chat, admin_push, admin_work, admin_billing, admin_site, cron):
+    for r in (public, auth, portal, admin_crm, admin_jobs, admin_chat, admin_push, admin_work, admin_billing, admin_site, cron):
         app.include_router(r.router)
     return app
 
