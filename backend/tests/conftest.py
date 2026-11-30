@@ -30,6 +30,7 @@ os.environ["UPLOAD_DIR"] = str(Path(__file__).resolve().parent / ".uploads")
 
 import pyotp  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import event  # noqa: E402
 
 from app.db import Base, SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
@@ -37,6 +38,15 @@ from app.models import AdminUser  # noqa: E402
 from app.security import hash_password  # noqa: E402
 
 assert "test" in str(engine.url.database), "Refusing to run tests against a non-test database."
+
+
+@event.listens_for(engine, "connect")
+def _lock_timeout(connection, _record):
+    """Two requests waiting for each other fail the test instead of hanging the run."""
+    with connection.cursor() as cur:
+        cur.execute("SET lock_timeout = '10s'")
+    connection.commit()
+
 
 H = {"X-Krijo": "1"}
 OWNER_EMAIL = "owner@example.com"
