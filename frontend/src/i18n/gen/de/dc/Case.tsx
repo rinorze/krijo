@@ -826,7 +826,6 @@ export default function Case(props: any) {
                         display: "flex",
                         flexDirection: "column",
                         gap: "8px",
-                        boxShadow: "inset 2px 0 0 #386BE5",
                       }}
                     >
                       <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{g.v}</span>

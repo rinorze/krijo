@@ -7,5 +7,5 @@ export const PR = { ...data, web: { ...data.web, biznes: { ...data.web.biznes, n
 
 /** 1490 -> "€1.490" (the site's Albanian number format). */
 export function eur(n: number): string {
-  return n.toLocaleString("de-DE") + " €";
+  return n.toLocaleString("de-DE") + " €";
 }

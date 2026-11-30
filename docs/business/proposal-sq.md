@@ -182,9 +182,9 @@ Pikat më poshtë janë marrë nga faqja /cmimet (25.11.2026). Nëse faqja ndrys
 - për funksione të veçanta (portal, integrime, llogari klientësh). Çmimi i saktë jepet pas pyetësorit.
 
 **Asistent AI** (afati 14 ditë pune)
-- Start: 190 € + 29 €/muaj, deri në 500 biseda në muaj
-- Rezervime: 390 € + 49 €/muaj, deri në 1.500 biseda në muaj
-- Pro: 690 € + 99 €/muaj, deri në 5.000 biseda në muaj
+- Start: 190 € + 100 €/muaj, deri në 500 biseda në muaj
+- Rezervime: 390 € + 150 €/muaj, deri në 1.500 biseda në muaj
+- Pro: 690 € + 250 €/muaj, deri në 5.000 biseda në muaj
 - Biseda shtesë: 10 € për çdo 100
 - Asistenti është program kompjuterik dhe mund të gabojë. Vizitorët informohen se flasin me një program.
 

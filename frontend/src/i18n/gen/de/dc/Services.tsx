@@ -15,7 +15,7 @@ import "@/dc/Services.css";
 export class Logic extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { svc: "web", yearly: false };
+    this.state = { svc: "web" };
   }
   renderVals() {
     const W = (o) =>
@@ -30,14 +30,13 @@ export class Logic extends DCLogic {
   }
   _rv() {
     const st = this.state;
-    const P = (n, p, u, d, f, hot) => ({ n, p, u, d, f, hot: !!hot, edge: hot ? "#CFD9F8" : "rgba(17,19,24,.07)" });
+    const P = (n, p, u, d, f, hot) => ({ n, p, u, d, f, hot: !!hot });
     const S = {
       web: {
         n: "Website",
         p: "ab " + eur(PR.web.start.eur),
         quote: "Angebot für eine Website",
         packsT: "Website-Pakete",
-        i: "M3 5h18v14H3zM3 9h18M7 7h.01",
         who: "Für jedes lokale Unternehmen",
         title: "Eine Website, die Anfragen bringt, nicht nur Besuche",
         d: "Individuelles Design, verkaufsstarke Texte und alles verbunden mit Google, WhatsApp und Buchungen. Schnell auf dem Handy, wo die meisten Ihrer Kunden sind.",
@@ -74,7 +73,6 @@ export class Logic extends DCLogic {
         p: "ab " + eur(PR.web.dyqan.eur),
         quote: "Angebot für einen Shop",
         packsT: "Shop-Pakete",
-        i: "M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0",
         who: "Für alle, die Produkte verkaufen",
         title: "Ein Onlineshop, der in drei Ländern verkauft",
         d: "Ein klarer Katalog, Zahlung per Karte oder bar und Lieferung in Kosovo, Albanien und Nordmazedonien. Bestellungen und Lager in einem Panel.",
@@ -115,7 +113,6 @@ export class Logic extends DCLogic {
         p: "ab " + eur(PR.ai.start.eur) + " + " + eur(PR.ai.start.monthly) + "/Monat",
         quote: "Angebot für einen KI-Chatbot",
         packsT: "KI-Chatbot-Pakete",
-        i: "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
         who: "Für Unternehmen mit vielen Fragen",
         title: "Ein Assistent, der rund um die Uhr antwortet",
         d: "Trainiert mit Ihren Preisen, Öffnungszeiten und Regeln. Der Chatbot antwortet Kunden und übergibt den Chat bei Bedarf an Ihr Team. Der KI-Agent in den Paketen Termine und Pro bucht auch Termine.",
@@ -156,7 +153,6 @@ export class Logic extends DCLogic {
         p: "ab " + eur(PR.brand.logo),
         quote: "Angebot für eine Marke",
         packsT: "Marken-Pakete",
-        i: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3",
         who: "Für neue Unternehmen oder ein Rebranding",
         title: "Eine Marke, die man von Weitem erkennt",
         d: "Logo, Farben und Schriften, die auf dem Schild, auf Instagram und auf der Rechnung gleich funktionieren. Mit einem kurzen Leitfaden, den jeder nutzen kann.",
@@ -193,7 +189,6 @@ export class Logic extends DCLogic {
         p: eur(PR.social.monthly) + " / Monat",
         quote: "Angebot für Social Media",
         packsT: "Social-Media-Pakete",
-        i: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
         who: "Für eine regelmäßige Präsenz",
         title: "Instagram und Facebook, ohne jeden Tag daran zu denken",
         d: "Monatsplan, Designs in Ihrer Marke und Texte in der Sprache Ihrer Kunden. Sie geben im Portal frei, wir veröffentlichen.",
@@ -229,7 +224,6 @@ export class Logic extends DCLogic {
         p: "ab " + eur(PR.google.start),
         quote: "Angebot für Google",
         packsT: "Google-Pakete",
-        i: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
         who: "Für Unternehmen, die gefunden werden wollen",
         title: "Leichter gefunden werden, wenn in der Nähe gesucht wird",
         d: "Ein vollständiges Google-Business-Profil, regelmäßige Bewertungen und Seiten, die genau das beantworten, wonach Kunden in Ihrer Stadt suchen.",
@@ -267,8 +261,7 @@ export class Logic extends DCLogic {
       },
     };
     const s = S[st.svc];
-    const y = st.yearly;
-    const fmt = (v) => v + " €";
+    const fmt = (v) => v + " €";
     const C = [
       [
         "Basis",
@@ -313,12 +306,27 @@ export class Logic extends DCLogic {
       ],
     ];
     return {
-      tabs: Object.entries(S).map(([k, v]) => ({
+      tab: st.svc,
+      tabs: Object.entries(S).map(([k, v], i, all) => ({
+        k,
         n: v.n,
         p: v.p,
-        i: v.i,
         on: st.svc === k ? "true" : "false",
-        pick: () => this.setState({ svc: k }),
+        pick: () => {
+          this.setState({ svc: k });
+          // on phones and tablets the details sit below the list, so bring them into view
+          if (!window.matchMedia("(max-width: 900px)").matches) return;
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.getElementById("svc-panel")?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+        },
+        move: (e) => {
+          const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          const next = all[(to + all.length) % all.length][0];
+          this.setState({ svc: next });
+          document.getElementById("svc-" + next)?.focus();
+        },
       })),
       s: { ...s, ph: s.ph.map(([d, n]) => ({ d, n })), inc: s.inc.map((t) => ({ t })) },
       basics: [
@@ -339,17 +347,12 @@ export class Logic extends DCLogic {
         ["Die Domain auf Ihren Namen", "Sie sind der Eigentümer. Immer, auch wenn Sie gehen.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
         ["Videoanleitung", "Kurze Videos, die zeigen, wie Sie Texte und Fotos selbst ändern.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
       ].map(([n, d, i]) => ({ n, d, i })),
-      bill: [
-        ["Monatlich", false],
-        ["Jährlich · 2 Monate gratis", true],
-      ].map(([n, v]) => ({ n, on: y === v ? "true" : "false", pick: () => this.setState({ yearly: v }) })),
       care: C.map(([n, m, d, f, hot]) => ({
         n,
         d,
         hot: !!hot,
-        p: fmt(y ? Math.round((m * 10) / 12) : m),
-        u: y ? "/ Monat, abgerechnet: " + fmt(m * 10) + " pro Jahr" : "/ Monat",
-        save: y ? "Sparen Sie " + fmt(m * 2) + " pro Jahr" : "",
+        p: fmt(m),
+        u: "/ Monat",
         cls: hot ? "" : "w",
         bg: hot ? "#F5F8FF" : "#FFFFFF",
         edge: hot ? "#CFD9F8" : "#E6E8EC",
@@ -406,88 +409,32 @@ export default function Services(props: any) {
 </A>
             </div>
           </section>{" "}
-          <section style={{ borderTop: "1px solid #E6E8EC" }}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-                gap: "1px",
-                background: "#E6E8EC",
-                borderBottom: "1px solid #E6E8EC",
-              }}
-            >
-              {($v.tabs ?? []).map((t: any, t$i: number) => (
-                <Fragment key={t$i}>
-                  <button className="svc" type="button" aria-pressed={t.on} onClick={t.pick}>
-                    <span className="ico">
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d={t.i} />
-                      </svg>
-                    </span>{" "}
-                    <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <b style={{ fontSize: "15px", fontWeight: "600" }}>{t.n}</b>
-                      <span style={{ fontSize: "13px", color: "#69717D" }}>{t.p}</span>
-                    </span>
-                  </button>
-                </Fragment>
+          <section className="svcs">
+            <div className="svc-list" role="tablist" aria-orientation="vertical" aria-label={"Leistungen"}>
+              {($v.tabs ?? []).map((t: any) => (
+                <button
+                  key={t.k}
+                  id={"svc-" + t.k}
+                  className="svc"
+                  type="button"
+                  role="tab"
+                  aria-selected={t.on}
+                  aria-controls="svc-panel"
+                  tabIndex={on(t.on) ? 0 : -1}
+                  onClick={t.pick}
+                  onKeyDown={t.move}
+                >
+                  <span className="svc-n">{t.n}</span>
+                  <span className="svc-p">{t.p}</span>
+                </button>
               ))}
-            </div>{" "}
-            <div
-              className="two"
-              style={{ padding: "72px var(--gutter) 112px", display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "56px", alignItems: "start" }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  {$v.s.who}
-                </span>{" "}
-                <h2 className="h2" style={{ fontSize: "clamp(30px, 3.4vw, 44px)" }}>
-                  {$v.s.title}
-                </h2>{" "}
-                <p className="p" style={{ fontSize: "17px" }}>
-                  {$v.s.d}
-                </p>{" "}
-                <b style={{ fontSize: "14px", fontWeight: "600", paddingTop: "8px" }}>Was enthalten ist</b>{" "}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "10px 20px" }}>
-                  {($v.s.inc ?? []).map((x: any, x$i: number) => (
-                    <Fragment key={x$i}>
-                      <span className="ck">{x.t}</span>
-                    </Fragment>
-                  ))}
-                </div>{" "}
-                <b style={{ fontSize: "14px", fontWeight: "600", paddingTop: "16px" }}>So arbeiten wir</b>{" "}
-                <div className="steps4" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "0" }}>
-                  {($v.s.ph ?? []).map((p: any, p$i: number) => (
-                    <Fragment key={p$i}>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingRight: "12px" }}>
-                        <span style={{ display: "flex", alignItems: "center" }}>
-                          <span
-                            style={{
-                              width: "9px",
-                              height: "9px",
-                              borderRadius: "50%",
-                              background: "#0B2A5C",
-                              boxShadow: "0 0 0 4px #EDF2FF",
-                            }}
-                          />
-                          <span style={{ flex: "1", height: "1px", background: "#D9DCE1", marginLeft: "8px" }} />
-                        </span>{" "}
-                        <span style={{ fontSize: "12px", fontWeight: "600", color: "#2458B3" }}>{p.d}</span>{" "}
-                        <span style={{ fontSize: "14px", lineHeight: "1.4", color: "#2A2E35" }}>{p.n}</span>
-                      </div>
-                    </Fragment>
-                  ))}
-                </div>{" "}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "16px" }}>
+            </div>
+            <div className="svc-panel" id="svc-panel" role="tabpanel" aria-labelledby={"svc-" + $v.tab}>
+              <div className="svc-intro">
+                <span className="tag">{$v.s.who}</span>
+                <h2 className="h2">{$v.s.title}</h2>
+                <p className="p">{$v.s.d}</p>
+                <div className="svc-cta">
                   <A className="btn" href="/kontakt">
                     <span>
                       {$v.s.quote}
@@ -497,60 +444,53 @@ export default function Services(props: any) {
                     {$v.s.moreLabel}
                   </A>
                 </div>
-              </div>{" "}
-              <div
-                style={{
-                  borderRadius: "20px",
-                  background: "#F4F5F7",
-                  padding: "28px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "12px",
-                }}
-              >
-                <span className="xs" style={{ fontWeight: "600", padding: "0 4px 4px" }}>
-                  {$v.s.packsT}
-                </span>
-                {($v.s.packs ?? []).map((k: any, k$i: number) => (
-                  <Fragment key={k$i}>
-                    <div
-                      className="sheet"
-                      style={{
-                        padding: "24px",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "14px",
-                        boxShadow: `0 0 0 1px ${k.edge}, 0 2px 4px rgba(17,19,24,.04)`,
-                      }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-                        <b style={{ fontSize: "16px", fontWeight: "600" }}>{k.n}</b>
-                        {on(k.hot) && (
-                          <>
-                            <span className="tag">Empfohlen</span>
-                          </>
-                        )}
-                      </div>{" "}
-                      <span style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
-                        <b style={{ fontSize: "36px", fontWeight: "600", letterSpacing: "-.04em", lineHeight: "1" }}>{k.p}</b>
+              </div>
+              <div className="svc-part">
+                <h3>{$v.s.packsT}</h3>
+                <div className="rule packs">
+                  {($v.s.packs ?? []).map((k: any, k$i: number) => (
+                    <div className={on(k.hot) ? "pack hot" : "pack"} key={k$i}>
+                      <div className="pack-n">
+                        <b>{k.n}</b>
+                        {on(k.hot) && <span className="tag">Empfohlen</span>}
+                      </div>
+                      <div className="pack-p">
+                        <b>{k.p}</b>
                         <span className="xs">{k.u}</span>
-                      </span>{" "}
-                      <span className="sm">{k.d}</span>{" "}
-                      <div
-                        style={{ display: "flex", flexDirection: "column", gap: "8px", paddingTop: "12px", borderTop: "1px solid #EFF1F3" }}
-                      >
+                      </div>
+                      <span className="sm">{k.d}</span>
+                      <div className="pack-f">
                         {(k.f ?? []).map((f: any, f$i: number) => (
-                          <Fragment key={f$i}>
-                            <span className="ck">{f.t}</span>
-                          </Fragment>
+                          <span className="ck" key={f$i}>
+                            {f.t}
+                          </span>
                         ))}
                       </div>
                     </div>
-                  </Fragment>
-                ))}
-                <span className="xs" style={{ padding: "4px 4px 0" }}>
-                  Preise ohne MwSt. Falls MwSt. anfällt, sehen Sie das im Angebot.
-</span>
+                  ))}
+                </div>
+                <span className="xs">Preise ohne MwSt. Falls MwSt. anfällt, sehen Sie das im Angebot.</span>
+              </div>
+              <div className="svc-part">
+                <h3>Was enthalten ist</h3>
+                <div className="svc-inc">
+                  {($v.s.inc ?? []).map((x: any, x$i: number) => (
+                    <span className="ck" key={x$i}>
+                      {x.t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="svc-part">
+                <h3>So arbeiten wir</h3>
+                <div className="steps4">
+                  {($v.s.ph ?? []).map((p: any, p$i: number) => (
+                    <div key={p$i}>
+                      <span className="steps4-d">{p.d}</span>
+                      <span>{p.n}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>{" "}
@@ -595,16 +535,7 @@ export default function Services(props: any) {
               <h2 className="h2" style={{ maxWidth: "760px" }}>
                 {"Nach dem Launch sind Sie nicht allein. "}
                 <span className="g">Wir kümmern uns um alles.</span>
-              </h2>{" "}
-              <div className="seg" style={{ marginTop: "8px" }}>
-                {($v.bill ?? []).map((b: any, b$i: number) => (
-                  <Fragment key={b$i}>
-                    <button type="button" aria-pressed={b.on} onClick={b.pick}>
-                      {b.n}
-                    </button>
-                  </Fragment>
-                ))}
-              </div>
+              </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>
               {($v.care ?? []).map((c: any, c$i: number) => (
@@ -625,7 +556,7 @@ export default function Services(props: any) {
                       {on(c.hot) && (
                         <>
                           <span className="tag" style={{ background: "#FFFFFF" }}>
-                            Am beliebtesten
+                            Empfohlen
 </span>
                         </>
                       )}
@@ -636,9 +567,6 @@ export default function Services(props: any) {
                     <span style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
                       <b style={{ fontSize: "40px", fontWeight: "600", letterSpacing: "-.04em", lineHeight: "1" }}>{c.p}</b>
                       <span className="xs">{c.u}</span>
-                    </span>{" "}
-                    <span className="xs" style={{ minHeight: "18px", color: "#1F9D61", fontWeight: "600" }}>
-                      {c.save}
                     </span>{" "}
                     <A className={`btn ${c.cls}`} href="/kontakt" style={{ width: "100%" }}>
                       <span>
@@ -667,8 +595,8 @@ export default function Services(props: any) {
             </div>
           </section>{" "}
           <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: "64px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px", position: "sticky", top: "24px" }}>
+            <div className="adds">
+              <div className="adds-h">
                 <span className="tag" style={{ alignSelf: "flex-start" }}>
                   Extras
 </span>
@@ -682,25 +610,13 @@ export default function Services(props: any) {
                   Rechner öffnen <Arrow />
                 </A>
               </div>{" "}
-              <div style={{ borderTop: "1px solid #E6E8EC" }}>
+              <div className="adds-l">
                 {($v.addons ?? []).map((a: any, a$i: number) => (
-                  <Fragment key={a$i}>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        gap: "24px",
-                        padding: "20px 0",
-                        borderBottom: "1px solid #EFF1F3",
-                      }}
-                    >
-                      <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                        <b style={{ fontSize: "16px", fontWeight: "600", letterSpacing: "-.01em" }}>{a.n}</b>
-                        <span className="sm">{a.d}</span>
-                      </span>{" "}
-                      <b style={{ flex: "none", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap" }}>{a.p}</b>
-                    </div>
-                  </Fragment>
+                  <div className="add" key={a$i}>
+                    <b>{a.n}</b>
+                    <b className="add-p">{a.p}</b>
+                    <span className="sm">{a.d}</span>
+                  </div>
                 ))}
               </div>
             </div>

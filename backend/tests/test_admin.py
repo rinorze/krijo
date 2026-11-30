@@ -38,7 +38,7 @@ def test_template_creates_project_with_phases_and_progress(admin, db):
     after = admin.patch(f"/api/admin/project-tasks/{first_task}", json={"done": True}, headers=H).json()
     assert after["progress"]["done"] == 1
     # monthly fee became a subscription → MRR
-    assert admin.get(f"/api/admin/clients/{c['id']}").json()["subscriptions"][0]["monthly_eur"] == 35
+    assert admin.get(f"/api/admin/clients/{c['id']}").json()["subscriptions"][0]["monthly_eur"] == 100
     # founding spot used
     assert admin.get("/api/public/site").json()["offer"]["left"] == 9
 

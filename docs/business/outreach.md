@@ -188,9 +188,9 @@ Për klientët jashtë Kosovës përdorim këto çmime. Të gjitha pa TVSH.
 | E-shop Dyqan | €790 | €1.990 |
 | Ridizajn | €290 | €690 |
 | Me porosi | nga €1.200 | nga €2.900 |
-| Asistent AI Start | €190 + €29/muaj | €490 + €59/muaj |
-| Asistent AI Rezervime | €390 + €49/muaj | €890 + €99/muaj |
-| Asistent AI Pro | €690 + €99/muaj | €1.590 + €199/muaj |
+| Asistent AI Start | €190 + €100/muaj | €490 + €59/muaj |
+| Asistent AI Rezervime | €390 + €150/muaj | €890 + €99/muaj |
+| Asistent AI Pro | €690 + €250/muaj | €1.590 + €199/muaj |
 | Logo | €120 | €290 |
 | Identitet i plotë | €290 | €690 |
 | Rrjete sociale | €150/muaj | €390/muaj |

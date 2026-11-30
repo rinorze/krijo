@@ -10,7 +10,7 @@ WEB_PHASES = [
 
 TEMPLATES = [
     {"name": "Website · Start", "category": "Website", "price_eur": 290, "monthly_eur": 0, "days": 7, "phases": WEB_PHASES},
-    {"name": "Website · Biznes", "category": "Website", "price_eur": 490, "monthly_eur": 35, "days": 14, "phases": [
+    {"name": "Website · Biznes", "category": "Website", "price_eur": 490, "monthly_eur": 100, "days": 14, "phases": [
         WEB_PHASES[0],
         {**WEB_PHASES[1], "tasks": WEB_PHASES[1]["tasks"] + ["Second language layouts"]},
         {**WEB_PHASES[2], "tasks": WEB_PHASES[2]["tasks"] + ["Editing panel for texts and photos", "Advanced form with notifications"]},
@@ -36,13 +36,13 @@ TEMPLATES = [
         {"en": "Design", "sq": "Dizajni", "tasks": ["Two logo directions", "Client review", "Final version"]},
         {"en": "Handover", "sq": "Dorëzimi", "tasks": ["Export SVG, PNG and PDF", "Colour codes"]},
     ]},
-    {"name": "Chatbot · Restaurant", "category": "AI", "price_eur": 390, "monthly_eur": 49, "days": 10, "phases": [
+    {"name": "Chatbot · Restaurant", "category": "AI", "price_eur": 390, "monthly_eur": 150, "days": 10, "phases": [
         {"en": "Discovery", "sq": "Brief", "tasks": ["Menu, prices and opening hours", "Common questions list", "Booking rules"]},
         {"en": "Build", "sq": "Ndërtimi", "tasks": ["Answers in Albanian, English and Macedonian", "Table booking flow", "Hand-over to staff", "Connect website and WhatsApp"]},
         {"en": "Testing", "sq": "Testimi", "tasks": ["7-day test with real messages", "Fix wrong answers", "Client approval"]},
         {"en": "Launch", "sq": "Lansimi", "tasks": ["Go live", "Monthly report set up"]},
     ]},
-    {"name": "Chatbot · Booking", "category": "AI", "price_eur": 390, "monthly_eur": 49, "days": 10, "phases": [
+    {"name": "Chatbot · Booking", "category": "AI", "price_eur": 390, "monthly_eur": 150, "days": 10, "phases": [
         {"en": "Discovery", "sq": "Brief", "tasks": ["Services, prices and hours", "Common questions list", "Calendar access"]},
         {"en": "Build", "sq": "Ndërtimi", "tasks": ["Answers in 3 languages", "Booking in the calendar", "SMS or email reminders", "Hand-over to staff", "Connect channels"]},
         {"en": "Testing", "sq": "Testimi", "tasks": ["7-day test with real messages", "Fix wrong answers", "Client approval"]},

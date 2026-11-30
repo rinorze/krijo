@@ -1344,7 +1344,7 @@ export default function Main(props: any) {
                       {on(p.hot) && (
                         <>
                           <span className="tag" style={{ background: "#FFFFFF" }}>
-                            Më e zgjedhura
+                            E rekomanduar
                           </span>
                         </>
                       )}

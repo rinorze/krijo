@@ -19,16 +19,16 @@
     "rushPct": 30
   },
   "care": {
-    "baza": 25,
-    "standard": 49,
-    "plus": 99
+    "baza": 100,
+    "standard": 150,
+    "plus": 250
   },
   "ai": {
     "days": 14,
     "extraPer100": 10,
-    "start": { "name": "Start", "eur": 190, "monthly": 29, "chats": 500 },
-    "rezervime": { "name": "Rezervime", "eur": 390, "monthly": 49, "chats": 1500 },
-    "pro": { "name": "Pro", "eur": 690, "monthly": 99, "chats": 5000 }
+    "start": { "name": "Start", "eur": 190, "monthly": 100, "chats": 500 },
+    "rezervime": { "name": "Rezervime", "eur": 390, "monthly": 150, "chats": 1500 },
+    "pro": { "name": "Pro", "eur": 690, "monthly": 250, "chats": 5000 }
   },
   "brand": { "logo": 120, "identity": 290 },
   "social": { "monthly": 150 },

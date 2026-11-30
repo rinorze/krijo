@@ -236,9 +236,9 @@ Pamja: një bisedë me asistentin në një faqe koncept. Pyetje e thjeshtë si "
 ```
 Asistent AI në faqen tuaj. U përgjigjet klientëve për orarin, çmimet dhe shërbimet, edhe kur ju jeni të zënë.
 
-Start: €190 + €29/muaj, deri 500 biseda në muaj.
-Rezervime: €390 + €49/muaj, deri 1.500 biseda.
-Pro: €690 + €99/muaj, deri 5.000 biseda.
+Start: €190 + €100/muaj, deri 500 biseda në muaj.
+Rezervime: €390 + €150/muaj, deri 1.500 biseda.
+Pro: €690 + €250/muaj, deri 5.000 biseda.
 
 Gati për 14 ditë. Çmimet pa TVSH.
 
@@ -425,7 +425,7 @@ https://krijo.studio/punet
 ```
 Asistenti AI u përgjigjet klientëve në faqen tuaj: orari, çmimet, shërbimet, rezervimet.
 
-Start €190 + €29/muaj (500 biseda), Rezervime €390 + €49/muaj (1.500 biseda), Pro €690 + €99/muaj (5.000 biseda). Gati për 14 ditë. Pa TVSH.
+Start €190 + €100/muaj (500 biseda), Rezervime €390 + €150/muaj (1.500 biseda), Pro €690 + €250/muaj (5.000 biseda). Gati për 14 ditë. Pa TVSH.
 
 https://krijo.studio/ai
 ```
@@ -545,7 +545,7 @@ Koncept ridizajni. Ridizajn nga €290.
 
 **7. Asistenti AI** · Reel 20 s
 Fjalia e parë: "Klienti shkruan në orën 23:00. Asistenti përgjigjet."
-Pjesët: pyetja → përgjigjja → paketat nga €190 + €29/muaj.
+Pjesët: pyetja → përgjigjja → paketat nga €190 + €100/muaj.
 
 ```
 Asistent AI për faqen tuaj, gati për 14 ditë. krijo.studio/ai
@@ -671,7 +671,7 @@ Koncept ridizajni, të dyja versionet të bëra nga ne si shembull. Ridizajn: �
 ```
 7. **Asistenti AI** · Ekran bisede · Buton: Learn more → /ai
 ```
-Asistent AI për faqen tuaj. U përgjigjet klientëve për orarin, çmimet dhe rezervimet. Nga €190 + €29/muaj, gati për 14 ditë. Pa TVSH.
+Asistent AI për faqen tuaj. U përgjigjet klientëve për orarin, çmimet dhe rezervimet. Nga €190 + €100/muaj, gati për 14 ditë. Pa TVSH.
 ```
 8. **Pagesa 50/50** · Grafikë · Buton: Learn more → /cmimet
 ```
