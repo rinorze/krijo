@@ -35,18 +35,23 @@ async function getJSON<T>(path: string): Promise<T | null> {
   }
 }
 
+// A failed read is kept for a minute, not an hour. Vercel builds can't reach the API, so every deploy starts from the
+// built-in copy with the chat hidden.
 export async function getContent(lang = "sq"): Promise<Content> {
   "use cache";
-  cacheLife("hours");
   cacheTag("content");
-  return (await getJSON<Content>(`/api/public/content?lang=${lang}`)) ?? {};
+  const c = await getJSON<Content>(`/api/public/content?lang=${lang}`);
+  if (c) cacheLife("hours");
+  else cacheLife("minutes");
+  return c ?? {};
 }
 
 export async function getSite(): Promise<SiteInfo> {
   "use cache";
-  cacheLife("hours");
   cacheTag("content");
   const s = await getJSON<SiteInfo>("/api/public/site");
+  if (s) cacheLife("hours");
+  else cacheLife("minutes");
   return s ? { ...FALLBACK_SITE, ...s, business: { ...FALLBACK_SITE.business, ...s.business } } : FALLBACK_SITE;
 }
 
