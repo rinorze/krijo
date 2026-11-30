@@ -645,19 +645,23 @@ textarea.ad-input {
 }
 .ov-tasks li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 6px 0;
 }
 .ov-tasks label {
-  flex: 1;
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
   cursor: pointer;
 }
-.ov-tasks input {
+.ov-tasks label input {
+  flex: none;
   width: 16px;
   height: 16px;
   accent-color: #0b2a5c;
@@ -666,8 +670,17 @@ textarea.ad-input {
   color: #9aa0a9;
   text-decoration: line-through;
 }
+.ov-tasks .ov-due {
+  flex: none;
+  width: 140px;
+}
 .ov-tasks .ad-x {
   opacity: 0;
+}
+@media (hover: none) {
+  .ov-tasks .ad-x {
+    opacity: 1;
+  }
 }
 .ov-tasks li:hover .ad-x,
 .ov-tasks .ad-x:focus-visible {

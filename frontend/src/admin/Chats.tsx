@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { adminApi, useAdmin } from "@/components/AdminProvider";
 import { Err, Head, Pill, Seg, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
-import { ago } from "@/lib/fmt";
+import { ago, waHref } from "@/lib/fmt";
 import { SAVED_REPLIES } from "./savedReplies";
 import "./Chats.css";
 
@@ -132,8 +132,7 @@ function Thread({ id, onBack, onChanged }: { id: number; onBack: () => void; onC
     }
   };
   const lastOwner = [...data.messages].reverse().find((m) => m.role === "owner")?.content ?? "";
-  const digits = data.contact_phone.replace(/[^\d]/g, "");
-  const wa = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(text || lastOwner)}` : "";
+  const wa = waHref(data.contact_phone, text || lastOwner);
 
   return (
     <div className="ch-thread ad-card">

@@ -97,7 +97,7 @@ class UseTemplateIn(BaseModel):
     currency: str = Field(default="EUR", pattern="^(EUR|ALL|MKD)$")
     founding_offer: bool = False
     name: str | None = Field(default=None, max_length=160)
-    add_subscription: bool = True
+    add_subscription: bool = False
 
 
 def _build_project(db: Session, t: ProjectTemplate, client: Client, body: UseTemplateIn) -> Project:
@@ -105,10 +105,11 @@ def _build_project(db: Session, t: ProjectTemplate, client: Client, body: UseTem
     if body.founding_offer:
         offer = lock_setting(db, "offer")
         val = dict(offer.value)
+        if val.get("used", 0) >= val.get("total", 10):
+            raise HTTPException(409, "Every founding spot is used, so the discount can't be applied.")
         price = round(price * (100 - int(val.get("pct", 20))) / 100)
-        if val.get("used", 0) < val.get("total", 10):
-            val["used"] = int(val.get("used", 0)) + 1
-            offer.value = val
+        val["used"] = int(val.get("used", 0)) + 1
+        offer.value = val
     p = Project(
         client_id=client.id,
         template_id=t.id,

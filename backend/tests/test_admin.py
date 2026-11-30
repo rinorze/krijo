@@ -1,7 +1,8 @@
 from datetime import date
 
 from app.cli import TEMPLATES
-from app.models import ProjectTemplate
+from app.models import Lead, ProjectTemplate
+from app.site_settings import lock_setting
 from tests.conftest import H
 
 
@@ -29,7 +30,7 @@ def test_template_creates_project_with_phases_and_progress(admin, db):
     db.commit()
     c = _client(admin)
     tpl = next(t for t in admin.get("/api/admin/templates").json() if t["name"] == "Website · Biznes")
-    p = admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-11-23", "founding_offer": True}, headers=H).json()
+    p = admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-11-23", "founding_offer": True, "add_subscription": True}, headers=H).json()
     assert p["value_eur"] == 392  # 490 − 20%
     assert p["due_date"] == "2026-12-07"
     assert [ph["name_sq"] for ph in p["phases"]][:3] == ["Brief", "Dizajni", "Ndërtimi"]
@@ -111,3 +112,70 @@ def test_invoice_email_hides_unfilled_bank_details(admin, monkeypatch):
     inv2 = admin.post("/api/admin/invoices", json=body, headers=H).json()
     admin.post(f"/api/admin/invoices/{inv2['id']}/send", headers=H)
     assert "XK05 0000" in sent[-1]
+
+
+def test_moving_a_lead_out_of_won_clears_the_win_date(admin, db):
+    lead = admin.post("/api/admin/leads", json={"business": "Hotel Kroni"}, headers=H).json()
+    admin.patch(f"/api/admin/leads/{lead['id']}", json={"stage": "won"}, headers=H)
+    assert db.get(Lead, lead["id"]).won_at is not None
+    admin.patch(f"/api/admin/leads/{lead['id']}", json={"stage": "proposal"}, headers=H)
+    db.expire_all()
+    assert db.get(Lead, lead["id"]).won_at is None
+
+
+def test_task_due_date_can_be_changed_and_cleared(admin):
+    t = admin.post("/api/admin/tasks", json={"title": "Dërgo ofertën"}, headers=H).json()
+    set_date = admin.patch(f"/api/admin/tasks/{t['id']}", json={"due_date": "2026-12-05"}, headers=H).json()
+    assert set_date["due_date"] == "2026-12-05"
+    ticked = admin.patch(f"/api/admin/tasks/{t['id']}", json={"done": True}, headers=H).json()
+    assert ticked["due_date"] == "2026-12-05"
+    cleared = admin.patch(f"/api/admin/tasks/{t['id']}", json={"due_date": None}, headers=H).json()
+    assert cleared["due_date"] is None
+
+
+def test_converting_a_lead_asks_before_using_or_duplicating_a_client(admin):
+    existing = _client(admin)
+    url = {}
+    for choice in ("link", "new"):
+        lead = admin.post("/api/admin/leads", json={"business": f"Vita {choice}", "email": "VITA@example.com "}, headers=H).json()
+        url[choice] = f"/api/admin/leads/{lead['id']}/convert"
+        asked = admin.post(url[choice], headers=H).json()
+        assert asked["client_id"] is None
+        assert [m["id"] for m in asked["matches"]] == [existing["id"]]
+        assert admin.get(f"/api/admin/leads/{lead['id']}").json()["stage"] == "new"
+        assert len(admin.get("/api/admin/clients").json()) == 1
+    assert admin.post(url["link"], json={"client_id": existing["id"]}, headers=H).json()["client_id"] == existing["id"]
+    assert len(admin.get("/api/admin/clients").json()) == 1
+    assert admin.post(url["new"], json={"new": True}, headers=H).json()["client_id"] != existing["id"]
+    assert len(admin.get("/api/admin/clients").json()) == 2
+
+
+def test_converted_german_lead_becomes_a_german_client(admin, client):
+    client.post("/api/public/leads", json={"name": "Anna", "email": "anna@example.com", "language": "de"})
+    lead = admin.get("/api/admin/leads").json()[0]
+    cid = admin.post(f"/api/admin/leads/{lead['id']}/convert", headers=H).json()["client_id"]
+    assert admin.get(f"/api/admin/clients/{cid}").json()["language"] == "de"
+    assert admin.patch(f"/api/admin/clients/{cid}", json={"language": "de"}, headers=H).status_code == 200
+
+
+def _template(admin, db):
+    db.add(ProjectTemplate(position=0, **next(t for t in TEMPLATES if t["name"] == "Website · Biznes")))
+    db.commit()
+    return admin.get("/api/admin/templates").json()[0]
+
+
+def test_monthly_plan_is_added_only_when_chosen(admin, db):
+    tpl, c = _template(admin, db), _client(admin)
+    r = admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-11-23"}, headers=H)
+    assert r.status_code == 200
+    assert admin.get(f"/api/admin/clients/{c['id']}").json()["subscriptions"] == []
+
+
+def test_founding_discount_stops_when_every_spot_is_used(admin, db):
+    tpl, c = _template(admin, db), _client(admin)
+    offer = lock_setting(db, "offer")
+    offer.value = {**offer.value, "total": 1, "used": 1}
+    db.commit()
+    r = admin.post(f"/api/admin/templates/{tpl['id']}/use", json={"client_id": c["id"], "start_date": "2026-11-23", "founding_offer": True}, headers=H)
+    assert r.status_code == 409
+    assert admin.get("/api/admin/projects").json() == []

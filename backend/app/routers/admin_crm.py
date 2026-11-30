@@ -141,6 +141,7 @@ class TaskIn(BaseModel):
 class TaskPatch(BaseModel):
     title: str | None = Field(default=None, max_length=200)
     done: bool | None = None
+    due_date: date | None = None  # sending null clears it
 
 
 @router.post("/tasks")
@@ -159,6 +160,8 @@ def patch_task(task_id: int, body: TaskPatch, db: Session = Depends(get_db)):
     if body.done is not None:
         t.done = body.done
         t.done_at = utcnow() if body.done else None
+    if "due_date" in body.model_fields_set:
+        t.due_date = body.due_date
     db.commit()
     return {"id": t.id, "title": t.title, "done": t.done, "due_date": iso(t.due_date)}
 
@@ -244,8 +247,7 @@ def patch_lead(lead_id: int, body: LeadPatch, request: Request, admin: AdminUser
     if "stage" in changes and changes["stage"] != lead.stage:
         old = lead.stage
         lead.activity.append(LeadActivity(text=f"Moved from {STAGE_NAMES[old]} to {STAGE_NAMES[changes['stage']]}"))
-        if changes["stage"] == "won":
-            lead.won_at = utcnow()
+        lead.won_at = utcnow() if changes["stage"] == "won" else None
         audit(db, _actor(admin), "lead.stage", f"Changed lead stage: {lead.business or lead.contact_name} → {STAGE_NAMES[changes['stage']]}", ip=client_ip(request))
     for k, v in changes.items():
         setattr(lead, k, v.upper() if k == "country" and v else v)
@@ -262,13 +264,49 @@ def delete_lead(lead_id: int, request: Request, admin: AdminUser = Depends(curre
     return {"ok": True}
 
 
+class ConvertIn(BaseModel):
+    client_id: int | None = None  # use this existing client
+    new: bool = False  # make a new client even if one has the same email
+
+
 @router.post("/leads/{lead_id}/convert")
-def convert_lead(lead_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
-    """Turn a lead into a client (and mark it won)."""
+def convert_lead(lead_id: int, request: Request, body: ConvertIn | None = None, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    """Turn a lead into a client (and mark it won). If clients share its email, the owner picks: anyone can type any
+    email in the form, so a lead is never linked to a client by itself."""
+    body = body or ConvertIn()
     lead = db.get(Lead, lead_id) or _404()
     if lead.client_id:
         return {"client_id": lead.client_id}
+    email = lead.email.strip().lower()
+    if email and not body.client_id and not body.new:
+        same = db.scalars(select(Client).where(func.lower(func.trim(Client.email)) == email).order_by(Client.id)).all()
+        if same:
+            return {"client_id": None, "matches": [{"id": m.id, "name": m.name, "status": m.status} for m in same]}
+    if body.client_id:
+        c = db.get(Client, body.client_id) or _404()
+    else:
+        c = _client_from(db, lead)
+    lead.client_id = c.id
+    if lead.stage != "won":
+        lead.stage = "won"
+        lead.won_at = utcnow()
+    how = "Linked to" if body.client_id else "Converted to"
+    lead.activity.append(LeadActivity(text=f"{how} client {c.name}"))
+    db.add(ClientActivity(client_id=c.id, text="Lead linked to this client" if body.client_id else "Client created from a lead"))
+    audit(
+        db,
+        _actor(admin),
+        "lead.link" if body.client_id else "client.create",
+        f"{how} client {c.name}: lead #{lead.id}",
+        ip=client_ip(request),
+    )
+    db.commit()
+    return {"client_id": c.id}
+
+
+def _client_from(db: Session, lead: Lead) -> Client:
     name = lead.business or lead.contact_name or f"Client {lead.id}"
+    lang = (lead.details or {}).get("language")
     c = Client(
         name=name,
         slug=unique_slug(db, Client, slugify(name)),
@@ -280,18 +318,11 @@ def convert_lead(lead_id: int, request: Request, admin: AdminUser = Depends(curr
         services=lead.service,
         status="onboarding",
         since=today_local(db),
+        language=lang if lang in ("sq", "en", "de") else "sq",
     )
     db.add(c)
     db.flush()
-    lead.client_id = c.id
-    if lead.stage != "won":
-        lead.stage = "won"
-        lead.won_at = utcnow()
-    lead.activity.append(LeadActivity(text=f"Converted to client {name}"))
-    db.add(ClientActivity(client_id=c.id, text="Client created from a lead"))
-    audit(db, _actor(admin), "client.create", f"Created client {name} from lead #{lead.id}", ip=client_ip(request))
-    db.commit()
-    return {"client_id": c.id}
+    return c
 
 
 # ---------------------------------------------------------------- clients
@@ -319,7 +350,7 @@ class ClientIn(BaseModel):
     since: date | None = None
     notes: str = Field(default="", max_length=4000)
     vat_registered: bool = False
-    language: str = Field(default="sq", pattern="^(sq|en|mk)$")
+    language: str = Field(default="sq", pattern="^(sq|en|de|mk)$")
     color: str = Field(default="#0B2A5C", pattern="^#[0-9A-Fa-f]{6}$")
 
 
@@ -335,7 +366,7 @@ class ClientPatch(BaseModel):
     since: date | None = None
     notes: str | None = Field(default=None, max_length=4000)
     vat_registered: bool | None = None
-    language: str | None = Field(default=None, pattern="^(sq|en|mk)$")
+    language: str | None = Field(default=None, pattern="^(sq|en|de|mk)$")
     color: str | None = Field(default=None, pattern="^#[0-9A-Fa-f]{6}$")
     portal_enabled: bool | None = None
     portal_show_invoices: bool | None = None

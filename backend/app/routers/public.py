@@ -148,6 +148,7 @@ class ChatIn(BaseModel):
     page: str = S(200)
     quick: str | None = Field(default=None, max_length=20)  # a quick-question id instead of free text
     lang: str = Field(default="sq", pattern="^(sq|en|de)$")  # the site language the visitor is on
+    after: int | None = Field(default=None, ge=0)  # how many messages the page already shows
 
 
 def _widget_chat(db: Session, token: str) -> ChatConversation:
@@ -167,6 +168,8 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
     if conv is None:
         conv = ChatConversation(token=new_token(), visitor=visitor, messages=[], channel=body.channel, page=body.page.strip())
         db.add(conv)
+    else:
+        SC.lock(db, conv)
     history = list(conv.messages or [])
     if len(history) >= 40:
         raise HTTPException(429, "Kjo bisedë u bë shumë e gjatë. Rifreskoni faqen për të nisur një të re.")
@@ -191,7 +194,7 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
     conv.last_seen_at = utcnow()
     if widget:
         conv.owner_unread = True
-    needs_contact = False
+    needs_contact = ask_ai = allow_model = False
     answer = ""
     if quick and quick["id"] == SC.PERSON_ID:
         added.append(SC.msg("assistant", quick["a"], "system", body.scenario))
@@ -207,19 +210,27 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
         allow_model = recent_hits(db, "chat-site", 86400) < get_settings().ai_daily_cap and (not widget or settings["ai_on"])
         if allow_model:
             record_hit(db, "chat-site")
-        answer = ai.reply(body.scenario, SC.ai_turns(history + added, body.scenario), allow_model=allow_model)
-        added.append(SC.msg("assistant", answer, "ai", body.scenario))
-        conv.ai_replies = (conv.ai_replies or 0) + 1
+        ask_ai = True
     if len(added) > 1:
         answer = added[-1]["content"]
     conv.messages = history + added
+    tell_owner = widget and conv.ai_paused and not quick
     db.commit()
-    if widget and conv.ai_paused and not quick:
+    if ask_ai:
+        # The question is saved and the row is free, so the owner can read it and reply while the AI writes.
+        text = ai.reply(body.scenario, SC.ai_turns(conv.messages, body.scenario), allow_model=allow_model)
+        SC.lock(db, conv)
+        if not (widget and conv.ai_paused):  # unless the owner took over meanwhile
+            answer = text
+            conv.messages = list(conv.messages) + [SC.msg("assistant", answer, "ai", body.scenario)]
+            conv.ai_replies = (conv.ai_replies or 0) + 1
+        db.commit()
+    if tell_owner:
         SC.owner_ping(db, conv, "message")
     return {
         "conversation": conv.token,
         "reply": answer,
-        "messages": [SC.public_view(m) for m in added],
+        "messages": SC.since(conv, len(history), body.after),
         "count": len(conv.messages),
         "needs_contact": needs_contact,
     }
@@ -247,6 +258,7 @@ class ChatContactIn(BaseModel):
     phone: str = S(40)
     note: str = S(500)
     hp: str = S(200)
+    after: int | None = Field(default=None, ge=0)
 
 
 @router.post("/chat/{token}/contact")
@@ -261,6 +273,7 @@ def chat_contact(token: str, body: ChatContactIn, request: Request, db: Session 
         raise HTTPException(422, "Shkruani emrin tuaj.")
     if not body.email and not body.phone.strip():
         raise HTTPException(422, "Na lini një email ose numër WhatsApp.")
+    SC.lock(db, conv)
     conv.contact_name = name
     conv.contact_email = str(body.email or "")
     conv.contact_phone = body.phone.strip()
@@ -270,6 +283,7 @@ def chat_contact(token: str, body: ChatContactIn, request: Request, db: Session 
     first = first_name(name)
     where = "email" if body.email else "WhatsApp"
     added = SC.msg("assistant", f"Faleminderit, {first}. Ju shkruajmë këtu ose në {where} sapo ta shohim.", "system")
+    start = len(conv.messages or [])
     conv.messages = list(conv.messages or []) + [added]
     lead = db.get(Lead, conv.lead_id) if conv.lead_id else None
     if lead is None:
@@ -293,7 +307,7 @@ def chat_contact(token: str, body: ChatContactIn, request: Request, db: Session 
             lead.details = {**(lead.details or {}), "note": body.note.strip()}
     db.commit()
     SC.owner_ping(db, conv, "contact")
-    return {"ok": True, "messages": [SC.public_view(added)], "count": len(conv.messages)}
+    return {"ok": True, "messages": SC.since(conv, start, body.after), "count": len(conv.messages)}
 
 
 # ---------------------------------------------------------------- site data

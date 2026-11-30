@@ -18,7 +18,7 @@ export type Client = {
   since: string | null;
   notes: string;
   vat_registered: boolean;
-  language: "sq" | "en" | "mk";
+  language: "sq" | "en" | "de" | "mk";
   color: string;
   mrr: number;
   subscriptions: Sub[];

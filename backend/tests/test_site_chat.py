@@ -1,13 +1,15 @@
 """The site chat bubble: quick answers, AI limits, the owner taking over, polling and asking for a person."""
 
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from app import ai, emails
 from app import site_chat as SC
-from app.db import utcnow
+from app.db import SessionLocal, utcnow
 from app.models import ChatConversation, Lead
 from app.site_settings import put_setting
 from tests.conftest import H
@@ -210,3 +212,80 @@ def test_greeting_skips_titles(client):
     token = client.post("/api/public/chat", json={"quick": "person", **W}).json()["conversation"]
     r = client.post(f"/api/public/chat/{token}/contact", json={"name": "Dr. Blerta Hoxha", "email": "b@example.com"})
     assert r.json()["messages"][0]["content"].startswith("Faleminderit, Blerta.")
+
+
+# ---------------------------------------------------------------- two people writing at once
+
+
+def _post_while_row_is_locked(db, conv, request):
+    """Run `request` while another writer is adding a message to the same chat, then let that writer finish."""
+    db.refresh(conv, with_for_update=True)
+    conv.messages = list(conv.messages) + [SC.msg("user", "Mesazhi tjetër", "user")]
+    db.flush()
+    with ThreadPoolExecutor(1) as pool:
+        job = pool.submit(request)
+        with SessionLocal() as other:
+            for _ in range(100):  # until the request is waiting for our row
+                if other.scalar(text("select count(*) from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'")):
+                    break
+                other.rollback()
+                time.sleep(0.05)
+            else:
+                pytest.fail("the request never reached the chat's row")
+        db.commit()
+        return job.result(timeout=10)
+
+
+def test_owner_reply_keeps_a_message_saved_at_the_same_moment(admin, db):
+    token = admin.post("/api/public/chat", json={"quick": "cmimi", **W}).json()["conversation"]
+    conv = _conv(db, token)
+    r = _post_while_row_is_locked(db, conv, lambda: admin.post(f"/api/admin/chats/{conv.id}/reply", json={"text": "Po ju shkruaj."}, headers=H))
+    assert r.status_code == 200, r.text
+    assert [m["content"] for m in _conv(db, token).messages[2:]] == ["Mesazhi tjetër", "Po ju shkruaj."]
+
+
+def test_visitor_message_keeps_a_message_saved_at_the_same_moment(client, db):
+    token = client.post("/api/public/chat", json={"quick": "cmimi", **W}).json()["conversation"]
+    r = _post_while_row_is_locked(db, _conv(db, token), lambda: client.post("/api/public/chat", json={"quick": "koha", "conversation": token, **W}))
+    assert r.status_code == 200, r.text
+    assert [m["source"] for m in _conv(db, token).messages] == ["user", "quick", "user", "user", "quick"]
+
+
+def test_asking_for_a_person_keeps_a_message_saved_at_the_same_moment(client, db, sent):
+    token = client.post("/api/public/chat", json={"quick": "cmimi", **W}).json()["conversation"]
+    r = _post_while_row_is_locked(
+        db, _conv(db, token), lambda: client.post(f"/api/public/chat/{token}/contact", json={"name": "Arta", "email": "arta@example.com"})
+    )
+    assert r.status_code == 200, r.text
+    assert [m["source"] for m in _conv(db, token).messages] == ["user", "quick", "user", "system"]
+
+
+def test_owner_reply_during_the_ai_answer_is_kept_and_replaces_it(admin, db, sent, monkeypatch):
+    token = admin.post("/api/public/chat", json={"quick": "koha", **W}).json()["conversation"]
+    chat_id = _conv(db, token).id
+
+    def slow_ai(*a, **k):
+        assert admin.post(f"/api/admin/chats/{chat_id}/reply", json={"text": "Jam këtu."}, headers=H).status_code == 200
+        return "Përgjigjja e AI"
+
+    monkeypatch.setattr(ai, "reply", slow_ai)
+    data = admin.post("/api/public/chat", json={"message": "A jeni aty?", "conversation": token, **W}).json()
+    assert [m["content"] for m in _conv(db, token).messages[2:]] == ["A jeni aty?", "Jam këtu."]
+    assert [m["content"] for m in data["messages"]] == ["A jeni aty?", "Jam këtu."]
+    assert data["reply"] == "" and data["count"] == 4
+    assert sent == []  # the owner has just answered: no "new message" email
+
+
+def test_sending_returns_owner_replies_the_visitor_has_not_seen(admin, db, sent):
+    token = admin.post("/api/public/chat", json={"quick": "koha", **W}).json()["conversation"]
+    admin.post(f"/api/admin/chats/{_conv(db, token).id}/reply", json={"text": "Jam këtu."}, headers=H)
+    data = admin.post("/api/public/chat", json={"message": "Faleminderit", "conversation": token, "after": 2, **W}).json()
+    assert [m["content"] for m in data["messages"]] == ["Jam këtu.", "Faleminderit"]
+    contact = admin.post(f"/api/public/chat/{token}/contact", json={"name": "Arta", "email": "arta@example.com", "after": 3}).json()
+    assert [m["source"] for m in contact["messages"]] == ["user", "system"]
+
+
+def test_a_chat_that_no_longer_exists_starts_again_from_the_first_message(client):
+    data = client.post("/api/public/chat", json={"quick": "cmimi", "conversation": "gone", "after": 12, **W}).json()
+    assert data["conversation"] != "gone"
+    assert [m["source"] for m in data["messages"]] == ["user", "quick"]

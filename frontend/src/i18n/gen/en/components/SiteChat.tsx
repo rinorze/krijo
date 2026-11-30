@@ -124,6 +124,14 @@ export default function SiteChat() {
   const input = useRef<HTMLTextAreaElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const countRef = useRef(0);
+  const sending = useRef(false);
+
+  // Every answer from the server is the end of the chat, up to `count`, so messages go in by position: none is added
+  // twice or skipped, even when the owner writes at the same moment.
+  const merge = useCallback((r: { messages: Msg[]; count: number }) => {
+    setMsgs((m) => m.slice(0, r.count - r.messages.length).concat(r.messages));
+    countRef.current = r.count;
+  }, []);
 
   const forget = useCallback(() => {
     save(null);
@@ -154,14 +162,13 @@ export default function SiteChat() {
     /* eslint-enable react-hooks/set-state-in-effect */
     api<PollResult>(`/api/public/chat/${encodeURIComponent(t)}?after=0`)
       .then((r) => {
-        setMsgs(r.messages);
-        countRef.current = r.count;
+        if (!sending.current && r.count > countRef.current) merge(r);
         save({ token: t!, seen: s });
       })
       .catch((e) => {
         if (e instanceof ApiError && e.status === 404) forget();
       });
-  }, [forget]);
+  }, [forget, merge]);
 
   useEffect(() => {
     const onHash = () => window.location.hash === "#chat" && setOpen(true);
@@ -185,15 +192,15 @@ export default function SiteChat() {
     const openedAt = now(); // opening the panel counts as activity, so polling starts fast
     const tick = async () => {
       if (stop) return;
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible" && !sending.current) {
         try {
           const r = await api<PollResult>(`/api/public/chat/${encodeURIComponent(token)}?after=${countRef.current}`);
           if (stop) return;
-          if (r.messages.length) {
-            setMsgs((m) => m.concat(r.messages));
+          // While a message is being sent, its own answer brings everything new.
+          if (!sending.current && r.count > countRef.current) {
+            merge(r);
             setLastActivity(now());
           }
-          countRef.current = r.count;
         } catch (e) {
           if (e instanceof ApiError && e.status === 404) return forget();
         }
@@ -205,7 +212,7 @@ export default function SiteChat() {
       stop = true;
       clearTimeout(timer);
     };
-  }, [open, token, lastActivity, forget]);
+  }, [open, token, lastActivity, forget, merge]);
 
   // Scroll to the newest message.
   useEffect(() => {
@@ -224,14 +231,14 @@ export default function SiteChat() {
     if (busy) return;
     const started = now();
     setBusy(true);
+    sending.current = true;
     setErr("");
     const optimistic: Msg | null = body.message ? { role: "user", content: body.message, source: "user", at: "" } : null;
     if (optimistic) setMsgs((m) => m.concat(optimistic));
     try {
-      const r = await api<SendResult>("/api/public/chat", { body: { ...body, conversation: token, channel: "widget", page: path, lang: ctx?.lang ?? "sq" } });
+      const r = await api<SendResult>("/api/public/chat", { body: { ...body, conversation: token, after: countRef.current, channel: "widget", page: path, lang: ctx?.lang ?? "sq" } });
       await pace(started, r.messages);
-      setMsgs((m) => (optimistic ? m.slice(0, -1) : m).concat(r.messages));
-      countRef.current = r.count;
+      merge(r);
       if (r.conversation !== token) setToken(r.conversation);
       save({ token: r.conversation, seen: r.count });
       if (r.needs_contact && !contactDone) setNeedsContact(true);
@@ -242,6 +249,7 @@ export default function SiteChat() {
       if (e instanceof ApiError && e.status === 404) forget();
       setErr(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
@@ -254,14 +262,14 @@ export default function SiteChat() {
     const isEmail = reach.includes("@");
     const started = now();
     setBusy(true);
+    sending.current = true;
     setContactErr("");
     try {
       const r = await api<{ messages: Msg[]; count: number }>(`/api/public/chat/${encodeURIComponent(token)}/contact`, {
-        body: { name: contact.name.trim(), email: isEmail ? reach : null, phone: isEmail ? "" : reach, note: contact.note.trim(), hp: "" },
+        body: { name: contact.name.trim(), email: isEmail ? reach : null, phone: isEmail ? "" : reach, note: contact.note.trim(), hp: "", after: countRef.current },
       });
       await pace(started, r.messages);
-      setMsgs((m) => m.concat(r.messages));
-      countRef.current = r.count;
+      merge(r);
       save({ token, seen: r.count });
       setNeedsContact(false);
       setContactDone(true);
@@ -269,6 +277,7 @@ export default function SiteChat() {
     } catch (e) {
       setContactErr(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }

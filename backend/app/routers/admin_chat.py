@@ -82,6 +82,7 @@ def reply(chat_id: int, body: ReplyIn, db: Session = Depends(get_db)):
     text = body.text.strip()
     if not text:
         raise HTTPException(422, "Write a reply first.")
+    SC.lock(db, conv)
     conv.messages = list(conv.messages or []) + [SC.msg("owner", text, "owner")]
     conv.ai_paused = True
     conv.owner_unread = False

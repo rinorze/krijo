@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Kpi, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
-import { date, dayKey, eur, money } from "@/lib/fmt";
+import { date, dayKey, eur, money, waHref } from "@/lib/fmt";
 import { CLIENT_STATUS, COUNTRY_NAME, type Client, type ClientStatus } from "./types";
 
 type Form = {
@@ -18,7 +18,7 @@ type Form = {
   since: string;
   notes: string;
   vat_registered: boolean;
-  language: "sq" | "en" | "mk";
+  language: "sq" | "en" | "de" | "mk";
 };
 const blank: Form = {
   name: "",
@@ -208,7 +208,15 @@ function ClientPanel({ id, onClose, onChange }: { id: number; onClose: () => voi
         <dt>Email</dt>
         <dd>{c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : "—"}</dd>
         <dt>Phone</dt>
-        <dd>{c.phone ? <a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a> : "—"}</dd>
+        <dd>
+          {waHref(c.phone) ? (
+            <a href={waHref(c.phone)} target="_blank" rel="noreferrer noopener" title="Open in WhatsApp">
+              {c.phone}
+            </a>
+          ) : (
+            c.phone || "—"
+          )}
+        </dd>
         <dt>Location</dt>
         <dd>{[c.city, COUNTRY_NAME[c.country]].filter(Boolean).join(", ") || "—"}</dd>
         <dt>Services</dt>
@@ -216,7 +224,7 @@ function ClientPanel({ id, onClose, onChange }: { id: number; onClose: () => voi
         <dt>Client since</dt>
         <dd>{date(c.since)}</dd>
         <dt>Language</dt>
-        <dd>{{ sq: "Albanian", en: "English", mk: "Macedonian" }[c.language]}</dd>
+        <dd>{{ sq: "Albanian", en: "English", de: "German", mk: "Macedonian" }[c.language]}</dd>
         <dt>VAT</dt>
         <dd>{c.vat_registered ? "VAT registered" : "Not VAT registered"}</dd>
       </dl>
@@ -433,6 +441,7 @@ function ClientModal({
             <select className="ad-input" {...bind("language")}>
               <option value="sq">Albanian</option>
               <option value="en">English</option>
+              <option value="de">German</option>
               <option value="mk">Macedonian</option>
             </select>
           </Field>

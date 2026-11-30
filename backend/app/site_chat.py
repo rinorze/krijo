@@ -49,6 +49,17 @@ def msg(role: str, content: str, source: str, scenario: str = "krijo") -> dict:
     return {"role": role, "content": content, "source": source, "scenario": scenario, "at": utcnow().isoformat()}
 
 
+def lock(db: Session, conv: ChatConversation) -> None:
+    """Reload this chat and hold its row until commit. Messages are one JSON list, so call this before adding to it:
+    two people writing at once would otherwise overwrite each other. Never hold it while the AI answers."""
+    db.refresh(conv, with_for_update=True)
+
+
+def since(conv: ChatConversation, start: int, after: int | None) -> list[dict]:
+    """The messages to send back: from `start`, or earlier if the visitor's page has only shown `after` of them."""
+    return [public_view(m) for m in conv.messages[start if after is None else min(start, after) :]]
+
+
 def public_view(m: dict) -> dict:
     role = m.get("role", "user")
     return {"role": role, "content": m.get("content", ""), "source": m.get("source") or _DEFAULT_SOURCE.get(role, "ai"), "at": m.get("at", "")}
