@@ -96,7 +96,7 @@ function UseTemplate({ t, clientId, offer, onClose, onDone }: { t: Template; cli
   const clients = useLoad<Client[]>("/api/admin/clients");
   const act = useAction();
   const offerOpen = !!offer?.on && offer.left > 0;
-  const [f, setF] = useState({ client_id: clientId, name: t.name, start_date: dayKey(new Date()), currency: "EUR", founding_offer: false, add_subscription: true });
+  const [f, setF] = useState({ client_id: clientId, name: t.name, start_date: dayKey(new Date()), currency: "EUR", founding_offer: false, add_subscription: false });
   // Default the currency to the client's country whenever the chosen client (or the client list) changes.
   const chosen = clients.data?.find((x) => String(x.id) === f.client_id);
   const [currencyFor, setCurrencyFor] = useState<number | null>(null);

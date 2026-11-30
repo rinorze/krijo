@@ -54,15 +54,16 @@ export default function Overview() {
       reload();
     }
   };
-  const toggle = async (t: Task) => {
-    if (!data) return;
-    set({ ...data, tasks: data.tasks.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)) });
-    await act.run(() => adminApi(`/api/admin/tasks/${t.id}`, { method: "PATCH", body: { done: !t.done } }));
+  const put = (id: number, change: Partial<Task>) => set((d) => d && { ...d, tasks: d.tasks.map((x) => (x.id === id ? { ...x, ...change } : x)) });
+  // Shows the change right away and puts the old value back if it wasn't saved.
+  const edit = async (t: Task, change: Partial<Task>, old: Partial<Task>) => {
+    put(t.id, change);
+    const r = await act.run(() => adminApi(`/api/admin/tasks/${t.id}`, { method: "PATCH", body: change }));
+    if (!r) put(t.id, old);
   };
   const remove = async (t: Task) => {
-    if (!data) return;
-    set({ ...data, tasks: data.tasks.filter((x) => x.id !== t.id) });
-    await act.run(() => adminApi(`/api/admin/tasks/${t.id}`, { method: "DELETE" }));
+    const r = await act.run(() => adminApi(`/api/admin/tasks/${t.id}`, { method: "DELETE" }));
+    if (r) set((d) => d && { ...d, tasks: d.tasks.filter((x) => x.id !== t.id) });
   };
 
   const k = data?.kpis;
@@ -115,6 +116,7 @@ export default function Overview() {
                       <Link href={`/admin/projects?id=${d.id}`} className="ov-main">
                         <span>{d.name}</span>
                       </Link>
+                      {d.due_date < data.today && <Pill tone="red">Late</Pill>}
                     </li>
                   ))}
                 </ul>
@@ -143,9 +145,22 @@ export default function Overview() {
                   {data.tasks.map((t) => (
                     <li key={t.id} className={t.done ? "done" : ""}>
                       <label>
-                        <input type="checkbox" checked={t.done} onChange={() => void toggle(t)} />
+                        <input type="checkbox" checked={t.done} onChange={() => void edit(t, { done: !t.done }, { done: t.done })} />
                         <span>{t.title}</span>
                       </label>
+                      <input
+                        className="ad-input ov-due"
+                        type="date"
+                        aria-label={`Due date for ${t.title}`}
+                        key={t.due_date}
+                        defaultValue={t.due_date ?? ""}
+                        onBlur={(e) => {
+                          // Saved on leaving the box: a half-typed date reads as empty and must not clear the saved one.
+                          if (e.target.validity.badInput) e.target.value = t.due_date ?? "";
+                          const due = e.target.value || null;
+                          if (due !== t.due_date) void edit(t, { due_date: due }, { due_date: t.due_date });
+                        }}
+                      />
                       <button type="button" className="ad-x" aria-label={`Delete task ${t.title}`} onClick={() => void remove(t)}>
                         ×
                       </button>

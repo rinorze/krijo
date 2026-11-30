@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
-import { ago, date, eur } from "@/lib/fmt";
+import { ago, date, eur, waHref } from "@/lib/fmt";
 
 // The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
 type Estimate = {
@@ -44,6 +44,7 @@ type Lead = {
   client_id: number | null;
   activity?: { at: string; text: string }[];
 };
+type Match = { id: number; name: string; status: string };
 type Stage = "new" | "contacted" | "audit" | "proposal" | "won" | "lost";
 
 const STAGES: [Stage, string][] = [
@@ -210,7 +211,14 @@ function LeadPanel({
   const one = useLoad<Lead>(`/api/admin/leads/${id}`);
   const act = useAction();
   const [edit, setEdit] = useState<Form | null>(null);
+  const [matches, setMatches] = useState<Match[]>([]); // clients with the same email, for the owner to choose from
   const l = one.data;
+
+  const convert = async (body: { client_id?: number; new?: boolean } = {}) => {
+    const r = await act.run(() => adminApi<{ client_id: number | null; matches?: Match[] }>(`/api/admin/leads/${id}/convert`, { body }));
+    if (r?.client_id) onClient(r.client_id);
+    else if (r) setMatches(r.matches ?? []);
+  };
 
   const save = async (patch: Record<string, unknown>, ok: string) => {
     const r = await act.run(() => adminApi<Lead>(`/api/admin/leads/${id}`, { method: "PATCH", body: patch }), ok);
@@ -277,7 +285,15 @@ function LeadPanel({
             <dt>Email</dt>
             <dd>{l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : "—"}</dd>
             <dt>Phone</dt>
-            <dd>{l.phone ? <a href={`tel:${l.phone.replace(/\s/g, "")}`}>{l.phone}</a> : "—"}</dd>
+            <dd>
+              {waHref(l.phone) ? (
+                <a href={waHref(l.phone)} target="_blank" rel="noreferrer noopener" title="Open in WhatsApp">
+                  {l.phone}
+                </a>
+              ) : (
+                l.phone || "—"
+              )}
+            </dd>
             <dt>Location</dt>
             <dd>{[l.city, COUNTRY_NAME[l.country] ?? l.country].filter(Boolean).join(", ") || "—"}</dd>
             <dt>Service</dt>
@@ -415,16 +431,22 @@ function LeadPanel({
               Start a project from a template
             </a>
           </>
+        ) : matches.length ? (
+          <div role="group" aria-label="Choose a client" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
+            <p role="status" style={{ margin: 0, fontSize: 14 }}>
+              A client already uses this email. Check that it&apos;s the same person before you link them.
+            </p>
+            {matches.map((m) => (
+              <button key={m.id} type="button" className="ad-btn sm" disabled={act.busy} onClick={() => convert({ client_id: m.id })}>
+                Use {m.name}
+              </button>
+            ))}
+            <button type="button" className="ad-btn sm sec" disabled={act.busy} onClick={() => convert({ new: true })}>
+              Make a new client
+            </button>
+          </div>
         ) : (
-          <button
-            type="button"
-            className="ad-btn"
-            disabled={act.busy}
-            onClick={async () => {
-              const r = await act.run(() => adminApi<{ client_id: number }>(`/api/admin/leads/${id}/convert`, { method: "POST" }), "Client created");
-              if (r) onClient(r.client_id);
-            }}
-          >
+          <button type="button" className="ad-btn" disabled={act.busy} onClick={() => convert()}>
             Convert to client
           </button>
         )}

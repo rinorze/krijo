@@ -47,3 +47,12 @@ export function initials(name?: string | null): string {
 }
 
 export const CHANNEL: Record<string, string> = { video: "Video", phone: "Phone", office: "In office" };
+
+/** WhatsApp link for a phone number, or "" when the country code is missing (a local 044… could open the wrong person's chat). */
+export function waHref(phone: string, text = ""): string {
+  const p = phone.trim().replace(/\(0\)/g, "");
+  const d = p.replace(/\D/g, "");
+  const full = p.startsWith("+") ? d : d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "" : d;
+  if (full.length < 10 || full.length > 15) return "";
+  return `https://wa.me/${full}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
