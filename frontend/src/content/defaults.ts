@@ -21,7 +21,7 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Uebsajte që sjellin klientë,|jo vetëm vizita.",
-    sub: "Studio e vogël nga Vushtrria. Krijojmë uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks dhe afat të shkruar: 7 deri 21 ditë, sipas paketës.",
+    sub: "Uebsajte, logo dhe chatbotë AI për biznesin tuaj.",
     cta: "Kërko auditim falas",
     seoT: "Krijo Studio · Uebsajte, brend dhe AI për biznese",
     seoD: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",

@@ -22,7 +22,7 @@ export const PAGES: { id: PageId; name: string; path: string }[] = [
 export const DEFAULTS: Record<PageId, PageCopy> = {
   home: {
     h: "Websites that bring customers,|not just visits.",
-    sub: "A small studio from Vushtrri. We create websites, logos, rebrands, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia, with a fixed price and a written timeline: 7 to 21 days, depending on the package.",
+    sub: "Websites, logos and AI chatbots for your business.",
     cta: "Get a free audit",
     seoT: "Krijo Studio · Websites, branding and AI for businesses",
     seoD: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia. Fixed price, written timeline, from 7 days.",
