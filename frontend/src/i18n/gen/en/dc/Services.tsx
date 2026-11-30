@@ -4,19 +4,28 @@
  
 // Generated from docs/design-canvas/Services.dc.html, then edited by hand where the page talks to the API.
 import Arrow from "@/components/Arrow";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
+import { flushSync } from "react-dom";
 import { A, DCLogic, on, useDC } from "@/dc/runtime";
 import { HeroTitle, useCopy } from "@/components/SiteProvider";
 import SiteNav from "@/i18n/gen/en/dc/SiteNav";
 import SiteFooter from "@/i18n/gen/en/dc/SiteFooter";
+import ServiceScene from "@/i18n/gen/en/dc/ServiceScenes";
 import { PR, eur } from "@/i18n/gen/en/content/prices";
 import "@/dc/Services.css";
 
+// The contact form's names for each service and its packages, in the same order as below (see ProjectForm.tsx).
+// i18n: keep
+const ASK = {
+  web: ["Uebsajt", "Start", "Biznes"],
+  shop: ["Dyqan online", "Dyqan", "Me porosi"],
+  ai: ["AI chatbot", "Start", "Rezervime", "Pro"],
+  brand: ["Logo dhe brend", "Logo", "Identitet"],
+  social: ["Rrjete sociale", "Sociale"],
+  seo: ["Google dhe SEO", "Google Start", "SEO mujor"],
+};
+
 export class Logic extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { svc: "web" };
-  }
   renderVals() {
     const W = (o) =>
       Array.isArray(o)
@@ -29,7 +38,6 @@ export class Logic extends DCLogic {
     return W(this._rv());
   }
   _rv() {
-    const st = this.state;
     const P = (n, p, u, d, f, hot) => ({ n, p, u, d, f, hot: !!hot });
     const S = {
       web: {
@@ -80,9 +88,7 @@ export class Logic extends DCLogic {
           "Catalogue with filters and search",
           "Card payment or cash on delivery",
           "Delivery KS · AL · MK with prices",
-          "Automatic invoices",
           "Stock and orders in one dashboard",
-          "Emails for abandoned carts",
         ],
         ph: [
           ["Days 1–3", "Plan and catalogue"],
@@ -144,6 +150,12 @@ export class Logic extends DCLogic {
             ["2 channels", "Automatic reminders", "Up to " + PR.ai.rezervime.chats.toLocaleString("en-GB") + " chats / month"],
             1,
           ),
+          P("Pro", eur(PR.ai.pro.eur), "+ " + eur(PR.ai.pro.monthly) + " / month", "For shops and businesses with many channels.", [
+            "Everything in Bookings",
+            "All channels",
+            "Connection to a CRM, shop or POS",
+            "Up to " + PR.ai.pro.chats.toLocaleString("en-GB") + " chats / month",
+          ]),
         ],
         more: "/ai",
         moreLabel: "Try the AI demo",
@@ -260,7 +272,6 @@ export class Logic extends DCLogic {
         moreLabel: "Read the guide",
       },
     };
-    const s = S[st.svc];
     const fmt = (v) => "€" + v;
     const C = [
       [
@@ -306,29 +317,7 @@ export class Logic extends DCLogic {
       ],
     ];
     return {
-      tab: st.svc,
-      tabs: Object.entries(S).map(([k, v], i, all) => ({
-        k,
-        n: v.n,
-        p: v.p,
-        on: st.svc === k ? "true" : "false",
-        pick: () => {
-          this.setState({ svc: k });
-          // on phones and tablets the details sit below the list, so bring them into view
-          if (!window.matchMedia("(max-width: 900px)").matches) return;
-          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          document.getElementById("svc-panel")?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-        },
-        move: (e) => {
-          const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
-          if (to === undefined) return;
-          e.preventDefault();
-          const next = all[(to + all.length) % all.length][0];
-          this.setState({ svc: next });
-          document.getElementById("svc-" + next)?.focus();
-        },
-      })),
-      s: { ...s, ph: s.ph.map(([d, n]) => ({ d, n })), inc: s.inc.map((t) => ({ t })) },
+      services: Object.entries(S).map(([k, v]) => ({ ...v, k, ph: v.ph.map(([d, n]) => ({ d, n })) })),
       basics: [
         ["HTTPS and security", "SSL certificate and spam protection on every form.", "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"],
         ["Ready for phones", "We design for the phone first, then for the computer.", "M7 2h10v20H7zM11 18h2"],
@@ -372,6 +361,147 @@ export class Logic extends DCLogic {
   }
 }
 
+/** The packages of one service: choose one, and its details and the request button change with it. */
+function ServicePacks({ s }: any) {
+  const many = s.packs.length > 1;
+  const [pick, setPick] = useState(() =>
+    Math.max(
+      0,
+      s.packs.findIndex((p: any) => p.hot),
+    ),
+  );
+  const p = s.packs[pick];
+  const [service, ...plans] = ASK[s.k];
+  return (
+    <div className="sg-ex">
+      <div className="sg-os" role="radiogroup" aria-label={s.packsT}>
+        {s.packs.map((x: any, i: number) => (
+          <label className={i === pick ? "sg-o on" : "sg-o"} key={i}>
+            <input type="radio" name={"pack-" + s.k} checked={i === pick} onChange={() => setPick(i)} />
+            <span>
+              <b>{x.n}</b>
+              {many && x.hot && <em>Recommended</em>}
+              <span className="sm">{x.d}</span>
+            </span>
+            <span className="sg-op">
+              <b>{x.p}</b>
+              <span className="xs">{x.u}</span>
+            </span>
+          </label>
+        ))}
+        <span className="xs">Prices exclude VAT. If VAT applies, you see it in the quote.</span>
+      </div>
+      <div className="sg-ep">
+        <h4 aria-live="polite">{p.n}</h4>
+        <div className="sg-cks">
+          {p.f.map((f: any) => (
+            <span className="ck" key={f.t}>
+              {f.t}
+            </span>
+          ))}
+        </div>
+        <div className="sg-cta">
+          <A className="btn lg" href={"/kontakt?sherbimi=" + encodeURIComponent(service) + "&paketa=" + encodeURIComponent(plans[pick])}>
+            <span>{s.quote + ": " + p.n}</span>
+          </A>
+          <A className="btn w lg" href={s.more}>
+            {s.moreLabel}
+          </A>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Six pictures. A click opens that service's packages. Each service's packages come right after its picture in the page,
+ * so Tab moves into them; the grid's dense flow shows them below the whole row on computers.
+ */
+function ServiceGallery({ list }: any) {
+  const [open, setOpen] = useState("");
+  const toggle = (k: string) => {
+    const tile = document.getElementById("svc-" + k);
+    const next = open === k ? "" : k;
+    const was = tile.getBoundingClientRect().top;
+    flushSync(() => setOpen(next));
+    // closing packages higher up moves the page, so keep this picture where it was
+    window.scrollBy({ top: tile.getBoundingClientRect().top - was, behavior: "instant" });
+    if (!next) return;
+    const late = document.getElementById("svc-" + k + "-d").getBoundingClientRect().top - window.innerHeight * 0.55;
+    if (late <= 0) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: late, behavior: calm ? "instant" : "smooth" });
+  };
+  const close = () => {
+    const tile = document.getElementById("svc-" + open);
+    toggle(open);
+    tile.focus();
+  };
+  return (
+    <div
+      className="sg"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) close();
+      }}
+    >
+      {list.map((s: any) => (
+        <Fragment key={s.k}>
+          <button
+            id={"svc-" + s.k}
+            className="sg-t"
+            type="button"
+            aria-expanded={open === s.k}
+            aria-controls={"svc-" + s.k + "-d"}
+            onClick={() => toggle(s.k)}
+          >
+            <ServiceScene k={s.k} />
+            <span className="sg-c">
+              <b>{s.n}</b>
+              <span>{s.p}</span>
+            </span>
+            <span className="sg-s">{s.title}</span>
+          </button>
+          <div className="sg-d" id={"svc-" + s.k + "-d"} role="region" aria-labelledby={"svc-" + s.k + "-h"} hidden={open !== s.k}>
+            <div className="sg-dh">
+              <div>
+                <h3 id={"svc-" + s.k + "-h"}>{s.title}</h3>
+                <p className="p">{s.d}</p>
+              </div>
+              <button type="button" className="sg-x" onClick={close}>
+                Close
+</button>
+            </div>
+            <ServicePacks s={s} />
+            <div className="sg-more">
+              <div>
+                <h4>What's included</h4>
+                <div className="sg-cks">
+                  {s.inc.map((x: any) => (
+                    <span className="ck" key={x.t}>
+                      {x.t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h4>How we work</h4>
+                <ol className="sg-ph">
+                  {s.ph.map((x: any) => (
+                    <li key={x.n}>
+                      <span>{x.d}</span>
+                      {x.n}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 export default function Services(props: any) {
   const $v: any = useDC(Logic, props);
   const { t, ed } = useCopy("services");
@@ -409,90 +539,8 @@ export default function Services(props: any) {
 </A>
             </div>
           </section>{" "}
-          <section className="svcs">
-            <div className="svc-list" role="tablist" aria-orientation="vertical" aria-label={"Services"}>
-              {($v.tabs ?? []).map((t: any) => (
-                <button
-                  key={t.k}
-                  id={"svc-" + t.k}
-                  className="svc"
-                  type="button"
-                  role="tab"
-                  aria-selected={t.on}
-                  aria-controls="svc-panel"
-                  tabIndex={on(t.on) ? 0 : -1}
-                  onClick={t.pick}
-                  onKeyDown={t.move}
-                >
-                  <span className="svc-n">{t.n}</span>
-                  <span className="svc-p">{t.p}</span>
-                </button>
-              ))}
-            </div>
-            <div className="svc-panel" id="svc-panel" role="tabpanel" aria-labelledby={"svc-" + $v.tab}>
-              <div className="svc-intro">
-                <span className="tag">{$v.s.who}</span>
-                <h2 className="h2">{$v.s.title}</h2>
-                <p className="p">{$v.s.d}</p>
-                <div className="svc-cta">
-                  <A className="btn" href="/kontakt">
-                    <span>
-                      {$v.s.quote}
-                    </span>
-                  </A>
-                  <A className="btn w" href={$v.s.more}>
-                    {$v.s.moreLabel}
-                  </A>
-                </div>
-              </div>
-              <div className="svc-part">
-                <h3>{$v.s.packsT}</h3>
-                <div className="rule packs">
-                  {($v.s.packs ?? []).map((k: any, k$i: number) => (
-                    <div className={on(k.hot) ? "pack hot" : "pack"} key={k$i}>
-                      <div className="pack-n">
-                        <b>{k.n}</b>
-                        {on(k.hot) && <span className="tag">Recommended</span>}
-                      </div>
-                      <div className="pack-p">
-                        <b>{k.p}</b>
-                        <span className="xs">{k.u}</span>
-                      </div>
-                      <span className="sm">{k.d}</span>
-                      <div className="pack-f">
-                        {(k.f ?? []).map((f: any, f$i: number) => (
-                          <span className="ck" key={f$i}>
-                            {f.t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <span className="xs">Prices exclude VAT. If VAT applies, you see it in the quote.</span>
-              </div>
-              <div className="svc-part">
-                <h3>What's included</h3>
-                <div className="svc-inc">
-                  {($v.s.inc ?? []).map((x: any, x$i: number) => (
-                    <span className="ck" key={x$i}>
-                      {x.t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="svc-part">
-                <h3>How we work</h3>
-                <div className="steps4">
-                  {($v.s.ph ?? []).map((p: any, p$i: number) => (
-                    <div key={p$i}>
-                      <span className="steps4-d">{p.d}</span>
-                      <span>{p.n}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <section className="svcs" aria-label={"Services"}>
+            <ServiceGallery list={$v.services} />
           </section>{" "}
           <section className="sec">
             <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "720px", marginBottom: "48px" }}>

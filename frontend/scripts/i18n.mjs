@@ -24,6 +24,7 @@ export const LANGS = {
 const FILES = [
   "dc/Main.tsx",
   "dc/Services.tsx",
+  "dc/ServiceScenes.tsx",
   "dc/Ai.tsx",
   "dc/Pricing.tsx",
   "dc/Work.tsx",
