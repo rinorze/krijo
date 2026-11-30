@@ -80,8 +80,8 @@ DEFAULTS: dict[str, dict[str, Any]] = {
             {
                 "id": "chatbot",
                 "q": "Chatbot AI për biznesin tim",
-                "a": "Një asistent AI u përgjigjet klientëve tuaj në faqe, në çdo orë. Paketat: Start €190 + €29/muaj, "
-                "Rezervime €390 + €49/muaj, Pro €690 + €99/muaj. Gati për rreth 14 ditë. Provojeni: krijo.studio/ai",
+                "a": "Një asistent AI u përgjigjet klientëve tuaj në faqe, në çdo orë. Paketat: Start €190 + €100/muaj, "
+                "Rezervime €390 + €150/muaj, Pro €690 + €250/muaj. Gati për rreth 14 ditë. Provojeni: krijo.studio/ai",
             },
         ],
     },

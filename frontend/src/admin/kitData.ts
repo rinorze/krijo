@@ -192,8 +192,8 @@ Dyqan online (deri në 50 produkte): €790
 Ridizajn uebsajti: €290
 Logo / identitet i plotë: €120 / €290
 Google Business dhe SEO lokale: €80
-Asistent AI Start: €190 + €29/muaj
-Mirëmbajtje e uebsajtit: nga €25/muaj`,
+Asistent AI Start: €190 + €100/muaj
+Mirëmbajtje e uebsajtit: nga €100/muaj`,
       },
       {
         label: "First update post",

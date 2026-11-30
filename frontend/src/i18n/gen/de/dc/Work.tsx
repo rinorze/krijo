@@ -600,30 +600,26 @@ export default function Work(props: any) {
             </>
           )}
           <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "380px minmax(0, 1fr)", gap: "56px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  Der Standard
-</span>{" "}
-                <h2 className="h2" style={{ fontSize: "40px" }}>
+            <div className="std">
+              <div className="std-h">
+                <span className="tag">Der Standard</span>
+                <h2 className="h2">
                   {"Jedes Projekt durchläuft "}
                   <span className="g">dieselbe Prüfung.</span>
-                </h2>{" "}
+                </h2>
                 <p className="p">Diese Punkte prüfen wir vor dem Launch. Die Zahlen sind Ziele, keine Garantien.</p>
-              </div>{" "}
-              <div className="rule" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
-                {($v.std ?? []).map((s: any, s$i: number) => (
-                  <Fragment key={s$i}>
-                    <div
-                      style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "8px", boxShadow: "inset 2px 0 0 #386BE5" }}
-                    >
-                      <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{s.v}</span>
-                      <span style={{ fontSize: "15px", fontWeight: "600" }}>{s.h}</span>
-                      <span className="sm">{s.p}</span>
-                    </div>
-                  </Fragment>
-                ))}
               </div>
+              <ul className="std-l">
+                {($v.std ?? []).map((s: any, s$i: number) => (
+                  <li key={s$i}>
+                    <span className="std-v">{s.v}</span>
+                    <span className="std-t">
+                      <b>{s.h}</b>
+                      <span className="sm">{s.p}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         </main>{" "}

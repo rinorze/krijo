@@ -91,3 +91,28 @@ def test_the_assistant_names_no_fixed_payment_method():
 
 def test_the_assistant_promises_no_reply_time():
     assert not [text for text in _assistant_texts() if re.search(r"përgjigje brenda \d", text.lower())]
+
+
+def test_every_monthly_price_starts_at_100():
+    from app.cli import TEMPLATES
+
+    care, a = PRICES["care"], PRICES["ai"]
+    assert [care["baza"], care["standard"], care["plus"]] == [100, 150, 250]
+    assert [a[k]["monthly"] for k in ("start", "rezervime", "pro")] == [100, 150, 250]
+    assert PRICES["social"]["monthly"] >= 100 and PRICES["google"]["seoMonthly"] >= 100
+    low = [t["name"] for t in TEMPLATES if 0 < t["monthly_eur"] < 100]
+    assert not low, f"project templates below 100 a month: {low}"
+
+
+def test_scripted_chat_and_brand_kit_quote_the_site_prices():
+    from app.ai import FALLBACK_RULES
+
+    a = PRICES["ai"]
+    plans = [f"{a[k]['name']} {eur(a[k]['eur'])} + {eur(a[k]['monthly'])}/muaj" for k in ("start", "rezervime", "pro")]
+    rules = " ".join(text for _, text in FALLBACK_RULES)
+    kit = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "admin" / "kitData.ts").read_text("utf-8")
+    care_from = f"nga {eur(PRICES['care']['baza'])}/muaj"
+    assert all(p in rules for p in plans)
+    assert f"Chatbot-i AI nga {eur(a['start']['eur'])} + {eur(a['start']['monthly'])}/muaj" in rules
+    assert plans[0].replace(" ", ": ", 1) in kit and care_from in kit
+    assert f"Mirëmbajtje opsionale {care_from}" in KRIJO_FACTS

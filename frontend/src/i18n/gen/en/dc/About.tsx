@@ -16,10 +16,10 @@ export class Logic extends DCLogic {
   renderVals() {
     return {
       nums: [
-        { v: "2026", l: "The year we started" },
-        { v: "2", l: "Working languages: Albanian and English" },
-        { v: "10", l: "Places for founding clients" },
-        { v: "1", l: "Person on your project, start to finish" },
+        { l: "Founded", v: "2026" },
+        { l: "Working languages", v: "Albanian and English" },
+        { l: "For founding clients", v: "10 places" },
+        { l: "In every project", v: "One person" },
       ],
       values: [
         {
@@ -104,24 +104,14 @@ export default function About(props: any) {
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
-            <div className="rule nums" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
+            <dl className="facts">
               {($v.nums ?? []).map((n: any, n$i: number) => (
-                <Fragment key={n$i}>
-                  <div
-                    style={{
-                      padding: "26px 24px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "6px",
-                      boxShadow: "inset 2px 0 0 #386BE5",
-                    }}
-                  >
-                    <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{n.v}</span>
-                    <span className="sm">{n.l}</span>
-                  </div>
-                </Fragment>
+                <div key={n$i}>
+                  <dt>{n.l}</dt>
+                  <dd>{n.v}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </section>{" "}
           <section className="sec" style={{ background: "#FAFAFB" }}>
             <div style={{ maxWidth: "680px", margin: "0 auto" }}>

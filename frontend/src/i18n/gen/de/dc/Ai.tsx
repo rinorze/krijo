@@ -794,7 +794,7 @@ export default function Ai(props: any) {
                       <span>Nachrichten pro Tag</span>
                       <span style={{ color: "#2458B3" }}>{$v.msg}</span>
                     </span>
-                    <input className="rng" type="range" min="10" max="200" step="5" value={$v.msg ?? ""} onChange={$v.setMsg} />
+                    <input className="rng" type="range" min="10" max="200" step="5" style={{ "--p": ($v.msg - 10) / 190 } as any} value={$v.msg ?? ""} onChange={$v.setMsg} />
                   </label>{" "}
                   <label className="lbl" style={{ gap: "12px" }}>
                     <span style={{ display: "flex", justifyContent: "space-between" }}>
@@ -804,21 +804,21 @@ export default function Ai(props: any) {
                         {" Min."}
                       </span>
                     </span>
-                    <input className="rng" type="range" min="1" max="6" step="1" value={$v.min ?? ""} onChange={$v.setMin} />
+                    <input className="rng" type="range" min="1" max="6" step="1" style={{ "--p": ($v.min - 1) / 5 } as any} value={$v.min ?? ""} onChange={$v.setMin} />
                   </label>{" "}
                   <label className="lbl" style={{ gap: "12px" }}>
                     <span style={{ display: "flex", justifyContent: "space-between" }}>
                       <span>Kosten einer Arbeitsstunde</span>
                       <span style={{ color: "#2458B3" }}>€{$v.rate}</span>
                     </span>
-                    <input className="rng" type="range" min="3" max="12" step="1" value={$v.rate ?? ""} onChange={$v.setRate} />
+                    <input className="rng" type="range" min="3" max="12" step="1" style={{ "--p": ($v.rate - 3) / 9 } as any} value={$v.rate ?? ""} onChange={$v.setRate} />
                   </label>
                 </div>
               </div>{" "}
               <div className="sheet" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "20px" }}>
                 <div className="rule" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", borderRadius: "12px" }}>
                   <div
-                    style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "6px", boxShadow: "inset 2px 0 0 #386BE5" }}
+                    style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "6px" }}
                   >
                     <span className="xs">Gesparte Zeit pro Monat</span>
                     <span style={{ fontSize: "38px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>
@@ -827,7 +827,7 @@ export default function Ai(props: any) {
                     </span>
                   </div>{" "}
                   <div
-                    style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "6px", boxShadow: "inset 2px 0 0 #386BE5" }}
+                    style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "6px" }}
                   >
                     <span className="xs">Wert dieser Zeit</span>
                     <span style={{ fontSize: "38px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>€{$v.val}</span>
@@ -884,7 +884,7 @@ export default function Ai(props: any) {
               <span className="tag">Pakete</span>{" "}
               <h2 className="h2">
                 {"Einmal für die Einrichtung. "}
-                <span className="g">Wenig pro Monat für den Betrieb.</span>
+                <span className="g">Danach ein klarer Monatspreis.</span>
               </h2>{" "}
               <p className="p" style={{ maxWidth: "560px" }}>
                 Die Monatsgebühr deckt das KI-Modell, das Hosting und die Aktualisierung der Antworten, wenn sich Preise oder Zeiten ändern.

@@ -27,13 +27,13 @@ domain-i dhe llogaritë janë të klientit.
 Paketat e uebfaqeve (pa TVSH, pagesë një herë):
 - Start €290: deri në 5 faqe, 1 gjuhë, formular, WhatsApp, hartë, SEO bazë, gati për rreth 7 ditë, 30 ditë mbështetje.
 - Biznes €490: deri në 10 faqe, 2 gjuhë, dizajn unik, panel për ndryshime, analytics, rreth 14 ditë, 60 ditë mbështetje.
-  Mirëmbajtje opsionale nga €25/muaj.
+  Mirëmbajtje opsionale nga €100/muaj.
 - Dyqan €790: deri në 50 produkte, pagesa me kartë dhe para në dorë, porosi dhe dërgesa, rreth 21 ditë, 90 ditë mbështetje.
 - Me porosi nga €1.200: portale, rezervime, integrime; ofertë fikse me shkrim pas disa pyetjeve me mesazh.
 Shtesa: faqe shtesë €30, gjuhë shtesë €60, rezervime online €90, blog €80, shkrim teksti €15/faqe,
 fotografi €120, logo €120, afat i shpejtë +30%.
-Mirëmbajtje mujore (hosting dhe SSL të përfshira): Bazë €25 (përditësime, kopje javore, monitorim, 30 min ndryshime), Standard €49 (kopje ditore, 2 orë ndryshime, 2 postime Google Business, raport mujor), Plus €99 (5 orë ndryshime, SEO dhe shpejtësi çdo muaj, 4 postime Google Business, përditësim i chatbot-it, raport me shkrim çdo 3 muaj).
-Chatbot AI: Start €190 + €29/muaj (500 biseda), Rezervime €390 + €49/muaj (1.500 biseda), Pro €690 + €99/muaj (5.000 biseda);
+Mirëmbajtje mujore (hosting dhe SSL të përfshira): Bazë €100 (përditësime, kopje javore, monitorim, 30 min ndryshime), Standard €150 (kopje ditore, 2 orë ndryshime, 2 postime Google Business, raport mujor), Plus €250 (5 orë ndryshime, SEO dhe shpejtësi çdo muaj, 4 postime Google Business, përditësim i chatbot-it, raport me shkrim çdo 3 muaj).
+Chatbot AI: Start €190 + €100/muaj (500 biseda), Rezervime €390 + €150/muaj (1.500 biseda), Pro €690 + €250/muaj (5.000 biseda);
 gati për rreth 14 ditë, me 7 ditë testim para lansimit. Start vetëm përgjigjet. Rezervime dhe Pro janë agjentë AI: edhe rezervojnë termine;
 Pro lidhet edhe me CRM, dyqan ose POS dhe kryen veprime me porosi. Rebrandimi bëhet me paketat Logo ose Identitet.
 Logo €120, identitet i plotë €290, menaxhim i rrjeteve sociale €150/muaj, profili Google Business €80, SEO mujor €120/muaj.
@@ -99,9 +99,9 @@ def _plain(text: str) -> str:
 
 
 FALLBACK_RULES: list[tuple[str, str]] = [
-    (r"cmim|kushto|sa kushton|price|cost|euro|€|pagese|paket", "Uebfaqet fillojnë nga €290 (Start, 5 faqe), €490 (Biznes, 10 faqe, 2 gjuhë) dhe €790 (Dyqan). Chatbot-i AI nga €190 + €29/muaj. Çmimet janë pa TVSH. 10 klientët e parë marrin 20% zbritje, në këmbim të lejes për ta treguar projektin si rast studimi."),
+    (r"cmim|kushto|sa kushton|price|cost|euro|€|pagese|paket", "Uebfaqet fillojnë nga €290 (Start, 5 faqe), €490 (Biznes, 10 faqe, 2 gjuhë) dhe €790 (Dyqan). Chatbot-i AI nga €190 + €100/muaj. Çmimet janë pa TVSH. 10 klientët e parë marrin 20% zbritje, në këmbim të lejes për ta treguar projektin si rast studimi."),
     (r"sa zgjat|afat|dite|kur gati|timeline|how long", "Zakonisht: Start rreth 7 ditë, Biznes rreth 14 ditë, Dyqan rreth 21 ditë. Afati fillon pasi të kemi tekstet dhe fotot."),
-    (r"chatbot|asistent|agjent\b|agjentë|agjente|\bai\b|bot", "Chatboti u përgjigjet klientëve 24/7. Agjenti AI edhe rezervon termine (paketat Rezervime dhe Pro). Kanalet dhe gjuhët varen nga paketa: Start €190 + €29/muaj, Rezervime €390 + €49/muaj, Pro €690 + €99/muaj."),
+    (r"chatbot|asistent|agjent\b|agjentë|agjente|\bai\b|bot", "Chatboti u përgjigjet klientëve 24/7. Agjenti AI edhe rezervon termine (paketat Rezervime dhe Pro). Kanalet dhe gjuhët varen nga paketa: Start €190 + €100/muaj, Rezervime €390 + €150/muaj, Pro €690 + €250/muaj."),
     (r"takim|telefon|rezerv|book|meeting|call|flas", "Punojmë vetëm me shkrim, pa thirrje: na shkruani në WhatsApp, Viber, email ose te krijo.studio/kontakt. Kështu çdo çmim dhe afat mbetet i shkruar."),
     (r"audit", "Auditimi është falas: na dërgoni linkun e faqes ose profilit tuaj te krijo.studio/kontakt dhe ju dërgojmë me shkrim 5 gjëra konkrete për t'i përmirësuar."),
     (r"logo|brend|brand|identitet", "Logo kushton €120 dhe identiteti i plotë (logo, ngjyra, fonte, udhëzues) €290."),

@@ -234,13 +234,13 @@ export class Logic extends DCLogic {
       pages,
       pagesNote: xp ? incl + " pages included · " + xp + " extra from " + fmt(PR.addons.page) : incl + " pages included in the package",
       setPages: (e) => this.setState({ pages: Number(e.target.value) }),
-      langs: st.langs === 1 ? "1 language" : st.langs + " languages",
-      langsNote: xl
-        ? inclL + " included · each extra language " + fmt(PR.addons.lang)
-        : inclL === 1
-          ? "1 language included · Albanian, English or Macedonian"
-          : inclL + " languages included in the package",
-      setLangs: (e) => this.setState({ langs: Number(e.target.value) }),
+      stepPages: (by) => this.setState((s) => ({ pages: Math.min(30, Math.max(1, s.pages + by)) })),
+      langs: [1, 2, 3, 4].map((n) => ({
+        n: n === 1 ? "1 language" : n + " languages",
+        p: n <= inclL ? "Included" : "+" + fmt((n - inclL) * PR.addons.lang),
+        on: st.langs === n ? "true" : "false",
+        pick: () => this.setState({ langs: n }),
+      })),
       opts,
       rushOn: st.rush ? "true" : "false",
       toggleRush: () => this.setState((s) => ({ rush: !s.rush })),
@@ -565,33 +565,39 @@ export default function Pricing(props: any) {
                       {" pages"}
                     </span>
                   </div>{" "}
-                  <input
-                    className="rng"
-                    type="range"
-                    min="1"
-                    max="30"
-                    step="1"
-                    value={$v.pages ?? ""}
-                    onChange={$v.setPages}
-                    aria-label={"Number of pages"}
-                  />{" "}
+                  <div className="pgs">
+                    <button type="button" aria-label={"One page less"} disabled={$v.pages <= 1} onClick={() => $v.stepPages(-1)}>
+                      −
+                    </button>
+                    <input
+                      className="rng"
+                      type="range"
+                      min="1"
+                      max="30"
+                      step="1"
+                      style={{ "--p": ($v.pages - 1) / 29 } as any}
+                      value={$v.pages ?? ""}
+                      onChange={$v.setPages}
+                      aria-label={"Number of pages"}
+                    />
+                    <button type="button" aria-label={"One page more"} disabled={$v.pages >= 30} onClick={() => $v.stepPages(1)}>
+                      +
+                    </button>
+                  </div>{" "}
                   <span className="xs">{$v.pagesNote}</span>
                 </div>{" "}
                 <div className="stp">
                   <div className="stp-h">
-                    <span className="num">3</span>Languages<span className="val">{$v.langs}</span>
-                  </div>{" "}
-                  <input
-                    className="rng"
-                    type="range"
-                    min="1"
-                    max="4"
-                    step="1"
-                    value={$v.langs ?? ""}
-                    onChange={$v.setLangs}
-                    aria-label={"Number of languages"}
-                  />{" "}
-                  <span className="xs">{$v.langsNote}</span>
+                    <span className="num">3</span>Languages
+</div>{" "}
+                  <div className="lgs" role="group" aria-label={"Number of languages"}>
+                    {($v.langs ?? []).map((l: any, l$i: number) => (
+                      <button type="button" className="typ" key={l$i} aria-pressed={l.on} onClick={l.pick}>
+                        <b>{l.n}</b>
+                        <span className="xs">{l.p}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>{" "}
                 <div className="stp" style={{ gap: "0" }}>
                   <div className="stp-h" style={{ marginBottom: "6px" }}>

@@ -51,9 +51,9 @@ const PATCHES = {
     [/"\/muaj"/g, '"/Monat"'],
     [/l: "TVSH"/, 'l: "MwSt."'],
     planNames(["Business", "Shop", "Individuell", "Redesign", "Termine"]),
-    [/return "€" \+ n\.toLocaleString\("de-DE"\);/g, 'return n.toLocaleString("de-DE") + " €";'],
-    [/st\.cur === "EUR" \? "€" \+ n :/g, 'st.cur === "EUR" ? n + " €" :'],
-    [/const fmt = \(v\) => "€" \+ v;/g, 'const fmt = (v) => v + " €";'],
+    [/return "€" \+ n\.toLocaleString\("de-DE"\);/g, 'return n.toLocaleString("de-DE") + "\u00a0€";'],
+    [/st\.cur === "EUR" \? "€" \+ n :/g, 'st.cur === "EUR" ? n + "\u00a0€" :'],
+    [/const fmt = \(v\) => "€" \+ v;/g, 'const fmt = (v) => v + "\u00a0€";'],
   ],
 };
 
