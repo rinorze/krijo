@@ -169,7 +169,7 @@ export class Logic extends DCLogic {
         brand: "Studio Ela",
         hl: "Haare, Nägel und Make-up, online gebucht",
         btn: "Termin wählen",
-        t: "Kundinnen buchen um Mitternacht auf Instagram. Lassen Sie die Website die Arbeit machen, mit Erinnerungen, die Ausfälle reduzieren.",
+        t: "Kundinnen schreiben Ihnen selbst um Mitternacht auf Instagram, um einen Termin zu buchen. Auf Ihrer Website können sie selbst buchen. Erinnerungen helfen, Terminausfälle zu reduzieren.",
         f: ["Buchung nach Stylistin", "SMS-Erinnerung 24 Stunden vorher", "Vorher-nachher-Galerie", "Mit Instagram verbunden"],
         rows: [
           ["Leistungen", "28 mit Preis"],
@@ -274,7 +274,7 @@ export class Logic extends DCLogic {
       services: [
         {
           t: "Website",
-          d: "Eine schnelle Seite, die sich auf dem Handy gut lesen lässt, mit verkaufsstarken Texten und Google ab dem ersten Tag verbunden.",
+          d: "Die Website lädt schnell und ist auf dem Handy gut lesbar. Verkaufstexte sind dabei und Google ist ab dem ersten Tag angebunden.",
           p: "ab " + eur(PR.web.start.eur),
           w: "7–14 Tage",
           h: "/sherbimet",
@@ -366,7 +366,7 @@ export class Logic extends DCLogic {
           d: "Für Unternehmen, die jede Woche Anfragen und Buchungen wollen.",
           p: eur(PR.web.biznes.eur),
           u: "einmalig",
-          f: ["Bis zu 10 Seiten, 2 Sprachen", "Fertig in 14 Tagen", "Online-Buchungen oder Anfragen", "Verkaufsstarke Texte, von uns geschrieben"],
+          f: ["Bis zu 10 Seiten, 2 Sprachen", "Fertig in 14 Tagen", "Online-Buchungen oder Anfragen", "Verkaufstexte von uns"],
           cta: "Business wählen",
           cls: "",
           bg: "#F5F8FF",
@@ -389,7 +389,7 @@ export class Logic extends DCLogic {
       faq: [
         [
           "Wie lange dauert es, bis die Website fertig ist?",
-          "Start in 7 Tagen, Business in 14, Shop in 21. Der Termin steht mit Daten im Angebot, und den Fortschritt sehen Sie im Portal.",
+          "Start in 7 Tagen, Business in 14, Shop in 21. Die genauen Termine stehen im Angebot. Im Portal sehen Sie, wie weit wir sind.",
         ],
         [
           "Was muss ich Ihnen schicken?",
@@ -397,7 +397,7 @@ export class Logic extends DCLogic {
         ],
         [
           "Wem gehören Domain und Website?",
-          "Ihnen. Die Domain wird auf Ihren Namen registriert und Sie bekommen vollen Zugang. Wenn Sie gehen, bleibt alles Ihres.",
+          "Ihnen. Die Domain läuft auf Ihren Namen und Sie erhalten vollen Zugriff. Auch wenn Sie die Zusammenarbeit beenden, gehört weiterhin alles Ihnen.",
         ],
         ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, sobald Sie die finale Version freigegeben haben. Die Zahlungsart vereinbaren wir gemeinsam und schriftlich, bevor wir anfangen."],
         [
@@ -1042,8 +1042,8 @@ export default function Main(props: any) {
                   Leistungen
 </span>
                 <h2 className="h2">
-                  {"Alles, was ein Unternehmen online braucht. "}
-                  <span className="g">Ein Studio, eine Vereinbarung.</span>
+                  {"Sechs Leistungen aus einem Studio, "}
+                  <span className="g">mit einem Vertrag.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
@@ -1101,8 +1101,8 @@ export default function Main(props: any) {
                   Für Ihr Unternehmen
 </span>{" "}
                 <h2 className="h2" style={{ marginBottom: "24px" }}>
-                  {"Gebaut für Ihre Arbeitsweise. "}
-                  <span className="g">Keine Vorlage.</span>
+                  {"Wir gestalten Ihre Website "}
+                  <span className="g">passend zu Ihrer Arbeitsweise.</span>
                 </h2>{" "}
                 <div>
                   {($v.inds ?? []).map((i: any, i$i: number) => (
@@ -1318,8 +1318,8 @@ export default function Main(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Preise</span>
               <h2 className="h2">
-                {"Festpreise. "}
-                <span className="g">Veröffentlicht, ohne Überraschungen.</span>
+                {"Festpreise "}
+                <span className="g">für jedes Paket.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

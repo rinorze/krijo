@@ -10,7 +10,7 @@ export async function GET() {
   const md = `# Krijo Studio: çmimet
 
 Studio e vogël në Vushtrri. Uebsajte, dyqane online, brend dhe asistentë AI për bizneset në Kosovë.
-Çmimet janë fikse, në euro. Punojmë vetëm me shkrim: WhatsApp, Viber, email ose formulari te ${SITE_URL}/kontakt. Pa thirrje.
+Çmimet janë fikse, në euro. Punojmë vetëm me shkrim. Na shkruani në WhatsApp, Viber, me email ose përmes formularit te ${SITE_URL}/kontakt.
 
 ## Uebsajte (pagesë një herë)
 

@@ -249,7 +249,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google nuk u përgjigj këtë herë.</b>
                 <span>
-                  Ndodh kur faqja bllokon kontrollet ose Google është i ngarkuar. Nuk ka problem: në auditimin e plotë e masim vetë.
+                  Kjo ndodh kur faqja bllokon kontrollin ose kur Google ka shumë kërkesa. Shpejtësinë e matim vetë gjatë auditimit të plotë.
                 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Provo përsëri

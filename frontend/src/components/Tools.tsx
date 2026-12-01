@@ -12,7 +12,7 @@ export function ToolGrid() {
           Mjetet me të cilat punojmë
         </h2>
         <p className="tl-lead">
-          {TOOL_NAMES.length} mjete, të zgjedhura sipas punës. Ju nuk keni nevojë t&apos;i njihni: ne i lidhim, i paguajmë kur duhet dhe jua shpjegojmë me fjalë të thjeshta.
+          {TOOL_NAMES.length} mjete që i zgjedhim sipas projektit. Ne i lidhim, mbulojmë kostot kur ka dhe jua shpjegojmë me fjalë të thjeshta.
         </p>
       </div>
       <div className="tl-grid">

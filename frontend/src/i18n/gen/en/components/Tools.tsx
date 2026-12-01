@@ -13,7 +13,7 @@ export function ToolGrid() {
           The tools we work with
 </h2>
         <p className="tl-lead">
-          {TOOL_NAMES.length} tools, chosen for the job. You don't need to know them: we connect them, pay for them when needed and explain them in plain words.
+          {TOOL_NAMES.length} tools we choose from for each project. We connect them, cover any costs and explain how they work in plain language.
 </p>
       </div>
       <div className="tl-grid">

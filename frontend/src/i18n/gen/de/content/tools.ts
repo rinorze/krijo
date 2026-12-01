@@ -23,7 +23,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     id: "build",
     t: "Seitenaufbau",
-    d: "Wir wählen die Plattform nach Ihrem Bedarf, nicht aus Gewohnheit.",
+    d: "Wir wählen die Plattform danach aus, was Ihre Website können soll.",
     items: [
       { n: "Next.js", d: "Schnelle Seiten mit sauberem Code" },
       { n: "React", d: "Interaktive Elemente und Panels" },
@@ -76,7 +76,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     id: "ops",
     t: "E-Mail, Zahlungen und Kommunikation",
-    d: "Was das Geschäft nach dem Launch am Laufen hält.",
+    d: "Nach dem Launch nutzen Sie diese Dienste für E-Mails, Zahlungen und Nachrichten an Kunden.",
     items: [
       { n: "Brevo", d: "E-Mails über Ihre eigene Domain senden" },
       { n: "Resend", d: "Automatische E-Mails von der Website" },

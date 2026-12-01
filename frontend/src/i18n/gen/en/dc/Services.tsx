@@ -38,11 +38,11 @@ export class Logic extends DCLogic {
         quote: "Get a quote for a website",
         packsT: "Website packages",
         who: "For every local business",
-        title: "A website that brings enquiries, not just visits",
-        d: "Custom design, copy that sells and everything connected to Google, WhatsApp and bookings. Fast on a phone, where most of your customers are.",
+        title: "A website that brings in customer enquiries",
+        d: "We design the site for your business, write the sales copy and connect it to Google, WhatsApp and your booking system. It loads quickly on phones, where most of your customers look for you.",
         inc: [
           "Custom design, not a template",
-          "Copy that sells, written by us",
+          "We write the sales copy",
           "Google Maps and basic SEO",
           "Form, WhatsApp and Viber",
           "Built to load fast on a phone",
@@ -191,7 +191,7 @@ export class Logic extends DCLogic {
         packsT: "Social media packages",
         who: "For a regular presence",
         title: "Instagram and Facebook, without thinking about it every day",
-        d: "A monthly plan, designs in your brand and copy in your customers' language. You approve in the portal, we publish.",
+        d: "You get a monthly plan, designs that match your brand and text in your customers’ language. You approve the posts in the portal, then we publish them.",
         inc: [
           "Monthly plan with 12 posts",
           "Designs in your brand",
@@ -344,7 +344,7 @@ export class Logic extends DCLogic {
           "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
         ],
         ["Statistics without cookies", "See your visits without annoying banners for your customers.", "M4 20V10M10 20V4M16 20v-7M22 20H2"],
-        ["The domain in your name", "You are the owner. Always, even if you leave.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
+        ["The domain in your name", "The domain stays yours even if you leave.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
         ["Video guide", "Short videos that show how to change the text and photos yourself.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
       ].map(([n, d, i]) => ({ n, d, i })),
       care: C.map(([n, m, d, f, hot]) => ({
@@ -364,7 +364,7 @@ export class Logic extends DCLogic {
         ["Online bookings", "Calendar with free slots, confirmation and reminders.", eur(PR.addons.booking)],
         ["Blog", "Structure, categories and the first 2 articles.", eur(PR.addons.blog)],
         ["Professional photography", "A half-day shoot in Prishtina, 30 edited photos.", eur(PR.addons.photo)],
-        ["Professional copy", "Copy that sells, for the pages you don't have ready.", eur(PR.addons.copyPerPage) + " / page"],
+        ["Professional copy", "We write sales copy for pages where you still need it.", eur(PR.addons.copyPerPage) + " / page"],
         ["Migration from the old website", "We move the content and redirect the old addresses, so you lose as little as possible on Google.", eur(PR.addons.migration)],
         ["Professional email", "Setting up name@business.com for your team.", eur(PR.addons.email)],
       ].map(([n, d, p]) => ({ n, d, p })),
@@ -396,8 +396,8 @@ export default function Services(props: any) {
               <span style={{ color: "#111318" }}>Services</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Six services. "}
-              <span className="g">One studio that connects them all.</span></>)}
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Six services "}
+              <span className="g">from one studio.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -499,8 +499,8 @@ export default function Services(props: any) {
                 In every project
 </span>
               <h2 className="h2">
-                {"The basics you don't pay extra for. "}
-                <span className="g">No small print.</span>
+                {"What’s included "}
+                <span className="g">in every project.</span>
               </h2>
             </div>{" "}
             <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
@@ -532,8 +532,8 @@ export default function Services(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Care plans</span>{" "}
               <h2 className="h2" style={{ maxWidth: "760px" }}>
-                {"After launch you're not on your own. "}
-                <span className="g">We take care of everything.</span>
+                {"Website maintenance "}
+                <span className="g">after launch.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

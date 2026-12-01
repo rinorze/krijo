@@ -72,7 +72,7 @@ export class Logic extends DCLogic {
         c2: "#F3A0C4",
         tint: "#FCEFF5",
         hl: "Your appointment, in one tap.",
-        sub: "Choose the service, the stylist and the time. The reminder comes by itself.",
+        sub: "Choose your service, stylist and time. You’ll get an automatic reminder.",
         btn: "Book",
         d: "A salon with bookings and SMS reminders",
         tags: ["Website", "Bookings", "SMS"],
@@ -113,7 +113,7 @@ export class Logic extends DCLogic {
         c: "#15803D",
         c2: "#86D19E",
         tint: "#ECF7EF",
-        hl: "Train with a plan, not with luck.",
+        hl: "Train with a plan.",
         sub: "Class timetable, online membership and our trainers.",
         btn: "Try for free",
         d: "Memberships, timetables and a WhatsApp chatbot",
@@ -175,9 +175,9 @@ export default function Work(props: any) {
               <span style={{ color: "#111318" }}>Work</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "940px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Work you can see.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Website concepts
 <br />
-              <span className="g">And why it works.</span></>)}
+              <span className="g">and why they work.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>{" "}
             <span
@@ -198,7 +198,7 @@ export default function Work(props: any) {
               }}
             >
               <span style={{ flex: "none", width: "6px", height: "6px", borderRadius: "50%", background: "#B7791F" }} />
-              All projects below are concepts with made-up names. Concepts for real businesses we show only to their owners, privately. Our first clients will be added here with their permission.
+              These projects are concepts with fictional names. We show concepts for real businesses privately to their owners. We’ll feature our first clients here with their permission.
 </span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 88px" }}>

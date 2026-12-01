@@ -69,7 +69,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Pse nuk bëni thirrje?",
-          a: "Sepse me shkrim nuk humbet asgjë. Çdo kërkesë, çmim dhe afat mbetet në bisedë, dhe ju përgjigjeni kur keni kohë, pa caktuar orar.",
+          a: "Çdo kërkesë, çmim dhe afat mbetet i shkruar në bisedë. Ju përgjigjeni kur keni kohë, pa caktuar orar.",
         },
         {
           q: "Çfarë duhet të përgatis?",
@@ -189,8 +189,8 @@ export default function Contact(props: any) {
                 Çfarë ndodh pastaj
               </span>{" "}
               <h2 className="h2">
-                {"Tre hapa. "}
-                <span className="g">Asnjë surprizë.</span>
+                {"Tre hapa "}
+                <span className="g">deri te oferta me shkrim.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

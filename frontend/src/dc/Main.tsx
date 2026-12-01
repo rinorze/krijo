@@ -168,7 +168,7 @@ export class Logic extends DCLogic {
         brand: "Studio Ela",
         hl: "Flokë, thonj dhe grim, me termin online",
         btn: "Zgjidh termin",
-        t: "Klientet rezervojnë në Instagram në mesnatë. Le ta bëjë faqja punën, me kujtesë që zvogëlon mosardhjet.",
+        t: "Klientet ju shkruajnë në Instagram për të rezervuar edhe në mesnatë. Në uebfaqe mund ta rezervojnë vetë terminin. Kujtesat ndihmojnë që më pak kliente të mungojnë.",
         f: ["Rezervim sipas stilistes", "Kujtesë SMS 24 orë para", "Galeria para dhe pas", "Lidhje me Instagram"],
         rows: [
           ["Shërbimet", "28 me çmim"],
@@ -273,7 +273,7 @@ export class Logic extends DCLogic {
       services: [
         {
           t: "Uebsajt",
-          d: "Faqe e shpejtë që lexohet mirë në telefon, me tekst që shet dhe Google të lidhur që në ditën e parë.",
+          d: "Faqja hapet shpejt dhe lexohet lehtë në telefon. Përfshin tekste shitjeje dhe lidhet me Google që ditën e parë.",
           p: "nga " + eur(PR.web.start.eur),
           w: "7–14 ditë",
           h: "/sherbimet",
@@ -365,7 +365,7 @@ export class Logic extends DCLogic {
           d: "Për bizneset që duan kërkesa dhe rezervime çdo javë.",
           p: eur(PR.web.biznes.eur),
           u: "njëherësh",
-          f: ["Deri në 10 faqe, 2 gjuhë", "Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekst që shet, nga ne"],
+          f: ["Deri në 10 faqe, 2 gjuhë", "Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekste shitjeje nga ne"],
           cta: "Zgjidh Biznes",
           cls: "",
           bg: "#F5F8FF",
@@ -1041,8 +1041,8 @@ export default function Main(props: any) {
                   Shërbimet
                 </span>
                 <h2 className="h2">
-                  {"Gjithçka që i duhet biznesit online. "}
-                  <span className="g">Një studio, një marrëveshje.</span>
+                  {"Gjashtë shërbime nga një studio, "}
+                  <span className="g">me një marrëveshje.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
@@ -1100,8 +1100,8 @@ export default function Main(props: any) {
                   Për biznesin tuaj
                 </span>{" "}
                 <h2 className="h2" style={{ marginBottom: "24px" }}>
-                  {"I ndërtuar për mënyrën si punoni. "}
-                  <span className="g">Jo një shabllon.</span>
+                  {"E dizajnojmë uebfaqen enkas "}
+                  <span className="g">për mënyrën si punoni.</span>
                 </h2>{" "}
                 <div>
                   {($v.inds ?? []).map((i: any, i$i: number) => (
@@ -1317,8 +1317,8 @@ export default function Main(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Çmimet</span>
               <h2 className="h2">
-                {"Çmime fikse. "}
-                <span className="g">Të publikuara, pa surpriza.</span>
+                {"Çmimet fikse "}
+                <span className="g">për secilën paketë.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

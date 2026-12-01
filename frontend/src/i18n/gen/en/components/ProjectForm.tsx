@@ -72,7 +72,7 @@ const CHOICES: Choice[] = [
     id: "budget",
     kicker: "Budget",
     q: "How much do you plan to invest?",
-    sub: "A rough figure for building and launching. It helps us propose something that really works.",
+    sub: "A rough budget for building and launching the site is enough. It helps us suggest something you can afford.",
     options: ["Under €300", "€300–600", "€600–1.200", "Over €1,200", "I don't know yet"],
   },
   {

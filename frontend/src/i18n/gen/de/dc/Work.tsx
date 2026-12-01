@@ -72,7 +72,7 @@ export class Logic extends DCLogic {
         c2: "#F3A0C4",
         tint: "#FCEFF5",
         hl: "Ihr Termin, mit einem Tippen.",
-        sub: "Leistung, Stylistin und Uhrzeit wählen. Die Erinnerung kommt von selbst.",
+        sub: "Wählen Sie die Leistung, die Stylistin und die Uhrzeit. Sie bekommen automatisch eine Erinnerung.",
         btn: "Buchen",
         d: "Salon mit Buchungen und SMS-Erinnerungen",
         tags: ["Website", "Termine", "SMS"],
@@ -113,7 +113,7 @@ export class Logic extends DCLogic {
         c: "#15803D",
         c2: "#86D19E",
         tint: "#ECF7EF",
-        hl: "Trainieren mit Plan, nicht mit Glück.",
+        hl: "Trainieren Sie nach Plan.",
         sub: "Kursplan, Online-Mitgliedschaft und unsere Trainer.",
         btn: "Kostenlos testen",
         d: "Mitgliedschaften, Kurspläne und WhatsApp-Chatbot",
@@ -175,9 +175,9 @@ export default function Work(props: any) {
               <span style={{ color: "#111318" }}>Projekte</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "940px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Arbeit, die man sehen kann.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Website-Konzepte
 <br />
-              <span className="g">Und warum sie funktioniert.</span></>)}
+              <span className="g">und warum sie funktionieren.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>{" "}
             <span
@@ -198,7 +198,7 @@ export default function Work(props: any) {
               }}
             >
               <span style={{ flex: "none", width: "6px", height: "6px", borderRadius: "50%", background: "#B7791F" }} />
-              Alle Projekte unten sind Konzepte mit erfundenen Namen. Konzepte für echte Unternehmen zeigen wir nur deren Inhabern, privat. Unsere ersten Kunden kommen mit ihrer Erlaubnis hierher.
+              Alle gezeigten Projekte sind Konzepte mit erfundenen Namen. Konzepte für echte Unternehmen zeigen wir nur den jeweiligen Inhabern. Die Projekte unserer ersten Kunden veröffentlichen wir hier mit ihrer Erlaubnis.
 </span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 88px" }}>

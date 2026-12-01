@@ -340,7 +340,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "A e kupton klienti që flet me asistent?",
-          a: "Po, dhe kështu duhet. Asistenti prezantohet si asistent virtual që në mesazhin e parë, dhe klienti mund të kërkojë njeri kur të dojë.",
+          a: "Po. Asistenti prezantohet si asistent virtual që në mesazhin e parë. Klienti mund të kërkojë të flasë me një person kur të dojë.",
         },
         {
           q: "Çfarë ndodh nëse jep përgjigje të gabuar?",
@@ -393,8 +393,8 @@ export default function Ai(props: any) {
               <span style={{ color: "#111318" }}>AI Chatbot</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Një recepsionist që "}
-              <span className="mk">nuk fle</span>.<br />
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Chatboti përgjigjet "}
+              <span className="mk">24 orë</span>.<br />
               <span className="g">Në faqe, WhatsApp dhe Instagram.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
@@ -725,7 +725,7 @@ export default function Ai(props: any) {
                 {"Çfarë bën. "}
                 <span className="g">Dhe çfarë nuk bën kurrë.</span>
               </h2>{" "}
-              <p className="p">Një asistent i mirë njeh kufijtë e vet. I vendosim bashkë me ju para lansimit.</p>
+              <p className="p">Para lansimit vendosim bashkë për çfarë përgjigjet asistenti dhe kur jua kalon bisedën juve.</p>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -949,8 +949,8 @@ export default function Ai(props: any) {
                 Siguria
               </span>
               <h2 className="h2">
-                {"Ju keni kontrollin. "}
-                <span className="g">Gjithmonë.</span>
+                {"Si e kontrolloni "}
+                <span className="g">asistentin tuaj.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>

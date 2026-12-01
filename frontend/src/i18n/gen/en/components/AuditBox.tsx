@@ -250,7 +250,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google didn't respond this time.</b>
                 <span>
-                  This happens when the page blocks checks or Google is busy. No problem: in the full audit we measure it ourselves.
+                  This happens when the site blocks the check or Google has too many requests. We measure the speed ourselves during the full audit.
 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Try again

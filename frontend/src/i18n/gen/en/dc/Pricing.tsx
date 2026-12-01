@@ -45,7 +45,7 @@ export class Logic extends DCLogic {
       {
         k: "Start", // the plan as /kontakt reads it, the same in every language
         n: "Start",
-        d: "A clean online presence for small businesses, fast.",
+        d: "For small businesses that want to get online quickly.",
         p: PR.web.start.eur,
         note: "One-off payment · ready in about 7 days",
         cta: "Choose Start",
@@ -206,7 +206,7 @@ export class Logic extends DCLogic {
         },
         {
           h: "A written agreement",
-          p: "The price, the deadline and what's included are written down before we start. No hidden costs.",
+          p: "Before we start, we put the full price, the deadline and what’s included in writing.",
           i: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
         },
       ],
@@ -251,7 +251,7 @@ export class Logic extends DCLogic {
         const c = this.state.c;
         if (this.state.busy) return;
         if (!c.name.trim()) return this.setState({ err: "Please enter your name." });
-        if (!c.email.trim() && !c.phone.trim()) return this.setState({ err: "Leave us an email or your WhatsApp or Viber number." });
+        if (!c.email.trim() && !c.phone.trim()) return this.setState({ err: "Leave your email address or your number for WhatsApp or Viber." });
         this.setState({ busy: true, err: "" });
         const picked = O.filter(([k]) => st.on[k]).map(([, n]) => n);
         try {
@@ -313,13 +313,13 @@ export class Logic extends DCLogic {
         {
           l: "Guarantee",
           h: "The accepted price is final",
-          p: "Any work outside the agreement is quoted separately and only starts after you approve it.",
+          p: "We quote separately for work outside our agreement and start it only after you approve it.",
         },
       ],
       faq: [
         {
           q: "Why don't you have a package for " + fmt(99) + "?",
-          a: "On that budget you usually get a ready-made template with no strategy, copy or SEO. Start is the smallest package we can do properly: a fast site, ready for Google, with clear ways to contact you.",
+          a: "That budget usually covers a template without strategy, copy or SEO. Start is our smallest package. The site loads quickly, is ready for Google and makes it easy for customers to contact you.",
         },
         {
           q: "What yearly costs are there after launch?",
@@ -385,9 +385,9 @@ export default function Pricing(props: any) {
                 <HeroTitle text={t("h")} />
               ) : (
                 <>
-                  Clear prices.
+                  Package prices
 <br />
-                  <span className="g">No surprises.</span>
+                  <span className="g">and add-ons.</span>
                 </>
               )}
             </h1>{" "}
@@ -752,8 +752,8 @@ export default function Pricing(props: any) {
                 Comparison
 </span>{" "}
               <h2 className="h2">
-                {"What each package includes. "}
-                <span className="g">Line by line.</span>
+                {"Compare "}
+                <span className="g">what each package includes.</span>
               </h2>
             </div>{" "}
             <p className="xs swipe">Swipe the table sideways to see every package.</p>

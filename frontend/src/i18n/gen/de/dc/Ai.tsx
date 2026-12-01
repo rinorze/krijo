@@ -341,7 +341,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Weiß der Kunde, dass er mit einem Assistenten spricht?",
-          a: "Ja, und so soll es sein. Der Assistent stellt sich schon in der ersten Nachricht als virtueller Assistent vor, und der Kunde kann jederzeit nach einem Menschen fragen.",
+          a: "Ja. Der Assistent stellt sich in der ersten Nachricht als virtueller Assistent vor. Kunden können jederzeit darum bitten, mit einem Menschen zu schreiben.",
         },
         {
           q: "Was passiert, wenn er falsch antwortet?",
@@ -353,7 +353,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Brauche ich eine Website, um ihn zu nutzen?",
-          a: "Nein. Wir können ihn nur mit WhatsApp Business oder Instagram verbinden. Wenn Sie eine Website haben, kommt er auch dorthin.",
+          a: "Nein. Der Assistent kann auch allein über WhatsApp Business oder Instagram laufen. Wenn Sie eine Website haben, binden wir ihn dort ebenfalls ein.",
         },
         {
           q: "Was ist in der Monatsgebühr enthalten?",
@@ -394,9 +394,9 @@ export default function Ai(props: any) {
               <span style={{ color: "#111318" }}>KI-Chatbot</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Eine Rezeption, die "}
-              <span className="mk">nie schläft</span>.<br />
-              <span className="g">Auf Ihrer Website, WhatsApp und Instagram.</span></>)}
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Der Chatbot antwortet "}
+              <span className="mk">rund um die Uhr</span>.<br />
+              <span className="g">Auf Ihrer Website, auf WhatsApp und auf Instagram.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -726,7 +726,7 @@ export default function Ai(props: any) {
                 {"Was er macht. "}
                 <span className="g">Und was er nie macht.</span>
               </h2>{" "}
-              <p className="p">Ein guter Assistent kennt seine Grenzen. Wir legen sie vor dem Launch gemeinsam mit Ihnen fest.</p>
+              <p className="p">Vor dem Start legen wir mit Ihnen fest, welche Fragen der Assistent beantwortet und wann er den Chat an Sie übergibt.</p>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -949,8 +949,8 @@ export default function Ai(props: any) {
                 Sicherheit
 </span>
               <h2 className="h2">
-                {"Sie haben die Kontrolle. "}
-                <span className="g">Immer.</span>
+                {"So behalten Sie "}
+                <span className="g">Ihren Assistenten im Blick.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
