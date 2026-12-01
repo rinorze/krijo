@@ -33,23 +33,11 @@ export class Logic extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const rate = { EUR: 1, ALL: 98, MKD: 61.5, ...(this.props.site?.fx || {}) };
     const so = this.props.site?.offer || { on: false, pct: 20, total: 10, left: 0 };
     const offerLive = !!so.on && so.left > 0;
     const pct = so.pct || 20;
     if (!offerLive && st.offer) st.offer = false;
-    const fmt = (eur) => {
-      let v = eur * rate[st.cur];
-      if (st.cur === "ALL") {
-        const s = eur >= 100 ? 500 : 100;
-        v = Math.round(v / s) * s;
-      } else if (st.cur === "MKD") {
-        const s = eur >= 100 ? 100 : 10;
-        v = Math.round(v / s) * s;
-      } else v = Math.round(v);
-      const n = v.toLocaleString("en-GB");
-      return st.cur === "EUR" ? "€" + n : st.cur === "ALL" ? n + " L" : n + " ден";
-    };
+    const fmt = (eur) => "€" + Math.round(eur).toLocaleString("en-GB");
     const disc = (p) => (st.offer ? Math.round((p * (100 - pct)) / 100) : p);
     const F = (arr) => arr.map((t) => ({ t }));
 
@@ -200,8 +188,6 @@ export class Logic extends DCLogic {
     const R = (l, a, b, c, d) => ({ l, a: cell(a), b: cell(b), c: cell(c), d: cell(d) });
 
     return {
-      curs: ["EUR", "ALL", "MKD"].map((k) => ({ l: k, on: st.cur === k ? "true" : "false", pick: () => this.setState({ cur: k }) })),
-      cur: st.cur,
       offerOn: st.offer ? "true" : "false",
       offerLive,
       offerPct: `−${pct}%`,
@@ -289,7 +275,7 @@ export class Logic extends DCLogic {
                 total_eur: one,
                 monthly_eur: mo,
                 days,
-                currency: st.cur,
+                currency: "EUR",
                 shown_total: fmt(one),
               },
               hp: honeypot(e.currentTarget),
@@ -324,7 +310,6 @@ export class Logic extends DCLogic {
           h: "50% at the start, 50% before launch",
           p: "You pay the second half once you have approved the final version. We agree how you pay together, in writing, before we start.",
         },
-        { l: "VAT", h: "Prices exclude VAT", p: "If VAT applies, you see it in the quote before you accept." },
         {
           l: "Guarantee",
           h: "The accepted price is final",
@@ -419,15 +404,6 @@ export default function Pricing(props: any) {
                 marginTop: "4px",
               }}
             >
-              <div className="seg" role="group" aria-label={"Currency"}>
-                {($v.curs ?? []).map((c: any, c$i: number) => (
-                  <Fragment key={c$i}>
-                    <button type="button" aria-pressed={c.on} onClick={c.pick}>
-                      {c.l}
-                    </button>
-                  </Fragment>
-                ))}
-              </div>{" "}
               {on($v.offerLive) && (
                 <button type="button" className="offer" role="switch" aria-checked={$v.offerOn} onClick={$v.toggleOffer}>
                   <span className="sw" aria-hidden="true" />
@@ -438,7 +414,7 @@ export default function Pricing(props: any) {
                 </button>
               )}
             </div>{" "}
-            <span className="xs">Excl. VAT · One-off payment, not a subscription · The fixed quote comes in writing</span>
+            <span className="xs">One-off payment, not a subscription · The fixed quote comes in writing</span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="plans">
@@ -646,8 +622,8 @@ export default function Pricing(props: any) {
                       background: "#EFF1F3",
                     }}
                   >
-                    {$v.cur}
-                  </span>
+                    EUR
+</span>
                 </div>{" "}
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   {($v.lines ?? []).map((l: any, l$i: number) => (
@@ -766,7 +742,7 @@ export default function Pricing(props: any) {
 </div>
                   </>
                 )}
-                <span className="xs">An indicative price, excl. VAT. We send you the fixed price in writing after you answer a few questions by message.</span>
+                <span className="xs">An indicative price. We send you the fixed price in writing, after you answer a few questions by message.</span>
               </aside>
             </div>
           </section>{" "}

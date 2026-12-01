@@ -74,8 +74,8 @@ export class Logic extends DCLogic {
         quote: "Angebot für einen Shop",
         packsT: "Shop-Pakete",
         who: "Für alle, die Produkte verkaufen",
-        title: "Ein Onlineshop, der in drei Ländern verkauft",
-        d: "Ein klarer Katalog, Zahlung per Karte oder bar und Lieferung in Kosovo, Albanien und Nordmazedonien. Bestellungen und Lager in einem Panel.",
+        title: "Ein Onlineshop, der auch verkauft, wenn Sie beschäftigt sind",
+        d: "Ein klarer Katalog, Zahlung per Karte oder bar und Lieferung per Post. Bestellungen und Lager in einem Panel.",
         inc: [
           "Katalog mit Filtern und Suche",
           "Kartenzahlung oder Nachnahme",
@@ -469,8 +469,7 @@ export default function Services(props: any) {
                     </div>
                   ))}
                 </div>
-                <span className="xs">Preise ohne MwSt. Falls MwSt. anfällt, sehen Sie das im Angebot.</span>
-              </div>
+                      </div>
               <div className="svc-part">
                 <h3>Was enthalten ist</h3>
                 <div className="svc-inc">

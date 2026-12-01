@@ -539,7 +539,7 @@ export default function Case(props: any) {
                         <div style={{ padding: `${$v.v.pad}`, display: "flex", flexDirection: "column", gap: "16px" }}>
                           <span style={{ fontSize: "26px", fontWeight: "700", letterSpacing: "-0.03em" }}>Prices</span>{" "}
                           <span style={{ fontSize: "14px", color: "#5B6B6A" }}>
-                            Full prices, including VAT. The final price is confirmed after the check-up.
+                            The final price is confirmed after the check-up.
 </span>{" "}
                           <div style={{ display: "flex", flexDirection: "column" }}>
                             {($v.priceList ?? []).map((r: any, r$i: number) => (

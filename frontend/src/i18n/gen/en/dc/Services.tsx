@@ -74,8 +74,8 @@ export class Logic extends DCLogic {
         quote: "Get a quote for a shop",
         packsT: "Shop packages",
         who: "For those who sell products",
-        title: "An online shop that sells in three countries",
-        d: "A clear catalogue, card or cash payment and delivery in Kosovo, Albania and North Macedonia. Orders and stock in one panel.",
+        title: "An online shop that sells even when you're busy",
+        d: "A clear catalogue, card or cash payment and delivery by post. Orders and stock in one panel.",
         inc: [
           "Catalogue with filters and search",
           "Card payment or cash on delivery",
@@ -469,8 +469,7 @@ export default function Services(props: any) {
                     </div>
                   ))}
                 </div>
-                <span className="xs">Prices exclude VAT. If VAT applies, you see it in the quote.</span>
-              </div>
+                      </div>
               <div className="svc-part">
                 <h3>What's included</h3>
                 <div className="svc-inc">

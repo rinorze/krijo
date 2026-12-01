@@ -146,7 +146,7 @@ export class Logic extends DCLogic {
         brand: "Moda Store",
         hl: "The new autumn collection",
         btn: "Shop now",
-        t: "Sales around the clock, with cash on delivery or card payment, and delivery to all three countries.",
+        t: "Sales around the clock, cash on delivery or card, and delivery by post.",
         f: ["Catalogue with filters", "Card payment or cash on delivery", "Delivery KS · AL · MK", "Stock linked to the till"],
         rows: [
           ["Products", "120 items"],
@@ -282,7 +282,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Online shop",
-          d: "Products, card or cash payment, delivery in Kosovo, Albania and North Macedonia.",
+          d: "Products, card or cash payment, delivery by post.",
           p: "from " + eur(PR.web.dyqan.eur),
           w: "21 days",
           h: "/sherbimet",
@@ -375,7 +375,7 @@ export class Logic extends DCLogic {
         },
         {
           n: "Shop",
-          d: "For those who sell products in all three countries.",
+          d: "For those who sell products online.",
           p: eur(PR.web.dyqan.eur),
           u: "one-off",
           f: ["50 products uploaded by us", "Ready in 21 days", "Card payment or cash on delivery", "Delivery KS · AL · MK"],
@@ -400,10 +400,6 @@ export class Logic extends DCLogic {
           "You do. The domain is registered in your name and we give you full access. If you leave, everything stays yours.",
         ],
         ["How do I pay?", "50% at the start and 50% before launch, once you have approved the final version. We agree how you pay together, in writing, before we start."],
-        [
-          "Do you work with businesses in Albania and North Macedonia?",
-          "Yes. We work online, by message, and you can view prices in euros, lek or denars. We write the site in Albanian and English; for Macedonian, ask us before the quote.",
-        ],
         [
           "What happens after launch?",
           "30 to 90 days of free support, depending on the package. After that you can choose a care plan from " + eur(PR.care.baza) + " a month, or manage it yourself.",

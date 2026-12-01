@@ -25,7 +25,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Websites, Logos und KI-Chatbots für Ihr Unternehmen.",
     cta: "Kostenloses Audit anfordern",
     seoT: "Krijo Studio · Websites, Branding und KI für Unternehmen",
-    seoD: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien. Festpreis und Zeitplan, ab 7 Tagen.",
+    seoD: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo. Festpreis und Zeitplan, ab 7 Tagen.",
   },
   services: {
     h: "Sechs Leistungen.|Ein Studio, das alles verbindet.",
@@ -88,7 +88,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Was den Preis bestimmt, welche Kosten vergessen werden und wie Sie Angebote vergleichen, ohne sich von der ersten Zahl täuschen zu lassen.",
     cta: "Rechner öffnen",
     seoT: "Was kostet eine Website im Kosovo im Jahr 2026? · Krijo Studio",
-    seoD: "Was den Preis einer Website bestimmt, welche Kosten vergessen werden und wie Sie Angebote im Kosovo, in Albanien und Nordmazedonien vergleichen.",
+    seoD: "Was den Preis einer Website bestimmt, welche Kosten vergessen werden und wie Sie Angebote vergleichen.",
   },
 };
 

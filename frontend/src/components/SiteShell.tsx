@@ -13,19 +13,19 @@ import { jsonLd } from "@/lib/jsonld";
 
 const ABOUT: Record<Lang, { description: string; from: string; countries: string[] }> = {
   sq: {
-    description: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks me shkrim.",
+    description: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, me çmim fiks me shkrim.",
     from: "nga ",
-    countries: ["Kosovë", "Shqipëri", "Maqedoni e Veriut"],
+    countries: ["Kosovë"],
   },
   en: {
-    description: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia, at a fixed price agreed in writing.",
+    description: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, at a fixed price agreed in writing.",
     from: "from ",
-    countries: ["Kosovo", "Albania", "North Macedonia"],
+    countries: ["Kosovo"],
   },
   de: {
-    description: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, zum schriftlich vereinbarten Festpreis.",
+    description: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, zum schriftlich vereinbarten Festpreis.",
     from: "ab ",
-    countries: ["Kosovo", "Albanien", "Nordmazedonien"],
+    countries: ["Kosovo"],
   },
 };
 

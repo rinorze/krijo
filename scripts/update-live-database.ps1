@@ -37,6 +37,12 @@ try {
     exit 1
   }
   $env:DATABASE_URL = $matches[1]
+  # Codex made a separate krijo_preview_... test database on the same Neon server (30 Nov). It's already up to date,
+  # so choosing it by mistake would look like the live update worked.
+  if ($env:DATABASE_URL -match '/krijo_preview_') {
+    Write-Host "Stopped. Nothing changed. That's the test database. In Neon, choose the live database, without krijo_preview in its name."
+    exit 1
+  }
 
   Write-Host "Checking the database..."
   $now = Get-Version
