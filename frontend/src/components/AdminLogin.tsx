@@ -137,7 +137,7 @@ export default function AdminLogin() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em" }}>{title}</h1>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "#6E7580" }}>{sub}</p>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "#5B6270" }}>{sub}</p>
           </div>
 
           {step === "password" && (
@@ -167,7 +167,7 @@ export default function AdminLogin() {
             <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "center" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={setup.qr} width={200} height={200} alt="QR code for your authenticator app" style={{ borderRadius: 8 }} />
-              <details style={{ fontSize: 13, color: "#6E7580", alignSelf: "stretch" }}>
+              <details style={{ fontSize: 13, color: "#5B6270", alignSelf: "stretch" }}>
                 <summary style={{ cursor: "pointer" }}>Can’t scan? Enter the key by hand</summary>
                 <code style={{ display: "block", marginTop: 8, padding: 10, borderRadius: 8, background: "#F4F5F7", wordBreak: "break-all", color: "#111318" }}>
                   {setup.secret}
@@ -247,7 +247,7 @@ export default function AdminLogin() {
             </p>
           )}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "0 8px", fontSize: 13, lineHeight: 1.5, color: "#6E7580" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "0 8px", fontSize: 13, lineHeight: 1.5, color: "#5B6270" }}>
           <span>✓ Password and authenticator code on every new device</span>
           <span>✓ 5 wrong passwords, then a 15-minute lock</span>
           <span>✓ Every sign-in is written to the security log</span>

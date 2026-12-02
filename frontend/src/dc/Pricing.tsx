@@ -615,7 +615,7 @@ export default function Pricing(props: any) {
                     style={{
                       fontSize: "12px",
                       fontWeight: "600",
-                      color: "#6E7580",
+                      color: "#5B6270",
                       padding: "3px 8px",
                       borderRadius: "6px",
                       background: "#EFF1F3",

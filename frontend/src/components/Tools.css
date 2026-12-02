@@ -35,7 +35,7 @@
 }
 .tl-d {
   margin: 0 0 14px;
-  color: #6e7580;
+  color: #5B6270;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -59,7 +59,7 @@
 }
 .tl-card li span {
   font-size: 13.5px;
-  color: #6e7580;
+  color: #5B6270;
 }
 
 .tm {
@@ -102,7 +102,7 @@
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #8a919c;
+  color: #5B6270;
   white-space: nowrap;
 }
 @keyframes tm-slide {

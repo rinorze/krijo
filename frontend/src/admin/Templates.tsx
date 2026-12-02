@@ -263,7 +263,7 @@ function EditTemplate({ t, onClose, onDone }: { t: Template | null; onClose: () 
               <button
                 type="button"
                 className="ad-btn sm ghost"
-                style={{ padding: 0, height: 40, color: "#8A919C" }}
+                style={{ padding: 0, height: 40, color: "#5B6270" }}
                 aria-label={`Remove phase ${i + 1}`}
                 onClick={() => setF({ ...f, phases: f.phases.filter((_, j) => j !== i) })}
               >

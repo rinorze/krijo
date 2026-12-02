@@ -114,7 +114,7 @@ html:has(.ad)::-webkit-scrollbar,
 .ad-head p {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-actions {
   display: flex;
@@ -204,7 +204,7 @@ html:has(.ad)::-webkit-scrollbar,
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #6e7580;
+  color: #5B6270;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -245,7 +245,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-kpi span {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kpi b {
   font-size: 24px;
@@ -254,7 +254,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-kpi small {
   font-size: 12px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kpi small.good {
   color: #1d7a46;
@@ -311,7 +311,7 @@ html:has(.ad)::-webkit-scrollbar,
   text-align: left;
   font-size: 12px;
   font-weight: 600;
-  color: #6e7580;
+  color: #5B6270;
   padding: 10px 16px;
   border-bottom: 1px solid #e6e8ec;
   white-space: nowrap;
@@ -334,7 +334,7 @@ html:has(.ad)::-webkit-scrollbar,
   background: #f4f7ff;
 }
 .ad-muted {
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-small {
   font-size: 13px;
@@ -370,7 +370,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-field small {
   font-weight: 400;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-input {
   width: 100%;
@@ -422,7 +422,7 @@ textarea.ad-input {
   margin: 0;
 }
 .ad-kv dt {
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kv dd {
   margin: 0;
@@ -528,7 +528,7 @@ textarea.ad-input {
   padding: 28px 20px;
   text-align: center;
   font-size: 14px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ad-toast {
   position: fixed;
@@ -586,7 +586,7 @@ textarea.ad-input {
   background: #fafafb;
   font-size: 14px;
   line-height: 1.5;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ov-list {
   margin: 0;
@@ -628,7 +628,7 @@ textarea.ad-input {
 }
 .ov-main small {
   font-size: 13px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ov-main:hover span {
   color: #2458b3;
@@ -667,7 +667,7 @@ textarea.ad-input {
   accent-color: #0b2a5c;
 }
 .ov-tasks li.done span {
-  color: #9aa0a9;
+  color: #5b6270;
   text-decoration: line-through;
 }
 .ov-tasks .ov-due {
@@ -730,12 +730,12 @@ textarea.ad-input {
 }
 .ov-barcol small {
   font-size: 11px;
-  color: #6e7580;
+  color: #5B6270;
   font-variant-numeric: tabular-nums;
 }
 .ov-barcol span {
   font-size: 12px;
-  color: #8a919c;
+  color: #5B6270;
 }
 @media (max-width: 1100px) {
   .ov-grid {
@@ -791,7 +791,7 @@ textarea.ad-input {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #6e7580;
+  color: #5B6270;
 }
 .st-days {
   display: flex;
@@ -807,7 +807,7 @@ textarea.ad-input {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
-  color: #6e7580;
+  color: #5B6270;
   cursor: pointer;
 }
 .st-day input {
@@ -861,7 +861,7 @@ textarea.ad-input {
 }
 .st-int span {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .st-int code {
   align-self: flex-start;
@@ -936,7 +936,7 @@ textarea.ad-input {
 .sc-row span {
   font-size: 13px;
   line-height: 1.5;
-  color: #6e7580;
+  color: #5B6270;
 }
 .sc-codes {
   margin: 0;
@@ -994,7 +994,7 @@ textarea.ad-input {
   margin-top: 6px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ct-serp {
   display: flex;
@@ -1088,7 +1088,7 @@ textarea.ad-input {
 }
 .cp-list small {
   font-size: 12.5px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .cp-main {
   display: flex;
@@ -1131,7 +1131,7 @@ textarea.ad-input {
 }
 .cp-switch small {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .cp-thread {
   display: flex;
@@ -1192,7 +1192,7 @@ textarea.ad-input {
 }
 .cp-proj small {
   font-size: 12.5px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .cp-proj > b {
   font-size: 13px;
@@ -1231,7 +1231,7 @@ textarea.ad-input {
 .st-note {
   margin: 0;
   font-size: 12.5px;
-  color: #6e7580;
+  color: #5B6270;
 }
 
 /* Settings: phone notifications */
@@ -1280,7 +1280,7 @@ textarea.ad-input {
 .jb-ref {
   font-size: 13px;
   font-weight: 600;
-  color: #6e7580;
+  color: #5B6270;
 }
 .jb-service {
   padding-bottom: 6px;
@@ -1382,7 +1382,7 @@ textarea.ad-input {
 }
 .jb-paper small {
   display: block;
-  color: #6e7580;
+  color: #5B6270;
   font-size: 12px;
 }
 
@@ -1429,7 +1429,7 @@ textarea.ad-input {
 }
 .sp-row small {
   display: block;
-  color: #6e7580;
+  color: #5B6270;
   font-size: 13px;
 }
 .sp-check {

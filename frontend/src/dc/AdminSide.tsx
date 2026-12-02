@@ -41,7 +41,7 @@ export class Logic extends DCLogic {
       count: count || "",
       hasCount: !!count,
       cbg: hot ? "#0B2A5C" : "#EFF1F3",
-      cfg: hot ? "#FFFFFF" : "#6E7580",
+      cfg: hot ? "#FFFFFF" : "#5B6270",
       current: id === cur ? "page" : "false",
     });
     const G = [
@@ -99,7 +99,7 @@ export default function AdminSide(props: any) {
           <LogoIcon size={44} />{" "}
           <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
             <b style={{ fontSize: "14px", fontWeight: "600", letterSpacing: "-0.01em" }}>Krijo Studio</b>
-            <span style={{ fontSize: "12px", color: "#8A919C" }}>Owner workspace</span>
+            <span style={{ fontSize: "12px", color: "#5B6270" }}>Owner workspace</span>
           </span>{" "}
           <svg
             width="14"
@@ -134,7 +134,7 @@ export default function AdminSide(props: any) {
             style={{
               fontSize: "11px",
               fontWeight: "600",
-              color: "#9AA0A9",
+              color: "#5B6270",
               padding: "1px 5px",
               borderRadius: "4px",
               boxShadow: "inset 0 0 0 1px #E6E8EC",
@@ -152,7 +152,7 @@ export default function AdminSide(props: any) {
                 fontWeight: "600",
                 letterSpacing: ".04em",
                 textTransform: "uppercase",
-                color: "#9AA0A9",
+                color: "#5B6270",
               }}
             >
               {g.label}
@@ -202,7 +202,7 @@ export default function AdminSide(props: any) {
         ))}
         {on($v.noHits) && (
           <>
-            <span style={{ padding: "10px", fontSize: "13px", color: "#8A919C" }}>No page matches “{$v.q}”.</span>
+            <span style={{ padding: "10px", fontSize: "13px", color: "#5B6270" }}>No page matches “{$v.q}”.</span>
           </>
         )}
         <div style={{ flex: "1" }} />{" "}
@@ -266,7 +266,7 @@ export default function AdminSide(props: any) {
           </span>{" "}
           <span style={{ display: "flex", flexDirection: "column" }}>
             <b style={{ fontSize: "13px", fontWeight: "600" }}>{$v.meName}</b>
-            <span style={{ fontSize: "12px", color: "#8A919C" }}>Owner · 2-step sign-in</span>
+            <span style={{ fontSize: "12px", color: "#5B6270" }}>Owner · 2-step sign-in</span>
           </span>
         </div>
       </nav>

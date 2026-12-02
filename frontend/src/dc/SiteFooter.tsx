@@ -122,7 +122,7 @@ export default function SiteFooter(props: any) {
                   {"Gati për më shumë klientë? "}
                   <span style={{ color: "#878E99" }}>Auditimi është falas.</span>
                 </h2>{" "}
-                <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.55", color: "#6E7580" }}>
+                <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.55", color: "#5B6270" }}>
                   Na tregoni për biznesin tuaj. Merrni një raport të shkurtër dhe një çmim fiks, me shkrim.
                 </p>{" "}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -168,7 +168,7 @@ export default function SiteFooter(props: any) {
                 >
                   <Wordmark height={20} />
                 </A>{" "}
-                <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
+                <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#5B6270", maxWidth: "300px" }}>
                   Uebsajte, logo, rebrandim dhe AI për bizneset e vogla. Nga Vushtrria.
                 </span>
                 {on($v.notJoined) && (

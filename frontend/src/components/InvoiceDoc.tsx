@@ -80,7 +80,7 @@ export default function InvoiceDoc({ data, lang: forced }: { data: InvoiceData; 
         .inv-bar{max-width:800px;margin:0 auto 16px;display:flex;justify-content:flex-end;gap:8px}
         .inv-bar button{height:40px;padding:0 16px;border:0;border-radius:10px;background:#0B2A5C;color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
         .inv-doc table{width:100%;border-collapse:collapse;font-size:14px}
-        .inv-doc th{text-align:left;font-size:12px;font-weight:600;color:#6E7580;padding:8px 0;border-bottom:1px solid #E6E8EC}
+        .inv-doc th{text-align:left;font-size:12px;font-weight:600;color:#5B6270;padding:8px 0;border-bottom:1px solid #E6E8EC}
         .inv-doc td{padding:12px 0;border-bottom:1px solid #EFF1F3;vertical-align:top}
         .inv-doc .r{text-align:right;font-variant-numeric:tabular-nums}
         .inv-stamp{position:absolute;top:48px;right:48px;border:2px solid currentColor;border-radius:8px;padding:4px 12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
@@ -127,7 +127,7 @@ export default function InvoiceDoc({ data, lang: forced }: { data: InvoiceData; 
         </header>
 
         <section style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 14 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: "#6E7580" }}>{t.to}</span>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "#5B6270" }}>{t.to}</span>
           <b>{c.name}</b>
           {c.contact_name && <span>{c.contact_name}</span>}
           {(c.city || c.country) && <span>{[c.city, COUNTRY[c.country ?? ""] ?? c.country].filter(Boolean).join(", ")}</span>}
@@ -158,7 +158,7 @@ export default function InvoiceDoc({ data, lang: forced }: { data: InvoiceData; 
         </table>
 
         <div style={{ alignSelf: "flex-end", width: "100%", maxWidth: 300, display: "grid", gridTemplateColumns: "1fr auto", gap: "8px 24px", fontSize: 14 }}>
-          <span style={{ color: "#6E7580" }}>{t.subtotal}</span>
+          <span style={{ color: "#5B6270" }}>{t.subtotal}</span>
           <span className="r">{exact(inv.subtotal)}</span>
           {inv.discount > 0 && (
             <>

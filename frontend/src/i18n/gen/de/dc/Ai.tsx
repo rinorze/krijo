@@ -470,7 +470,7 @@ export default function Ai(props: any) {
                     </span>{" "}
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                       <span style={{ fontSize: "14px", fontWeight: "600" }}>{$v.sc.brand}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#6E7580" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#5B6270" }}>
                         <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F9D61" }} />
                         Virtueller Assistent · antwortet sofort
 </span>
@@ -501,7 +501,7 @@ export default function Ai(props: any) {
                       background: "#F7F8FA",
                     }}
                   >
-                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#9AA0A9", padding: "2px 0 6px" }}>
+                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#5B6270", padding: "2px 0 6px" }}>
                       {"Heute · "}
                       {$v.sc.time}
                     </span>
@@ -558,7 +558,7 @@ export default function Ai(props: any) {
                         padding: "0 6px 0 14px",
                         borderRadius: "999px",
                         background: "#F4F5F7",
-                        color: "#9AA0A9",
+                        color: "#5B6270",
                         fontSize: "13px",
                       }}
                     >
@@ -653,7 +653,7 @@ export default function Ai(props: any) {
                   </div>{" "}
                   <div className="sheet" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>Neuer Kontakt, Sie werden sofort benachrichtigt</span>
+                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#5B6270" }}>Neuer Kontakt, Sie werden sofort benachrichtigt</span>
                       <span
                         style={{
                           fontSize: "12px",
@@ -917,7 +917,7 @@ export default function Ai(props: any) {
                     </p>{" "}
                     <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
                       <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.a}</span>
-                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#6E7580" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#5B6270" }}>
                         {"+ "}
                         {p.m}
                         {" / Monat"}

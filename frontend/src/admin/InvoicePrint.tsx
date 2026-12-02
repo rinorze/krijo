@@ -11,6 +11,6 @@ export default function InvoicePrint() {
   useEffect(() => {
     if (one.data) document.title = `${one.data.invoice.number} · ${one.data.client.name}`;
   }, [one.data]);
-  if (!one.data) return <p style={{ padding: 32, fontFamily: "system-ui", color: "#6E7580" }}>{one.err || "Loading…"}</p>;
+  if (!one.data) return <p style={{ padding: 32, fontFamily: "system-ui", color: "#5B6270" }}>{one.err || "Loading…"}</p>;
   return <InvoiceDoc data={one.data} />;
 }

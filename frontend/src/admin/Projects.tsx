@@ -259,7 +259,7 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
             </div>
             {ph.tasks.map((t) => (
               <div key={t.id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <label className="ad-check" style={{ flex: 1, fontWeight: 400, textDecoration: t.done ? "line-through" : undefined, color: t.done ? "#8A919C" : undefined }}>
+                <label className="ad-check" style={{ flex: 1, fontWeight: 400, textDecoration: t.done ? "line-through" : undefined, color: t.done ? "#5B6270" : undefined }}>
                   <input type="checkbox" checked={t.done} disabled={act.busy} onChange={(e) => call(`/api/admin/project-tasks/${t.id}`, { method: "PATCH", body: { done: e.target.checked } })} />
                   {t.title}
                 </label>
@@ -268,7 +268,7 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
                   aria-label={`Remove task ${t.title}`}
                   title="Remove task"
                   className="ad-btn sm ghost"
-                  style={{ padding: "0 8px", color: "#8A919C" }}
+                  style={{ padding: "0 8px", color: "#5B6270" }}
                   onClick={() => call(`/api/admin/project-tasks/${t.id}`, { method: "DELETE" })}
                 >
                   ×

@@ -128,7 +128,7 @@ export default function Leads() {
                 <div key={k} style={{ display: "flex", flexDirection: "column", gap: 8, padding: 10, borderRadius: 12, background: "#FAFAFB" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", padding: "2px 4px 6px", fontSize: 13, fontWeight: 600 }}>
                     <span>{n}</span>
-                    <span style={{ fontWeight: 500, color: "#6E7580" }}>
+                    <span style={{ fontWeight: 500, color: "#5B6270" }}>
                       {items.length} · {eur(items.reduce((a, l) => a + l.value_eur, 0))}
                     </span>
                   </div>
@@ -154,14 +154,14 @@ export default function Leads() {
                     >
                       <b style={{ fontSize: 14, fontWeight: 600, overflowWrap: "anywhere" }}>{name(l)}</b>
                       {l.service && <Pill tone="blue">{l.service}</Pill>}
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: 6, color: "#6E7580", fontSize: 12 }}>
+                      <span style={{ display: "flex", justifyContent: "space-between", gap: 6, color: "#5B6270", fontSize: 12 }}>
                         <span>{[l.country, l.city, l.source].filter(Boolean).join(" · ")}</span>
                         <b style={{ color: "#111318", fontWeight: 600 }}>{eur(l.value_eur)}</b>
                       </span>
-                      <span style={{ color: "#8A919C", fontSize: 12 }}>{ago(l.created_at)}</span>
+                      <span style={{ color: "#5B6270", fontSize: 12 }}>{ago(l.created_at)}</span>
                     </button>
                   ))}
-                  {!items.length && <span style={{ padding: "8px 4px", fontSize: 12, color: "#8A919C" }}>{list.loading ? "Loading…" : "Nothing here"}</span>}
+                  {!items.length && <span style={{ padding: "8px 4px", fontSize: 12, color: "#5B6270" }}>{list.loading ? "Loading…" : "Nothing here"}</span>}
                 </div>
               );
             })}
@@ -399,7 +399,7 @@ function LeadPanel({
           )}
           <div className="ad-sep">
             <h3>Notes</h3>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", color: l.notes ? "#111318" : "#8A919C" }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", color: l.notes ? "#111318" : "#5B6270" }}>
               {l.notes || "No notes yet."}
             </p>
           </div>

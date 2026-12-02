@@ -11,7 +11,7 @@ export const DOCS = [
   },
   {
     name: "Ofertë",
-    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a day of the call.",
+    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a working day of the questionnaire answers.",
     url: "https://claude.ai/artifact/HxNWXi4qZ45TQaip1zkfaN",
   },
   {
@@ -71,7 +71,7 @@ export function signatureHtml(whatsapp: string, logoUrl = "https://krijo.studio/
     `<td style="padding:0 14px 0 0;vertical-align:top;"><a href="https://krijo.studio" style="text-decoration:none;"><img src="${esc(logoUrl)}" width="48" height="48" alt="Krijo Studio" style="display:block;border:0;border-radius:12px;"></a></td>` +
     `<td style="vertical-align:top;padding:0;">` +
     `<div style="font-size:15px;line-height:20px;font-weight:600;color:#111318;">Krijo Studio</div>` +
-    `<div style="${line}color:#6E7580;">Uebsajte · Brende · Asistentë AI</div>` +
+    `<div style="${line}color:#5B6270;">Uebsajte · Brende · Asistentë AI</div>` +
     `<div style="${line}padding-top:6px;"><a href="mailto:info@krijo.studio" style="${link}">info@krijo.studio</a><span style="color:#B8BDC5;">&nbsp;·&nbsp;</span><a href="https://krijo.studio" style="${link}">krijo.studio</a></div>` +
     wa +
     `</td></tr></table>`

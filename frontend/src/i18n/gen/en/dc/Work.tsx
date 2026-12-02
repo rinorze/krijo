@@ -252,7 +252,7 @@ export default function Work(props: any) {
                       <span style={{ width: "18px", height: "18px", borderRadius: "5px", background: "#0F766E" }} />
                       Vita Dental
                     </span>
-                    <span style={{ display: "flex", gap: "16px", fontSize: "11px", color: "#6E7580" }}>
+                    <span style={{ display: "flex", gap: "16px", fontSize: "11px", color: "#5B6270" }}>
                       <span>Services</span>
                       <span>Team</span>
                       <span>Prices</span>
@@ -268,7 +268,7 @@ export default function Work(props: any) {
                       <span style={{ fontSize: "34px", fontWeight: "700", lineHeight: "1.02", letterSpacing: "-0.035em" }}>
                         A healthy smile, no waiting.
 </span>
-                      <span style={{ fontSize: "13px", color: "#6E7580", lineHeight: "1.5" }}>
+                      <span style={{ fontSize: "13px", color: "#5B6270", lineHeight: "1.5" }}>
                         Book online in under 30 seconds. We speak Albanian, English, German.
 </span>
                       <span style={{ display: "flex", gap: "8px", marginTop: "4px" }}>
@@ -470,7 +470,7 @@ export default function Work(props: any) {
                                 >
                                   {w.hl}
                                 </span>
-                                <span style={{ fontSize: "10.5px", color: "#6E7580", lineHeight: "1.45" }}>{w.sub}</span>
+                                <span style={{ fontSize: "10.5px", color: "#5B6270", lineHeight: "1.45" }}>{w.sub}</span>
                                 <span
                                   style={{
                                     alignSelf: "flex-start",
@@ -588,7 +588,7 @@ export default function Work(props: any) {
                         <span className="hidem" style={{ color: "#4A5059" }}>
                           {w.city}
                         </span>
-                        <span className="hidem" style={{ color: "#6E7580" }}>
+                        <span className="hidem" style={{ color: "#5B6270" }}>
                           {w.tagline}
                         </span>
                         <span style={{ color: "#9AA0A9" }}><Arrow /></span>

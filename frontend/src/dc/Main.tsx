@@ -503,7 +503,7 @@ export default function Main(props: any) {
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />{" "}
-                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#6E7580" }}>
+                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#5B6270" }}>
                     <svg
                       width="11"
                       height="11"
@@ -689,7 +689,7 @@ export default function Main(props: any) {
                                 background: "#F1F2F4",
                                 fontSize: "12px",
                                 fontWeight: "600",
-                                color: "#6E7580",
+                                color: "#5B6270",
                               }}
                             >
                               <span style={{ padding: "4px 10px" }}>Dita</span>
@@ -719,7 +719,7 @@ export default function Main(props: any) {
                             {($v.calRows ?? []).map((r: any, r$i: number) => (
                               <Fragment key={r$i}>
                                 <div className="demo-days demo-row" style={{ borderTop: "1px solid #EFF1F3" }}>
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9", paddingTop: "4px" }}>{r.t}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270", paddingTop: "4px" }}>{r.t}</span>
                                   {(r.c ?? []).map((c: any, c$i: number) => (
                                     <Fragment key={c$i}>
                                       <span style={{ padding: "3px", borderLeft: "1px solid #F4F5F7" }}>
@@ -763,7 +763,7 @@ export default function Main(props: any) {
                               Rezervim i ri · tani
                             </span>{" "}
                             <b style={{ fontSize: "14px" }}>Arta K. · Pastrim profesional</b>{" "}
-                            <span style={{ fontSize: "12px", color: "#6E7580" }}>E enjte 20 nëntor, 11:00 · nga uebsajti</span>
+                            <span style={{ fontSize: "12px", color: "#5B6270" }}>E enjte 20 nëntor, 11:00 · nga uebsajti</span>
                           </div>{" "}
                           <div className="demo-today">
                           <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D" }}>Sot</span>
@@ -858,12 +858,12 @@ export default function Main(props: any) {
                                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                                   <span style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
                                     <b style={{ fontWeight: "600" }}>{c.n}</b>
-                                    <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{c.t}</span>
+                                    <span style={{ fontSize: "11px", color: "#5B6270" }}>{c.t}</span>
                                   </span>
                                   <span
                                     style={{
                                       fontSize: "12px",
-                                      color: "#6E7580",
+                                      color: "#5B6270",
                                       whiteSpace: "nowrap",
                                       overflow: "hidden",
                                       textOverflow: "ellipsis",
@@ -1243,7 +1243,7 @@ export default function Main(props: any) {
                             }}
                           >
                             <b style={{ fontWeight: "600" }}>{r.a}</b>
-                            <span style={{ color: "#6E7580", textAlign: "right" }}>{r.b}</span>
+                            <span style={{ color: "#5B6270", textAlign: "right" }}>{r.b}</span>
                           </div>
                         </Fragment>
                       ))}

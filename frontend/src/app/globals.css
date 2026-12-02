@@ -5,8 +5,8 @@
   --navy-hover: #081f47;
   --blue: #2458b3;
   --rule: #e6e8ec;
-  --muted: #6e7580;
-  --faint: #69717D;
+  --muted: #5b6270; /* 6.1:1 on white, 5.4:1 on #EFF1F3 (was #5B6270, 4.1:1 on light grey) */
+  --faint: #5b6270;
   /* one side gutter for nav, every page section and the footer, so all edges line up */
   --gutter: 48px;
   color-scheme: light;

@@ -123,7 +123,7 @@ export default function SiteFooter(props: any) {
                   {"Bereit für mehr Kunden? "}
                   <span style={{ color: "#878E99" }}>Das Audit ist kostenlos.</span>
                 </h2>{" "}
-                <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.55", color: "#6E7580" }}>
+                <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.55", color: "#5B6270" }}>
                   Erzählen Sie uns von Ihrem Unternehmen. Sie bekommen einen kurzen Bericht und einen Festpreis, schriftlich.
 </p>{" "}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -169,7 +169,7 @@ export default function SiteFooter(props: any) {
                 >
                   <Wordmark height={20} />
                 </A>{" "}
-                <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
+                <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#5B6270", maxWidth: "300px" }}>
                   Websites, Logos, Rebranding und KI für kleine Unternehmen. Aus Vushtrri.
 </span>
                 {on($v.notJoined) && (

@@ -215,7 +215,7 @@ export default function Post(props: any) {
                           <tr>
                             <td style={{ fontWeight: "600" }}>{t.n}</td>
                             <td style={{ whiteSpace: "nowrap" }}>{t.r}</td>
-                            <td style={{ color: "#6E7580" }}>{t.f}</td>
+                            <td style={{ color: "#5B6270" }}>{t.f}</td>
                           </tr>
                         </Fragment>
                       ))}
