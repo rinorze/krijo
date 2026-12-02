@@ -71,13 +71,6 @@ export default async function SiteShell({ lang, Chat, children }: { lang: Lang; 
       <Chat />
     </SiteProvider>
   );
-  // The root <html> says Albanian; the English and German pages say so on their own wrapper, and the
-  // inline script corrects <html lang> as soon as the page parses (Bing and some tools read only that).
-  if (lang === "sq") return body;
-  return (
-    <div lang={lang} style={{ display: "contents" }}>
-      <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(lang)}` }} />
-      {body}
-    </div>
-  );
+  // <html lang> comes from each language's own root layout (RootDocument), so no wrapper or script is needed.
+  return body;
 }

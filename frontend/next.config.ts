@@ -6,6 +6,8 @@ const apiOrigin = process.env.API_ORIGIN;
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // One root layout per language (SEO-001), so the 404 for unknown addresses lives in app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
   poweredByHeader: false,
   async rewrites() {
