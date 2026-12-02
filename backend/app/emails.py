@@ -67,6 +67,10 @@ def send_email(
         return False
     page = _layout(title, body_html)
     if not settings.resend_api_key:
+        if settings.is_production:
+            # Never log who it was for or what it said: subjects and bodies can carry portal codes (SEC-006).
+            log.error("EMAIL NOT SENT: RESEND_API_KEY is missing (%d recipient(s))", len(recipients))
+            return False
         log.warning("EMAIL (not sent, no RESEND_API_KEY) to=%s subject=%s", recipients, subject)
         print(f"\n--- email to {recipients}: {subject}\n{body_html}\n---\n", flush=True)
         return True
