@@ -116,3 +116,85 @@ def test_scripted_chat_and_brand_kit_quote_the_site_prices():
     assert f"Chatbot-i AI nga {eur(a['start']['eur'])} + {eur(a['start']['monthly'])}/muaj" in rules
     assert plans[0].replace(" ", ": ", 1) in kit and care_from in kit
     assert f"Mirëmbajtje opsionale {care_from}" in KRIJO_FACTS
+
+
+# ---------------------------------------------------------------- TEST-010: package scope, payment split, papers
+
+
+def test_assistant_states_each_packages_scope_and_days():
+    w = PRICES["web"]
+    lines = {t: next(l for l in KRIJO_FACTS.splitlines() if l.startswith(f"- {w[t]['name']} {eur(w[t]['eur'])}:")) for t in ("start", "biznes", "dyqan")}
+    for t in ("start", "biznes"):
+        assert f"deri në {w[t]['pages']} faqe" in lines[t], t
+        assert f"{w[t]['langs']} gjuhë" in lines[t], t
+    assert f"deri në {w['dyqan']['products']} produkte" in lines["dyqan"]
+    for t, line in lines.items():
+        assert f"rreth {w[t]['days']} ditë" in line, t
+        assert f"{w[t]['supportDays']} ditë mbështetje" in line, t
+
+
+def test_assistant_states_the_50_50_split_and_no_instalments():
+    assert "50% në fillim, 50% para lansimit" in KRIJO_FACTS
+    assert "nuk ka këste" in KRIJO_FACTS
+    other = [t for t in _assistant_texts() if re.search(r"\b(?!50%)\d{1,2}% (?:në fillim|paradhëni)", t)]
+    assert not other, other
+
+
+def _paper_eur(n: int) -> str:
+    return f"{n:,}".replace(",", ".") + " €"
+
+
+def _read(*parts: str) -> str:
+    return (Path(__file__).resolve().parents[2] / "docs" / "business" / Path(*parts)).read_text("utf-8")
+
+
+def test_client_papers_quote_the_site_prices():
+    w, a = PRICES["web"], PRICES["ai"]
+    services = _read("papers", "sherbimet.md")
+    expected = [
+        f"Start {_paper_eur(w['start']['eur'])}, Biznes {_paper_eur(w['biznes']['eur'])}",
+        f"Dyqan {_paper_eur(w['dyqan']['eur'])}",
+        f"Ridizajn {_paper_eur(w['redesign']['eur'])}",
+        f"Me porosi nga {_paper_eur(w['custom']['fromEur'])}",
+        f"Çdo 100 biseda shtesë kushtojnë {_paper_eur(a['extraPer100'])}",
+        f"Google Business {_paper_eur(PRICES['google']['start'])} një herë. SEO {_paper_eur(PRICES['google']['seoMonthly'])}/muaj",
+        f"{_paper_eur(PRICES['social']['monthly'])}/muaj",
+        f"Baza {_paper_eur(PRICES['care']['baza'])}, Standard {_paper_eur(PRICES['care']['standard'])}, Plus {_paper_eur(PRICES['care']['plus'])}",
+        f"**Çmimi.** {_paper_eur(PRICES['brand']['logo'])}",
+        f"**Çmimi.** {_paper_eur(PRICES['brand']['identity'])}",
+    ]
+    plan = "{name} {eur} dhe {monthly}/muaj për deri në {chats}"
+    for k in ("start", "rezervime", "pro"):
+        t = a[k]
+        expected.append(plan.format(name=t["name"], eur=_paper_eur(t["eur"]), monthly=_paper_eur(t["monthly"]), chats=f"{t['chats']:,}".replace(",", ".")))
+    missing = [e for e in expected if e not in services]
+    assert not missing, f"docs/business/papers/sherbimet.md is out of date with prices.json: {missing}"
+    assert "50% në fillim dhe 50% pasi ta miratoni versionin final" in services
+
+
+def test_proposal_template_quotes_the_site_prices():
+    w, a, ad = PRICES["web"], PRICES["ai"], PRICES["addons"]
+    sq = _read("proposal-sq.md")
+    expected = [
+        f"**Start: {_paper_eur(w['start']['eur'])}**",
+        f"**Biznes: {_paper_eur(w['biznes']['eur'])}**",
+        f"**Dyqan (dyqan online): {_paper_eur(w['dyqan']['eur'])}**",
+        f"**Ridizajn: {_paper_eur(w['redesign']['eur'])}**",
+        f"**Me porosi: nga {_paper_eur(w['custom']['fromEur'])}**",
+        f"| Faqe shtesë | {_paper_eur(ad['page'])} / faqe |",
+        f"| Gjuhë shtesë | {_paper_eur(ad['lang'])} |",
+        f"| Sistem rezervimesh | {_paper_eur(ad['booking'])} |",
+        f"| Blog | {_paper_eur(ad['blog'])} |",
+        f"| Shkrimi i teksteve | {_paper_eur(ad['copyPerPage'])} / faqe |",
+        f"| Logo | {_paper_eur(PRICES['brand']['logo'])} |",
+        f"| Identitet i plotë vizual | {_paper_eur(PRICES['brand']['identity'])} |",
+        f"Biseda shtesë: {_paper_eur(a['extraPer100'])} për çdo 100",
+        f"Punë shtesë: {_paper_eur(PRICES['hourly'])}/orë",
+        f"[{a['start']['monthly']} / {a['rezervime']['monthly']} / {a['pro']['monthly']}] € / muaj",
+    ]
+    for k in ("start", "rezervime", "pro"):
+        t = a[k]
+        chats = f"{t['chats']:,}".replace(",", ".")
+        expected.append(f"- {t['name']}: {_paper_eur(t['eur'])} + {_paper_eur(t['monthly'])}/muaj, deri në {chats} biseda")
+    missing = [e for e in expected if e not in sq]
+    assert not missing, f"docs/business/proposal-sq.md is out of date with prices.json: {missing}"
