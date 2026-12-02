@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@62..125,500..900&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --blue: #2458b3;
+        --paper: #f3f0e8;
+        --ink: #16181c;
+        --muted: #4a5059;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--blue); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .blue { background: var(--blue); color: #fff; }
+      .paper { background: var(--paper); color: var(--blue); }
+      #s1 { z-index: 1; }
+      #s2 { z-index: 2; opacity: 0; }
+      #s3 { z-index: 3; opacity: 0; }
+      #s4 { z-index: 4; opacity: 0; }
+
+      /* content fills the scene; padding keeps it inside the Instagram safe area */
+      .content {
+        width: 100%; height: 100%;
+        padding: 230px 150px 420px 84px;
+        display: flex; flex-direction: column; gap: 36px;
+      }
+      .logo { height: 44px; width: auto; align-self: flex-start; }
+      .stmt { margin-top: auto; display: flex; flex-direction: column; }
+      #s1 .content > :last-child, #s2 .content > :last-child, #s3 .content > :last-child { margin-bottom: auto; }
+      .line { display: block; overflow: hidden; }
+      .line > span {
+        display: block;
+        font: 900 250px/0.92 Archivo; font-stretch: 62%;
+        text-transform: uppercase; letter-spacing: -0.01em;
+      }
+      .sub { font: 600 64px/1.1 Archivo; font-stretch: 75%; max-width: 820px; }
+      .paper .sub { color: var(--ink); }
+      .foot { margin-top: auto; display: flex; justify-content: space-between; font: 500 32px/1 Inter; }
+      .paper .foot { color: var(--ink); }
+      .blue .foot { color: rgba(255, 255, 255, 0.9); }
+
+      .days { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 4px solid var(--blue); padding-top: 28px; }
+      .days b { display: block; font: 900 210px/0.9 Archivo; font-stretch: 62%; font-variant-numeric: tabular-nums; color: var(--blue); }
+      .days span { display: block; font: 500 34px/1.25 Inter; color: var(--ink); margin-top: 12px; }
+
+      #s4 .content { gap: 28px; }
+      .devices { position: relative; height: 760px; margin-top: 30px; }
+      #mac { position: absolute; left: -20px; top: 90px; width: 780px; filter: drop-shadow(0 30px 40px rgba(10, 20, 50, 0.3)); }
+      #phone { position: absolute; left: 640px; top: 0; width: 330px; filter: drop-shadow(0 30px 40px rgba(10, 20, 50, 0.35)); }
+      .url { font: 900 150px/0.95 Archivo; font-stretch: 62%; text-transform: uppercase; color: var(--blue); }
+      .contact { font: 600 56px/1.15 Archivo; font-stretch: 75%; color: var(--ink); max-width: 820px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+
+      <!-- 1 · fixed price -->
+      <div id="s1" class="scene blue">
+        <div class="content">
+          <img class="logo" id="s1-logo" src="krijo-logo-horizontal-white.png" alt="Krijo Studio" />
+          <div class="stmt">
+            <span class="line"><span id="s1-l1">Çmim</span></span>
+            <span class="line"><span id="s1-l2">fiks.</span></span>
+          </div>
+          <div class="sub" id="s1-sub">Uebsajti nga €290. Çmimi është publik në faqe.</div>
+        </div>
+      </div>
+
+      <!-- 2 · clear date -->
+      <div id="s2" class="scene paper">
+        <div class="content">
+          <img class="logo" id="s2-logo" src="krijo-logo-horizontal-ink.png" alt="Krijo Studio" />
+          <div class="stmt">
+            <span class="line"><span id="s2-l1">Datë e</span></span>
+            <span class="line"><span id="s2-l2">qartë.</span></span>
+          </div>
+          <div class="days" id="s2-days">
+            <div class="d" id="s2-d1"><b>7</b><span>ditë pune për Start</span></div>
+            <div class="d" id="s2-d2"><b>14</b><span>ditë pune për Biznes</span></div>
+            <div class="d" id="s2-d3"><b>21</b><span>ditë pune për Dyqan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · in writing -->
+      <div id="s3" class="scene blue">
+        <div class="content">
+          <img class="logo" id="s3-logo" src="krijo-logo-horizontal-white.png" alt="Krijo Studio" />
+          <div class="stmt">
+            <span class="line"><span id="s3-l1" style="font-size:222px">Gjithçka</span></span>
+            <span class="line"><span id="s3-l2" style="font-size:222px">me shkrim.</span></span>
+          </div>
+          <div class="sub" id="s3-sub">Oferta, çmimi dhe afati vijnë me shkrim para se të paguani diçka.</div>
+        </div>
+      </div>
+
+      <!-- 4 · devices + contact -->
+      <div id="s4" class="scene paper">
+        <div class="content">
+          <img class="logo" id="s4-logo" src="krijo-logo-horizontal-ink.png" alt="Krijo Studio" />
+          <div class="devices">
+            <img id="mac" src="mbp-cards-sb.png" alt="" />
+            <img id="phone" src="ip-ai-burg.png" alt="" />
+          </div>
+          <div class="url" id="s4-url">krijo.studio</div>
+          <div class="contact" id="s4-contact">Na shkruani në Viber, WhatsApp ose info@krijo.studio</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const H = 1920;
+
+      // vertical push, like a swipe: outgoing goes up, incoming comes from below
+      function push(from, to, t) {
+        tl.set(to, { opacity: 1, y: H }, t);
+        tl.to(from, { y: -H * 0.35, duration: 0.6, ease: "power3.inOut" }, t);
+        tl.to(to, { y: 0, duration: 0.6, ease: "power3.inOut" }, t);
+        tl.set(from, { opacity: 0 }, t + 0.6); // fully covered by now
+      }
+
+      // 1 · 0.0 – 3.0
+      tl.from("#s1-logo", { y: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.15);
+      tl.from("#s1-l1", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 0.25);
+      tl.from("#s1-l2", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 0.4);
+      tl.from("#s1-sub", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 1.0);
+
+      // 2 · 3.0 – 6.6
+      push("#s1", "#s2", 3.0);
+      tl.from("#s2-logo", { y: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 3.5);
+      tl.from("#s2-l1", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 3.45);
+      tl.from("#s2-l2", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 3.6);
+      tl.from("#s2-days", { opacity: 0, duration: 0.4, ease: "sine.out" }, 4.1);
+      tl.from(["#s2-d1", "#s2-d2", "#s2-d3"], { y: 60, opacity: 0, duration: 0.55, ease: "back.out(1.6)", stagger: 0.18 }, 4.15);
+
+      // 3 · 6.6 – 10.0
+      push("#s2", "#s3", 6.6);
+      tl.from("#s3-logo", { y: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 7.1);
+      tl.from("#s3-l1", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 7.05);
+      tl.from("#s3-l2", { yPercent: 135, duration: 0.7, ease: "expo.out" }, 7.2);
+      tl.from("#s3-sub", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 7.8);
+
+      // 4 · 10.0 – 15.0
+      push("#s3", "#s4", 10.0);
+      tl.from("#s4-logo", { y: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 10.5);
+      tl.from("#mac", { y: 160, opacity: 0, duration: 0.9, ease: "power3.out" }, 10.45);
+      tl.from("#phone", { x: 260, rotation: 8, opacity: 0, duration: 0.9, ease: "back.out(1.4)" }, 10.75);
+      tl.from("#s4-url", { y: 50, opacity: 0, duration: 0.6, ease: "expo.out" }, 11.3);
+      tl.from("#s4-contact", { y: 30, opacity: 0, duration: 0.6, ease: "power2.out" }, 11.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
