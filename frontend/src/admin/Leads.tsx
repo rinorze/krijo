@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
-import { ago, date, eur, waHref } from "@/lib/fmt";
+import { ago, date, eur, viberHref, waHref } from "@/lib/fmt";
 import Jobs from "./Jobs";
 
 // The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
@@ -61,7 +61,7 @@ const COUNTRY_NAME: Record<string, string> = Object.fromEntries(COUNTRIES);
 // Questions from the /kontakt step form are stored in Albanian; show them in English here.
 const ANSWER_LABEL: Record<string, string> = { "Lloji i biznesit": "Business type", "Klientët sot": "Customers come from", "Pengesa kryesore": "Main problem" };
 
-const SOURCES = ["Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Google", "LinkedIn", "Referral", "Phone", "Other"];
+const SOURCES = ["Unknown", "Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Viber", "Google", "LinkedIn", "Referral", "Phone", "Other"];
 const EDITABLE = ["business", "contact_name", "email", "phone", "city", "country", "service", "value_eur", "source", "notes"] as const;
 type Form = Record<(typeof EDITABLE)[number], string>;
 
@@ -69,7 +69,7 @@ type Form = Record<(typeof EDITABLE)[number], string>;
 const siteHref = (w: string) =>
   /^https?:/i.test(w) ? w : w.startsWith("@") ? `https://instagram.com/${encodeURIComponent(w.slice(1))}` : `https://${w}`;
 const name = (l: Lead) => l.business || l.contact_name || `Lead #${l.id}`;
-const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Referral", notes: "" };
+const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Unknown", notes: "" };
 const toForm = (l: Lead): Form => ({ ...blank, ...Object.fromEntries(EDITABLE.map((k) => [k, String(l[k] ?? "")])) }) as Form;
 const fromForm = (f: Form) => ({ ...f, value_eur: Math.max(0, Math.round(Number(f.value_eur) || 0)) });
 
@@ -288,7 +288,11 @@ function LeadPanel({
             <dd>{l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : "—"}</dd>
             <dt>Phone</dt>
             <dd>
-              {waHref(l.phone) ? (
+              {l.details?.contact_pref === "Viber" && viberHref(l.phone) ? (
+                <a href={viberHref(l.phone)} title="Open in Viber">
+                  {l.phone}
+                </a>
+              ) : waHref(l.phone) ? (
                 <a href={waHref(l.phone)} target="_blank" rel="noreferrer noopener" title="Open in WhatsApp">
                   {l.phone}
                 </a>
