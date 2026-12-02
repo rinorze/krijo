@@ -13,9 +13,12 @@ import "@/components/ProjectForm.css";
 type Choice = { id: string; kicker: string; q: string; sub?: string; options: string[]; multi?: boolean };
 
 // Service names match the backend's price table (public.py _guess_value) so leads get a rough value.
-/** Plan name on /cmimet → the service it means in this form. */
+/** Package name on /cmimet or /sherbimet → the service it means when the link doesn't name one. */
 // i18n: keep
-const PACKAGES: Record<string, string> = { Start: "Uebsajt", Biznes: "Uebsajt", Dyqan: "Dyqan online", "Me porosi": "Uebsajt" };
+const PACKAGES: Record<string, string> = {
+  Start: "Uebsajt", Biznes: "Uebsajt", Dyqan: "Dyqan online", "Me porosi": "Uebsajt", Rezervime: "AI chatbot", Pro: "AI chatbot",
+  Logo: "Logo dhe brend", Identitet: "Logo dhe brend", Sociale: "Rrjete sociale", "Google Start": "Google dhe SEO", "SEO mujor": "Google dhe SEO",
+};
 
 const SERVICES = ["Website", "Online shop", "AI chatbot", "Logo and brand", "Social media", "Google and SEO", "I'm not sure, advise me"];
 // i18n: keep (what the lead stores, in Albanian in every language; the last choice, "not sure", sends nothing)
