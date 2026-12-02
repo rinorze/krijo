@@ -8,11 +8,11 @@
 ## Palët
 
 **Ofruesi**
-[EMRI LIGJOR I BIZNESIT] ("Krijo Studio"), që vepron me emrin Krijo Studio
-NRB: [NRB] · Nr. fiskal: [NR. FISKAL] · Nr. TVSH: [NR. TVSH ose "nuk është i regjistruar për TVSH"]
+Krijo Studio, Vushtrri. Fushat e identitetit ligjor plotësohen pas regjistrimit.
+[EMRI LIGJOR]
+NRB: [NRB] · Nr. fiskal: [NR. FISKAL] · [Nëse regjistrohemi për TVSH: numri i TVSH-së]
 Adresa: [ADRESA]
 Email: info@krijo.studio · WhatsApp/Viber: [NUMRI]
-Llogaria bankare: [BANKA] · IBAN: [IBAN] · BIC/SWIFT: [BIC]
 
 **Klienti**
 [EMRI I BIZNESIT]
@@ -44,7 +44,7 @@ Email: [EMAIL] · Telefon/WhatsApp: [NUMRI]
 ## 3. Afatet
 
 3.1. Projekti fillon kur plotësohen **të dyja** kushtet:
-a) arrin pagesa e parë (50%) në llogarinë e Krijo Studio-s;
+a) Krijo Studio merr pagesën e parë (50%);
 b) Krijo Studio merr pyetësorin e plotësuar dhe materialet e listuara në Shtojcën A (tekstet, logoja, fotot, qasjet).
 
 3.2. Afati i dorëzimit është **[7 / 14 / 21] ditë pune** nga fillimi, sipas Shtojcës A. Si dorëzim quhet momenti kur Klienti merr lidhjen e versionit final për kontroll.
@@ -87,26 +87,26 @@ e) paguan në kohë sipas nenit 7.
 
 ## 7. Çmimi dhe pagesa
 
-7.1. Çmimi total është **[SHUMA] €**, sipas Shtojcës A. Çmimi është **pa TVSH**. Nëse Krijo Studio është e regjistruar për TVSH, TVSH-ja shtohet në faturë sipas ligjit.
+7.1. Çmimi total është **[SHUMA] €**, sipas Shtojcës A. [Nëse regjistrohemi për TVSH: shënoni trajtimin e konfirmuar dhe shumën përkatëse.]
 
-7.2. Pagesa bëhet në dy pjesë:
+7.2. Pagesa bëhet në dy pjesë. Nuk ofrohen këste.
 
 | Pjesa | Shuma | Kur |
 |---|---|---|
 | Paradhënia | **50%**: [SHUMA] € | Pas nënshkrimit, para fillimit të punës |
 | Pagesa finale | **50%**: [SHUMA] € | Pas miratimit të versionit final, **para lansimit** |
 
-7.3. Pagesa bëhet **me transfer bankar** në IBAN-in e shënuar te Palët, me numrin e faturës si referencë. Klientët jashtë Kosovës paguajnë me transfer ndërkombëtar (SWIFT) në të njëjtin IBAN. Kosova ende nuk është pjesë e SEPA-s, prandaj transferi mund të zgjasë 1 deri 5 ditë pune.
+7.3. Para fillimit të punës, palët konfirmojnë me shkrim [mënyra e pagesës që caktojmë bashkë] dhe çdo tarifë të zbatueshme.
 
-7.4. **Tarifat bankare:** secila palë paguan tarifat e bankës së vet (opsioni SHA). Pagesa quhet e kryer kur shuma e plotë e faturës arrin në llogarinë e Krijo Studio-s. Nëse një bankë ndërmjetëse mban pjesë nga shuma, diferenca shtohet në faturën e radhës.
+7.4. Për secilën pjesë Krijo Studio dërgon kërkesë për pagesë me referencën e projektit. Pasi ta marrë shumën, i dërgon Klientit konfirmim pagese.
 
 7.5. Faqja lansohet në domenin e Klientit **pasi arrin pagesa finale**. Deri atëherë, faqja mbetet në adresën test të Krijo Studio-s.
 
-7.6. Planet mujore (mirëmbajtja, asistenti AI, rrjetet sociale, SEO) faturohen në fillim të çdo muaji dhe paguhen brenda [7] ditëve.
+7.6. Për planet mujore (mirëmbajtja, asistenti AI, rrjetet sociale, SEO), Krijo Studio dërgon kërkesë për pagesë në fillim të çdo muaji. Pagesa bëhet brenda [7] ditëve.
 
 ## 8. Vonesa në pagesë dhe rimbursimi
 
-8.1. Fatura paguhet brenda **[7] ditëve** nga dërgimi, përveç nëse në faturë shkruhet ndryshe.
+8.1. Afati është **[7] ditë** nga dërgimi i kërkesës për pagesë, përveç nëse në kërkesë shënohet ndryshe.
 
 8.2. Nëse pagesa vonohet:
 - pas **7 ditëve** vonesë, Krijo Studio dërgon një kujtesë me shkrim;
@@ -114,10 +114,10 @@ e) paguan në kohë sipas nenit 7.
 - për çdo muaj vonesë, Krijo Studio mund të llogarisë kamatë prej **[1]% në muaj** mbi shumën e papaguar, por jo më shumë se lejon ligji në fuqi.
 
 8.3. **Rimbursimi i paradhënies:**
-a) Nëse Klienti anulon brenda **[3] ditëve** nga pagesa dhe Krijo Studio ende nuk ka filluar punën, paradhënia kthehet e plotë, pa tarifat bankare.
+a) Nëse Klienti anulon brenda **[3] ditëve** nga pagesa dhe Krijo Studio ende nuk ka filluar punën, paradhënia kthehet e plotë, duke zbritur tarifat e caktuara me shkrim, nëse ka.
 b) Pasi të ketë filluar puna, paradhënia nuk kthehet, sepse mbulon punën e bërë dhe kohën e rezervuar.
 c) Nëse Krijo Studio e ndërpret projektin pa faj të Klientit, i kthen Klientit pjesën e paguar për punën që nuk është dorëzuar. Nëse nuk është dorëzuar asgjë, kthehet e gjithë paradhënia.
-d) Rimbursimi bëhet me transfer bankar brenda **[14] ditëve**.
+d) Rimbursimi bëhet me mënyrën e caktuar me shkrim brenda **[14] ditëve**.
 
 8.4. Krijo Studio nuk garanton rezultate tregtare (shitje, klientë, renditje në Google), prandaj pakënaqësia me këto rezultate nuk jep të drejtë rimbursimi. Klienti ka të drejtë për rishikimet sipas nenit 4 dhe për rregullimin e gabimeve sipas nenit 10.
 
@@ -131,9 +131,9 @@ d) Rimbursimi bëhet me transfer bankar brenda **[14] ditëve**.
 
 9.3. **Plani i mirëmbajtjes** është opsional. Paketa, çmimi mujor dhe çfarë përfshin shkruhen në Shtojcën A: [EMRI I PLANIT], [ÇMIMI] €/muaj. Zakonisht përfshin hostimin, përditësimet, kopjet rezervë, monitorimin dhe ndryshime të vogla deri në [X] minuta në muaj. Plani mund të anulohet me njoftim me shkrim **30 ditë** para muajit të ardhshëm.
 
-9.4. Pa plan mirëmbajtjeje, Krijo Studio rregullon falas gabimet e veta gjatë periudhës së mbështetjes në nenin 10. Pas kësaj periudhe, puna faturohet sipas nenit 5.
+9.4. Pa plan mirëmbajtjeje, Krijo Studio rregullon falas gabimet e veta gjatë periudhës së mbështetjes në nenin 10. Pas kësaj periudhe, puna paguhet sipas nenit 5.
 
-9.5. Kur plani mbaron ose ndërpritet, Krijo Studio i dorëzon Klientit skedarët e faqes dhe të dhënat për transferim brenda [14] ditëve, me kusht që të gjitha faturat të jenë paguar.
+9.5. Kur plani mbaron ose ndërpritet, Krijo Studio i dorëzon Klientit skedarët e faqes dhe të dhënat për transferim brenda [14] ditëve, me kusht që të jenë kryer të gjitha pagesat.
 
 ## 10. Garancia për gabimet
 

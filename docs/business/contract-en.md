@@ -8,11 +8,11 @@
 ## Parties
 
 **Provider**
-[LEGAL NAME OF THE BUSINESS] ("Krijo Studio"), trading as Krijo Studio
-Business no. (NRB): [NRB] · Fiscal no.: [FISCAL NO.] · VAT no.: [VAT NO. or "not VAT-registered"]
+Krijo Studio, Vushtrri. Complete the legal identity fields after registration.
+[LEGAL NAME]
+Business no. (NRB): [NRB] · Fiscal no.: [FISCAL NO.] · [If we register for VAT: VAT number]
 Address: [ADDRESS], Kosovo
 Email: info@krijo.studio · WhatsApp/Viber: [NUMBER]
-Bank: [BANK] · IBAN: [IBAN] · BIC/SWIFT: [BIC]
 
 **Client**
 [CLIENT BUSINESS NAME]
@@ -44,7 +44,7 @@ Email: [EMAIL] · Phone/WhatsApp: [NUMBER]
 ## 3. Timeline
 
 3.1. The project starts when **both** of these are true:
-a) the first payment (50%) has arrived in Krijo Studio's account;
+a) Krijo Studio has received the first payment (50%);
 b) Krijo Studio has received the completed questionnaire and the materials listed in Annex A (texts, logo, photos, access).
 
 3.2. Delivery is due **[7 / 14 / 21] working days** after the start, as stated in Annex A. Delivery means the Client receives a link to the final version for review.
@@ -87,28 +87,26 @@ e) pay on time under clause 7.
 
 ## 7. Price and payment
 
-7.1. The total price is **[AMOUNT] EUR**, as stated in Annex A. Prices **exclude VAT**.
-- If Krijo Studio is VAT-registered, VAT is added to invoices where the law requires it.
-- For business clients outside Kosovo, VAT treatment follows the applicable rules (often reverse charge). **[Confirm with an accountant]**
+7.1. The total price is **[AMOUNT] EUR**, as stated in Annex A. [If we register for VAT: enter the confirmed VAT treatment and amount.]
 
-7.2. Payment is made in two parts:
+7.2. Payment is made in two parts. No instalment plan is available.
 
 | Part | Amount | When |
 |---|---|---|
 | Deposit | **50%**: [AMOUNT] EUR | After signing, before work starts |
 | Final payment | **50%**: [AMOUNT] EUR | After the final version is approved, **before launch** |
 
-7.3. Payment is made **by bank transfer** to the IBAN shown under Parties, with the invoice number as the reference. Kosovo is not yet part of SEPA, so payments from abroad arrive as international (SWIFT) transfers to the same euro IBAN. They can take 1 to 5 working days. Please check that your bank sends the payment to a Kosovo (XK) IBAN with the BIC/SWIFT code shown above.
+7.3. Before work starts, the parties confirm [payment method we agree on together] and any applicable fees in writing.
 
-7.4. **Bank charges:** each party pays its own bank's charges (SHA). A payment counts as made when the full invoice amount has arrived in Krijo Studio's account. If an intermediary bank deducts part of the amount, the difference is added to the next invoice.
+7.4. Krijo Studio sends a payment request with the project reference for each part and a payment confirmation once it receives the amount.
 
 7.5. The site goes live on the Client's domain **after the final payment has arrived**. Until then it stays on Krijo Studio's preview address.
 
-7.6. Monthly plans (care plan, AI assistant, social media, SEO) are invoiced at the start of each month and are due within [7] days.
+7.6. For monthly plans (care plan, AI assistant, social media, SEO), Krijo Studio sends a payment request at the start of each month. Payment is due within [7] days.
 
 ## 8. Late payment and refunds
 
-8.1. Invoices are due within **[7] days** of being sent, unless the invoice says otherwise.
+8.1. Payment is due within **[7] days** of the payment request, unless the request says otherwise.
 
 8.2. If a payment is late:
 - after **7 days**, Krijo Studio sends a written reminder;
@@ -116,10 +114,10 @@ e) pay on time under clause 7.
 - Krijo Studio may charge interest of **[1]% per month** on the unpaid amount, within the limits of the applicable law.
 
 8.3. **Deposit refunds:**
-a) If the Client cancels within **[3] days** of paying and Krijo Studio has not yet started work, the deposit is refunded in full, less bank charges.
+a) If the Client cancels within **[3] days** of paying and Krijo Studio has not yet started work, the deposit is refunded in full, less any fees agreed in writing.
 b) Once work has started, the deposit is not refundable, because it covers the work done and the time reserved.
 c) If Krijo Studio ends the project without fault of the Client, Krijo Studio refunds the part paid for work not delivered. If nothing has been delivered, the whole deposit is refunded.
-d) Refunds are paid by bank transfer within **[14] days**.
+d) Refunds are paid using the method agreed in writing within **[14] days**.
 
 8.4. Krijo Studio does not guarantee commercial results (sales, leads, Google rankings), so dissatisfaction with such results does not give a right to a refund. The Client is entitled to the revisions in clause 4 and to bug fixes under clause 10.
 
@@ -135,7 +133,7 @@ d) Refunds are paid by bank transfer within **[14] days**.
 
 9.4. Without a care plan, Krijo Studio fixes its own bugs free of charge during the support period in clause 10. After that, work is charged under clause 5.
 
-9.5. When the care plan ends, Krijo Studio hands over the site files and data needed to move the site within [14] days, provided all invoices are paid.
+9.5. When the care plan ends, Krijo Studio hands over the site files and data needed to move the site within [14] days, provided all payments have been received.
 
 ## 10. Bug-fix warranty
 

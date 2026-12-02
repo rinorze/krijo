@@ -45,7 +45,7 @@ Fixed, published prices with a delivery date, a free written audit, and a chat a
 
 ## Capabilities and Constraints
 
-The site is the source of truth for prices: `frontend/src/dc/Pricing.tsx`, `Services.tsx` and `Ai.tsx`, plus the AI facts in `backend/app/ai.py`. When a price changes, update all four together, then this table. Prices are without VAT.
+The public pages and calculator read `frontend/src/content/prices.json`. The backend checks assistant pricing against that catalog in `backend/tests/test_prices_sync.py`. Update this brief when the catalog changes. Prices are without VAT.
 
 | Service | Price |
 |---|---|
@@ -58,10 +58,10 @@ The site is the source of truth for prices: `frontend/src/dc/Pricing.tsx`, `Serv
 | Logo / full identity | €120 / €290 |
 | Social media management | €150 / month |
 | Google Business and local SEO | €80, then €120 / month for SEO |
-| AI chatbot Start | €190 + €29 / month |
-| AI chatbot Rezervime | €390 + €49 / month |
-| AI chatbot Pro | €690 + €99 / month |
-| Care plans (Bazë / Standard / Plus) | €25 / €49 / €99 per month |
+| AI chatbot Start | €190 + €100 / month |
+| AI chatbot Rezervime | €390 + €150 / month |
+| AI chatbot Pro | €690 + €250 / month |
+| Care plans (Bazë / Standard / Plus) | €100 / €150 / €250 per month |
 
 Offer terms, pending the owner's confirmation:
 - 20% off for the first 10 clients, who agree to be shown as a case study (decided 27 Nov 2026: the discount is never tied to a review; every client is asked for a review the same way, with nothing in return);
