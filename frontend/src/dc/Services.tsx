@@ -81,8 +81,8 @@ export class Logic extends DCLogic {
         quote: "Kërko ofertë për dyqan",
         packsT: "Paketat për dyqan",
         who: "Për ata që shesin produkte",
-        title: "Dyqan online që shet në tre vende",
-        d: "Katalog i qartë, pagesë me kartelë ose në dorë dhe dërgesa në Kosovë, Shqipëri dhe Maqedoni të Veriut. Porositë dhe stoku në një panel.",
+        title: "Dyqan online që shet edhe kur jeni të zënë",
+        d: "Katalog i qartë, pagesë me kartelë ose në dorë dhe dërgesa me postë. Porositë dhe stoku në një panel.",
         inc: [
           "Katalog me filtra dhe kërkim",
           "Pagesë me kartelë ose në dorë",
@@ -388,7 +388,6 @@ function ServicePacks({ s }: any) {
             </span>
           </label>
         ))}
-        <span className="xs">Çmimet pa TVSH. Nëse aplikohet TVSH, e shihni në ofertë.</span>
       </div>
       <div className="sg-ep">
         <h4 aria-live="polite">{p.n}</h4>

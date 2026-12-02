@@ -146,7 +146,7 @@ export class Logic extends DCLogic {
         brand: "Moda Store",
         hl: "Die neue Herbstkollektion",
         btn: "Jetzt kaufen",
-        t: "Verkauf rund um die Uhr, mit Nachnahme oder Kartenzahlung und Lieferung in alle drei Länder.",
+        t: "Verkauf rund um die Uhr, Zahlung bar oder per Karte, Lieferung per Post.",
         f: ["Katalog mit Filtern", "Kartenzahlung oder Nachnahme", "Lieferung KS · AL · MK", "Lagerbestand mit der Kasse verbunden"],
         rows: [
           ["Produkte", "120 Artikel"],
@@ -282,7 +282,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Onlineshop",
-          d: "Produkte, Zahlung per Karte oder bar, Lieferung in Kosovo, Albanien und Nordmazedonien.",
+          d: "Produkte, Zahlung per Karte oder bar, Lieferung per Post.",
           p: "ab " + eur(PR.web.dyqan.eur),
           w: "21 Tage",
           h: "/sherbimet",
@@ -375,7 +375,7 @@ export class Logic extends DCLogic {
         },
         {
           n: "Shop",
-          d: "Für alle, die Produkte in allen drei Ländern verkaufen.",
+          d: "Für alle, die Produkte online verkaufen.",
           p: eur(PR.web.dyqan.eur),
           u: "einmalig",
           f: ["50 Produkte, von uns eingepflegt", "Fertig in 21 Tagen", "Kartenzahlung oder Nachnahme", "Lieferung KS · AL · MK"],
@@ -400,10 +400,6 @@ export class Logic extends DCLogic {
           "Ihnen. Die Domain wird auf Ihren Namen registriert und Sie bekommen vollen Zugang. Wenn Sie gehen, bleibt alles Ihres.",
         ],
         ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, sobald Sie die finale Version freigegeben haben. Die Zahlungsart vereinbaren wir gemeinsam und schriftlich, bevor wir anfangen."],
-        [
-          "Arbeiten Sie mit Unternehmen in Albanien und Nordmazedonien?",
-          "Ja. Wir arbeiten online, per Nachricht, und Sie können die Preise in Euro, Lek oder Denar ansehen. Die Website schreiben wir auf Albanisch und Englisch; für Mazedonisch fragen Sie uns vor dem Angebot.",
-        ],
         [
           "Was passiert nach dem Launch?",
           "30 bis 90 Tage kostenloser Support, je nach Paket. Danach können Sie einen Wartungsplan ab " + eur(PR.care.baza) + " pro Monat wählen oder die Website selbst betreuen.",

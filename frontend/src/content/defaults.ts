@@ -24,7 +24,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Uebsajte, logo dhe chatbotë AI për biznesin tuaj.",
     cta: "Kërko auditim falas",
     seoT: "Krijo Studio · Uebsajte, brend dhe AI për biznese",
-    seoD: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
+    seoD: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë. Çmim fiks dhe afat i shkruar, nga 7 ditë.",
   },
   services: {
     h: "Gjashtë shërbime.|Një studio që i lidh të gjitha.",
@@ -87,7 +87,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Çfarë përcakton çmimin, cilat kosto harrohen dhe si t’i krahasoni ofertat pa u mashtruar nga numri i parë.",
     cta: "Hap llogaritësin",
     seoT: "Sa kushton një uebsajt në Kosovë në 2026? · Krijo Studio",
-    seoD: "Çfarë përcakton çmimin e një uebsajti, cilat kosto harrohen dhe si t’i krahasoni ofertat në Kosovë, Shqipëri dhe Maqedoni.",
+    seoD: "Çfarë përcakton çmimin e një uebsajti, cilat kosto harrohen dhe si t’i krahasoni ofertat.",
   },
 };
 

@@ -145,7 +145,7 @@ export class Logic extends DCLogic {
         brand: "Moda Store",
         hl: "Koleksioni i ri i vjeshtës",
         btn: "Bli tani",
-        t: "Shitje 24 orë, me pagesë në dorë ose me kartelë, dhe dërgesa në të tre vendet.",
+        t: "Shitje 24 orë, me pagesë në dorë ose me kartelë, dhe dërgesa me postë.",
         f: ["Katalog me filtra", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK", "Stoku i lidhur me arkën"],
         rows: [
           ["Produktet", "120 artikuj"],
@@ -281,7 +281,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Dyqan online",
-          d: "Produkte, pagesë me kartelë ose në dorë, dërgesa në Kosovë, Shqipëri dhe Maqedoni.",
+          d: "Produkte, pagesë me kartelë ose në dorë, dërgesa me postë.",
           p: "nga " + eur(PR.web.dyqan.eur),
           w: "21 ditë",
           h: "/sherbimet",
@@ -374,7 +374,7 @@ export class Logic extends DCLogic {
         },
         {
           n: "Dyqan",
-          d: "Për ata që shesin produkte në të tre vendet.",
+          d: "Për ata që shesin produkte online.",
           p: eur(PR.web.dyqan.eur),
           u: "njëherësh",
           f: ["50 produkte të ngarkuara nga ne", "Gati në 21 ditë", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK"],
@@ -399,10 +399,6 @@ export class Logic extends DCLogic {
           "Ju. Domeni regjistrohet në emrin tuaj dhe ju japim qasje të plotë. Nëse largoheni, gjithçka mbetet e juaja.",
         ],
         ["Si paguhet?", "50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë."],
-        [
-          "A punoni me biznese në Shqipëri dhe Maqedoni?",
-          "Po. Punojmë online, me mesazhe, dhe çmimet mund t’i shihni në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",
-        ],
         [
           "Çka ndodh pas lansimit?",
           "30 deri 90 ditë mbështetje falas, sipas paketës. Pastaj mund të zgjidhni një plan mirëmbajtjeje nga " + eur(PR.care.baza) + " në muaj, ose ta menaxhoni vetë.",

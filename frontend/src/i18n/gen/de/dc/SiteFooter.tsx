@@ -170,7 +170,7 @@ export default function SiteFooter(props: any) {
                   <Wordmark height={20} />
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#6E7580", maxWidth: "300px" }}>
-                  Websites, Logos, Rebranding und KI für Unternehmen im Kosovo, in Albanien und Nordmazedonien. Aus Vushtrri.
+                  Websites, Logos, Rebranding und KI für kleine Unternehmen. Aus Vushtrri.
 </span>
                 {on($v.notJoined) && (
                   <>

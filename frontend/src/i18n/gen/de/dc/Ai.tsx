@@ -228,7 +228,7 @@ export class Logic extends DCLogic {
         "Beantwortet Fragen zu Preisen, Öffnungszeiten, Adresse und Leistungen",
         "Bucht Termine und Tische in Ihrem Kalender",
         "Versteht Albanisch mit Tippfehlern, auch ohne ë und ç",
-        "Spricht Englisch und Mazedonisch mit Touristen und Kunden",
+        "Spricht Englisch und Deutsch mit Touristen und Kunden",
         "Nimmt Namen und Nummer des Kunden auf und schickt sie Ihnen sofort",
         "Schickt Erinnerungen vor dem Termin und reduziert Ausfälle",
         "Übergibt Ihnen den Chat, wenn der Kunde einen Menschen möchte",
@@ -349,7 +349,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Funktioniert er mit gesprochenem Albanisch und Tippfehlern?",
-          a: "Ja. Wir testen ihn mit echten Nachrichten wie „a keni termin nesr“ oder Text ohne ë und ç. Er versteht auch Englisch und Mazedonisch.",
+          a: "Ja. Wir testen ihn mit echten Nachrichten wie „a keni termin nesr“ oder Text ohne ë und ç. Er versteht auch Englisch und Deutsch.",
         },
         {
           q: "Brauche ich eine Website, um ihn zu nutzen?",
@@ -940,7 +940,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Preise ohne MwSt. Chats über dem Limit: {eur(PR.ai.extraPer100)} je 100 zusätzliche Chats. Das Gründungsangebot von −20 % gilt für die Einrichtung, nicht für die Monatsgebühr.
+              Chats über dem Limit: {eur(PR.ai.extraPer100)} je 100 zusätzliche Chats. Das Gründungsangebot von −20 % gilt für die Einrichtung, nicht für die Monatsgebühr.
 </p>
           </section>{" "}
           <section className="sec">

@@ -28,7 +28,7 @@ export default async function Page() {
       <section>
         <h2>Çmimet dhe ofertat</h2>
         <ul>
-          <li>Çmimet në faqe janë çmime fillestare në euro, pa TVSH, dhe tregojnë çfarë përfshin secila paketë.</li>
+          <li>Çmimet në faqe janë çmime fillestare në euro dhe tregojnë çfarë përfshin secila paketë.</li>
           <li>Llogaritësi i çmimit jep një vlerësim orientues. Ai nuk është ofertë.</li>
           <li>
             Çmimi që vlen është ai në ofertën fikse me shkrim që ju dërgojmë pas pyetjeve me mesazh. Ofertën e pranoni vetëm nëse ju bind, dhe ajo bëhet e

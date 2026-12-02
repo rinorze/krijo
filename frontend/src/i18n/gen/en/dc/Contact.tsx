@@ -78,7 +78,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Do you work with businesses outside Vushtrri?",
-          a: "Yes. We work online, so we take projects from all of Kosovo, Albania and North Macedonia.",
+          a: "Yes. We work online, so we take projects from anywhere.",
         },
         {
           q: "How do you use the details I send?",

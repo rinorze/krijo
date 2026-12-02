@@ -78,7 +78,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Arbeiten Sie auch mit Unternehmen außerhalb von Vushtrri?",
-          a: "Ja. Wir arbeiten online, daher nehmen wir Projekte aus dem ganzen Kosovo, Albanien und Nordmazedonien an.",
+          a: "Ja. Wir arbeiten online, daher nehmen wir Projekte von überall an.",
         },
         {
           q: "Wie verwenden Sie die Daten, die ich sende?",

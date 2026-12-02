@@ -49,26 +49,6 @@ export class Logic extends DCLogic {
         { l: "Ownership", a: "Everything in your name", b: "Sometimes the agency's", c: "Depends on the agreement" },
         { l: "Contact", a: "In writing, on WhatsApp, Viber or email", b: "Meetings and calls", c: "Case by case" },
       ],
-      places: [
-        {
-          n: "Kosovo",
-          c: "Prishtina, Prizren, Peja",
-          p: "Everything online, by message. Prices in euros.",
-          m: "Online · In writing",
-        },
-        {
-          n: "Albania",
-          c: "Tirana, Durrës, Saranda",
-          p: "Everything online, by message. Prices in lek too.",
-          m: "Online · In writing",
-        },
-        {
-          n: "North Macedonia",
-          c: "Skopje, Tetovo, Ohrid",
-          p: "Everything online, by message. Prices in denars too.",
-          m: "Online · In writing",
-        },
-      ],
     };
   }
 }
@@ -207,55 +187,6 @@ export default function About(props: any) {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </section>{" "}
-          <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "56px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  Where we work
-</span>{" "}
-                <h2 className="h2" style={{ fontSize: "40px" }}>
-                  {"Three countries. "}
-                  <span className="g">One shared language.</span>
-                </h2>{" "}
-                <p className="p">We take projects from all three countries and work online, through WhatsApp, Viber and email. The agreement is made in writing, according to your country.</p>
-              </div>{" "}
-              <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
-                {($v.places ?? []).map((p: any, p$i: number) => (
-                  <Fragment key={p$i}>
-                    <div
-                      className="cell"
-                      style={{
-                        padding: "24px 26px",
-                        display: "grid",
-                        gridTemplateColumns: "200px minmax(0, 1fr) auto",
-                        gap: "20px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "18px", fontWeight: "600", letterSpacing: "-0.015em" }}>{p.n}</span>
-                        <span className="xs">{p.c}</span>
-                      </span>
-                      <span className="sm">{p.p}</span>
-                      <span
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: "600",
-                          color: "#4A5059",
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "#EFF1F3",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {p.m}
-                      </span>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
             </div>
           </section>{" "}
           <ToolGrid />{" "}

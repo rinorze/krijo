@@ -14,7 +14,7 @@ export type SiteInfo = {
 export const FALLBACK_SITE: SiteInfo = {
   offer: { on: true, pct: 20, total: 10, left: 10 },
   business: { name: "Krijo Studio", email: "info@krijo.studio", phone: "", whatsapp: "+383 45 964 715", viber: "+383 45 964 715", address: "Vushtrri, Kosovë" },
-  currencies: ["EUR", "ALL", "MKD"],
+  currencies: ["EUR"],
   fx: { EUR: 1, ALL: 98, MKD: 61.5 },
   // without the API there is no one to answer, so the bubble stays hidden
   chat: { on: false, greeting: "", quick: [] },

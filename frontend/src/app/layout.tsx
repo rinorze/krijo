@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Krijo Studio", template: "%s" },
-  description: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut.",
+  description: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë.",
   applicationName: "Krijo Studio",
   openGraph: { siteName: "Krijo Studio", locale: "sq_AL", type: "website" },
   twitter: { card: "summary_large_image" },

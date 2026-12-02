@@ -227,7 +227,7 @@ export class Logic extends DCLogic {
         "Përgjigjet për çmime, orare, adresë dhe shërbime",
         "Rezervon termine dhe tavolina në kalendarin tuaj",
         "Kupton shqipen me gabime, pa ë dhe ç",
-        "Flet anglisht dhe maqedonisht me turistët dhe klientët",
+        "Flet anglisht dhe gjermanisht me turistët dhe klientët",
         "Merr emrin dhe numrin e klientit dhe jua dërgon menjëherë",
         "Dërgon kujtues para terminit dhe ul mungesat",
         "Ju kalon bisedën kur klienti kërkon njeri",
@@ -348,7 +348,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "A punon me shqipen e folur dhe me gabime?",
-          a: "Po. E testojmë me mesazhe të vërteta si “a keni termin nesr” ose me shkronja pa ë dhe ç. Kupton edhe anglishten dhe maqedonishten.",
+          a: "Po. E testojmë me mesazhe të vërteta si “a keni termin nesr” ose me shkronja pa ë dhe ç. Kupton edhe anglishten dhe gjermanishten.",
         },
         {
           q: "A më duhet uebfaqe për ta përdorur?",
@@ -940,7 +940,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Çmimet pa TVSH. Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Oferta e themelimit −20% vlen për koston e ngritjes, jo për pagesën mujore.
+              Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Oferta e themelimit −20% vlen për koston e ngritjes, jo për pagesën mujore.
             </p>
           </section>{" "}
           <section className="sec">

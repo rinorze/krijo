@@ -32,23 +32,11 @@ export class Logic extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const rate = { EUR: 1, ALL: 98, MKD: 61.5, ...(this.props.site?.fx || {}) };
     const so = this.props.site?.offer || { on: false, pct: 20, total: 10, left: 0 };
     const offerLive = !!so.on && so.left > 0;
     const pct = so.pct || 20;
     if (!offerLive && st.offer) st.offer = false;
-    const fmt = (eur) => {
-      let v = eur * rate[st.cur];
-      if (st.cur === "ALL") {
-        const s = eur >= 100 ? 500 : 100;
-        v = Math.round(v / s) * s;
-      } else if (st.cur === "MKD") {
-        const s = eur >= 100 ? 100 : 10;
-        v = Math.round(v / s) * s;
-      } else v = Math.round(v);
-      const n = v.toLocaleString("de-DE");
-      return st.cur === "EUR" ? "€" + n : st.cur === "ALL" ? n + " L" : n + " ден";
-    };
+    const fmt = (eur) => "€" + Math.round(eur).toLocaleString("de-DE");
     const disc = (p) => (st.offer ? Math.round((p * (100 - pct)) / 100) : p);
     const F = (arr) => arr.map((t) => ({ t }));
 
@@ -199,8 +187,6 @@ export class Logic extends DCLogic {
     const R = (l, a, b, c, d) => ({ l, a: cell(a), b: cell(b), c: cell(c), d: cell(d) });
 
     return {
-      curs: ["EUR", "ALL", "MKD"].map((k) => ({ l: k, on: st.cur === k ? "true" : "false", pick: () => this.setState({ cur: k }) })),
-      cur: st.cur,
       offerOn: st.offer ? "true" : "false",
       offerLive,
       offerPct: `−${pct}%`,
@@ -288,7 +274,7 @@ export class Logic extends DCLogic {
                 total_eur: one,
                 monthly_eur: mo,
                 days,
-                currency: st.cur,
+                currency: "EUR",
                 shown_total: fmt(one),
               },
               hp: honeypot(e.currentTarget),
@@ -323,7 +309,6 @@ export class Logic extends DCLogic {
           h: "50% në fillim, 50% para lansimit",
           p: "Gjysmën e dytë e paguani pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë.",
         },
-        { l: "TVSH", h: "Çmimet janë pa TVSH", p: "Nëse aplikohet TVSH, e shihni në ofertë para se ta pranoni." },
         {
           l: "Garancia",
           h: "Çmimi i pranuar është final",
@@ -418,15 +403,6 @@ export default function Pricing(props: any) {
                 marginTop: "4px",
               }}
             >
-              <div className="seg" role="group" aria-label="Monedha">
-                {($v.curs ?? []).map((c: any, c$i: number) => (
-                  <Fragment key={c$i}>
-                    <button type="button" aria-pressed={c.on} onClick={c.pick}>
-                      {c.l}
-                    </button>
-                  </Fragment>
-                ))}
-              </div>{" "}
               {on($v.offerLive) && (
                 <button type="button" className="offer" role="switch" aria-checked={$v.offerOn} onClick={$v.toggleOffer}>
                   <span className="sw" aria-hidden="true" />
@@ -437,7 +413,7 @@ export default function Pricing(props: any) {
                 </button>
               )}
             </div>{" "}
-            <span className="xs">Pa TVSH · Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
+            <span className="xs">Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="plans">
@@ -645,7 +621,7 @@ export default function Pricing(props: any) {
                       background: "#EFF1F3",
                     }}
                   >
-                    {$v.cur}
+                    EUR
                   </span>
                 </div>{" "}
                 <div style={{ display: "flex", flexDirection: "column" }}>
@@ -765,7 +741,7 @@ export default function Pricing(props: any) {
                     </div>
                   </>
                 )}
-                <span className="xs">Çmim orientues, pa TVSH. Çmimin fiks jua dërgojmë me shkrim, pasi t’u përgjigjeni disa pyetjeve me mesazh.</span>
+                <span className="xs">Çmim orientues. Çmimin fiks jua dërgojmë me shkrim, pasi t’u përgjigjeni disa pyetjeve me mesazh.</span>
               </aside>
             </div>
           </section>{" "}

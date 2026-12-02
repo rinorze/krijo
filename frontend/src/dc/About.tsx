@@ -48,26 +48,6 @@ export class Logic extends DCLogic {
         { l: "Pronësia", a: "Gjithçka në emrin tuaj", b: "Ndonjëherë e agjencisë", c: "Varet nga marrëveshja" },
         { l: "Kontakti", a: "Me shkrim, në WhatsApp, Viber ose email", b: "Takime dhe telefonata", c: "Sipas rastit" },
       ],
-      places: [
-        {
-          n: "Kosovë",
-          c: "Prishtinë, Prizren, Pejë",
-          p: "Gjithçka online, me mesazhe. Çmime në euro.",
-          m: "Online · Me shkrim",
-        },
-        {
-          n: "Shqipëri",
-          c: "Tiranë, Durrës, Sarandë",
-          p: "Gjithçka online, me mesazhe. Çmime edhe në lekë.",
-          m: "Online · Me shkrim",
-        },
-        {
-          n: "Maqedoni e Veriut",
-          c: "Shkup, Tetovë, Ohër",
-          p: "Gjithçka online, me mesazhe. Çmime edhe në denarë.",
-          m: "Online · Me shkrim",
-        },
-      ],
     };
   }
 }
@@ -209,55 +189,6 @@ export default function About(props: any) {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </section>{" "}
-          <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "56px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  Ku punojmë
-                </span>{" "}
-                <h2 className="h2" style={{ fontSize: "40px" }}>
-                  {"Tre vende. "}
-                  <span className="g">Një gjuhë e përbashkët.</span>
-                </h2>{" "}
-                <p className="p">Pranojmë projekte nga të tre vendet dhe punojmë online, përmes WhatsApp, Viber dhe emailit. Marrëveshja bëhet me shkrim, sipas vendit tuaj.</p>
-              </div>{" "}
-              <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
-                {($v.places ?? []).map((p: any, p$i: number) => (
-                  <Fragment key={p$i}>
-                    <div
-                      className="cell"
-                      style={{
-                        padding: "24px 26px",
-                        display: "grid",
-                        gridTemplateColumns: "200px minmax(0, 1fr) auto",
-                        gap: "20px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "18px", fontWeight: "600", letterSpacing: "-0.015em" }}>{p.n}</span>
-                        <span className="xs">{p.c}</span>
-                      </span>
-                      <span className="sm">{p.p}</span>
-                      <span
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: "600",
-                          color: "#4A5059",
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "#EFF1F3",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {p.m}
-                      </span>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
             </div>
           </section>{" "}
           <ToolGrid />{" "}

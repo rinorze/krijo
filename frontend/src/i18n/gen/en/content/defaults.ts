@@ -25,7 +25,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "Websites, logos and AI chatbots for your business.",
     cta: "Get a free audit",
     seoT: "Krijo Studio · Websites, branding and AI for businesses",
-    seoD: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia. Fixed price, written timeline, from 7 days.",
+    seoD: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo. Fixed price, written timeline, from 7 days.",
   },
   services: {
     h: "Six services.|One studio that connects them all.",
@@ -88,7 +88,7 @@ export const DEFAULTS: Record<PageId, PageCopy> = {
     sub: "What sets the price, which costs get forgotten and how to compare quotes without being fooled by the first number.",
     cta: "Open the calculator",
     seoT: "How much does a website cost in Kosovo in 2026? · Krijo Studio",
-    seoD: "What sets the price of a website, which costs get forgotten and how to compare quotes in Kosovo, Albania and North Macedonia.",
+    seoD: "What sets the price of a website, which costs get forgotten and how to compare quotes.",
   },
 };
 

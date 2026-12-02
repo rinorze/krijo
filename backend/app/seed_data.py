@@ -38,7 +38,7 @@ TEMPLATES = [
     ]},
     {"name": "Chatbot · Restaurant", "category": "AI", "price_eur": 390, "monthly_eur": 150, "days": 10, "phases": [
         {"en": "Discovery", "sq": "Brief", "tasks": ["Menu, prices and opening hours", "Common questions list", "Booking rules"]},
-        {"en": "Build", "sq": "Ndërtimi", "tasks": ["Answers in Albanian, English and Macedonian", "Table booking flow", "Hand-over to staff", "Connect website and WhatsApp"]},
+        {"en": "Build", "sq": "Ndërtimi", "tasks": ["Answers in Albanian, English and German", "Table booking flow", "Hand-over to staff", "Connect website and WhatsApp"]},
         {"en": "Testing", "sq": "Testimi", "tasks": ["7-day test with real messages", "Fix wrong answers", "Client approval"]},
         {"en": "Launch", "sq": "Lansimi", "tasks": ["Go live", "Monthly report set up"]},
     ]},
