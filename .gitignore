@@ -25,3 +25,9 @@ frontend/next-env.d.ts
 .impeccable/
 .DS_Store
 Thumbs.db
+.vercel
+
+# Local working files kept out of git: browser-test output and rejected design rounds (stay on disk)
+.playwright-mcp/
+brand/concepts/
+brand/kit/site-and-social/launch-2026-12/
