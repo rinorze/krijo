@@ -12,7 +12,7 @@ from ..util import first_name
 from ..db import get_db, utcnow
 from ..models import ChatConversation, ContentEntry, Lead, LeadActivity, Subscriber
 from ..config import get_settings
-from ..security import ip_hash, new_token, rate_limit, recent_hits, record_hit
+from ..security import ip_hash, new_token, rate_limit, take_slot
 from ..site_settings import get_setting
 
 router = APIRouter(prefix="/api/public", tags=["public"])
@@ -207,9 +207,7 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
         added.append(SC.msg("assistant", SC.fixed(body.lang, "handoff"), "system", body.scenario))
         needs_contact = True
     else:
-        allow_model = recent_hits(db, "chat-site", 86400) < get_settings().ai_daily_cap and (not widget or settings["ai_on"])
-        if allow_model:
-            record_hit(db, "chat-site")
+        allow_model = (not widget or settings["ai_on"]) and take_slot("chat-site", get_settings().ai_daily_cap, 86400)
         ask_ai = True
     if len(added) > 1:
         answer = added[-1]["content"]

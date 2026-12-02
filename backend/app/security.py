@@ -137,6 +137,26 @@ def recent_hits(db: Session, key: str, window_seconds: int) -> int:
     return db.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since)) or 0
 
 
+def take_slot(key: str, limit: int, window_seconds: int) -> bool:
+    """Claim one of `limit` uses of `key` in the window; False when they're all taken (SEC-005).
+
+    Uses its own short transaction: the claim is committed before counting, so parallel requests see each
+    other and the total can't pass the limit. A refused claim is removed again so it doesn't use a slot."""
+    from .db import SessionLocal
+
+    since = utcnow() - timedelta(seconds=window_seconds)
+    with SessionLocal() as s:
+        hit = RateHit(key=key)
+        s.add(hit)
+        s.commit()
+        count = s.scalar(select(func.count()).select_from(RateHit).where(RateHit.key == key, RateHit.at > since)) or 0
+        if count <= limit:
+            return True
+        s.execute(delete(RateHit).where(RateHit.id == hit.id))
+        s.commit()
+        return False
+
+
 def record_hit(db: Session, key: str) -> RateHit:
     hit = RateHit(key=key)
     db.add(hit)
