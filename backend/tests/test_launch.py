@@ -83,3 +83,29 @@ def test_cron_reminds_overdue_invoices_weekly_then_stops(client, db, monkeypatch
     assert sent == ["KRJ-1"]
     # the next day's run doesn't repeat it
     assert client.get("/api/cron/reminders", headers=auth).json()["invoice_reminders"] == 0
+
+
+def test_invoices_switched_off_send_nothing(admin, client, db, monkeypatch):
+    """Before ARBK registration invoices stay off: no send, no reminder, no cron email."""
+    from datetime import date
+
+    from app import notify
+    from app.models import Client, Invoice
+
+    monkeypatch.setattr(get_settings(), "invoices_enabled", False)
+    sent: list[str] = []
+    monkeypatch.setattr(notify, "invoice_email", lambda _db, inv, reminder=False: sent.append(inv.number) or True)
+    c = Client(name="Kafe Test", slug="kafe-test", country="KS", email="kafe@example.com")
+    db.add(c)
+    db.flush()
+    today = date.today()
+    inv = Invoice(number="KRJ-9", client_id=c.id, status="sent", issue_date=today, due_date=today - timedelta(days=5))
+    draft = Invoice(number="KRJ-10", client_id=c.id, status="draft", issue_date=today, due_date=today)
+    db.add_all([inv, draft])
+    db.commit()
+
+    assert admin.post(f"/api/admin/invoices/{draft.id}/send", headers=H).status_code == 409
+    assert admin.post(f"/api/admin/invoices/{inv.id}/remind", headers=H).status_code == 409
+    r = client.get("/api/cron/reminders", headers={"Authorization": "Bearer test-cron-secret"})
+    assert r.status_code == 200 and r.json()["invoice_reminders"] == 0
+    assert sent == []

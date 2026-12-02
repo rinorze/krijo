@@ -41,7 +41,7 @@ def reminders(request: Request, db: Session = Depends(get_db)):
     now = utcnow()
     invoice_reminders = 0
     today = now.date()
-    overdue = db.scalars(
+    overdue = [] if not get_settings().invoices_enabled else db.scalars(
         select(Invoice).where(
             Invoice.status == "sent",
             Invoice.due_date <= today - timedelta(days=INVOICE_GRACE_DAYS),

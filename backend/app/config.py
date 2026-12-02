@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     vapid_private_key: str | None = None
     vapid_subject: str = "mailto:info@krijo.studio"
 
+    # Invoices stay off until the business is registered (ARBK). While off, the admin cannot send or remind
+    # and the daily cron sends no invoice reminders. Turn on with INVOICES_ENABLED=1.
+    invoices_enabled: bool = False
+
     cron_secret: str | None = None
     revalidate_secret: str | None = None
 

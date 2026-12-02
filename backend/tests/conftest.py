@@ -26,6 +26,8 @@ for _key in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_AP
     os.environ.pop(_key, None)
 os.environ.pop("BLOB_READ_WRITE_TOKEN", None)
 os.environ["CRON_SECRET"] = "test-cron-secret"
+# Most billing tests send invoices; the "switched off" behaviour is tested by turning it off per test.
+os.environ["INVOICES_ENABLED"] = "1"
 os.environ["UPLOAD_DIR"] = str(Path(__file__).resolve().parent / ".uploads")
 
 import pyotp  # noqa: E402
