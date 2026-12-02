@@ -20,6 +20,8 @@ from ..models import (
     Job,
     Lead,
     LeadActivity,
+    PortalCode,
+    PortalSession,
     Project,
     Subscription,
     Task,
@@ -402,9 +404,12 @@ def get_client(client_id: int, db: Session = Depends(get_db)):
 @router.patch("/clients/{client_id}")
 def patch_client(client_id: int, body: ClientPatch, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     c = db.get(Client, client_id) or _404()
+    was_open = c.portal_enabled
     for k, v in body.model_dump(exclude_unset=True).items():
         if v is not None:
             setattr(c, k, v)
+    if was_open and not c.portal_enabled:
+        _close_portal(db, [u.email for u in c.users])
     audit(db, _actor(admin), "client.update", f"Updated client {c.name}", ip=client_ip(request))
     db.commit()
     return client_view(db, c, today_local(db))
@@ -475,6 +480,21 @@ def delete_subscription(sub_id: int, db: Session = Depends(get_db)):
     return client_view(db, db.get(Client, cid), today_local(db))
 
 
+def _close_portal(db: Session, emails: list[str]) -> None:
+    """Sign these portal users out everywhere and burn their unused codes (SEC-003).
+    Turning the portal back on later then needs a fresh sign-in."""
+    if not emails:
+        return
+    now = utcnow()
+    ids = select(ClientUser.id).where(ClientUser.email.in_(emails))
+    db.execute(
+        update(PortalSession)
+        .where(PortalSession.client_user_id.in_(ids), PortalSession.revoked_at.is_(None))
+        .values(revoked_at=now)
+    )
+    db.execute(update(PortalCode).where(PortalCode.email.in_(emails), PortalCode.used_at.is_(None)).values(used_at=now))
+
+
 class InviteIn(BaseModel):
     email: EmailStr
     name: str = Field(default="", max_length=120)
@@ -503,6 +523,7 @@ def invite_user(client_id: int, body: InviteIn, request: Request, admin: AdminUs
 def remove_user(user_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     u = db.get(ClientUser, user_id) or _404()
     cid = u.client_id
+    _close_portal(db, [u.email])
     audit(db, _actor(admin), "portal.revoke", f"Removed portal access for {u.email}", ip=client_ip(request))
     db.delete(u)
     db.commit()
