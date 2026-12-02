@@ -1,7 +1,7 @@
 # 09 · Test report: release R0 "safe fixes"
 
 **Krijo Studio · Phase 8-9 · 1 December 2026**
-Branch: `fix/r0-safe-fixes` in worktree `C:\Users\rinor\Desktop\krijo-r0`, based on `63a8ad2` (feature branch `feat/studio-site-and-admin`). **Committed 2 Dec 2026 as 9641890, e31a4a0, e9c7a21 (Rinor's yes); not pushed, not merged, not deployed.** The 118 uncommitted files in the main checkout were not touched.
+Branch: `fix/r0-safe-fixes` in worktree `C:\Users\rinor\Desktop\krijo-r0`, based on `63a8ad2` (feature branch `feat/studio-site-and-admin`). **Committed 2 Dec 2026 as 99d5922, b35ace6, 0147059 (Rinor's yes); not pushed, not merged, not deployed.** The 118 uncommitted files in the main checkout were not touched.
 
 ---
 
