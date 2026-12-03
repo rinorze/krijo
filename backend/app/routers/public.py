@@ -2,6 +2,8 @@
 
 import hashlib
 import hmac
+import logging
+import os
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -167,6 +169,10 @@ def _chat_proof(token: str) -> str:
 
 
 def _owns_chat(request: Request, token: str) -> bool:
+    if os.environ.get("VERCEL") == "1" and get_settings().ip_salt == "krijo-dev-salt":
+        # Without a real IP_SALT the cookie could be forged: refuse instead (each message then starts a new chat).
+        logging.getLogger("krijo.chat").error("IP_SALT is not set on the live site; site chats can't be resumed")
+        return False
     return hmac.compare_digest(request.cookies.get(CHAT_COOKIE, ""), _chat_proof(token))
 
 

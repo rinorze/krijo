@@ -318,3 +318,10 @@ def test_the_ai_demo_chat_needs_no_cookie(client):
     assert not client.cookies.get("krijo_chat")
     again = client.post("/api/public/chat", json={"quick": "koha", "conversation": token, "channel": "demo"}).json()
     assert again["conversation"] == token
+
+
+def test_chat_binding_refuses_the_default_secret_on_the_live_site(client, monkeypatch):
+    token = client.post("/api/public/chat", json={"quick": "cmimi", **W}).json()["conversation"]
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setattr("app.routers.public.get_settings", lambda: type("S", (), {"ip_salt": "krijo-dev-salt"})())
+    assert client.get(f"/api/public/chat/{token}").status_code == 404
