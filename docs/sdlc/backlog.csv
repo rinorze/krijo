@@ -114,7 +114,7 @@
 "WEB-005","Website","8-step contact form (""1/8"") is long for mobile chat-first buyers","/kontakt","M","M","P1","R2","no","open","01-audit-report.md"
 "WEB-006","Website","No per-service landing pages (web, shop, chatbot, logo, social, SEO) → weak for ""krijim uebsajti Prishtinë""-type searches","sitemap","H","M","P1","R2","no","open","01-audit-report.md"
 "WEB-007","Website","Blog, privacy and terms exist only in Albanian; EN/DE nav links to SQ pages","sitemap, hreflang=0 on those pages","M","M","P2","R3","no","open","01-audit-report.md"
-"WEB-008","Website","""Rezervime me kujtesë SMS"" and ""Konfirmim me SMS"" shown in demo/industry copy, but no SMS provider is set up","home ""Klinika"" card","M","L","P1","R0","no","open","01-audit-report.md"
+"WEB-008","Website","""Rezervime me kujtesë SMS"" and ""Konfirmim me SMS"" shown in demo/industry copy, but no SMS provider is set up","home ""Klinika"" card","M","L","P1","R0","no","committed on fix/r0-safe-fixes (3 Dec): every SMS claim now says email (home, Vita Dental, /ai, /punet, en/de, project template); not pushed","01-audit-report.md"
 "WEB-009","Website","""Delivery time"" wording mixed: ""ditë"" vs ""ditë pune""","About table ""7–21 ditë pune"" vs services ""7–14 ditë""","M","L","P2","R3","yes","open","01-audit-report.md"
 "WEB-010","Website","""Mjetet"" marquee lists 37 tools incl. Stripe, Paysera, Microsoft Clarity, Make — some aren't used yet","home + About","L","L","P3","R3","no","open","01-audit-report.md"
 "WEB-011","Website","Vita Dental ""Pas"" headline clipped on phones","memory 1 Dec","L","L","P2","R3","no","open","01-audit-report.md"

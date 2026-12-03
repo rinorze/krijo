@@ -101,7 +101,7 @@ export class Logic extends DCLogic {
         hl: "Ein gesundes Lächeln, ohne Wartezeit",
         btn: "Termin buchen",
         t: "Patienten wollen klare Preise und eine Möglichkeit, ohne Anruf zu buchen. Die KI antwortet nachts.",
-        f: ["Eine klare Preisliste", "Buchungen mit SMS-Erinnerung", "KI für häufige Fragen", "Google-Maps-Profil"],
+        f: ["Eine klare Preisliste", "Buchungen mit E-Mail-Erinnerung", "KI für häufige Fragen", "Google-Maps-Profil"],
         rows: [
           ["Preisliste", "Kontrolle 15 € · Reinigung 30 €"],
           ["Termin buchen", "Morgen, 10:00"],
@@ -170,11 +170,11 @@ export class Logic extends DCLogic {
         hl: "Haare, Nägel und Make-up, online gebucht",
         btn: "Termin wählen",
         t: "Kundinnen buchen um Mitternacht auf Instagram. Lassen Sie die Website die Arbeit machen, mit Erinnerungen, die Ausfälle reduzieren.",
-        f: ["Buchung nach Stylistin", "SMS-Erinnerung 24 Stunden vorher", "Vorher-nachher-Galerie", "Mit Instagram verbunden"],
+        f: ["Buchung nach Stylistin", "E-Mail-Erinnerung 24 Stunden vorher", "Vorher-nachher-Galerie", "Mit Instagram verbunden"],
         rows: [
           ["Leistungen", "28 mit Preis"],
           ["Stylistin", "Selbst wählen"],
-          ["Erinnerung", "SMS 24 Stunden vorher"],
+          ["Erinnerung", "Per E-Mail, 24 Stunden vorher"],
           ["Galerie", "Vorher und nachher"],
         ],
         pk: "Business",
@@ -232,7 +232,7 @@ export class Logic extends DCLogic {
         ["11:00", "F. Gashi · Füllung", "Jetzt", "#2458B3"],
         ["14:30", "Frei", "Frei", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
-      bookOpts: ["SMS-Erinnerung 24 Stunden vorher", "Bestätigung per WhatsApp"],
+      bookOpts: ["E-Mail-Erinnerung 24 Stunden vorher", "Bestätigung per WhatsApp"],
       convos: [
         ["B", "Besa M.", "22:47", "Für morgen um 10:00 gebucht ✓", "#1F9D61", true],
         ["A", "Arben K.", "21:15", "Haben Sie am Samstag geöffnet?", "#386BE5", false],
@@ -577,7 +577,7 @@ export default function Main(props: any) {
                               Ein gesundes Lächeln, ohne Wartezeit.
 </b>{" "}
                             <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
-                              Online buchen in 30 Sekunden. Bestätigung per SMS und WhatsApp, die Preise stehen schon vor dem Besuch fest.
+                              Online buchen in 30 Sekunden. Bestätigung per E-Mail und WhatsApp, die Preise stehen schon vor dem Besuch fest.
 </span>{" "}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span

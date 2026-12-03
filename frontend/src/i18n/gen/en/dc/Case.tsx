@@ -152,14 +152,14 @@ export class Logic extends DCLogic {
         ["Days 1–2", "Audit and questionnaire", "Patients' questions, prices, opening hours and the competition."],
         ["Days 3–5", "Structure and copy", "The pages, the booking path and the text in 3 languages."],
         ["Days 6–8", "Design", "The home page and booking, on desktop and mobile."],
-        ["Days 9–11", "Build", "The site, the calendar, SMS and the assistant."],
+        ["Days 9–11", "Build", "The site, the calendar, email reminders and the assistant."],
         ["Days 12–13", "Testing", "Speed, old phones and 50 questions for the assistant."],
         ["Day 14", "Launch", "Google Business, Analytics and a video guide for reception."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Phone calls for appointments", p: "The share of bookings that moves online or to the assistant." },
         { v: "+25%", h: "After-hours bookings", p: "Appointments lost today because nobody answers." },
-        { v: "−30%", h: "Missed appointments", p: "With an automatic SMS reminder 24 hours before." },
+        { v: "−30%", h: "Missed appointments", p: "With an automatic email reminder 24 hours before." },
         { v: "100%", h: "Google profile", p: "Complete and verified, with hours, photos and services." },
       ],
     };
@@ -445,7 +445,7 @@ export default function Case(props: any) {
                           <span>✓ Free parking</span>
                           <span>✓ Card payment</span>
                           <span>✓ Step-free access</span>
-                          <span>✓ SMS reminders</span>
+                          <span>✓ Email reminders</span>
                         </div>
                       </>
                     )}
@@ -518,7 +518,7 @@ export default function Case(props: any) {
                                 <span style={{ fontSize: "18px", fontWeight: "700" }}>Booked ✓</span>
                                 <span style={{ fontSize: "14px", color: "#2F4443" }}>{$v.bSummary}</span>
                                 <span style={{ fontSize: "13px", color: "#5B6B6A" }}>
-                                  The confirmation and the reminder 24 hours before come by SMS. Demo: nothing was sent.
+                                  The confirmation and the reminder 24 hours before come by email. Demo: nothing was sent.
 </span>
                                 <button
                                   type="button"

@@ -74,8 +74,8 @@ export class Logic extends DCLogic {
         hl: "Ihr Termin, mit einem Tippen.",
         sub: "Leistung, Stylistin und Uhrzeit wählen. Die Erinnerung kommt von selbst.",
         btn: "Buchen",
-        d: "Salon mit Buchungen und SMS-Erinnerungen",
-        tags: ["Website", "Termine", "SMS"],
+        d: "Salon mit Buchungen und E-Mail-Erinnerungen",
+        tags: ["Website", "Termine", "Erinnerungen"],
       },
       {
         n: "Zyra Ligjore Lexa",

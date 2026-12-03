@@ -74,8 +74,8 @@ export class Logic extends DCLogic {
         hl: "Your appointment, in one tap.",
         sub: "Choose the service, the stylist and the time. The reminder comes by itself.",
         btn: "Book",
-        d: "A salon with bookings and SMS reminders",
-        tags: ["Website", "Bookings", "SMS"],
+        d: "A salon with bookings and email reminders",
+        tags: ["Website", "Bookings", "Reminders"],
       },
       {
         n: "Zyra Ligjore Lexa",

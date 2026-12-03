@@ -152,14 +152,14 @@ export class Logic extends DCLogic {
         ["Tag 1–2", "Audit und Fragebogen", "Fragen der Patienten, Preise, Öffnungszeiten und Mitbewerber."],
         ["Tag 3–5", "Struktur und Texte", "Seiten, Buchungsweg und Texte in 3 Sprachen."],
         ["Tag 6–8", "Design", "Startseite und Buchung, auf Desktop und Handy."],
-        ["Tag 9–11", "Umsetzung", "Website, Kalender, SMS und Assistent."],
+        ["Tag 9–11", "Umsetzung", "Website, Kalender, E-Mail-Erinnerungen und Assistent."],
         ["Tag 12–13", "Test", "Geschwindigkeit, alte Handys und 50 Fragen an den Assistenten."],
         ["Tag 14", "Launch", "Google Business, Analytics und eine Videoanleitung für die Rezeption."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Anrufe für Termine", p: "Der Anteil der Buchungen, der online oder zum Assistenten wandert." },
         { v: "+25%", h: "Buchungen nach Feierabend", p: "Termine, die heute verloren gehen, weil niemand antwortet." },
-        { v: "−30%", h: "Versäumte Termine", p: "Mit automatischer SMS-Erinnerung 24 Stunden vorher." },
+        { v: "−30%", h: "Versäumte Termine", p: "Mit automatischer E-Mail-Erinnerung 24 Stunden vorher." },
         { v: "100%", h: "Google-Profil", p: "Vollständig und verifiziert, mit Öffnungszeiten, Fotos und Leistungen." },
       ],
     };
@@ -445,7 +445,7 @@ export default function Case(props: any) {
                           <span>✓ Kostenlose Parkplätze</span>
                           <span>✓ Kartenzahlung</span>
                           <span>✓ Stufenloser Zugang</span>
-                          <span>✓ SMS-Erinnerung</span>
+                          <span>✓ E-Mail-Erinnerung</span>
                         </div>
                       </>
                     )}
@@ -518,7 +518,7 @@ export default function Case(props: any) {
                                 <span style={{ fontSize: "18px", fontWeight: "700" }}>Gebucht ✓</span>
                                 <span style={{ fontSize: "14px", color: "#2F4443" }}>{$v.bSummary}</span>
                                 <span style={{ fontSize: "13px", color: "#5B6B6A" }}>
-                                  Bestätigung und Erinnerung 24 Stunden vorher kommen per SMS. Demo: Es wurde nichts gesendet.
+                                  Bestätigung und Erinnerung 24 Stunden vorher kommen per E-Mail. Demo: Es wurde nichts gesendet.
 </span>
                                 <button
                                   type="button"

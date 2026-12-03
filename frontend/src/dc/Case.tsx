@@ -151,14 +151,14 @@ export class Logic extends DCLogic {
         ["Ditët 1–2", "Auditim dhe pyetësor", "Pyetjet e pacientëve, çmimet, oraret dhe konkurrenca."],
         ["Ditët 3–5", "Struktura dhe tekstet", "Faqet, rruga e rezervimit dhe tekstet në 3 gjuhë."],
         ["Ditët 6–8", "Dizajni", "Ballina dhe rezervimi, në desktop dhe celular."],
-        ["Ditët 9–11", "Ndërtimi", "Faqja, kalendari, SMS dhe asistenti."],
+        ["Ditët 9–11", "Ndërtimi", "Faqja, kalendari, kujtuesit me email dhe asistenti."],
         ["Dita 12–13", "Testimi", "Shpejtësia, celularët e vjetër dhe 50 pyetje për asistentin."],
         ["Dita 14", "Lansimi", "Google Business, Analytics dhe udhëzues me video për recepsionin."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Telefonata për termine", p: "Pjesa e rezervimeve që kalon online ose te asistenti." },
         { v: "+25%", h: "Rezervime pas orarit", p: "Termine që sot humbasin sepse askush nuk përgjigjet." },
-        { v: "−30%", h: "Mungesa në termine", p: "Me kujtues automatik me SMS 24 orë para." },
+        { v: "−30%", h: "Mungesa në termine", p: "Me kujtues automatik me email 24 orë para." },
         { v: "100%", h: "Profili në Google", p: "I plotë dhe i verifikuar, me orare, foto dhe shërbime." },
       ],
     };
@@ -444,7 +444,7 @@ export default function Case(props: any) {
                           <span>✓ Parking falas</span>
                           <span>✓ Pagesë me kartë</span>
                           <span>✓ Hyrje pa shkallë</span>
-                          <span>✓ Kujtues me SMS</span>
+                          <span>✓ Kujtues me email</span>
                         </div>
                       </>
                     )}
@@ -517,7 +517,7 @@ export default function Case(props: any) {
                                 <span style={{ fontSize: "18px", fontWeight: "700" }}>U rezervua ✓</span>
                                 <span style={{ fontSize: "14px", color: "#2F4443" }}>{$v.bSummary}</span>
                                 <span style={{ fontSize: "13px", color: "#5B6B6A" }}>
-                                  Konfirmimi dhe kujtuesi 24 orë para vijnë me SMS. Demo: asgjë nuk u dërgua.
+                                  Konfirmimi dhe kujtuesi 24 orë para vijnë me email. Demo: asgjë nuk u dërgua.
                                 </span>
                                 <button
                                   type="button"

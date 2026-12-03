@@ -306,7 +306,7 @@ export class Logic extends DCLogic {
             "Buchungen in Ihrem Kalender",
             "2 Kanäle und 3 Sprachen",
             "Bis zu " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " Chats pro Monat",
-            "Erinnerungen per SMS oder E-Mail",
+            "Erinnerungen per E-Mail",
             "Wöchentlicher Bericht",
           ]),
         },

@@ -305,7 +305,7 @@ export class Logic extends DCLogic {
             "Rezervime në kalendarin tuaj",
             "2 kanale dhe 3 gjuhë",
             "Deri në " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " biseda në muaj",
-            "Kujtues me SMS ose email",
+            "Kujtues me email",
             "Raport javor",
           ]),
         },

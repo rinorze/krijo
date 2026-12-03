@@ -100,7 +100,7 @@ export class Logic extends DCLogic {
         hl: "Buzëqeshje e shëndetshme, pa pritje",
         btn: "Rezervo termin",
         t: "Pacientët duan çmime të qarta dhe një mënyrë për të rezervuar pa telefonuar. AI u përgjigjet natën.",
-        f: ["Çmimorja e qartë", "Rezervime me kujtesë SMS", "AI për pyetjet e shpeshta", "Profili në Google Maps"],
+        f: ["Çmimorja e qartë", "Rezervime me kujtesë me email", "AI për pyetjet e shpeshta", "Profili në Google Maps"],
         rows: [
           ["Çmimorja", "Kontroll €15 · Pastrim €30"],
           ["Rezervo termin", "Nesër, 10:00"],
@@ -169,11 +169,11 @@ export class Logic extends DCLogic {
         hl: "Flokë, thonj dhe grim, me termin online",
         btn: "Zgjidh termin",
         t: "Klientet rezervojnë në Instagram në mesnatë. Le ta bëjë faqja punën, me kujtesë që zvogëlon mosardhjet.",
-        f: ["Rezervim sipas stilistes", "Kujtesë SMS 24 orë para", "Galeria para dhe pas", "Lidhje me Instagram"],
+        f: ["Rezervim sipas stilistes", "Kujtesë me email 24 orë para", "Galeria para dhe pas", "Lidhje me Instagram"],
         rows: [
           ["Shërbimet", "28 me çmim"],
           ["Stilistja", "Zgjidhni vetë"],
-          ["Kujtesë", "SMS 24 orë para"],
+          ["Kujtesë", "Me email 24 orë para"],
           ["Galeria", "Para dhe pas"],
         ],
         pk: "Biznes",
@@ -231,7 +231,7 @@ export class Logic extends DCLogic {
         ["11:00", "F. Gashi · Mbushje", "Tani", "#2458B3"],
         ["14:30", "E lirë", "Hapur", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
-      bookOpts: ["Kujtesë me SMS 24 orë para", "Konfirmim në WhatsApp"],
+      bookOpts: ["Kujtesë me email 24 orë para", "Konfirmim në WhatsApp"],
       convos: [
         ["B", "Besa M.", "22:47", "U rezervua nesër në 10:00 ✓", "#1F9D61", true],
         ["A", "Arben K.", "21:15", "A punoni të shtunën?", "#386BE5", false],
@@ -576,7 +576,7 @@ export default function Main(props: any) {
                               Buzëqeshje e shëndetshme, pa pritje.
                             </b>{" "}
                             <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
-                              Rezervoni online në 30 sekonda. Konfirmim me SMS dhe WhatsApp, çmimet të shkruara para se të vini.
+                              Rezervoni online në 30 sekonda. Konfirmim me email dhe WhatsApp, çmimet të shkruara para se të vini.
                             </span>{" "}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span

@@ -101,7 +101,7 @@ export class Logic extends DCLogic {
         hl: "A healthy smile, no waiting",
         btn: "Book an appointment",
         t: "Patients want clear prices and a way to book without calling. The AI answers at night.",
-        f: ["A clear price list", "Bookings with SMS reminders", "AI for common questions", "Google Maps profile"],
+        f: ["A clear price list", "Bookings with email reminders", "AI for common questions", "Google Maps profile"],
         rows: [
           ["Price list", "Check-up €15 · Cleaning €30"],
           ["Book an appointment", "Tomorrow, 10:00"],
@@ -170,11 +170,11 @@ export class Logic extends DCLogic {
         hl: "Hair, nails and make-up, booked online",
         btn: "Choose a time",
         t: "Clients book on Instagram at midnight. Let the site do the work, with reminders that cut no-shows.",
-        f: ["Booking by stylist", "SMS reminder 24 hours before", "Before-and-after gallery", "Linked to Instagram"],
+        f: ["Booking by stylist", "Email reminder 24 hours before", "Before-and-after gallery", "Linked to Instagram"],
         rows: [
           ["Services", "28 with prices"],
           ["Stylist", "Choose yourself"],
-          ["Reminder", "SMS 24 hours before"],
+          ["Reminder", "By email, 24 hours before"],
           ["Gallery", "Before and after"],
         ],
         pk: "Business",
@@ -232,7 +232,7 @@ export class Logic extends DCLogic {
         ["11:00", "F. Gashi · Filling", "Now", "#2458B3"],
         ["14:30", "Free", "Open", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
-      bookOpts: ["SMS reminder 24 hours before", "Confirmation on WhatsApp"],
+      bookOpts: ["Email reminder 24 hours before", "Confirmation on WhatsApp"],
       convos: [
         ["B", "Besa M.", "22:47", "Booked for tomorrow at 10:00 ✓", "#1F9D61", true],
         ["A", "Arben K.", "21:15", "Are you open on Saturday?", "#386BE5", false],
@@ -577,7 +577,7 @@ export default function Main(props: any) {
                               A healthy smile, no waiting.
 </b>{" "}
                             <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
-                              Book online in 30 seconds. Confirmation by SMS and WhatsApp, with prices written down before you come.
+                              Book online in 30 seconds. Confirmation by email and WhatsApp, with prices written down before you come.
 </span>{" "}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span

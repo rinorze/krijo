@@ -73,8 +73,8 @@ export class Logic extends DCLogic {
         hl: "Termini juaj, me një prekje.",
         sub: "Zgjidhni shërbimin, stilisten dhe orën. Kujtuesi vjen vetë.",
         btn: "Rezervo",
-        d: "Sallon me rezervime dhe kujtues me SMS",
-        tags: ["Uebsajt", "Rezervime", "SMS"],
+        d: "Sallon me rezervime dhe kujtues me email",
+        tags: ["Uebsajt", "Rezervime", "Kujtues"],
       },
       {
         n: "Zyra Ligjore Lexa",
