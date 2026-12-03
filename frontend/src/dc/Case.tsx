@@ -683,7 +683,7 @@ export default function Case(props: any) {
                   <>
                     <div style={{ borderRadius: "14px", background: "#E6F2F0", padding: "24px 24px 0", display: "flex" }}>
                       <div
-                        className="sheet"
+                        className="sheet ba-after"
                         style={{
                           flex: "1",
                           borderRadius: "10px 10px 0 0",

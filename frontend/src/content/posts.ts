@@ -6,6 +6,7 @@ export type PostData = {
   slug: string;
   k: "web" | "seo" | "ai" | "soc" | "price";
   t: string;
+  seo?: string; // shorter title for search results when t is long (keep the whole <title> under ~65 characters)
   x: string;
   min: number;
   date: string; // ISO
@@ -18,6 +19,7 @@ export const POSTS: PostData[] = [
     slug: "google-business-profile",
     k: "seo",
     t: "Google Business Profile: si ta hapni dhe ta plotësoni siç duhet",
+    seo: "Si ta hapni dhe plotësoni Google Business Profile",
     x: "Profili falas që shfaqet në Google Maps. Hap pas hapi, me gjërat që zakonisht harrohen.",
     min: 6,
     date: "2026-11-24",

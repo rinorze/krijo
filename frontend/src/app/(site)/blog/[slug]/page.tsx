@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const url = `/blog/${post.slug}`;
   return {
-    title: `${post.t} · Krijo Studio`,
+    title: `${post.seo ?? post.t} · Krijo Studio`,
     description: post.x,
     alternates: { canonical: url },
     openGraph: { type: "article", siteName: "Krijo Studio", locale: "sq_AL", title: post.t, description: post.x, url, publishedTime: post.date, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
