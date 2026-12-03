@@ -198,3 +198,13 @@ def test_proposal_template_quotes_the_site_prices():
         expected.append(f"- {t['name']}: {_paper_eur(t['eur'])} + {_paper_eur(t['monthly'])}/muaj, deri në {chats} biseda")
     missing = [e for e in expected if e not in sq]
     assert not missing, f"docs/business/proposal-sq.md is out of date with prices.json: {missing}"
+
+def test_saved_replies_quote_the_site_prices_and_promise_no_day():
+    # DASH-006: the WhatsApp / inbox saved replies are copied as they are, so they must match the site
+    w = PRICES["web"]
+    replies = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "admin" / "savedReplies.ts").read_text("utf-8")
+    assert f"Start: {eur(w['start']['eur'])}, deri në {w['start']['pages']} faqe, gati për rreth {w['start']['days']} ditë" in replies
+    assert f"Biznes: {eur(w['biznes']['eur'])}, deri në {w['biznes']['pages']} faqe dhe {w['biznes']['langs']} gjuhë, rreth {w['biznes']['days']} ditë" in replies
+    assert f"Dyqan: {eur(w['dyqan']['eur'])}, deri në {w['dyqan']['products']} produkte, rreth {w['dyqan']['days']} ditë" in replies
+    assert "50% në fillim, 50% para lansimit" in replies
+    assert not re.search(r"\[DIT|brenda \[|within \[", replies, re.I), "a saved reply promises a reply time"

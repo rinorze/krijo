@@ -27,7 +27,7 @@ Mund të përgjigjeni edhe me mesazh zanor.`,
   },
   {
     label: "/oferta",
-    text: "Faleminderit për përgjigjet! Brenda [DITA] do t'ju dërgojmë ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. Ju e pranoni vetëm nëse ju bind.",
+    text: "Faleminderit për përgjigjet! Pasi t'i lexojmë, ju dërgojmë një përmbledhje të shkurtër për ta konfirmuar, pastaj ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. E pranoni vetëm nëse ju bind.",
   },
   {
     label: "/pagesa",
