@@ -23,7 +23,7 @@
 @media (prefers-reduced-motion: reduce) { .pf-stage { animation: none; } }
 
 .pf-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #2458b3; }
-.pf h3 { margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: #111318; outline: none; }
+.pf h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: #111318; outline: none; }
 .pf-sub { margin: -4px 0 0; font-size: 15px; line-height: 1.55; color: #5B6270; max-width: 52ch; }
 
 .pf-opts { display: grid; gap: 8px; margin-top: 10px; }

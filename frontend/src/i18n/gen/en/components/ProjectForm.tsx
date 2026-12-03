@@ -139,7 +139,7 @@ export default function ProjectForm() {
       moved.current = true;
       return;
     }
-    stage.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    stage.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
     const top = formRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 80) formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [step, sent]);
@@ -235,7 +235,7 @@ export default function ProjectForm() {
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 tabIndex={-1}>{first ? `Thank you, ${first}.` : "Thank you."}</h3>
+        <h2 tabIndex={-1}>{first ? `Thank you, ${first}.` : "Thank you."}</h2>
         <p>
           We got your request. We'll write to you on {pref}, with a first idea and a rough price.
 </p>
@@ -309,7 +309,7 @@ export default function ProjectForm() {
         {c && (
           <>
             <span className="pf-kicker">{c.kicker}</span>
-            <h3 tabIndex={-1}>{c.q}</h3>
+            <h2 tabIndex={-1}>{c.q}</h2>
             {c.sub && <p className="pf-sub">{c.sub}</p>}
             <div className={"pf-opts" + (c.options.length > 5 ? " two" : "")} role="group" aria-label={c.q}>
               {c.options.map((o) => {
@@ -339,7 +339,7 @@ export default function ProjectForm() {
         {step === CHOICES.length && (
           <>
             <span className="pf-kicker">Almost done</span>
-            <h3 tabIndex={-1}>What's your name?</h3>
+            <h2 tabIndex={-1}>What's your name?</h2>
             <label className="pf-field">
               <span>First and last name</span>
               <input value={name} onChange={(e) => (setName(e.target.value), setErr(""))} autoComplete="name" autoFocus />
@@ -356,7 +356,7 @@ export default function ProjectForm() {
         {step === CHOICES.length + 1 && (
           <>
             <span className="pf-kicker">Last step</span>
-            <h3 tabIndex={-1}>{first ? `Where should we write to you, ${first}?` : "Where should we write to you?"}</h3>
+            <h2 tabIndex={-1}>{first ? `Where should we write to you, ${first}?` : "Where should we write to you?"}</h2>
             <div className="pf-seg" role="radiogroup" aria-label={"How you'd like us to contact you"}>
               {PREFS.map((p) => (
                 <button

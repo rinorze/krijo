@@ -760,23 +760,25 @@ export default function Pricing(props: any) {
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
                 <thead>
                   <tr>
-                    <th style={{ width: "32%" }} />
-                    <th>
+                    <th scope="col" style={{ width: "32%" }}>
+                      <span className="sr-only">Çka përfshihet</span>
+                    </th>
+                    <th scope="col">
                       Start
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pStart}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Biznes
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pBiz}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Dyqan
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pShop}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Me porosi
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>
