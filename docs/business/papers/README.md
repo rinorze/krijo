@@ -31,3 +31,5 @@ Krijo Studio është një studio e vogël në Vushtrri. Ende nuk është regjist
 | `ending` | Ankesa, mbyllja dhe heqja e qasjeve | Në fund | Kur vjen një ankesë, mbaron mbështetja ose mbyllet projekti. | [03-ne-fund.md](03-ne-fund.md#ankesa,-mbyllja-dhe-heqja-e-qasjeve) | Jo |
 
 ¹ Në PAPERS, `incident` figuron pa kontroll juridik. Njoftimi në këtë dosje është draft për kontroll nga juristi para përdorimit.
+
+Dy shtojca pa çelës të vetin në admin: [pyetësori me shkrim](pyetesori.md), shqip dhe anglisht, për `brief`, dhe [kontrolli i uebsajtit](kontrolli-i-uebsajtit.md), vetëm për studion, para `final_check`.

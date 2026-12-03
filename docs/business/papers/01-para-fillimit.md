@@ -14,7 +14,7 @@ Përshëndetje [emri], e morëm kërkesën tuaj për [shërbimi]. Na shkruani pa
 
 **Kur përdoret.** Pas kërkesës së parë, kur duhet të përcaktohet puna.
 
-**Dërgimi.** Dërgojini pyetjet për shërbimin përkatës me mesazh ose email.
+**Dërgimi.** Dërgojini pyetjet për shërbimin përkatës me mesazh ose email. Teksti i plotë, shqip dhe anglisht, është te [pyetësori me shkrim](pyetesori.md).
 
 ### Teksti
 

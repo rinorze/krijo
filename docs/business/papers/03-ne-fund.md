@@ -4,7 +4,7 @@
 
 **Kur përdoret.** Kur klienti mund të provojë versionin e përfunduar.
 
-**Dërgimi.** Dërgoni lidhjen private me email ose mesazh.
+**Dërgimi.** Dërgoni lidhjen private me email ose mesazh. Për uebsajte dhe dyqane, plotësoni më parë [kontrollin e uebsajtit](kontrolli-i-uebsajtit.md).
 
 ### Teksti
 
