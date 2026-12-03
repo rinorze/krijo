@@ -66,7 +66,7 @@
 "SEC-001","Security","Chat session not bound to the browser (K-01)","Med","","","P1","R2","no","committed on fix/r1-security (3 Dec): HttpOnly krijo_chat cookie ties each site chat to its browser; privacy page lists it; not pushed","01-audit-report.md"
 "SEC-002","Security","Portal code verification races and targeted lockout (K-02, K-03)","Med","","","P1","R2","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed; targeted lockout still possible","01-audit-report.md"
 "SEC-003","Security","Portal sessions end when access is switched off","P0","","","P0","R1","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed","01-audit-report.md; 05-PRD.md"
-"SEC-004","Security","Admin re-auth and factor replay limits (K-05, K-06)","Med","","","P1","R2","no","open","01-audit-report.md"
+"SEC-004","Security","Admin re-auth and factor replay limits (K-05, K-06)","Med","","","P1","R2","no","committed on fix/r1-security (3 Dec): code/recovery-code replay closed with a row lock; wrong codes on new recovery codes share the sign-in limit; 5 wrong current passwords per 15 min; client CSV export still has no extra re-auth (needs a UI step); not pushed","01-audit-report.md"
 "SEC-005","Security","AI daily budget can be exceeded under concurrency (K-08)","Med","","","P1","R2","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed","01-audit-report.md"
 "SEC-006","Security","Remove email-fallback logging of message bodies/portal codes","P0","","","P0","R1","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed","01-audit-report.md; 05-PRD.md"
 "SEC-007","Security","CSP script policy, frame-ancestors none on portal","P2","","","P2","R3","no","open","01-audit-report.md; 05-PRD.md"

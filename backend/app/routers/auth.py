@@ -222,6 +222,9 @@ def verify(body: CodeIn, request: Request, response: Response, sess: AdminSessio
         raise too_many
     if not user.totp_secret:
         raise HTTPException(400, "Set up the authenticator first.")
+    # Lock the owner's row until this request commits, so two requests with the same code (or recovery code)
+    # can't both read the old state and both succeed (SEC-004).
+    db.refresh(user, with_for_update=True)
     recovery_codes: list[str] | None = None
     code = body.code.strip()
     counter = verify_totp(user.totp_secret, code, user.totp_last_counter)
