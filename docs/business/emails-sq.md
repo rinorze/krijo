@@ -14,7 +14,7 @@ Kur përdoret: Kur keni një përvojë të përbashkët që pronari do ta njohë
 
 Subjekti: Një prezantim për Krijo Studio
 
-> Përshëndetje [emri], jam Rinori. Kur folëm për [tema që diskutuam], më treguat si e drejtoni [biznesi]. Kam hapur një studio të vogël në Vushtrri ku bëjmë faqe për biznese. Nëse ju vjen ndër mend ndonjë koleg që po kërkon faqe, a mund ta pyesni nëse dëshiron të na prezantoni me mesazh?
+> Përshëndetje [emri], jam Rinori. Kur folëm për [tema që diskutuam], më treguat si e drejtoni [biznesi]. Kam hapur një studio të vogël në Vushtrri, Krijo Studio, ku bëjmë faqe për biznese. Nëse ju vjen ndër mend ndonjë koleg që po kërkon faqe, a mund ta pyesni nëse dëshiron të na prezantoni me mesazh?
 
 Pas përgjigjes: Nëse kërkon faqe për biznesin e vet, vazhdoni me B. Nëse ofron prezantim, prisni pëlqimin e kolegut.
 

@@ -153,7 +153,26 @@ Drafts F1-F12 in [emails-sq.md § F](../business/emails-sq.md#f-biznese-të-gjet
 ### 6.1 Email authentication status (27 Nov 2026)
 SPF ✅ (Cloudflare + Brevo) · DKIM ✅ Brevo + Resend · DMARC ⚠️ `p=none` → move to `p=quarantine` after 2 weeks of clean reports (SEC-008) · mail-tester 7.6/10 (Brevo tracking pixels kept by choice).
 
-**ISSUE LEAD-031 (P2):** [outreach.md](../business/outreach.md#ligji-dhe-sjellja) says send outreach "nga hello@", while the owner decision (memory, 27 Nov) is that **info@** is the default public address. Align outreach.md to info@ after Rinor confirms.
+**LEAD-031 (done 3 Dec):** [outreach.md](../business/outreach.md#ligji-dhe-sjellja) now says send outreach from **info@**, the default public address (owner decision, 27 Nov), not hello@.
+
+### 6.2 Applied to every template (3 Dec 2026)
+
+Checked: 36 messages in [outreach.md](../business/outreach.md) (Rruga A, Rruga B, concept, answers), 40 in [emails-sq.md](../business/emails-sq.md) (A-F) and T1-T12 above; 26 of them are first messages. The rules that can be read from the text are enforced by `backend/tests/test_outreach_rules.py`.
+
+| # | Result | What changed |
+|---|---|---|
+| 1-3, 8, 10-11, 13 | Process rules, not text | Kept in [emails-sq.md "Si të përdoren"](../business/emails-sq.md#si-të-përdoren-gjatë-ditës) and outreach.md "Ligji dhe sjellja"; checked by hand in Leads |
+| 4 | ⚠️ Conflict | outreach.md plans follow-ups on day 3 and 8 without asking; this checklist says reminders only if agreed. Both are locked now (below), so nothing is sent; settle it with the lawyer's answer |
+| 5 | Fixed | Every message in outreach.md said the studio is "nga Prishtina" / "aus Prishtina" / "in Prishtina". Now Vushtrri. A1 now names Krijo Studio in the text (the subject is dropped in chat) |
+| 6 | Pass | Every first message to a business gives a way out ("jo", "stop", „Nein“, "no") |
+| 7 | Fixed | "pa TVSH" / "excluding VAT" / "faturimi" removed (no VAT or invoice wording before registration, 05a). "me transfer bankar" replaced by "the method is agreed in writing" (payments.md) |
+| 9 | Pass | DE/AT: no cold email, SMS or WhatsApp; outreach.md says so in "Kanalet për Rrugën B" |
+| 12 | Fixed | hello@ → info@ (LEAD-031) |
+| 14 | Pass | No US template exists |
+| — | Fixed | outreach.md cold first messages (Rruga A, Rruga B, LinkedIn, concept) had no lock, unlike set F. Each now carries 🔒 **MOS I DËRGO ende** until a Kosovo lawyer confirms the channel and case |
+| — | Fixed | The two concept messages were 95 and 105 words; now under 90 |
+
+Not changed, owner decisions still open: the EU price column in outreach.md (including the AI monthly fees that are lower for the EU than for Kosovo), and hourly €20 there vs the €30 question in 00-executive-summary.
 
 ---
 

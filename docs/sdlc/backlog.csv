@@ -56,7 +56,7 @@
 "LEAD-004","Lead generation","Inbound handling SLA in working days, no reply-time promise in public","P1","","","P1","R2","no","open","05-PRD.md"
 "LEAD-010","Lead generation","Objection bank for chat (from reference D2-009, calls rejected)","P1","","","P1","R2","no","open","05-PRD.md"
 "LEAD-020","Lead generation","Cold email: LOCKED; templates kept but not sendable until lawyer + DASH-022","locked","","","P2","R3","yes","locked (lawyer)","05-PRD.md"
-"LEAD-030","Lead generation","Compliance checklist (05b §6) applied to every template","P0","","","P0","R1","no","open","05-PRD.md"
+"LEAD-030","Lead generation","Compliance checklist (05b §6) applied to every template","P0","","","P0","R1","no","committed on fix/r0-safe-fixes: 05b 6.2 table; outreach.md fixed (Vushtrri not Prishtina, no TVSH/invoice, no fixed payment method, info@, cold messages locked, concept under 90 words); test_outreach_rules.py; rule 4 follow-up conflict left for the lawyer","05-PRD.md"
 "OFF-001","Offer","One-sentence offer + honest risk reversers (""e shihni para pagesës së dytë"", ""ndryshimet brenda ofertës përfshihen"")","P1","","","P1","R2","no","open","05-PRD.md"
 "OFF-006","Offer","""Website as a service"" option (no upfront, 12-month minimum) — evaluate only, conflicts with 50/50 rule → owner decision","P3","","","P3","R3","yes","open","05-PRD.md"
 "OPS-002","Operations","Weekly time blocks (see 11-operations-playbook)","P1","","","P1","R2","no","open","05-PRD.md"
