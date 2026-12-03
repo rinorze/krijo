@@ -1,7 +1,10 @@
 """Endpoints used by the public website. No login; every write is rate-limited and has a honeypot field."""
 
+import hashlib
+import hmac
+from datetime import timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
@@ -12,6 +15,7 @@ from ..util import first_name
 from ..db import get_db, utcnow
 from ..models import ChatConversation, ContentEntry, Lead, LeadActivity, Subscriber
 from ..config import get_settings
+from ..deps import set_cookie
 from ..security import ip_hash, new_token, rate_limit, take_slot
 from ..site_settings import get_setting
 
@@ -151,20 +155,37 @@ class ChatIn(BaseModel):
     after: int | None = Field(default=None, ge=0)  # how many messages the page already shows
 
 
-def _widget_chat(db: Session, token: str) -> ChatConversation:
+# The site chat's token lives in the page (localStorage). An HttpOnly cookie, derived from the token with a server
+# secret, ties the conversation to the browser that started it: a copied token alone can't read or continue the
+# chat, nor see the contact details the visitor left (SEC-001). The /ai demo chats hold no contact data and aren't bound.
+CHAT_COOKIE = "krijo_chat"
+CHAT_MAX = timedelta(days=30)
+
+
+def _chat_proof(token: str) -> str:
+    return hmac.new(get_settings().ip_salt.encode(), f"site-chat:{token}".encode(), hashlib.sha256).hexdigest()[:40]
+
+
+def _owns_chat(request: Request, token: str) -> bool:
+    return hmac.compare_digest(request.cookies.get(CHAT_COOKIE, ""), _chat_proof(token))
+
+
+def _widget_chat(db: Session, token: str, request: Request) -> ChatConversation:
     conv = db.scalar(select(ChatConversation).where(ChatConversation.token == token))
-    if conv is None or conv.channel != "widget":
+    if conv is None or conv.channel != "widget" or not _owns_chat(request, conv.token):
         raise HTTPException(404, "Kjo bisedë nuk ekziston më.")
     return conv
 
 
 @router.post("/chat")
-def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
+def chat(body: ChatIn, request: Request, response: Response, db: Session = Depends(get_db)):
     visitor = ip_hash(request)
     rate_limit(db, f"chat:{visitor}", 30, 3600)
     conv = None
     if body.conversation:
         conv = db.scalar(select(ChatConversation).where(ChatConversation.token == body.conversation))
+        if conv is not None and conv.channel == "widget" and not _owns_chat(request, conv.token):
+            conv = None  # someone else's site chat: start a new one instead
     if conv is None:
         conv = ChatConversation(token=new_token(), visitor=visitor, messages=[], channel=body.channel, page=body.page.strip())
         db.add(conv)
@@ -225,6 +246,8 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
         db.commit()
     if tell_owner:
         SC.owner_ping(db, conv, "message")
+    if widget:
+        set_cookie(response, CHAT_COOKIE, _chat_proof(conv.token), CHAT_MAX)
     return {
         "conversation": conv.token,
         "reply": answer,
@@ -238,7 +261,7 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
 def chat_poll(token: str, request: Request, after: int = Query(default=0, ge=0), db: Session = Depends(get_db)):
     """New messages in a site chat, for the open chat panel. The token is the conversation's secret."""
     rate_limit(db, f"chatpoll:{ip_hash(request)}", 900, 3600)
-    conv = _widget_chat(db, token[:100])
+    conv = _widget_chat(db, token[:100], request)
     messages = list(conv.messages or [])
     # Polling isn't activity: record that the visitor is here without moving updated_at (list order, 90-day cleanup).
     db.execute(
@@ -262,7 +285,7 @@ class ChatContactIn(BaseModel):
 @router.post("/chat/{token}/contact")
 def chat_contact(token: str, body: ChatContactIn, request: Request, db: Session = Depends(get_db)):
     """The visitor asks for a person: keep their contact, open a lead and tell the owner."""
-    conv = _widget_chat(db, token[:100])
+    conv = _widget_chat(db, token[:100], request)
     if _spam(body.hp):
         return {"ok": True, "messages": [], "count": len(conv.messages or [])}
     rate_limit(db, f"chatcontact:{ip_hash(request)}", 5, 3600)

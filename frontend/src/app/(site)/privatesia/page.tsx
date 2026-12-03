@@ -163,8 +163,9 @@ export default async function Page() {
           shfaqim banner për cookies.
         </p>
         <p>
-          Përdorim vetëm cookies të domosdoshme për hyrjen: <b>krijo_portal</b> kur hyni në portalin e klientit dhe <b>krijo_admin</b> për
-          pronarin e studios. Ato fshihen kur dilni ose kur skadon seanca.
+          Përdorim vetëm cookies të domosdoshme: <b>krijo_chat</b> kur na shkruani në chat-in e faqes, që biseda të hapet vetëm në
+          shfletuesin tuaj (ruhet 30 ditë); <b>krijo_portal</b> kur hyni në portalin e klientit dhe <b>krijo_admin</b> për pronarin e studios.
+          Dy të fundit fshihen kur dilni ose kur skadon seanca.
         </p>
       </section>
 

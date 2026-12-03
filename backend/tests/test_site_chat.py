@@ -289,3 +289,32 @@ def test_a_chat_that_no_longer_exists_starts_again_from_the_first_message(client
     data = client.post("/api/public/chat", json={"quick": "cmimi", "conversation": "gone", "after": 12, **W}).json()
     assert data["conversation"] != "gone"
     assert [m["source"] for m in data["messages"]] == ["user", "quick"]
+
+
+# ---------------------------------------------------------------- SEC-001: a chat belongs to the browser that started it
+
+
+def test_a_copied_chat_token_alone_cannot_read_or_continue_the_chat(client, db):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    token = client.post("/api/public/chat", json={"quick": "cmimi", **W}).json()["conversation"]
+    assert client.cookies.get("krijo_chat")
+    assert client.get(f"/api/public/chat/{token}").status_code == 200
+
+    other = TestClient(app, base_url="http://localhost")  # another browser that only has the token
+    assert other.get(f"/api/public/chat/{token}").status_code == 404
+    contact = other.post(f"/api/public/chat/{token}/contact", json={"name": "X", "email": "x@example.com"})
+    assert contact.status_code == 404
+    moved = other.post("/api/public/chat", json={"message": "Tung", "conversation": token, **W}).json()
+    assert moved["conversation"] != token  # it gets a chat of its own
+    assert [m["content"] for m in _conv(db, token).messages][-1] != "Tung"
+    assert _conv(db, token).contact_email == ""
+
+
+def test_the_ai_demo_chat_needs_no_cookie(client):
+    token = client.post("/api/public/chat", json={"quick": "cmimi", "channel": "demo"}).json()["conversation"]
+    assert not client.cookies.get("krijo_chat")
+    again = client.post("/api/public/chat", json={"quick": "koha", "conversation": token, "channel": "demo"}).json()
+    assert again["conversation"] == token

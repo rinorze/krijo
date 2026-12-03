@@ -63,7 +63,7 @@
 "PERF-001","Website","Home main-thread work 3.5 s, TBT 1.2 s (animated demo, tools marquee, chat widget hydrate at load)","Lighthouse mainthread-work-breakdown","H","M","P1","R2","no","open","01-audit-report.md"
 "PERF-002","Website","Console error on every page: /1ad908255477bfae/script.js 404 served as HTML (Vercel Analytics script with analytics off)","Lighthouse errors-in-console","M","L","P0","R0","no","committed on fix/r0-safe-fixes (e9c7a21, 2 Dec), not merged or deployed","01-audit-report.md"
 "PERF-003","Website","14 KiB legacy JS polyfills; 28 KiB unused JS on /cmimet","Lighthouse","L","L","P3","R3","no","open","01-audit-report.md"
-"SEC-001","Security","Chat session not bound to the browser (K-01)","Med","","","P1","R2","no","open","01-audit-report.md"
+"SEC-001","Security","Chat session not bound to the browser (K-01)","Med","","","P1","R2","no","committed on fix/r1-security (3 Dec): HttpOnly krijo_chat cookie ties each site chat to its browser; privacy page lists it; not pushed","01-audit-report.md"
 "SEC-002","Security","Portal code verification races and targeted lockout (K-02, K-03)","Med","","","P1","R2","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed; targeted lockout still possible","01-audit-report.md"
 "SEC-003","Security","Portal sessions end when access is switched off","P0","","","P0","R1","no","committed on fix/r1-security (9da720b, 2 Dec), not merged or deployed","01-audit-report.md; 05-PRD.md"
 "SEC-004","Security","Admin re-auth and factor replay limits (K-05, K-06)","Med","","","P1","R2","no","open","01-audit-report.md"
