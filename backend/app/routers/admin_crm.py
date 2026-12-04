@@ -7,7 +7,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
-from .. import notify
+from .. import notify, stoplist
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import (
@@ -16,6 +16,7 @@ from ..models import (
     Client,
     ClientActivity,
     ClientUser,
+    DoNotContact,
     Invoice,
     Job,
     Lead,
@@ -182,6 +183,23 @@ def _404():
 # ---------------------------------------------------------------- leads
 
 
+def _marked(db: Session, views: list[dict]) -> list[dict]:
+    """Add on_stop_list to lead views: the business is on the do-not-contact list (DASH-022)."""
+    listed = stoplist.keys(db)
+    for v in views:
+        v["on_stop_list"] = bool(listed) and stoplist.key(v["business"]) in listed
+    return views
+
+
+def _detail(db: Session, lead: Lead) -> dict:
+    return _marked(db, [lead_detail(lead)])[0]
+
+
+def _refuse_listed_outreach(db: Session, business: str) -> None:
+    if stoplist.listed(db, business):
+        raise HTTPException(409, f"{business.strip()} asked us not to write again (do-not-contact list). Only answer if they write first.")
+
+
 @router.get("/leads")
 def list_leads(country: str | None = Query(default=None, max_length=2), q: str | None = Query(default=None, max_length=100), db: Session = Depends(get_db)):
     stmt = select(Lead).order_by(Lead.created_at.desc())
@@ -190,12 +208,12 @@ def list_leads(country: str | None = Query(default=None, max_length=2), q: str |
     if q:
         like = f"%{q}%"
         stmt = stmt.where(or_(Lead.business.ilike(like), Lead.contact_name.ilike(like), Lead.email.ilike(like), Lead.city.ilike(like)))
-    return [lead_view(l) for l in db.scalars(stmt.limit(500))]
+    return _marked(db, [lead_view(l) for l in db.scalars(stmt.limit(500))])
 
 
 @router.get("/leads/{lead_id}")
 def get_lead(lead_id: int, db: Session = Depends(get_db)):
-    return lead_detail(db.get(Lead, lead_id) or _404())
+    return _detail(db, db.get(Lead, lead_id) or _404())
 
 
 class LeadIn(BaseModel):
@@ -211,6 +229,7 @@ class LeadIn(BaseModel):
     message: str = Field(default="", max_length=4000)
     notes: str = Field(default="", max_length=4000)
     stage: str = Field(default="new", pattern="^(new|contacted|audit|proposal|won|lost)$")
+    outreach: bool = False  # we wrote first
 
 
 class LeadPatch(BaseModel):
@@ -225,12 +244,15 @@ class LeadPatch(BaseModel):
     source: str | None = Field(default=None, max_length=40)
     notes: str | None = Field(default=None, max_length=4000)
     stage: str | None = Field(default=None, pattern="^(new|contacted|audit|proposal|won|lost)$")
+    outreach: bool | None = None
 
 
 @router.post("/leads")
 def create_lead(body: LeadIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     if not (body.business.strip() or body.contact_name.strip()):
         raise HTTPException(422, "Add a business or contact name.")
+    if body.outreach:
+        _refuse_listed_outreach(db, body.business)
     data = body.model_dump()
     data["country"] = data["country"].upper()
     lead = Lead(kind="manual", **data)
@@ -238,13 +260,19 @@ def create_lead(body: LeadIn, request: Request, admin: AdminUser = Depends(curre
     db.add(lead)
     audit(db, _actor(admin), "lead.create", f"Added lead {lead.business or lead.contact_name}", ip=client_ip(request))
     db.commit()
-    return lead_detail(lead)
+    return _detail(db, lead)
 
 
 @router.patch("/leads/{lead_id}")
 def patch_lead(lead_id: int, body: LeadPatch, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     lead = db.get(Lead, lead_id) or _404()
     changes = body.model_dump(exclude_unset=True)
+    if lead.stopped_at and ("stage" in changes and changes["stage"] != lead.stage or changes.get("outreach")):
+        raise HTTPException(409, "This contact said stop. It is deleted within 8 days; nothing else can change.")
+    newly_outreach = changes.get("outreach") and not lead.outreach
+    renamed = "business" in changes and stoplist.key(changes["business"] or "") != stoplist.key(lead.business)
+    if changes.get("outreach", lead.outreach) and (newly_outreach or renamed):
+        _refuse_listed_outreach(db, changes.get("business") or lead.business)
     if "stage" in changes and changes["stage"] != lead.stage:
         old = lead.stage
         lead.activity.append(LeadActivity(text=f"Moved from {STAGE_NAMES[old]} to {STAGE_NAMES[changes['stage']]}"))
@@ -253,7 +281,47 @@ def patch_lead(lead_id: int, body: LeadPatch, request: Request, admin: AdminUser
     for k, v in changes.items():
         setattr(lead, k, v.upper() if k == "country" and v else v)
     db.commit()
-    return lead_detail(lead)
+    return _detail(db, lead)
+
+
+@router.post("/leads/{lead_id}/stop")
+def stop_lead(lead_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    """They said "stop", "jo" or "mos na shkruani": no more messages, the contact goes within 8 days and only the
+    business name stays on the do-not-contact list (the promise on /privatesia, DASH-022)."""
+    lead = db.get(Lead, lead_id) or _404()
+    if lead.client_id:
+        raise HTTPException(409, "This lead is a client now. Stop marketing messages by hand; the client record and agreement stay.")
+    if lead.stopped_at:
+        return _detail(db, lead)
+    lead.stopped_at = utcnow()
+    if lead.stage != "lost":
+        lead.stage = "lost"
+    kept = stoplist.add(db, lead.business)
+    lead.activity.append(
+        LeadActivity(
+            text="Said stop. No more messages in any channel. The contact is deleted within 8 days"
+            + ("; the business name stays on the do-not-contact list." if kept or stoplist.listed(db, lead.business) else "; there is no business name to keep on the list.")
+        )
+    )
+    audit(db, _actor(admin), "lead.stop", f"Stop recorded for {lead.business or 'a lead without a business name'} (#{lead.id})", ip=client_ip(request))
+    db.commit()
+    return _detail(db, lead)
+
+
+@router.get("/do-not-contact")
+def list_do_not_contact(db: Session = Depends(get_db)):
+    rows = db.scalars(select(DoNotContact).order_by(DoNotContact.business))
+    return [{"id": r.id, "business": r.business, "created_at": iso(r.created_at)} for r in rows]
+
+
+@router.delete("/do-not-contact/{entry_id}")
+def remove_do_not_contact(entry_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    """Only for a name added by mistake, or when the business itself asks to hear from us again."""
+    row = db.get(DoNotContact, entry_id) or _404()
+    audit(db, _actor(admin), "stoplist.remove", f"Removed {row.business} from the do-not-contact list", ip=client_ip(request))
+    db.delete(row)
+    db.commit()
+    return {"ok": True}
 
 
 @router.delete("/leads/{lead_id}")
@@ -278,6 +346,8 @@ def convert_lead(lead_id: int, request: Request, body: ConvertIn | None = None, 
     lead = db.get(Lead, lead_id, with_for_update=True) or _404()  # so work being added now is moved too
     if lead.client_id:
         return {"client_id": lead.client_id}
+    if lead.stopped_at:  # a client is never deleted, so converting would break the 8-day promise
+        raise HTTPException(409, "This contact said stop and is deleted within 8 days. If they come back and want to work with us, add them again.")
     email = lead.email.strip().lower()
     if email and not body.client_id and not body.new:
         same = db.scalars(select(Client).where(func.lower(func.trim(Client.email)) == email).order_by(Client.id)).all()

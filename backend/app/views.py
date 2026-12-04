@@ -42,6 +42,8 @@ def lead_view(l: Lead) -> dict:
         "details": l.details or {},
         "notes": l.notes,
         "client_id": l.client_id,
+        "outreach": l.outreach,
+        "stopped_at": iso(l.stopped_at),
     }
 
 

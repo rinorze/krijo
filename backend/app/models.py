@@ -146,10 +146,25 @@ class Lead(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
     won_at: Mapped[datetime | None] = ts()
     client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"))
+    # DASH-022, the promises on /privatesia: we wrote first (outreach contacts are deleted 3 months after the last
+    # change if they never answer), and when they said "stop" (see stoplist.py for when each is deleted).
+    outreach: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    stopped_at: Mapped[datetime | None] = ts()
 
     activity: Mapped[list["LeadActivity"]] = relationship(
         back_populates="lead", cascade="all, delete-orphan", order_by="LeadActivity.at"
     )
+
+
+class DoNotContact(Base):
+    """Businesses that said "stop". Only the business name is kept, as /privatesia promises (DASH-022)."""
+
+    __tablename__ = "do_not_contact"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    business: Mapped[str] = mapped_column(String(160))
+    key: Mapped[str] = mapped_column(String(160), unique=True)  # business name folded for matching, see stoplist.key
 
 
 class LeadActivity(Base):

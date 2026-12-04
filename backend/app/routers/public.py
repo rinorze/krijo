@@ -6,7 +6,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from .. import ai, notify
+from .. import ai, notify, stoplist
 from .. import site_chat as SC
 from ..util import first_name
 from ..db import get_db, utcnow
@@ -101,6 +101,8 @@ def create_lead(body: LeadIn, request: Request, db: Session = Depends(get_db)):
         },
     )
     lead.activity.append(LeadActivity(text=f"Lead created from {source.lower()}"))
+    if stoplist.listed(db, lead.business):
+        lead.activity.append(LeadActivity(text="This business is on the do-not-contact list. They wrote first, so answer this request, but don't start new messages."))
     db.add(lead)
     db.commit()
     notify.new_lead(db, lead)

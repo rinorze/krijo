@@ -509,6 +509,7 @@ def test_migrations_match_the_models():
         with engine.connect() as c:
             left = set(inspect(c).get_table_names())
         assert not NEW_TABLES & left
-        assert left == set(Base.metadata.tables) - NEW_TABLES | {"alembic_version"}
+        later = {"do_not_contact"}  # added by a migration after this one, so it is gone too
+        assert left == set(Base.metadata.tables) - NEW_TABLES - later | {"alembic_version"}
     finally:
         drop_everything()

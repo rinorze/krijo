@@ -61,7 +61,7 @@ def test_cron_deletes_old_chats_and_stale_leads(client, db):
 
     runs = db.query(AuditLog).filter(AuditLog.action == "cron.run").all()
     assert len(runs) == 1 and runs[0].actor == "system"
-    assert runs[0].detail == "Daily job: 0 invoice reminders, 1 old chats and 1 old enquiries deleted"
+    assert runs[0].detail == "Daily job: 0 invoice reminders, 1 old chats and 1 old enquiries deleted, 0 contacts who said stop and 0 unanswered outreach contacts deleted"
 
 
 def test_cron_reminds_overdue_invoices_weekly_then_stops(client, db, monkeypatch):

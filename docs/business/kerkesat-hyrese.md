@@ -26,6 +26,12 @@ Këto janë në [/privatesia](https://krijo.studio/privatesia) dhe mbahen pa pë
 - Kontaktet e bizneseve që nuk përgjigjen fshihen 3 muaj pas mesazhit të fundit.
 - Kërkesat për të dhënat personale (qasje, ndreqje, fshirje) marrin përgjigje brenda 30 ditësh. Ky është i vetmi afat përgjigjeje i shkruar publikisht, sepse lidhet me të drejtat për të dhënat personale.
 
+Si mbahen në panel (Leads):
+
+- Kur dikush thotë “stop”, hapni kontaktin dhe shtypni “They said stop”. Kontakti kalon te Lost, detyra ditore e fshin brenda 8 ditësh dhe emri i biznesit mbetet në “Do-not-contact list”.
+- Kur i shkruani ju të parët një biznesi, shënoni “We wrote to them first”. Nëse nuk përgjigjet, detyra ditore e fshin 3 muaj pas ndryshimit të fundit te kontakti, prandaj shënojeni çdo mesazh që dërgoni.
+- Një biznes në listë nuk mund të shtohet si kontakt që e nisim ne. Nëse shkruan vetë, i përgjigjemi; paneli e tregon me shënim.
+
 ## Rendi i ditës
 
 Puna për klientët vjen para marketingut. Kërkesat hyrëse vijnë para mesazheve të reja. Brenda kërkesave, rendi është sipas afatit që mbaron më herët, pastaj sipas pikëve te Leads (05b §1.2).

@@ -43,8 +43,12 @@ type Lead = {
   details: LeadDetails;
   notes: string;
   client_id: number | null;
+  outreach: boolean; // we wrote first; deleted 3 months after the last message if they never answer
+  stopped_at: string | null; // they said stop; the contact is deleted within 8 days
+  on_stop_list?: boolean; // the business is on the do-not-contact list
   activity?: { at: string; text: string }[];
 };
+type Blocked = { id: number; business: string; created_at: string };
 type Match = { id: number; name: string; status: string };
 type Stage = "new" | "contacted" | "audit" | "proposal" | "won" | "lost";
 
@@ -63,14 +67,15 @@ const ANSWER_LABEL: Record<string, string> = { "Lloji i biznesit": "Business typ
 
 const SOURCES = ["Unknown", "Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Viber", "Google", "LinkedIn", "Referral", "Phone", "Other"];
 const EDITABLE = ["business", "contact_name", "email", "phone", "city", "country", "service", "value_eur", "source", "notes"] as const;
-type Form = Record<(typeof EDITABLE)[number], string>;
+type Form = Record<(typeof EDITABLE)[number], string> & { outreach: boolean };
 
 /** The form takes "biznesi.com" or an Instagram handle like "@biznesi". */
 const siteHref = (w: string) =>
   /^https?:/i.test(w) ? w : w.startsWith("@") ? `https://instagram.com/${encodeURIComponent(w.slice(1))}` : `https://${w}`;
 const name = (l: Lead) => l.business || l.contact_name || `Lead #${l.id}`;
-const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Unknown", notes: "" };
-const toForm = (l: Lead): Form => ({ ...blank, ...Object.fromEntries(EDITABLE.map((k) => [k, String(l[k] ?? "")])) }) as Form;
+const blank: Form = { business: "", contact_name: "", email: "", phone: "", city: "", country: "KS", service: "", value_eur: "", source: "Unknown", notes: "", outreach: false };
+const toForm = (l: Lead): Form => ({ ...blank, ...Object.fromEntries(EDITABLE.map((k) => [k, String(l[k] ?? "")])), outreach: l.outreach }) as Form;
+const DELETE_AFTER_STOP_DAYS = 7; // backend/app/stoplist.py STOP_DELETE_DAYS: the daily job keeps the 8-day promise
 const fromForm = (f: Form) => ({ ...f, value_eur: Math.max(0, Math.round(Number(f.value_eur) || 0)) });
 
 export default function Leads() {
@@ -81,6 +86,7 @@ export default function Leads() {
   const [showLost, setShowLost] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
+  const [blockedOpen, setBlockedOpen] = useState(false);
   useQueryChange("id", (v) => setOpenId(Number(v)));
   useQueryChange("new", () => setAdding(true));
 
@@ -102,10 +108,14 @@ export default function Leads() {
   return (
     <Shell current="leads">
       <Head title="Leads" sub="From the website forms, price estimates, audits and leads you add by hand. Click a card to open it.">
+        <button type="button" className="ad-btn sec" aria-expanded={blockedOpen} onClick={() => setBlockedOpen((v) => !v)}>
+          Do-not-contact list
+        </button>
         <button type="button" className="ad-btn" onClick={() => setAdding(true)}>
           + Add lead
         </button>
       </Head>
+      {blockedOpen && <DoNotContact />}
 
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <Seg label="Country" value={cc} options={[["all", "All"], ...COUNTRIES]} onChange={setCc} />
@@ -253,12 +263,26 @@ function LeadPanel({
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <Pill tone={l.stage === "won" ? "green" : l.stage === "lost" ? "red" : "navy"}>{STAGE_NAME[l.stage]}</Pill>
             <Pill>{l.source}</Pill>
+            {l.outreach && <Pill>We wrote first</Pill>}
           </span>
         </div>
         <button type="button" className="ad-x" aria-label="Close details" onClick={onClose}>
           ×
         </button>
       </div>
+
+      {l.stopped_at ? (
+        <p role="status" className="ad-warn stop">
+          Said stop on {date(l.stopped_at)}. Don&apos;t write to them again in any channel. This contact is deleted on{" "}
+          {date(new Date(new Date(l.stopped_at).getTime() + (DELETE_AFTER_STOP_DAYS + 1) * 86400000).toISOString())} at the latest.
+        </p>
+      ) : (
+        l.on_stop_list && (
+          <p role="status" className="ad-warn">
+            This business is on the do-not-contact list. Answer if they wrote to you, but don&apos;t start new messages.
+          </p>
+        )
+      )}
 
       {edit ? (
         <form
@@ -418,19 +442,21 @@ function LeadPanel({
 
       <Jobs owner={{ lead_id: id }} language={lang === "en" || lang === "de" ? lang : "sq"} />
 
-      <div className="ad-sep">
-        <h3>Move to</h3>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {STAGES.filter(([k]) => k !== l.stage).map(([k, n]) => (
-            <button key={k} type="button" className="ad-btn sm sec" disabled={act.busy} onClick={() => save({ stage: k }, `Moved to ${n}`)}>
-              {n}
-            </button>
-          ))}
+      {!l.stopped_at && (
+        <div className="ad-sep">
+          <h3>Move to</h3>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {STAGES.filter(([k]) => k !== l.stage).map(([k, n]) => (
+              <button key={k} type="button" className="ad-btn sm sec" disabled={act.busy} onClick={() => save({ stage: k }, `Moved to ${n}`)}>
+                {n}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="ad-sep">
-        {l.client_id ? (
+        {l.stopped_at ? null : l.client_id ? (
           <>
             <button type="button" className="ad-btn" onClick={() => onClient(l.client_id!)}>
               Open client
@@ -474,6 +500,32 @@ function LeadPanel({
         </div>
       )}
 
+      {!l.client_id && !l.stopped_at && (
+        <div className="ad-sep">
+          <h3>They said stop</h3>
+          <p className="ad-small ad-muted" style={{ margin: 0 }}>
+            &ldquo;Stop&rdquo;, &ldquo;jo&rdquo; or &ldquo;mos na shkruani&rdquo; in any channel. The lead moves to Lost, the contact is deleted within 8 days and only the
+            business name stays on the do-not-contact list.
+          </p>
+          <button
+            type="button"
+            className="ad-btn sm sec"
+            style={{ alignSelf: "flex-start" }}
+            disabled={act.busy}
+            onClick={async () => {
+              if (!window.confirm(`Record that ${name(l)} said stop? Nobody writes to them again, and this contact is deleted within 8 days.`)) return;
+              const r = await act.run(() => adminApi<Lead>(`/api/admin/leads/${id}/stop`, { method: "POST" }), "Stop recorded");
+              if (r) {
+                one.set(r);
+                onChange(r);
+              }
+            }}
+          >
+            They said stop
+          </button>
+        </div>
+      )}
+
       <button
         type="button"
         className="ad-btn sm danger"
@@ -493,7 +545,7 @@ function LeadPanel({
 }
 
 function LeadFields({ f, set }: { f: Form; set: (f: Form) => void }) {
-  const bind = (k: keyof Form) => ({ value: f[k], onChange: (e: { target: { value: string } }) => set({ ...f, [k]: e.target.value }) });
+  const bind = (k: (typeof EDITABLE)[number]) => ({ value: f[k], onChange: (e: { target: { value: string } }) => set({ ...f, [k]: e.target.value }) });
   return (
     <>
       <div className="ad-grid2">
@@ -539,6 +591,10 @@ function LeadFields({ f, set }: { f: Form; set: (f: Form) => void }) {
       <Field label="Notes">
         <textarea className="ad-input" maxLength={4000} {...bind("notes")} />
       </Field>
+      <label className="ad-check">
+        <input type="checkbox" checked={f.outreach} onChange={(e) => set({ ...f, outreach: e.target.checked })} /> We wrote to them first (deleted 3 months after
+        our last message if they never answer)
+      </label>
     </>
   );
 }
@@ -568,5 +624,41 @@ function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Lead)
         </div>
       </form>
     </Modal>
+  );
+}
+
+/** Businesses that said stop. Only the name is kept, so nobody writes to them first again. */
+function DoNotContact() {
+  const list = useLoad<Blocked[]>("/api/admin/do-not-contact");
+  const act = useAction();
+  return (
+    <section className="ad-card pad" aria-label="Do-not-contact list" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <h3 style={{ margin: 0 }}>Do-not-contact list</h3>
+      <p className="ad-small ad-muted" style={{ margin: 0 }}>
+        Businesses that asked us to stop writing. Only the name is kept. If one of them writes first, you may answer.
+      </p>
+      <Err>{list.err}</Err>
+      {list.data && !list.data.length && <span className="ad-small ad-muted">Nobody on the list.</span>}
+      {list.data?.map((b) => (
+        <span key={b.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, fontSize: 14 }}>
+          <span>
+            {b.business} <span className="ad-muted ad-small">since {date(b.created_at)}</span>
+          </span>
+          <button
+            type="button"
+            className="ad-btn sm sec"
+            disabled={act.busy}
+            onClick={async () => {
+              if (!window.confirm(`Take ${b.business} off the list? Only do this if it was added by mistake.`)) return;
+              const r = await act.run(() => adminApi(`/api/admin/do-not-contact/${b.id}`, { method: "DELETE" }), "Removed from the list");
+              if (r) list.set((xs) => xs?.filter((x) => x.id !== b.id) ?? null);
+            }}
+          >
+            Remove
+          </button>
+        </span>
+      ))}
+      {act.Toast}
+    </section>
   );
 }
