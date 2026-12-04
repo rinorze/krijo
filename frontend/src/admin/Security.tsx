@@ -297,6 +297,7 @@ type Auto = {
   counts: { runs: number; failed_runs: number; emails_sent: number; emails_failed: number };
   lines: { at: string; action: string; detail: string; level: string }[];
 };
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const AUTO_KIND: Record<string, string> = { "cron.run": "Daily job", "cron.failed": "Daily job", "email.sent": "Email", "email.failed": "Email", "invoice.remind": "Reminder" };
 
 /** DASH-027: what the app did by itself in the last 30 days. */
@@ -327,7 +328,8 @@ function Automations() {
             </p>
           )}
           <p className="ad-small ad-muted" style={{ margin: 0 }}>
-            Last {data.days} days: {data.counts.runs} daily runs{data.counts.failed_runs ? `, ${data.counts.failed_runs} failed` : ""} · {data.counts.emails_sent} emails sent
+            Last {data.days} days: {plural(data.counts.runs, "daily run")}
+            {data.counts.failed_runs ? `, ${data.counts.failed_runs} failed` : ""} · {plural(data.counts.emails_sent, "email")} sent
             {data.counts.emails_failed ? `, ${data.counts.emails_failed} not sent` : ""}
           </p>
           {lines.length ? (

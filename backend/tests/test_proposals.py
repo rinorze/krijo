@@ -4,7 +4,7 @@ first-payment task."""
 import json
 
 from app import price_list, proposals
-from app.models import AuditLog, Lead, Project, Proposal, Task
+from app.models import AuditLog, Lead, Project, ProjectTemplate, Proposal, Task
 from tests.conftest import H
 
 
@@ -150,3 +150,30 @@ def test_offer_text_has_the_numbers_and_follows_the_paper(admin):
 def test_proposals_need_a_signed_in_admin(client):
     assert client.get("/api/admin/proposals", headers=H).status_code in (401, 403)
     assert client.get("/api/admin/price-list", headers=H).status_code in (401, 403)
+
+
+def test_an_accepted_offer_starts_at_the_first_phase(admin, db):
+    """A phase without tasks counts as finished, so the project must get tasks; from its template when one fits."""
+    from app.routers.admin_proposals import TEMPLATE_FOR
+    from app.seed_data import TEMPLATES
+
+    assert set(TEMPLATE_FOR.values()) <= {t["name"] for t in TEMPLATES}
+    seeded = next(t for t in TEMPLATES if t["name"] == TEMPLATE_FOR["web.biznes"])
+    db.add(ProjectTemplate(**seeded))
+    db.commit()
+    projects = []
+    for key in ("web.biznes", "addons.lang"):
+        lead = _lead(admin)
+        o = _offer(admin, lead["id"], [{"key": key}])
+        admin.post(f"/api/admin/proposals/{o['id']}/sent", headers=H)
+        admin.post(f"/api/admin/leads/{lead['id']}/convert", json={"new": True}, headers=H)
+        acc = admin.post(f"/api/admin/proposals/{o['id']}/accept", headers=H).json()
+        projects.append(admin.get(f"/api/admin/projects/{acc['project_id']}").json())
+    from_template, plain = projects
+    assert len(from_template["phases"]) == len(seeded["phases"])
+    assert [t["title"] for t in from_template["phases"][0]["tasks"]] == seeded["phases"][0]["tasks"]
+    assert [ph["name_en"] for ph in plain["phases"]] == ["Brief", "Design", "Build", "Launch"]
+    assert all(ph["tasks"] for ph in plain["phases"])
+    listed = {p["id"]: p for p in admin.get("/api/admin/projects").json()}
+    assert listed[from_template["id"]]["stage"] == seeded["phases"][0]["en"]
+    assert listed[plain["id"]]["stage"] == "Brief"

@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from .. import price_list, proposals
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
-from ..models import AdminUser, Client, ClientActivity, Lead, LeadActivity, Project, ProjectPhase, Proposal, ProposalItem, Task
+from ..models import AdminUser, Client, ClientActivity, Lead, LeadActivity, Project, ProjectPhase, ProjectTask, ProjectTemplate, Proposal, ProposalItem, Task
 from ..security import audit, client_ip
 from ..util import today_local
 from .admin_crm import STAGE_NAMES
@@ -184,6 +184,32 @@ def mark_sent(pid: int, request: Request, admin: AdminUser = Depends(current_adm
     return proposals.view(p)
 
 
+# The project template for each package, by its seeded name. If the owner renames or archives it, the project gets
+# the four phases below instead. Every phase has at least one task: a phase without tasks counts as finished.
+TEMPLATE_FOR = {
+    "web.start": "Website · Start",
+    "web.biznes": "Website · Biznes",
+    "web.dyqan": "Online store",
+    "web.redesign": "Redesign",
+    "brand.identity": "Brand identity",
+    "brand.logo": "Logo",
+}
+PHASES = [
+    {"en": "Brief", "sq": "Brief", "tasks": ["First 50% and materials received"]},
+    {"en": "Design", "sq": "Dizajni", "tasks": ["Design sent for approval"]},
+    {"en": "Build", "sq": "Ndërtimi", "tasks": ["Final version sent for the client's check"]},
+    {"en": "Launch", "sq": "Lansimi", "tasks": ["Second 50% received, then launch"]},
+]
+
+
+def _template(db: Session, p: Proposal) -> ProjectTemplate | None:
+    for it in p.items:
+        name = TEMPLATE_FOR.get(it.key)
+        if name and (t := db.scalar(select(ProjectTemplate).where(ProjectTemplate.name == name, ProjectTemplate.active.is_(True)))):
+            return t
+    return None
+
+
 @router.post("/proposals/{pid}/accept")
 def accept(pid: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
     """They wrote "E pranoj ofertën". Creates the project and the task to ask for the first 50%."""
@@ -197,9 +223,17 @@ def accept(pid: int, request: Request, admin: AdminUser = Depends(current_admin)
     client = db.get(Client, client_id) or _404()
     t = proposals.totals(p)
     p.status, p.accepted_at, p.client_id = "accepted", utcnow(), client.id
-    project = Project(client_id=client.id, name=p.title, template_name=f"Offer {p.number}", value_eur=t["total"], currency="EUR")
-    for i, (en, sq) in enumerate([("Brief", "Brief"), ("Design", "Dizajni"), ("Build", "Ndërtimi"), ("Launch", "Lansimi")]):
-        project.phases.append(ProjectPhase(position=i, name_en=en, name_sq=sq))
+    tpl = _template(db, p)
+    project = Project(
+        client_id=client.id, name=p.title, template_id=tpl.id if tpl else None, template_name=f"Offer {p.number}", value_eur=t["total"], currency="EUR"
+    )
+    phases = [ph for ph in (tpl.phases if tpl else []) if ph.get("tasks")] or PHASES
+    for i, ph in enumerate(phases):
+        phase = ProjectPhase(position=i, name_en=ph.get("en", f"Phase {i + 1}"), name_sq=ph.get("sq", ph.get("en", "")))
+        phase.tasks = [ProjectTask(position=j, title=title) for j, title in enumerate(ph["tasks"])]
+        project.phases.append(phase)
+    if tpl:
+        tpl.used_count += 1
     db.add(project)
     db.flush()
     p.project_id = project.id

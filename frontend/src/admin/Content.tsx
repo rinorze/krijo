@@ -5,10 +5,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Pill, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
-import { PAGES, type Field as F, type PageCopy, type PageId } from "@/content/defaults";
+import { DEFAULTS, PAGES, type Field as F, type PageCopy, type PageId } from "@/content/defaults";
+import { DEFAULTS as DEFAULTS_DE } from "@/i18n/gen/de/content/defaults";
+import { DEFAULTS as DEFAULTS_EN } from "@/i18n/gen/en/content/defaults";
 import { ago } from "@/lib/fmt";
 import { localHref, type Lang } from "@/lib/i18n";
-import { DEFAULTS_BY_LANG } from "@/lib/meta";
+
+// Not from lib/meta: that file reads the site data on the server, and this screen runs in the browser.
+const DEFAULTS_BY_LANG: Record<Lang, Record<PageId, PageCopy>> = { sq: DEFAULTS, en: DEFAULTS_EN, de: DEFAULTS_DE };
 
 type Cell = { draft: string; published: string };
 type Data = {
