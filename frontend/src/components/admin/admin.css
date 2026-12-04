@@ -519,6 +519,14 @@ textarea.ad-input {
   font-size: 14px;
   color: #b3261e;
 }
+.ad-warn {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff4e0;
+  color: #8a5300;
+}
 .ad-ok {
   margin: 0;
   font-size: 14px;

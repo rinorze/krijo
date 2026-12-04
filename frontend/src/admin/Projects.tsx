@@ -12,6 +12,11 @@ const STATUS: Record<ProjectStatus, [string, Tone]> = {
   paused: ["Paused", ""],
   done: ["Done", "green"],
 };
+// Capacity rule (docs/sdlc/11-operations-playbook.md, SOP-02, RISK-05): more than this many projects in progress at once
+// and new clients get a later start date instead of a squeezed one (DASH-031).
+const MAX_ACTIVE = 3;
+const IN_PROGRESS: ProjectStatus[] = ["active", "client_review"];
+
 const APPROVAL: Record<Approval["status"], [string, Tone]> = {
   pending: ["Waiting", "amber"],
   approved: ["Approved", "green"],
@@ -35,6 +40,7 @@ export default function Projects() {
   const list = useLoad<Project[]>("/api/admin/projects" + (showDone ? "?include_done=true" : ""));
   const rows = list.data ?? [];
   const today = dayKey(new Date());
+  const inProgress = rows.filter((p) => IN_PROGRESS.includes(p.status)).length;
   const upsert = (p: Project) => list.set((ls) => (ls ? (ls.some((x) => x.id === p.id) ? ls.map((x) => (x.id === p.id ? p : x)) : [p, ...ls]) : [p]));
 
   return (
@@ -51,6 +57,12 @@ export default function Projects() {
         <input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show finished projects
       </label>
       <Err>{list.err}</Err>
+      {inProgress > MAX_ACTIVE && (
+        <p role="status" className="ad-warn">
+          {inProgress} projects are in progress, more than the {MAX_ACTIVE} the studio takes on at once. Offer new clients a later start date
+          rather than squeezing them in.
+        </p>
+      )}
 
       <div className="ad-split">
         <div className="list ad-card ad-table-wrap">
