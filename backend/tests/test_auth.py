@@ -38,9 +38,8 @@ def test_totp_code_cannot_be_replayed(client, owner):
     setup = sign_in(client)
     client.post("/api/auth/logout", headers=H)
     client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H)
-    code = pyotp.TOTP(setup["secret"]).now()
-    # the code from setup was already used in this 30-second window
-    r = client.post("/api/auth/verify", json={"code": code}, headers=H)
+    # the exact code the setup used; taking .now() again failed whenever the run crossed a 30-second boundary
+    r = client.post("/api/auth/verify", json={"code": setup["code"]}, headers=H)
     assert r.status_code == 401
 
 

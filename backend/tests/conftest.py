@@ -88,6 +88,7 @@ def sign_in(client: TestClient) -> dict:
     r = client.post("/api/auth/verify", json={"code": code}, headers=H)
     assert r.status_code == 200, r.text
     setup["recovery_codes"] = r.json()["recovery_codes"]
+    setup["code"] = code  # the authenticator code this sign-in used
     return setup
 
 
