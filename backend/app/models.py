@@ -599,3 +599,45 @@ class InvoiceItem(Base):
     description: Mapped[str] = mapped_column(String(300))
     qty: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("1"))
     unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=Decimal("0"))
+
+
+class Proposal(Base):
+    """DASH-020: a written offer built from the price list. Draft → sent → accepted or declined.
+    Accepting it creates the project and a first-payment task. It goes with its lead or client when those are deleted."""
+
+    __tablename__ = "proposals"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    number: Mapped[str] = mapped_column(String(30), unique=True)  # KRIJO-OF-2026-001
+    lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    status: Mapped[str] = mapped_column(String(10), default="draft")  # draft | sent | accepted | declined
+    understood: Mapped[str] = mapped_column(Text, default="")  # "Çfarë kuptuam", from the questionnaire and messages
+    days: Mapped[int] = mapped_column(Integer, default=0)  # working days from the first payment and materials
+    rush: Mapped[bool] = mapped_column(Boolean, default=False)
+    discount_pct: Mapped[int] = mapped_column(Integer, default=0)
+    discount_label: Mapped[str] = mapped_column(String(80), default="")
+    valid_until: Mapped[date | None] = mapped_column(Date)
+    sent_at: Mapped[datetime | None] = ts()
+    accepted_at: Mapped[datetime | None] = ts()
+    declined_at: Mapped[datetime | None] = ts()
+    project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="SET NULL"))
+
+    items: Mapped[list["ProposalItem"]] = relationship(cascade="all, delete-orphan", order_by="ProposalItem.position")
+
+
+class ProposalItem(Base):
+    __tablename__ = "proposal_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    proposal_id: Mapped[int] = mapped_column(ForeignKey("proposals.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    key: Mapped[str] = mapped_column(String(40), default="custom")  # a price_list key, or "custom"
+    name: Mapped[str] = mapped_column(String(160))
+    qty: Mapped[int] = mapped_column(Integer, default=1)
+    unit_eur: Mapped[int] = mapped_column(Integer, default=0)
+    per: Mapped[str] = mapped_column(String(10), default="")  # "faqe", "orë", "muaj" or empty
+    package: Mapped[bool] = mapped_column(Boolean, default=False)
+    monthly: Mapped[bool] = mapped_column(Boolean, default=False)

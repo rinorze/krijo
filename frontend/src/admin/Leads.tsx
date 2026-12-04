@@ -7,6 +7,7 @@ import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoa
 import { ago, date, dateShort, eur, viberHref, waHref } from "@/lib/fmt";
 import Jobs from "./Jobs";
 import NextStep, { localToday, nextStepState } from "./NextStep";
+import Offers from "./Offers";
 
 // The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
 type Estimate = {
@@ -445,6 +446,21 @@ function LeadPanel({
       )}
 
       {!l.stopped_at && !["won", "lost"].includes(l.stage) && <NextStep value={l} save={(v) => save(v, "Next step saved")} />}
+
+      {!l.stopped_at && (
+        <Offers
+          leadId={id}
+          business={l.business}
+          isClient={!!l.client_id}
+          onLeadChanged={async () => {
+            const r = await adminApi<Lead>(`/api/admin/leads/${id}`).catch(() => null);
+            if (r) {
+              one.set(r);
+              onChange(r);
+            }
+          }}
+        />
+      )}
 
       <Jobs owner={{ lead_id: id }} language={lang === "en" || lang === "de" ? lang : "sq"} />
 
