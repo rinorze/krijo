@@ -1,3 +1,5 @@
+import pyotp
+
 from app.models import AdminUser, AuditLog
 from tests.conftest import H, OWNER_EMAIL, OWNER_PASSWORD, sign_in
 

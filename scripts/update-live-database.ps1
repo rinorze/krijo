@@ -1,12 +1,23 @@
-# Updates the live database for the starting points and papers (30 Nov 2026).
-# Run it yourself:  powershell -ExecutionPolicy Bypass -File scripts\update-live-database.ps1
+# Updates the live database for the 4 Dec 2026 release: monthly prices from 100 (30 Nov), starting points, jobs and
+# papers (30 Nov), the do-not-contact list, next steps and written offers (4 Dec). Every step only adds tables or
+# columns, except the monthly prices, which change the 10 project templates. Run it BEFORE the release goes live.
+# Run it yourself, from the release folder:
+#   powershell -ExecutionPolicy Bypass -File C:\Users\rinor\Desktop\krijo-r0\scripts\update-live-database.ps1
 # Back up the database first. You paste the database address into a hidden box; it's never shown or saved.
 # It applies every step or none of them, and it's safe to run again.
 
-$before = @("efa82480eea0", "c4d9a1e7b520")
-$after = "d41f7a90c6e5"
+$before = @("efa82480eea0", "c4d9a1e7b520", "d41f7a90c6e5", "e5b2c8d14f37", "f3a9c6d21b84")
+$after = "a8d4e2f6c193"
 $backend = Join-Path (Split-Path $PSScriptRoot) "backend"
 $python = Join-Path $backend ".venv\Scripts\python.exe"
+# The krijo-r0 release folder has no Python setup of its own: use the one in the main krijo folder.
+if (-not (Test-Path $python)) {
+  $python = Join-Path (Split-Path (Split-Path $PSScriptRoot)) "krijo\backend\.venv\Scripts\python.exe"
+}
+if (-not (Test-Path $python)) {
+  Write-Host "Stopped. Nothing changed. Couldn't find Python for the backend (backend\.venv)."
+  exit 1
+}
 $old = $env:DATABASE_URL
 $log = [IO.Path]::GetTempFileName()
 
