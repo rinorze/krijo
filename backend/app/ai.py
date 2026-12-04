@@ -99,7 +99,7 @@ def _plain(text: str) -> str:
 
 
 FALLBACK_RULES: list[tuple[str, str]] = [
-    (r"cmim|kushto|sa kushton|price|cost|euro|€|pagese|paket", "Uebfaqet fillojnë nga €290 (Start, 5 faqe), €490 (Biznes, 10 faqe, 2 gjuhë) dhe €790 (Dyqan). Chatbot-i AI nga €190 + €100/muaj. Çmimet janë pa TVSH. 10 klientët e parë marrin 20% zbritje, në këmbim të lejes për ta treguar projektin si rast studimi."),
+    (r"cmim|kushto|sa kushton|price|cost|euro|€|pagese|paket", "Uebfaqet fillojnë nga €290 (Start, 5 faqe), €490 (Biznes, 10 faqe, 2 gjuhë) dhe €790 (Dyqan). Chatbot-i AI nga €190 + €100/muaj. 10 klientët e parë marrin 20% zbritje, në këmbim të lejes për ta treguar projektin si rast studimi."),
     (r"sa zgjat|afat|dite|kur gati|timeline|how long", "Zakonisht: Start rreth 7 ditë, Biznes rreth 14 ditë, Dyqan rreth 21 ditë. Afati fillon pasi të kemi tekstet dhe fotot."),
     (r"chatbot|asistent|agjent\b|agjentë|agjente|\bai\b|bot", "Chatboti u përgjigjet klientëve 24/7. Agjenti AI edhe rezervon termine (paketat Rezervime dhe Pro). Kanalet dhe gjuhët varen nga paketa: Start €190 + €100/muaj, Rezervime €390 + €150/muaj, Pro €690 + €250/muaj."),
     (r"takim|telefon|rezerv|book|meeting|call|flas", "Punojmë vetëm me shkrim, pa thirrje: na shkruani në WhatsApp, Viber, email ose te krijo.studio/kontakt. Kështu çdo çmim dhe afat mbetet i shkruar."),

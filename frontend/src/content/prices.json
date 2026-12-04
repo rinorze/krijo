@@ -1,5 +1,5 @@
 {
-  "_note": "The one price list for the site, the calculator, /cmimet.md and the site assistant (backend/app/ai.py is checked against it by backend/tests/test_prices_sync.py). Euro, without VAT.",
+  "_note": "The one price list for the site, the calculator, /cmimet.md and the site assistant (backend/app/ai.py is checked against it by backend/tests/test_prices_sync.py). Euro.",
   "web": {
     "start": { "name": "Start", "eur": 290, "pages": 5, "langs": 1, "days": 7, "supportDays": 30 },
     "biznes": { "name": "Biznes", "eur": 490, "pages": 10, "langs": 2, "days": 14, "supportDays": 60 },
@@ -34,6 +34,5 @@
   "social": { "monthly": 150 },
   "google": { "start": 80, "seoMonthly": 120 },
   "hourly": 20,
-  "ngoPct": 15,
-  "vat": { "Kosovë": 18, "Shqipëri": 20, "Maqedoni e Veriut": 18 }
+  "ngoPct": 15
 }
