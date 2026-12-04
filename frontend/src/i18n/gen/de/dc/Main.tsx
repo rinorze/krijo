@@ -916,7 +916,7 @@ export default function Main(props: any) {
                                   <span className="demo-msg" style={{ padding: "10px 13px", borderRadius: `${m.br}`, background: `${m.bg}`, color: `${m.fg}`, fontSize: "13px", lineHeight: "1.5", boxShadow: `${m.sh}` }}>
                                     {m.t}
                                   </span>{" "}
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{m.meta}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270" }}>{m.meta}</span>
                                 </div>
                               </Fragment>
                             ))}
@@ -1110,7 +1110,7 @@ export default function Main(props: any) {
                       <div>
                         <button className="acc" type="button" aria-expanded={i.exp} onClick={i.pick}>
                           {i.n}
-                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#9AA0A9" }}>{i.k}</span>
+                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#5B6270" }}>{i.k}</span>
                         </button>
                         {on(i.open) && (
                           <>

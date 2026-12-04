@@ -452,7 +452,7 @@ export default function Pricing(props: any) {
                         <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.price}</span>
                         {on(p.showOld) && (
                           <>
-                            <span style={{ fontSize: "15px", color: "#9AA0A9", textDecoration: "line-through" }}>{p.old}</span>
+                            <span style={{ fontSize: "15px", color: "#5B6270", textDecoration: "line-through" }}>{p.old}</span>
                           </>
                         )}
                       </div>{" "}
