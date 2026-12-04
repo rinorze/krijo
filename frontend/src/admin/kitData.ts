@@ -11,7 +11,7 @@ export const DOCS = [
   },
   {
     name: "Ofertë",
-    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a working day of the questionnaire answers.",
+    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a working day of the client confirming the summary (internal target, see docs/business/kerkesat-hyrese.md).",
     url: "https://claude.ai/artifact/HxNWXi4qZ45TQaip1zkfaN",
   },
   {

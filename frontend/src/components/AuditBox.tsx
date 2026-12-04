@@ -3,7 +3,7 @@
 // 1. The visitor types their address.
 // 2. Their browser asks Google PageSpeed Insights (Lighthouse, phone) for real scores and a phone screenshot, so they
 //    see something useful at once. Nothing is invented: if Google does not answer, we say so and do the check by hand.
-// 3. Meanwhile they say where to send the full audit, which a person writes within 24 hours.
+// 3. Meanwhile they say where to send the full audit, which a person writes on working days (no reply time is promised).
 import { useEffect, useRef, useState } from "react";
 import { api, honeypot } from "@/lib/api";
 import { firstName } from "@/lib/sq";
