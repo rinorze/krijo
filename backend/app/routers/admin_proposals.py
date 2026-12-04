@@ -160,7 +160,8 @@ def patch_proposal(pid: int, body: ProposalPatch, db: Session = Depends(get_db))
 def proposal_text(pid: int, db: Session = Depends(get_db)):
     p = _get(db, pid)
     business, city, contact = _owner(db, p)
-    return {"text": proposals.text(p, business, city, contact, (p.sent_at.date() if p.sent_at else today_local(db)))}
+    text = proposals.text(p, business, city, contact, (p.sent_at.date() if p.sent_at else today_local(db)))
+    return {"text": text, "title": p.title, "ref": p.number, "to": business, "lang": "sq", "langs": ["sq"]}
 
 
 @router.post("/proposals/{pid}/sent")

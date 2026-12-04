@@ -319,7 +319,11 @@ def paper_text(paper_id: int, lang: Literal["sq", "en"] = "sq", db: Session = De
     job = p.job
     owner = db.get(Client, job.client_id) if job.client_id else db.get(Lead, job.lead_id)
     names = [s.name_sq if lang == "sq" else s.name_en for s in job.services if s.status != "stopped"]
-    return paper_texts.fill(p.kind, lang, ref=job.ref, contact=owner.contact_name if owner else "", services=names)
+    out = paper_texts.fill(p.kind, lang, ref=job.ref, contact=owner.contact_name if owner else "", services=names)
+    paper = paper_texts.texts()[p.kind]
+    to = (owner.name if isinstance(owner, Client) else (owner.business or owner.contact_name)) if owner else ""
+    title = paper["title"] if lang == "sq" else PAPER_INFO[p.kind]["name"]
+    return {**out, "title": title, "ref": job.ref, "to": to, "langs": [x for x in ("sq", "en") if x in paper]}
 
 
 @router.patch("/job-papers/{paper_id}")

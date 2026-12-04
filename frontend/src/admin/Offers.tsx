@@ -87,6 +87,9 @@ export default function Offers({ leadId, business, isClient, onLeadChanged }: { 
             <button type="button" className="ad-btn sm sec" disabled={act.busy} onClick={() => copy(o)}>
               Copy offer text
             </button>
+            <a className="ad-btn sm sec" href={`/admin/offers/${o.id}`} target="_blank" rel="noopener">
+              Print / PDF
+            </a>
             {o.status === "draft" && (
               <>
                 <button type="button" className="ad-btn sm sec" onClick={() => setEditing(o)}>

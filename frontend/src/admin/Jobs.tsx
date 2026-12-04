@@ -420,7 +420,7 @@ function Papers({ job, save, copy }: { job: Job; save: (id: number, body: Record
       </summary>
       <div className="jb-body">
         <p className="ad-small ad-muted">This only tracks where each paper is. Changing a status doesn&apos;t send anything. &ldquo;Copy text&rdquo; fills in the
-          name, reference and services; fill in the other brackets yourself.</p>
+          name, reference and services; fill in the other brackets yourself. &ldquo;Print&rdquo; opens the paper as a page to save as PDF.</p>
         {STAGES.map(([stage, title]) => (
           <div key={stage} className="jb-stage">
             <h4>{title}</h4>
@@ -467,6 +467,9 @@ function PaperRow({
                 English
               </button>
             )}
+            <a className="ad-btn sm ghost" href={`/admin/papers/${p.id}`} target="_blank" rel="noopener" aria-label={`Print ${p.name}`}>
+              Print
+            </a>
           </span>
         )}
         {!p.locked && (

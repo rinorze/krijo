@@ -47,12 +47,15 @@ def test_copy_text_from_a_job(admin):
     names = [s["name_en"] for s in job["services"]]
     assert sq["text"].startswith("Përshëndetje Besa, e morëm kërkesën tuaj për ")
     assert job["ref"] in sq["text"] and sq["lang"] == "sq" and not sq["draft"]
+    # what the print page shows above the text
+    assert (sq["title"], sq["ref"], sq["to"], sq["langs"]) == ("Pranimi i kërkesës", job["ref"], "Vita", ["sq", "en"])
     en = admin.get(f"/api/admin/job-papers/{by_kind['enquiry']['id']}/text", params={"lang": "en"}).json()
     assert en["text"] == (
         f"Hello Besa, we have received your request for {' and '.join(names)}. "
         f"Could you tell us a little about [first question for this service]? Your project reference is {job['ref']}."
     )
     assert en["left"] == ["[first question for this service]"]
+    assert en["title"] == "Enquiry received"
     welcome = by_kind["welcome"]["id"]
     assert admin.get(f"/api/admin/job-papers/{welcome}/text", params={"lang": "en"}).status_code == 404
     assert admin.get(f"/api/admin/job-papers/{welcome}/text", params={"lang": "de"}).status_code == 422

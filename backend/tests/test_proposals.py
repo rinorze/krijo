@@ -177,3 +177,11 @@ def test_an_accepted_offer_starts_at_the_first_phase(admin, db):
     listed = {p["id"]: p for p in admin.get("/api/admin/projects").json()}
     assert listed[from_template["id"]]["stage"] == seeded["phases"][0]["en"]
     assert listed[plain["id"]]["stage"] == "Brief"
+
+
+def test_offer_text_carries_what_the_print_page_needs(admin):
+    lead = _lead(admin)
+    o = _offer(admin, lead["id"], [{"key": "web.start"}])
+    t = admin.get(f"/api/admin/proposals/{o['id']}/text").json()
+    assert t["ref"] == o["number"] and t["title"] == o["title"] and t["to"] == lead["business"]
+    assert t["langs"] == ["sq"] and o["number"] in t["text"]
