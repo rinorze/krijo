@@ -14,13 +14,17 @@ from ..config import get_settings
 from ..db import get_db, utcnow
 from ..deps import current_admin, current_admin_session, require_csrf_header
 from ..models import AdminSession, AdminUser, AuditLog, ContentEntry
-from ..security import audit, client_ip, hash_password, hash_recovery, new_recovery_codes, verify_password, verify_totp
+from ..security import audit, client_ip, hash_password, hash_recovery, new_recovery_codes, recent_hits, record_hit, verify_password, verify_totp
 from ..site_settings import DEFAULTS, get_all, put_setting
 from ..util import iso
+from .auth import CODE_TRIES_PER_USER, CODE_WINDOW
 
 log = logging.getLogger("krijo.content")
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_csrf_header), Depends(current_admin)])
+
+# Wrong current passwords on the password-change form, per owner, per 15 minutes (SEC-004).
+PASSWORD_TRIES = 5
 
 LANGS = ("sq", "en", "de")  # the site languages; Macedonian was dropped (WEB-001)
 FIELDS = ("h", "sub", "cta", "seoT", "seoD")
@@ -335,11 +339,29 @@ class CodeIn(BaseModel):
     code: str = Field(min_length=6, max_length=6)
 
 
+def _limit_tries(db: Session, key: str, limit: int, window: timedelta, message: str):
+    """Count this try before checking it (so parallel requests can't slip past); delete the hit when it succeeds."""
+    seconds = int(window.total_seconds())
+    if recent_hits(db, key, seconds) >= limit:
+        raise HTTPException(429, message)
+    hit = record_hit(db, key)
+    db.commit()
+    if recent_hits(db, key, seconds) > limit:
+        raise HTTPException(429, message)
+    return hit
+
+
 @router.post("/security/recovery-codes")
 def regenerate_codes(body: CodeIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    # Shares the sign-in's wrong-code budget, so a stolen session can't guess codes here instead (SEC-004).
+    hit = _limit_tries(db, f"codefail:{admin.id}", CODE_TRIES_PER_USER, CODE_WINDOW, "Too many wrong codes. Wait 15 minutes.")
+    db.refresh(admin, with_for_update=True)  # one code, one use, even for parallel requests
     counter = verify_totp(admin.totp_secret or "", body.code, admin.totp_last_counter)
     if counter is None:
+        audit(db, f"admin:{admin.id}", "recovery.code_fail", "Wrong authenticator code when creating recovery codes", level="warn", ip=client_ip(request))
+        db.commit()
         raise HTTPException(401, "That authenticator code is not right.")
+    db.delete(hit)
     admin.totp_last_counter = counter
     codes = new_recovery_codes()
     admin.recovery_hashes = [hash_recovery(c) for c in codes]
@@ -357,10 +379,12 @@ class PasswordIn(BaseModel):
 @router.post("/security/password")
 def change_password(body: PasswordIn, request: Request, sess: AdminSession = Depends(current_admin_session), db: Session = Depends(get_db)):
     user = sess.user
+    hit = _limit_tries(db, f"pwchange:{user.id}", PASSWORD_TRIES, CODE_WINDOW, "Too many wrong passwords. Wait 15 minutes.")
     if not verify_password(user.password_hash, body.current):
         audit(db, f"admin:{user.id}", "password.fail", "Wrong current password on password change", level="warn", ip=client_ip(request))
         db.commit()
         raise HTTPException(401, "The current password is wrong.")
+    db.delete(hit)
     user.password_hash = hash_password(body.new)
     # sign out everywhere else
     for x in db.scalars(select(AdminSession).where(AdminSession.user_id == user.id, AdminSession.id != sess.id, AdminSession.revoked_at.is_(None))):

@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    // SEC-007. Scripts are not limited yet: that needs a per-request nonce in Next.js, a bigger change.
+    // The private pages may not be framed at all; the last matching rule wins, so they come after the site-wide one.
+    const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
+    const privatePage = [
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "X-Robots-Tag", value: "noindex" },
+      { key: "Content-Security-Policy", value: `frame-ancestors 'none'; ${csp}` },
+    ];
     return [
       {
         source: "/:path*",
@@ -29,11 +37,12 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Content-Security-Policy", value: `frame-ancestors 'self'; ${csp}` },
         ],
       },
-      { source: "/portal", headers: [{ key: "X-Frame-Options", value: "DENY" }, { key: "X-Robots-Tag", value: "noindex" }, { key: "Cache-Control", value: "no-store" }] },
-      { source: "/(admin|portal)/:path*", headers: [{ key: "X-Frame-Options", value: "DENY" }, { key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/(admin|portal)", headers: privatePage },
+      { source: "/(admin|portal)/:path*", headers: privatePage },
+      { source: "/portal", headers: [{ key: "Cache-Control", value: "no-store" }] },
     ];
   },
 };

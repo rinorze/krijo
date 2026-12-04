@@ -83,7 +83,7 @@ def test_portal_turned_off_blocks_access(admin, codes):
     c, _ = _setup_client(admin)
     pc = _portal_login(codes)
     admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": False}, headers=H)
-    assert pc.get("/api/portal/me").status_code == 403
+    assert pc.get("/api/portal/me").status_code == 401  # the session is revoked, not just blocked
 
 
 def test_cron_needs_secret(client):
@@ -120,3 +120,49 @@ def test_portal_names_the_current_phase(admin, codes, db):
     proj = _portal_login(codes, "faza@example.com").get("/api/portal/me").json()["projects"][0]
     assert proj["current_phase"] == proj["phases"][0] == "Brief"
     assert admin.get(f"/api/admin/portal/{c['id']}").json()["projects"][0]["current_phase"] == "Brief"
+
+
+def test_portal_off_ends_sessions_for_good(admin, codes):
+    """SEC-003 / TEST-007: switching the portal off ends the session at once, and switching it back on doesn't revive old cookies."""
+    c, _ = _setup_client(admin)
+    pc = _portal_login(codes)
+    assert pc.get("/api/portal/me").status_code == 200
+    admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": False}, headers=H)
+    assert pc.get("/api/portal/me").status_code == 401
+    admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": True}, headers=H)
+    assert pc.get("/api/portal/me").status_code == 401
+
+
+def test_portal_off_burns_unused_codes(admin, codes, client):
+    c, _ = _setup_client(admin)
+    client.post("/api/portal/auth/request", json={"email": "arta@example.com"}, headers=H)
+    code = codes["arta@example.com"]
+    admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": False}, headers=H)
+    admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": True}, headers=H)
+    r = client.post("/api/portal/auth/verify", json={"email": "arta@example.com", "code": code}, headers=H)
+    assert r.status_code == 401
+
+
+def test_removed_user_loses_session_and_code(admin, codes, db):
+    from sqlalchemy import select
+
+    from app.models import ClientUser, PortalSession
+
+    c, _ = _setup_client(admin)
+    pc = _portal_login(codes)
+    uid = db.scalar(select(ClientUser.id).where(ClientUser.email == "arta@example.com"))
+    assert admin.delete(f"/api/admin/client-users/{uid}", headers=H).status_code == 200
+    assert pc.get("/api/portal/me").status_code == 401
+    db.expire_all()
+    assert db.scalar(select(PortalSession).where(PortalSession.client_user_id == uid)) is None
+
+
+def test_right_code_works_only_once(admin, codes, client):
+    """SEC-002: a used code can't open a second session."""
+    _setup_client(admin)
+    client.post("/api/portal/auth/request", json={"email": "arta@example.com"}, headers=H)
+    code = codes["arta@example.com"]
+    first = TestClient(app, base_url="http://localhost")
+    assert first.post("/api/portal/auth/verify", json={"email": "arta@example.com", "code": code}, headers=H).status_code == 200
+    again = TestClient(app, base_url="http://localhost")
+    assert again.post("/api/portal/auth/verify", json={"email": "arta@example.com", "code": code}, headers=H).status_code == 401
