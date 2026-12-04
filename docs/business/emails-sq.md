@@ -140,6 +140,56 @@ Subjekti: Për faqen tuaj
 
 Pas përgjigjes: Nëse pyet, ndihmojeni për atë pjesë. Përndryshe mbylleni pa kujtesë.
 
+### B8. Mund të flasim në telefon?
+
+Kur përdoret: Kur kërkon thirrje, takim ose video.
+
+Subjekti: Pyetja juaj
+
+> Punojmë vetëm me shkrim, që çdo marrëveshje të mbetet e shkruar dhe ta keni gjithmonë para syve. Na shkruani pyetjen këtu dhe ju përgjigjemi në ditë pune.
+
+Pas përgjigjes: Përgjigjuni pyetjes me shkrim. Nëse këmbëngul për thirrje, mbylleni me mirësjellje.
+
+### B9. Më mjafton Instagrami
+
+Kur përdoret: Kur thotë se profili në rrjete i mjafton.
+
+Subjekti: Instagrami dhe faqja
+
+> Instagrami është i mirë që t’ju shohin. Faqja ndihmon kur dikush ju kërkon në Google ose kërkon orarin, çmimet ose një rezervim pa pritur përgjigje. A ju ndodh që klientët t’ju pyesin shpesh për të njëjtat gjëra?
+
+Pas përgjigjes: Nëse po, pyetni cilat janë ato pyetje. Nëse jo, mbylleni pa kujtesë.
+
+### B10. Po sikur chatboti të gabojë?
+
+Kur përdoret: Kur pyet për chatbotin me AI.
+
+Subjekti: Si përgjigjet chatboti
+
+> Chatboti përgjigjet vetëm nga burimet që i miratoni ju dhe tregon se është AI. Kur nuk e di përgjigjen ose kur duhet një person, ia kalon bisedën personit që caktoni ju. Para se ta aktivizojmë, e provoni vetë dhe e miratoni me shkrim.
+
+Pas përgjigjes: Nëse pyet më shumë, dërgoni fletën e shërbimit për chatbotin. Mos premtoni përgjigje pa gabime.
+
+### B11. E kujt është faqja?
+
+Kur përdoret: Kur pyet për pronësinë e faqes, domenit ose kodit.
+
+Subjekti: Pronësia e faqes
+
+> Domeni, llogaritë dhe materialet që na jepni mbeten gjithmonë tuajat. Pas pagesës së plotë, edhe dizajni final, kodi i shkruar për faqen tuaj dhe tekstet e grafikat e krijuara për të bëhen tuajat. Në dorëzim ju japim të gjitha qasjet.
+
+Pas përgjigjes: Për hollësi, dërgoni pikën 12 të marrëveshjes.
+
+### B12. A mund të paguaj me këste?
+
+Kur përdoret: Kur pyet për pagesë në disa pjesë.
+
+Subjekti: Pagesa
+
+> Pagesa bëhet 50% në fillim dhe 50% pasi ta miratoni versionin final, para lansimit. Këste të tjera nuk kemi, por mund të fillojmë me një paketë më të vogël dhe ta zgjerojmë më vonë.
+
+Pas përgjigjes: Nëse pranon paketën më të vogël, sqaroni çfarë përfshin para ofertës. Mënyrën e pagesës e caktoni me shkrim.
+
 ## C. Kujtesat për një kërkesë të hapur
 
 ### C1. Dita 3
