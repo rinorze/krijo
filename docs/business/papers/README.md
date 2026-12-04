@@ -33,3 +33,5 @@ Krijo Studio është një studio e vogël në Vushtrri. Ende nuk është regjist
 ¹ Në PAPERS, `incident` figuron pa kontroll juridik. Njoftimi në këtë dosje është draft për kontroll nga juristi para përdorimit.
 
 Dy shtojca pa çelës të vetin në admin: [pyetësori me shkrim](pyetesori.md), shqip dhe anglisht, për `brief`, dhe [kontrolli i uebsajtit](kontrolli-i-uebsajtit.md), vetëm për studion, para `final_check`.
+
+Për klientët që shkruajnë në anglisht: [shkresat në anglisht](anglisht.md), për 12 shkresat që dërgohen më shpesh, nga `enquiry` te `case_study`.
