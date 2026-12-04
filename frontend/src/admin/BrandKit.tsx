@@ -1,9 +1,11 @@
 "use client";
 // Brand kit: the studio's documents, logo and social images, email signature and ready-to-paste profile texts.
 import { useState } from "react";
-import { Head, Shell, useLoad } from "@/components/admin/ui";
+import { adminApi } from "@/components/AdminProvider";
+import { Err, Head, Shell, useAction, useLoad } from "@/components/admin/ui";
 import { isPlaceholder } from "@/lib/sq";
 import { DOCS, LOGO_FILES, PLATFORMS, SOCIAL_FILES, signatureHtml, signatureText, type BrandFile } from "./kitData";
+import type { Reply, ReplyLibrary } from "./replyTypes";
 
 type Site = { business: { whatsapp?: string } };
 
@@ -55,6 +57,103 @@ function Files({ title, files }: { title: string; files: BrandFile[] }) {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+/** DASH-025: the A to E replies from emails-sq.md. Edit one to change it everywhere in the admin; Reset brings back the document's text. */
+function SavedReplies() {
+  const lib = useLoad<ReplyLibrary>("/api/admin/replies");
+  const act = useAction();
+  const [group, setGroup] = useState("B");
+  const [edit, setEdit] = useState<{ id: string; text: string } | null>(null);
+  const g = lib.data?.groups.find((x) => x.key === group);
+  const run = async (r: Reply, method: "PUT" | "DELETE", ok: string) => {
+    const res = await act.run(() => adminApi<ReplyLibrary>(`/api/admin/replies/${r.id}`, method === "PUT" ? { method, body: { text: edit?.text ?? "" } } : { method }), ok);
+    if (res) {
+      lib.set(res);
+      setEdit(null);
+    }
+  };
+  return (
+    <section className="bk-sec" aria-label="Saved replies">
+      <h2>Saved replies</h2>
+      <Err>{lib.err}</Err>
+      {lib.data && (
+        <>
+          <div className="ad-seg" role="group" aria-label="Group">
+            {lib.data.groups.map((x) => (
+              <button key={x.key} type="button" aria-pressed={x.key === group} onClick={() => setGroup(x.key)}>
+                {x.key}
+              </button>
+            ))}
+          </div>
+          {g && <p className="bk-group">{g.title}</p>}
+          <div className="bk-texts">
+            {g?.items.map((r) => (
+              <div key={r.id} className="ad-card pad bk-text">
+                <div className="bk-text-head">
+                  <b>
+                    {r.id}. {r.title}
+                    {r.edited && <span className="ad-small ad-muted"> · edited</span>}
+                  </b>
+                  <CopyButton text={r.text} />
+                </div>
+                {r.when && <p className="ad-small ad-muted" style={{ margin: 0 }}>{r.when}</p>}
+                {edit?.id === r.id ? (
+                  <form
+                    className="ad-form"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      run(r, "PUT", "Reply saved");
+                    }}
+                  >
+                    <textarea className="ad-input" maxLength={4000} aria-label={`Text of ${r.id}`} value={edit.text} onChange={(e) => setEdit({ id: r.id, text: e.target.value })} />
+                    <Err>{act.err}</Err>
+                    <div className="ad-actions">
+                      <button type="submit" className="ad-btn sm" disabled={act.busy || !edit.text.trim()}>
+                        Save
+                      </button>
+                      <button type="button" className="ad-btn sm sec" onClick={() => setEdit(null)}>
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <pre>{r.text}</pre>
+                    <div className="ad-actions">
+                      <button type="button" className="ad-btn sm sec" onClick={() => setEdit({ id: r.id, text: r.text })}>
+                        Edit
+                      </button>
+                      {r.edited && (
+                        <button
+                          type="button"
+                          className="ad-btn sm sec"
+                          disabled={act.busy}
+                          onClick={() => window.confirm(`Bring back the text of ${r.id} from emails-sq.md?`) && run(r, "DELETE", "Reply reset")}
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
+                {r.after && <p className="ad-small ad-muted" style={{ margin: 0 }}>After the answer: {r.after}</p>}
+              </div>
+            ))}
+          </div>
+          {lib.data.locked && (
+            <p role="note" className="ad-warn" style={{ margin: 0 }}>
+              {lib.data.locked.key}. {lib.data.locked.title}: {lib.data.locked.note}
+            </p>
+          )}
+          <p className="ad-small ad-muted" style={{ margin: 0 }}>
+            Fill the [brackets] before sending. Replies never name a time for our answer: the site says only &ldquo;në ditë pune&rdquo;.
+          </p>
+        </>
+      )}
+      {act.Toast}
     </section>
   );
 }
@@ -134,6 +233,8 @@ export default function BrandKit() {
         </div>
       </section>
 
+      <SavedReplies />
+
       <Files title="Logo" files={LOGO_FILES} />
       <Files title="Social images" files={SOCIAL_FILES} />
       <p className="ad-small ad-muted">To change a text on an image, edit brand/build.py and run python brand/build.py.</p>
@@ -152,6 +253,8 @@ export default function BrandKit() {
         .bk-text-head b{flex:1;font-weight:600;font-size:14px}
         .bk-text pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.55 inherit;font-family:inherit;color:#30353D;background:#FAFAFB;border-radius:8px;padding:12px 14px}
         .bk-over{color:#B3261E;font-weight:600}
+        .bk-text textarea{min-height:120px}
+        .bk-group{margin:8px 0 0;font-size:14px;font-weight:600}
         .bk-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}
         .bk-file{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#111318;min-width:0}
         .bk-thumb{aspect-ratio:4/3;border:1px solid #E6E8EC;border-radius:10px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}

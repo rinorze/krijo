@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .. import ai
+from .. import ai, replies
 from ..config import get_settings
 from ..db import get_db, utcnow
 from ..deps import current_admin, current_admin_session, require_csrf_header
@@ -197,6 +197,41 @@ def put_settings(key: str, value: dict, request: Request, admin: AdminUser = Dep
 
 
 # ---------------------------------------------------------------- security
+
+
+class ReplyIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+
+
+@router.get("/replies")
+def reply_library(db: Session = Depends(get_db)):
+    """DASH-025: saved replies A to E (docs/business/emails-sq.md) with the owner's edits; set F shows only its lock."""
+    return replies.library(db)
+
+
+@router.put("/replies/{reply_id}")
+def edit_reply(reply_id: str, body: ReplyIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    if reply_id not in replies.by_id():
+        raise HTTPException(404, "There is no saved reply with that number. Set F stays locked until the lawyer answers.")
+    text = body.text.strip()
+    if m := replies.TIMING.search(text):
+        raise HTTPException(422, f"Saved replies don't promise a reply time (\"{m.group()}\"). The site says only \"në ditë pune\".")
+    ed = replies.edits(db)
+    ed[reply_id] = text
+    replies.save_edits(db, ed)
+    audit(db, f"admin:{admin.id}", "reply.edit", f"Edited saved reply {reply_id}", ip=client_ip(request))
+    db.commit()
+    return replies.library(db)
+
+
+@router.delete("/replies/{reply_id}")
+def reset_reply(reply_id: str, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    ed = replies.edits(db)
+    if ed.pop(reply_id, None) is not None:
+        replies.save_edits(db, ed)
+        audit(db, f"admin:{admin.id}", "reply.reset", f"Saved reply {reply_id} back to the text in emails-sq.md", ip=client_ip(request))
+        db.commit()
+    return replies.library(db)
 
 
 AUTOMATION_DAYS = 30
