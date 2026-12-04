@@ -20,7 +20,7 @@ log = logging.getLogger("krijo.content")
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_csrf_header), Depends(current_admin)])
 
-LANGS = ("sq", "en", "mk")
+LANGS = ("sq", "en", "de")  # the site languages; Macedonian was dropped (WEB-001)
 FIELDS = ("h", "sub", "cta", "seoT", "seoD")
 LIMITS = {"h": 200, "sub": 600, "cta": 60, "seoT": 120, "seoD": 320}
 
