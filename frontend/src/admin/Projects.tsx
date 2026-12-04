@@ -4,6 +4,7 @@ import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Modal, Pill, Shell, useAction, useLoad, useQueryChange, type Tone } from "@/components/admin/ui";
 import { ago, date, dayKey, money } from "@/lib/fmt";
+import NextStep from "./NextStep";
 import type { Approval, Client, Project, ProjectDetail, ProjectStatus } from "./types";
 
 const STATUS: Record<ProjectStatus, [string, Tone]> = {
@@ -255,6 +256,8 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
           </button>
         </>
       )}
+
+      {p.status !== "done" && <NextStep value={p} save={(v) => call(`/api/admin/projects/${p.id}`, { method: "PATCH", body: v }, "Next step saved")} />}
 
       {p.phases.map((ph, i) => {
         const done = ph.tasks.filter((t) => t.done).length;

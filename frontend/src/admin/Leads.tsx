@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { COUNTRIES, Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
-import { ago, date, eur, viberHref, waHref } from "@/lib/fmt";
+import { ago, date, dateShort, eur, viberHref, waHref } from "@/lib/fmt";
 import Jobs from "./Jobs";
+import NextStep, { localToday, nextStepState } from "./NextStep";
 
 // The price-estimate form sends this as-is; every field can be missing on older or hand-added leads.
 type Estimate = {
@@ -46,6 +47,8 @@ type Lead = {
   outreach: boolean; // we wrote first; deleted 3 months after the last message if they never answer
   stopped_at: string | null; // they said stop; the contact is deleted within 8 days
   on_stop_list?: boolean; // the business is on the do-not-contact list
+  next_action: string;
+  next_action_on: string | null;
   activity?: { at: string; text: string }[];
 };
 type Blocked = { id: number; business: string; created_at: string };
@@ -169,6 +172,7 @@ export default function Leads() {
                         <b style={{ color: "#111318", fontWeight: 600 }}>{eur(l.value_eur)}</b>
                       </span>
                       <span style={{ color: "#5B6270", fontSize: 12 }}>{ago(l.created_at)}</span>
+                      {!["won", "lost"].includes(l.stage) && !l.stopped_at && <NextBadge l={l} />}
                     </button>
                   ))}
                   {!items.length && <span style={{ padding: "8px 4px", fontSize: 12, color: "#5B6270" }}>{list.loading ? "Loading…" : "Nothing here"}</span>}
@@ -440,6 +444,8 @@ function LeadPanel({
         </>
       )}
 
+      {!l.stopped_at && !["won", "lost"].includes(l.stage) && <NextStep value={l} save={(v) => save(v, "Next step saved")} />}
+
       <Jobs owner={{ lead_id: id }} language={lang === "en" || lang === "de" ? lang : "sq"} />
 
       {!l.stopped_at && (
@@ -541,6 +547,18 @@ function LeadPanel({
       </button>
       {act.Toast}
     </aside>
+  );
+}
+
+/** On a board card: when the next step is, red when late. */
+function NextBadge({ l }: { l: Lead }) {
+  if (!l.next_action_on) return null;
+  const state = nextStepState(l.next_action_on, localToday());
+  return (
+    <span style={{ fontSize: 12, color: state === "late" ? "#B3261E" : "#5B6270" }}>
+      Next: {state === "late" ? "late, " : state === "today" ? "today, " : ""}
+      {dateShort(l.next_action_on)}
+    </span>
   );
 }
 

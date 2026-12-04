@@ -1,5 +1,6 @@
 """Emails sent by the app: owner notifications and messages to leads and clients."""
 
+import logging
 import re
 from datetime import datetime
 
@@ -8,9 +9,28 @@ from sqlalchemy.orm import Session
 from . import emails as E
 from . import push
 from .config import get_settings
+from .db import SessionLocal
 from .models import Client, Invoice, Lead
+from .security import audit
 from .site_settings import get_setting
 from .util import first_name, invoice_totals, is_placeholder, local_tz, money_label
+
+log = logging.getLogger("krijo.notify")
+
+
+def _send(what: str, ref: str, *args, **kw) -> bool:
+    """Send an email and write one line to the activity log (DASH-027): which email, a reference, and whether it went.
+    Never the address or the subject: a portal sign-in code is in its subject. The line is written in its own session,
+    so it stays even if the request that sent the email fails later."""
+    ok = bool(E.send_email(*args, **kw))
+    try:
+        with SessionLocal() as s:
+            audit(s, "system", "email.sent" if ok else "email.failed", what + (f" · {ref}" if ref else ""), level="info" if ok else "warn")
+            s.commit()
+    except Exception:  # the email itself matters more than its log line; the error still goes to the server log
+        log.exception("could not write the email log line for %s", what)
+    return ok
+
 
 SQ_DAYS = ["e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë", "e diel"]
 SQ_MONTHS = ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"]
@@ -33,7 +53,7 @@ def owner(db: Session, event: str, subject: str, title: str, body: str, link_pat
     if not _wants(db, event):
         return
     site = get_settings().site_url
-    E.send_email(_owner_email(db), subject, title, body + E.button("Hape në panel", site + link_path))
+    _send(f"Alert to you ({event})", "", _owner_email(db), subject, title, body + E.button("Hape në panel", site + link_path))
     push.send(db, subject, push.plain(body), link_path, tag=event)
 
 
@@ -73,7 +93,7 @@ def new_lead(db: Session, lead: Lead) -> None:
             wa = re.sub(r"\D", "", str(get_setting(db, "business").get("whatsapp") or ""))
             if wa and not is_placeholder(get_setting(db, "business").get("whatsapp")):
                 body += E.p("Nëse doni përgjigje më shpejt, na shkruani në WhatsApp:") + E.button("Shkruani në WhatsApp", f"https://wa.me/{wa}")
-        E.send_email(lead.email, "E morëm kërkesën tuaj · Krijo Studio", "Faleminderit për kërkesën", body, reply_to=_owner_email(db))
+        _send("Thank-you email to a new enquiry", f"lead #{lead.id}", lead.email, "E morëm kërkesën tuaj · Krijo Studio", "Faleminderit për kërkesën", body, reply_to=_owner_email(db))
 
 
 # ---------------------------------------------------------------- portal and invoices
@@ -89,7 +109,7 @@ def portal_code(email: str, code: str) -> bool:
     body = E.p("Kodi juaj për t'u futur në portalin e klientit:") + (
         f'<p style="font-size:30px;font-weight:700;letter-spacing:0.2em;margin:8px 0 16px">{code}</p>'
     ) + E.p("Kodi vlen 10 minuta. Nëse nuk e kërkuat ju, mund ta injoroni këtë email.")
-    return E.send_email(email, f"Kodi juaj: {code}", "Hyrja në portal", body)
+    return _send("Portal sign-in code", "", email, f"Kodi juaj: {code}", "Hyrja në portal", body)
 
 
 def portal_invite(db: Session, client: Client, email: str, name: str) -> bool:
@@ -100,7 +120,7 @@ def portal_invite(db: Session, client: Client, email: str, name: str) -> bool:
         "Aty shihni progresin, miratoni dizajnet, ngarkoni skedarë dhe na shkruani. Hyni me emailin tuaj, pa fjalëkalim: "
         "ju dërgojmë një kod çdo herë."
     ) + E.button("Hap portalin", site + "/portal")
-    return E.send_email(email, f"Portali i {client.name} është gati", "Mirë se vini në portal", body, reply_to=_owner_email(db))
+    return _send("Portal invite", client.name, email, f"Portali i {client.name} është gati", "Mirë se vini në portal", body, reply_to=_owner_email(db))
 
 
 def client_update(db: Session, client: Client, subject: str, title: str, text: str) -> None:
@@ -110,7 +130,7 @@ def client_update(db: Session, client: Client, subject: str, title: str, text: s
     if not to:
         return
     body = E.p(text) + E.button("Hap portalin", get_settings().site_url + "/portal")
-    E.send_email(to, subject, title, body, reply_to=_owner_email(db))
+    _send("Update to a client", client.name, to, subject, title, body, reply_to=_owner_email(db))
 
 
 def invoice_email(db: Session, inv: Invoice, *, reminder: bool = False) -> bool:
@@ -133,7 +153,7 @@ def invoice_email(db: Session, inv: Invoice, *, reminder: bool = False) -> bool:
     if client.portal_show_invoices and client.users:
         body += E.button("Shiko faturën në portal", get_settings().site_url + "/portal")
     subject = f"Kujtesë: fatura {inv.number}" if reminder else f"Fatura {inv.number} nga Krijo Studio"
-    return E.send_email(to, subject, "Kujtesë për faturën" if reminder else "Fatura juaj", body, reply_to=_owner_email(db))
+    return _send("Invoice reminder" if reminder else "Invoice", inv.number, to, subject, "Kujtesë për faturën" if reminder else "Fatura juaj", body, reply_to=_owner_email(db))
 
 
 # ---------------------------------------------------------------- site chat
@@ -169,5 +189,5 @@ def chat_visitor(db: Session, conv) -> bool:
     body = E.p(f"Përshëndetje{' ' + first if first else ''}, ju shkruajmë nga biseda në krijo.studio:")
     body += "".join(E.p(t) for t in unseen)
     body += E.button("Vazhdoni bisedën", f"{get_settings().site_url}/?chat={conv.token}")
-    sent = E.send_email(conv.contact_email, "Përgjigje nga Krijo Studio", "Përgjigje nga Krijo Studio", body, reply_to=_owner_email(db))
+    sent = _send("Your chat reply by email", f"chat #{conv.id}", conv.contact_email, "Përgjigje nga Krijo Studio", "Përgjigje nga Krijo Studio", body, reply_to=_owner_email(db))
     return bool(sent)

@@ -150,6 +150,9 @@ class Lead(Base):
     # change if they never answer), and when they said "stop" (see stoplist.py for when each is deleted).
     outreach: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     stopped_at: Mapped[datetime | None] = ts()
+    # DASH-024: what happens next and when; Overview lists the ones that are due or missing
+    next_action: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    next_action_on: Mapped[date | None] = mapped_column(Date)
 
     activity: Mapped[list["LeadActivity"]] = relationship(
         back_populates="lead", cascade="all, delete-orphan", order_by="LeadActivity.at"
@@ -467,6 +470,8 @@ class Project(Base):
     currency: Mapped[str] = mapped_column(String(3), default="EUR")
     description: Mapped[str] = mapped_column(Text, default="")
     done_at: Mapped[datetime | None] = ts()
+    next_action: Mapped[str] = mapped_column(String(200), default="", server_default="")  # DASH-024, internal only
+    next_action_on: Mapped[date | None] = mapped_column(Date)
 
     client: Mapped[Client] = relationship()
     phases: Mapped[list["ProjectPhase"]] = relationship(

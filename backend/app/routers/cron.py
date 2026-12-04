@@ -38,6 +38,17 @@ def _check(request: Request) -> None:
 @router.get("/reminders")
 def reminders(request: Request, db: Session = Depends(get_db)):
     _check(request)
+    try:
+        return _daily(db)
+    except Exception as exc:
+        # a failed run leaves a warning in Admin → Security → Automations instead of only a missing line (DASH-027)
+        db.rollback()
+        audit(db, "system", "cron.failed", f"Daily job stopped with an error: {type(exc).__name__}", level="warn")
+        db.commit()
+        raise
+
+
+def _daily(db: Session) -> dict:
     now = utcnow()
     invoice_reminders = 0
     today = now.date()

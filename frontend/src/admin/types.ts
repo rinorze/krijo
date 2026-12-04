@@ -43,6 +43,8 @@ export type Project = {
   currency: string;
   description: string;
   progress: { total: number; done: number; pct: number; current_phase: number };
+  next_action: string; // internal, never shown in the client portal
+  next_action_on: string | null;
 };
 export type Approval = {
   id: number;

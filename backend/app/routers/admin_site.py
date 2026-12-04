@@ -1,6 +1,8 @@
 """Admin: website text (drafts and publishing), settings, and account security."""
 
 import logging
+from datetime import timedelta
+
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -195,6 +197,30 @@ def put_settings(key: str, value: dict, request: Request, admin: AdminUser = Dep
 
 
 # ---------------------------------------------------------------- security
+
+
+AUTOMATION_DAYS = 30
+DAILY_LATE_HOURS = 26  # Vercel Cron runs the daily job once a day; two hours of slack before it counts as missed
+
+
+@router.get("/automations")
+def automations(db: Session = Depends(get_db)):
+    """DASH-027: what the app did by itself in the last 30 days: daily job runs, emails, reminders, with the result."""
+    now = utcnow()
+    rows = list(
+        db.scalars(
+            select(AuditLog).where(AuditLog.actor == "system", AuditLog.at >= now - timedelta(days=AUTOMATION_DAYS)).order_by(AuditLog.at.desc()).limit(500)
+        )
+    )
+    last_run = db.scalar(select(func.max(AuditLog.at)).where(AuditLog.action == "cron.run"))
+    count = lambda action: sum(1 for r in rows if r.action == action)  # noqa: E731
+    return {
+        "days": AUTOMATION_DAYS,
+        "last_run": iso(last_run),
+        "late": last_run is None or last_run < now - timedelta(hours=DAILY_LATE_HOURS),
+        "counts": {"runs": count("cron.run"), "failed_runs": count("cron.failed"), "emails_sent": count("email.sent"), "emails_failed": count("email.failed")},
+        "lines": [{"at": iso(r.at), "action": r.action, "detail": r.detail, "level": r.level} for r in rows],
+    }
 
 
 @router.get("/security")

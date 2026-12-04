@@ -191,6 +191,8 @@ export default function Security() {
               The latest 100 events: sign-ins, failed tries, setting changes and exports.
             </p>
           </section>
+
+          <Automations />
         </>
       )}
 
@@ -285,5 +287,77 @@ export default function Security() {
       )}
       {act.Toast}
     </Shell>
+  );
+}
+
+type Auto = {
+  days: number;
+  last_run: string | null;
+  late: boolean;
+  counts: { runs: number; failed_runs: number; emails_sent: number; emails_failed: number };
+  lines: { at: string; action: string; detail: string; level: string }[];
+};
+const AUTO_KIND: Record<string, string> = { "cron.run": "Daily job", "cron.failed": "Daily job", "email.sent": "Email", "email.failed": "Email", "invoice.remind": "Reminder" };
+
+/** DASH-027: what the app did by itself in the last 30 days. */
+function Automations() {
+  const { data, err } = useLoad<Auto>("/api/admin/automations");
+  const [show, setShow] = useState<"all" | "warn">("all");
+  const lines = (data?.lines ?? []).filter((r) => show === "all" || r.level !== "info");
+  return (
+    <section className="ad-card pad ov-col" aria-label="Automations">
+      <div className="ov-h">
+        <h2>Automations</h2>
+        <Seg
+          label="Show"
+          value={show}
+          options={[
+            ["all", "Everything"],
+            ["warn", "Problems only"],
+          ]}
+          onChange={setShow}
+        />
+      </div>
+      <Err>{err}</Err>
+      {data && (
+        <>
+          {data.late && (
+            <p role="status" className="ad-warn">
+              {data.last_run ? `The daily job last ran ${ago(data.last_run)}. It should run every day: check Vercel → Cron Jobs.` : "The daily job hasn't run yet. Check Vercel → Cron Jobs and CRON_SECRET."}
+            </p>
+          )}
+          <p className="ad-small ad-muted" style={{ margin: 0 }}>
+            Last {data.days} days: {data.counts.runs} daily runs{data.counts.failed_runs ? `, ${data.counts.failed_runs} failed` : ""} · {data.counts.emails_sent} emails sent
+            {data.counts.emails_failed ? `, ${data.counts.emails_failed} not sent` : ""}
+          </p>
+          {lines.length ? (
+            <div className="ad-table-wrap">
+              <table className="ad-table">
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>Kind</th>
+                    <th>What happened</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lines.map((r, i) => (
+                    <tr key={i}>
+                      <td style={{ whiteSpace: "nowrap" }}>{ago(r.at)}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{AUTO_KIND[r.action] ?? "Other"}</td>
+                      <td>
+                        {r.level !== "info" && <Pill tone="amber">{r.action === "email.failed" ? "Not sent" : "Problem"}</Pill>} {r.detail}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="ov-empty">{show === "all" ? "Nothing yet. The daily job and the emails the app sends show here." : "No problems in this period."}</p>
+          )}
+        </>
+      )}
+    </section>
   );
 }

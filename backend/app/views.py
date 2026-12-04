@@ -44,6 +44,8 @@ def lead_view(l: Lead) -> dict:
         "client_id": l.client_id,
         "outreach": l.outreach,
         "stopped_at": iso(l.stopped_at),
+        "next_action": l.next_action,
+        "next_action_on": iso(l.next_action_on),
     }
 
 
@@ -117,6 +119,8 @@ def project_view(p: Project) -> dict:
         "currency": p.currency,
         "description": p.description,
         "progress": prog,
+        "next_action": p.next_action,
+        "next_action_on": iso(p.next_action_on),
     }
 
 

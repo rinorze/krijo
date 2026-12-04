@@ -7,7 +7,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
-from .. import notify, stoplist
+from .. import kpis, next_steps, notify, stoplist
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import (
@@ -110,7 +110,14 @@ def overview(db: Session = Depends(get_db)):
         "recent_leads": recent,
         "tasks": tasks,
         "deadlines": deadlines,
+        "next_steps": next_steps.due(db, today, now),
     }
+
+
+@router.get("/kpis")
+def kpi_panel(db: Session = Depends(get_db)):
+    """DASH-030: the plan's KPIs from the records, next to the 90-day targets."""
+    return kpis.compute(db, today_local(db), utcnow())
 
 
 @router.get("/counts")
@@ -230,6 +237,8 @@ class LeadIn(BaseModel):
     notes: str = Field(default="", max_length=4000)
     stage: str = Field(default="new", pattern="^(new|contacted|audit|proposal|won|lost)$")
     outreach: bool = False  # we wrote first
+    next_action: str = Field(default="", max_length=200)
+    next_action_on: date | None = None
 
 
 class LeadPatch(BaseModel):
@@ -245,6 +254,8 @@ class LeadPatch(BaseModel):
     notes: str | None = Field(default=None, max_length=4000)
     stage: str | None = Field(default=None, pattern="^(new|contacted|audit|proposal|won|lost)$")
     outreach: bool | None = None
+    next_action: str | None = Field(default=None, max_length=200)
+    next_action_on: date | None = None
 
 
 @router.post("/leads")

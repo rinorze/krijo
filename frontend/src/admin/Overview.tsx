@@ -28,6 +28,7 @@ type Data = {
   recent_leads: Lead[];
   tasks: Task[];
   deadlines: { id: number; name: string; due_date: string }[];
+  next_steps: { kind: "lead" | "project"; id: number; name: string; text: string; on: string | null; state: "late" | "today" | "missing" }[];
 };
 
 const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
@@ -103,6 +104,29 @@ export default function Overview() {
           </div>
 
           <div className="ov-grid">
+            <section className="ad-card pad ov-col" aria-label="Next steps" style={{ gridColumn: "1 / -1" }}>
+              <div className="ov-h">
+                <h2>Next steps</h2>
+                <span className="ad-muted">{data.next_steps.length} need you</span>
+              </div>
+              {data.next_steps.length ? (
+                <ul className="ov-list">
+                  {data.next_steps.slice(0, 8).map((s) => (
+                    <li key={s.kind + s.id}>
+                      <b className="ov-time">{s.on ? dateShort(s.on) : "—"}</b>
+                      <Link href={`/admin/${s.kind === "lead" ? "leads" : "projects"}?id=${s.id}`} className="ov-main">
+                        <span>{s.name}</span>
+                        <small>{s.state === "missing" ? "No next step set" : s.text || "Follow up"}</small>
+                      </Link>
+                      {s.state === "late" ? <Pill tone="red">Late</Pill> : s.state === "today" ? <Pill tone="amber">Today</Pill> : <Pill>Set one</Pill>}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="ov-empty">Every open lead and project has a next step that isn&apos;t due yet.</p>
+              )}
+            </section>
+
             <section className="ad-card pad ov-col">
               <div className="ov-h">
                 <h2>Deadlines</h2>
@@ -244,9 +268,83 @@ export default function Overview() {
               <p className="ov-empty">No leads yet.</p>
             )}
           </section>
+
+          <Targets />
         </>
       )}
       {act.Toast}
     </Shell>
+  );
+}
+
+type Kpis = {
+  window_days: number;
+  targets: Record<string, number>;
+  clients: number;
+  won_eur: number;
+  mrr: number;
+  enquiries_30: number;
+  enquiries: number;
+  offers: number;
+  won: number;
+  enquiry_to_offer: number | null;
+  offer_to_won: number | null;
+  median_days_to_offer: number | null;
+  projects_done: number;
+  projects_on_time: number;
+  on_time: number | null;
+};
+
+const pct = (v: number | null, part: number, whole: number) => (v == null ? "—" : `${v}% (${part} of ${whole})`);
+
+/** DASH-030: the plan's KPIs (04-strategy §6.4), counted from records, next to the 90-day targets. */
+function Targets() {
+  const { data: k, err } = useLoad<Kpis>("/api/admin/kpis");
+  if (err) return <Err>{err}</Err>;
+  if (!k) return null;
+  const t = k.targets;
+  const rows: [string, string, string][] = [
+    ["Clients now", String(k.clients), String(t.clients)],
+    [`Won, last ${k.window_days} days`, eur(k.won_eur), eur(t.won_eur)],
+    ["Monthly recurring", eur(k.mrr), eur(t.mrr)],
+    ["Enquiries, last 30 days", String(k.enquiries_30), `${t.enquiries_30} a month`],
+    ["Enquiry → offer", pct(k.enquiry_to_offer, k.offers, k.enquiries), `${t.enquiry_to_offer}%`],
+    ["Offer → won", pct(k.offer_to_won, k.won, k.offers), `${t.offer_to_won}%`],
+    ["Median days, enquiry → offer", k.median_days_to_offer == null ? "—" : `${k.median_days_to_offer} days`, `≤ ${t.median_days_to_offer} working days`],
+    ["Projects done by the due date", pct(k.on_time, k.projects_on_time, k.projects_done), `${t.on_time}%`],
+  ];
+  return (
+    <section className="ad-card pad ov-col" aria-label="Targets">
+      <div className="ov-h">
+        <h2>Targets</h2>
+        <span className="ad-muted">Last {k.window_days} days, from your records</span>
+      </div>
+      <div className="ad-table-wrap">
+        <table className="ad-table">
+          <thead>
+            <tr>
+              <th>Measure</th>
+              <th>Now</th>
+              <th>90-day target</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, now, target]) => (
+              <tr key={label}>
+                <td>{label}</td>
+                <td>
+                  <b>{now}</b>
+                </td>
+                <td className="ad-muted">{target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="ad-small ad-muted" style={{ margin: 0 }}>
+        Enquiries are leads that wrote to you first. An offer counts when the lead moves to Proposal. Deposits, Instagram and Lighthouse aren&apos;t recorded in
+        the admin, so they aren&apos;t shown.
+      </p>
+    </section>
   );
 }
