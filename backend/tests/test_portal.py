@@ -123,10 +123,12 @@ def test_portal_names_the_current_phase(admin, codes, db):
 
 
 def test_portal_off_ends_sessions_for_good(admin, codes):
-    """SEC-003: switching the portal off revokes sessions, so switching it back on doesn't revive old cookies."""
+    """SEC-003 / TEST-007: switching the portal off ends the session at once, and switching it back on doesn't revive old cookies."""
     c, _ = _setup_client(admin)
     pc = _portal_login(codes)
+    assert pc.get("/api/portal/me").status_code == 200
     admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": False}, headers=H)
+    assert pc.get("/api/portal/me").status_code == 401
     admin.patch(f"/api/admin/clients/{c['id']}", json={"portal_enabled": True}, headers=H)
     assert pc.get("/api/portal/me").status_code == 401
 

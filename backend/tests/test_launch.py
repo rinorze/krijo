@@ -86,12 +86,12 @@ def test_cron_reminds_overdue_invoices_weekly_then_stops(client, db, monkeypatch
 
 
 def test_ai_cap_holds_under_parallel_requests():
-    """SEC-005: many chats at once can't push the model past the daily cap."""
+    """SEC-005 / TEST-008: 20 chats at once can't push the model past the daily cap."""
     from concurrent.futures import ThreadPoolExecutor
 
     from app.security import take_slot
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        got = list(pool.map(lambda _: take_slot("chat-site-test", 3, 86400), range(12)))
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        got = list(pool.map(lambda _: take_slot("chat-site-test", 3, 86400), range(20)))
     assert sum(got) <= 3
     assert take_slot("chat-site-test", 3, 86400) is False
