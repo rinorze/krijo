@@ -1392,6 +1392,11 @@ textarea.ad-input {
 .jb-paper .ad-input {
   flex: 0 1 150px;
 }
+.jb-paper > .jb-copy {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+}
 .jb-paper small {
   display: block;
   color: #5B6270;

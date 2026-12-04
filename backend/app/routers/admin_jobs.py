@@ -13,6 +13,7 @@ from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import AdminUser, Client, Job, JobPaper, JobService, Lead, StartingPoint
 from ..security import audit, client_ip
+from .. import papers as paper_texts
 from ..starting_points import PAPERS, ensure_starting_points, next_ref
 from ..util import iso, today_local
 
@@ -187,7 +188,8 @@ def service_view(s: JobService) -> dict:
 
 
 def paper_view(p: JobPaper) -> dict:
-    return {"id": p.id, "kind": p.kind, **PAPER_INFO[p.kind], "status": p.status, "dates": p.dates}
+    has_en = "en" in paper_texts.texts().get(p.kind, {})
+    return {"id": p.id, "kind": p.kind, **PAPER_INFO[p.kind], "status": p.status, "dates": p.dates, "has_en": has_en}
 
 
 def job_view(job: Job) -> dict:
@@ -304,6 +306,20 @@ def update_service(
     _touch(db, s.job)
     db.commit()
     return service_view(s)
+
+
+@router.get("/job-papers/{paper_id}/text")
+def paper_text(paper_id: int, lang: Literal["sq", "en"] = "sq", db: Session = Depends(get_db)):
+    """DASH-023: the paper's client text to copy, with the name, reference and services filled in. Sends nothing."""
+    p = db.get(JobPaper, paper_id) or _404()
+    if PAPER_INFO[p.kind]["locked"]:
+        raise HTTPException(409, "Locked until the lawyer approves it.")
+    if lang not in paper_texts.texts()[p.kind]:
+        raise HTTPException(404, "This paper has no English text yet.")
+    job = p.job
+    owner = db.get(Client, job.client_id) if job.client_id else db.get(Lead, job.lead_id)
+    names = [s.name_sq if lang == "sq" else s.name_en for s in job.services if s.status != "stopped"]
+    return paper_texts.fill(p.kind, lang, ref=job.ref, contact=owner.contact_name if owner else "", services=names)
 
 
 @router.patch("/job-papers/{paper_id}")

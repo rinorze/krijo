@@ -29,7 +29,10 @@ type Paper = {
   locked: boolean;
   status: PaperStatus;
   dates: Partial<Record<PaperStatus, string>>;
+  has_en: boolean;
 };
+type PaperText = { text: string; lang: "sq" | "en"; left: string[]; draft: boolean };
+type CopyPaper = (id: number, lang: PaperText["lang"]) => Promise<PaperText | null>;
 type Job = { id: number; ref: string; services: Service[]; papers: Paper[] };
 type Save = (body: Record<string, unknown>) => Promise<void>;
 
@@ -116,6 +119,18 @@ export default function Jobs({ owner, language }: { owner: Owner; language: Lang
       act.setErr("Couldn't copy. Allow copying in your browser, then try again.");
     }
   };
+  const copyPaper: CopyPaper = async (id, lang) => {
+    act.setErr("");
+    try {
+      const r = await adminApi<PaperText>(`/api/admin/job-papers/${id}/text?lang=${lang}`);
+      await navigator.clipboard.writeText(r.text);
+      act.flash("Copied. Nothing was sent.");
+      return r;
+    } catch (e) {
+      act.setErr("Couldn't copy. " + (e instanceof Error ? e.message : "Try again."));
+      return null;
+    }
+  };
   const closeAdd = () => {
     setAdding(false);
     addButton.current?.focus();
@@ -152,7 +167,7 @@ export default function Jobs({ owner, language }: { owner: Owner; language: Lang
           {j.services.map((s) => (
             <ServiceWork key={s.id} s={s} language={language} save={(body) => saveService(s.id, body)} copy={copy} />
           ))}
-          <Papers job={j} save={savePaper} />
+          <Papers job={j} save={savePaper} copy={copyPaper} />
         </div>
       ))}
       {act.Toast}
@@ -397,21 +412,22 @@ function Tick({ label, saved, save }: { label: string; saved: boolean; save: (do
   );
 }
 
-function Papers({ job, save }: { job: Job; save: (id: number, body: Record<string, unknown>) => Promise<void> }) {
+function Papers({ job, save, copy }: { job: Job; save: (id: number, body: Record<string, unknown>) => Promise<void>; copy: CopyPaper }) {
   return (
     <details className="jb-papers">
       <summary>
         Papers {job.papers.filter((p) => p.status === "done").length}/{job.papers.length}
       </summary>
       <div className="jb-body">
-        <p className="ad-small ad-muted">This only tracks where each paper is. Changing a status doesn&apos;t send anything.</p>
+        <p className="ad-small ad-muted">This only tracks where each paper is. Changing a status doesn&apos;t send anything. &ldquo;Copy text&rdquo; fills in the
+          name, reference and services; fill in the other brackets yourself.</p>
         {STAGES.map(([stage, title]) => (
           <div key={stage} className="jb-stage">
             <h4>{title}</h4>
             {job.papers
               .filter((p) => p.stage === stage)
               .map((p) => (
-                <PaperRow key={p.id} p={p} save={(status) => save(p.id, { status })} />
+                <PaperRow key={p.id} p={p} save={(status) => save(p.id, { status })} copy={(lang) => copy(p.id, lang)} />
               ))}
           </div>
         ))}
@@ -420,9 +436,19 @@ function Papers({ job, save }: { job: Job; save: (id: number, body: Record<strin
   );
 }
 
-function PaperRow({ p, save }: { p: Paper; save: (status: PaperStatus) => Promise<void> }) {
+function PaperRow({
+  p,
+  save,
+  copy,
+}: {
+  p: Paper;
+  save: (status: PaperStatus) => Promise<void>;
+  copy: (lang: PaperText["lang"]) => Promise<PaperText | null>;
+}) {
   const status = useSaving(p.status, save);
+  const [copied, setCopied] = useState<PaperText | null>(null);
   const day = p.dates[p.status];
+  const copyIn = async (lang: PaperText["lang"]) => setCopied(await copy(lang));
   return (
     <div>
       <div className="jb-paper">
@@ -431,6 +457,18 @@ function PaperRow({ p, save }: { p: Paper; save: (status: PaperStatus) => Promis
           {p.locked && <small>Locked until the lawyer approves it</small>}
           {day && <small>{date(day)}</small>}
         </span>
+        {!p.locked && (
+          <span className="jb-copy">
+            <button type="button" className="ad-btn sm ghost" onClick={() => void copyIn("sq")}>
+              Copy text
+            </button>
+            {p.has_en && (
+              <button type="button" className="ad-btn sm ghost" aria-label={`Copy ${p.name} in English`} onClick={() => void copyIn("en")}>
+                English
+              </button>
+            )}
+          </span>
+        )}
         {!p.locked && (
           <select className="ad-input" aria-label={`${p.name} status`} value={status.value} onChange={(e) => status.change(e.target.value as PaperStatus)}>
             {PAPER_STATUSES.map(([k, n]) => (
@@ -441,6 +479,13 @@ function PaperRow({ p, save }: { p: Paper; save: (status: PaperStatus) => Promis
           </select>
         )}
       </div>
+      {copied && (
+        <p className="ad-small ad-muted" role="status">
+          Copied {copied.lang === "en" ? "in English" : "in Albanian"}.{" "}
+          {copied.left.length ? `Fill in before sending: ${copied.left.join(", ")}` : "No brackets left to fill in."}
+          {copied.draft && " Draft: a lawyer checks it before it is used with a real client."}
+        </p>
+      )}
       <Err>{status.err}</Err>
     </div>
   );
