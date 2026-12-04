@@ -7,11 +7,12 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
-from .. import kpis, next_steps, notify, stoplist
+from .. import duplicates, kpis, next_steps, notify, stoplist
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import (
     AdminUser,
+    Booking,
     ChatConversation,
     Client,
     ClientActivity,
@@ -22,6 +23,7 @@ from ..models import (
     Lead,
     LeadActivity,
     Project,
+    Proposal,
     Subscription,
     Task,
 )
@@ -199,7 +201,9 @@ def _marked(db: Session, views: list[dict]) -> list[dict]:
 
 
 def _detail(db: Session, lead: Lead) -> dict:
-    return _marked(db, [lead_detail(lead)])[0]
+    d = _marked(db, [lead_detail(lead)])[0]
+    d["duplicates"] = duplicates.find(db, lead)  # DASH-021: same email or phone elsewhere
+    return d
 
 
 def _refuse_listed_outreach(db: Session, business: str) -> None:
@@ -291,6 +295,47 @@ def patch_lead(lead_id: int, body: LeadPatch, request: Request, admin: AdminUser
         audit(db, _actor(admin), "lead.stage", f"Changed lead stage: {lead.business or lead.contact_name} → {STAGE_NAMES[changes['stage']]}", ip=client_ip(request))
     for k, v in changes.items():
         setattr(lead, k, v.upper() if k == "country" and v else v)
+    db.commit()
+    return _detail(db, lead)
+
+
+class MergeIn(BaseModel):
+    from_id: int
+
+
+@router.post("/leads/{lead_id}/merge")
+def merge_lead(lead_id: int, body: MergeIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    """DASH-021: fold another lead for the same person into this one. Its activity, chats, bookings, work and offers move
+    here, empty fields are filled from it, notes are joined, and the other lead is deleted."""
+    if body.from_id == lead_id:
+        raise HTTPException(422, "Choose another lead to merge.")
+    lead = db.get(Lead, lead_id, with_for_update=True) or _404()
+    other = db.get(Lead, body.from_id, with_for_update=True) or _404()
+    if lead.stopped_at or other.stopped_at:
+        raise HTTPException(409, "One of these contacts said stop. Leave both as they are; the stopped one is deleted within 8 days.")
+    if other.client_id and lead.client_id and other.client_id != lead.client_id:
+        raise HTTPException(409, "These leads belong to two different clients. Merge the clients by hand first.")
+    if other.client_id and not lead.client_id:
+        raise HTTPException(409, "The other lead is already a client. Open it and merge this one into it instead.")
+    for model in (LeadActivity, ChatConversation, Booking, Job, Proposal):
+        db.execute(update(model).where(model.lead_id == other.id).values(lead_id=lead.id))
+    for field in ("business", "contact_name", "email", "phone", "city", "country", "service", "budget", "timeline", "website", "message"):
+        if not getattr(lead, field) and getattr(other, field):
+            setattr(lead, field, getattr(other, field))
+    if other.notes.strip():
+        lead.notes = (lead.notes.rstrip() + "\n\n" if lead.notes.strip() else "") + other.notes.strip()
+    lead.value_eur = max(lead.value_eur, other.value_eur)
+    lead.outreach = lead.outreach and other.outreach  # if either wrote to us first, they wrote first
+    lead.details = {**(other.details or {}), **(lead.details or {})}
+    if not lead.next_action_on or (other.next_action_on and other.next_action_on < lead.next_action_on):
+        lead.next_action, lead.next_action_on = other.next_action or lead.next_action, other.next_action_on or lead.next_action_on
+    name = other.business or other.contact_name or f"Lead #{other.id}"
+    db.flush()
+    db.delete(other)
+    db.flush()
+    db.refresh(lead)
+    lead.activity.append(LeadActivity(text=f"Merged lead #{body.from_id} ({name}) into this one"))
+    audit(db, _actor(admin), "lead.merge", f"Merged lead #{body.from_id} into #{lead.id}", ip=client_ip(request))
     db.commit()
     return _detail(db, lead)
 

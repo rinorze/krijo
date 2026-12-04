@@ -50,6 +50,7 @@ type Lead = {
   on_stop_list?: boolean; // the business is on the do-not-contact list
   next_action: string;
   next_action_on: string | null;
+  duplicates?: { leads: { id: number; name: string; stage: Stage; client_id: number | null }[]; clients: { id: number; name: string }[] };
   activity?: { at: string; text: string }[];
 };
 type Blocked = { id: number; business: string; created_at: string };
@@ -193,6 +194,7 @@ export default function Leads() {
               setOpenId(null);
             }}
             onClient={(cid) => router.push(`/admin/clients?id=${cid}`)}
+            onMerged={(gone) => list.set((ls) => ls?.filter((x) => x.id !== gone) ?? null)}
           />
         )}
       </div>
@@ -217,12 +219,14 @@ function LeadPanel({
   onChange,
   onDelete,
   onClient,
+  onMerged,
 }: {
   id: number;
   onClose: () => void;
   onChange: (l: Lead) => void;
   onDelete: (id: number) => void;
   onClient: (clientId: number) => void;
+  onMerged: (goneId: number) => void;
 }) {
   const one = useLoad<Lead>(`/api/admin/leads/${id}`);
   const act = useAction();
@@ -287,6 +291,42 @@ function LeadPanel({
             This business is on the do-not-contact list. Answer if they wrote to you, but don&apos;t start new messages.
           </p>
         )
+      )}
+
+      {!!(l.duplicates?.leads.length || l.duplicates?.clients.length) && (
+        <div role="status" className="ad-warn" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <span>Same email or phone as:</span>
+          {l.duplicates!.clients.map((c) => (
+            <a key={"c" + c.id} href={`/admin/clients?id=${c.id}`}>
+              Client {c.name}
+            </a>
+          ))}
+          {l.duplicates!.leads.map((d) => (
+            <span key={d.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+              <a href={`/admin/leads?id=${d.id}`}>
+                Lead {d.name} ({STAGE_NAME[d.stage]})
+              </a>
+              {!l.stopped_at && (!d.client_id || d.client_id === l.client_id) && (
+                <button
+                  type="button"
+                  className="ad-btn sm sec"
+                  disabled={act.busy}
+                  onClick={async () => {
+                    if (!window.confirm(`Merge ${d.name} into ${name(l)}? Its activity, chats, work and offers move here, and that lead is deleted.`)) return;
+                    const r = await act.run(() => adminApi<Lead>(`/api/admin/leads/${id}/merge`, { body: { from_id: d.id } }), "Leads merged");
+                    if (r) {
+                      one.set(r);
+                      onChange(r);
+                      onMerged(d.id);
+                    }
+                  }}
+                >
+                  Merge into this one
+                </button>
+              )}
+            </span>
+          ))}
+        </div>
       )}
 
       {edit ? (

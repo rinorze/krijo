@@ -1,17 +1,29 @@
 "use client";
-// Content: edit the Albanian headline, intro, button and Google text of each public page.
-// Saved text is a draft; Publish puts it live. Empty fields fall back to the built-in copy (content/defaults.ts).
+// Content: edit the headline, intro, button and Google text of each public page, in Albanian, English and German (DASH-026).
+// Saved text is a draft; Publish puts that language live. Empty fields fall back to the built-in copy of that language.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Pill, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
-import { DEFAULTS, PAGES, type Field as F, type PageCopy, type PageId } from "@/content/defaults";
+import { PAGES, type Field as F, type PageCopy, type PageId } from "@/content/defaults";
 import { ago } from "@/lib/fmt";
+import { localHref, type Lang } from "@/lib/i18n";
+import { DEFAULTS_BY_LANG } from "@/lib/meta";
 
 type Cell = { draft: string; published: string };
-type Data = { pages: Record<string, Record<string, Partial<Record<F, Cell>>>>; dirty: string[]; published_at: Record<string, string | null>; revalidated?: boolean };
+type Data = {
+  pages: Record<string, Record<string, Partial<Record<F, Cell>>>>;
+  dirty: string[];
+  dirty_langs: Record<string, string[]>;
+  published_at: Record<string, string | null>;
+  revalidated?: boolean;
+};
 
-const LANG = "sq";
+const LANG_NAMES: [Lang, string][] = [
+  ["sq", "Shqip"],
+  ["en", "English"],
+  ["de", "Deutsch"],
+];
 const FIELDS: { f: F; label: string; hint: string; max: number; rows: number }[] = [
   { f: "h", label: "Headline", hint: "Text after | shows on a second, grey line.", max: 200, rows: 2 },
   { f: "sub", label: "Intro", hint: "One or two sentences under the headline.", max: 600, rows: 4 },
@@ -21,17 +33,20 @@ const FIELDS: { f: F; label: string; hint: string; max: number; rows: number }[]
 ];
 const KEYS = FIELDS.map((x) => x.f);
 
-/** What the editor starts from: the saved draft if there is one, otherwise the built-in copy. */
-function start(row: Partial<Record<F, Cell>> | undefined, page: PageId): PageCopy {
-  return Object.fromEntries(KEYS.map((k) => [k, row?.[k]?.draft?.trim() ? row[k]!.draft : DEFAULTS[page][k]])) as PageCopy;
+/** What the editor starts from: the saved draft if there is one, otherwise the built-in copy of that language. */
+function start(row: Partial<Record<F, Cell>> | undefined, page: PageId, lang: Lang): PageCopy {
+  return Object.fromEntries(KEYS.map((k) => [k, row?.[k]?.draft?.trim() ? row[k]!.draft : DEFAULTS_BY_LANG[lang][page][k]])) as PageCopy;
 }
 
 export default function Content() {
   const router = useRouter();
   const q = useQueryParam("page");
+  const ql = useQueryParam("lang");
   const { data, err, set } = useLoad<Data>("/api/admin/content");
   const page = (PAGES.find((p) => p.id === q)?.id ?? "home") as PageId;
-  const row = data?.pages[page]?.[LANG];
+  const lang: Lang = ql === "en" || ql === "de" ? ql : "sq";
+  const row = data?.pages[page]?.[lang];
+  const go = (p: PageId, l: Lang) => router.replace(`/admin/content?page=${p}${l === "sq" ? "" : `&lang=${l}`}`, { scroll: false });
 
   return (
     <Shell current="content">
@@ -42,26 +57,38 @@ export default function Content() {
         <div className="st-wrap">
           <nav className="st-nav ct-nav" aria-label="Pages">
             {PAGES.map((p) => (
-              <button key={p.id} type="button" className={p.id === page ? "on" : ""} aria-current={p.id === page} onClick={() => router.replace(`/admin/content?page=${p.id}`, { scroll: false })}>
+              <button key={p.id} type="button" className={p.id === page ? "on" : ""} aria-current={p.id === page} onClick={() => go(p.id as PageId, lang)}>
                 {p.name}
-                {data.dirty.includes(p.id) && <i title="Unpublished changes" aria-label="Unpublished changes" />}
+                {data.dirty_langs?.[p.id]?.includes(lang) && <i title="Unpublished changes" aria-label="Unpublished changes" />}
               </button>
             ))}
           </nav>
-          <Editor key={page + JSON.stringify(row ?? {})} page={page} row={row} data={data} onData={set} />
+          <div className="st-col">
+            <div className="ad-seg" role="group" aria-label="Language">
+              {LANG_NAMES.map(([l, n]) => (
+                <button key={l} type="button" aria-pressed={l === lang} onClick={() => go(page, l)}>
+                  {n}
+                  {data.dirty_langs?.[page]?.includes(l) ? " •" : ""}
+                </button>
+              ))}
+            </div>
+            <Editor key={page + lang + JSON.stringify(row ?? {})} page={page} lang={lang} row={row} data={data} onData={set} />
+          </div>
         </div>
       )}
     </Shell>
   );
 }
 
-function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record<F, Cell>> | undefined; data: Data; onData: (d: Data) => void }) {
+function Editor({ page, lang, row, data, onData }: { page: PageId; lang: Lang; row: Partial<Record<F, Cell>> | undefined; data: Data; onData: (d: Data) => void }) {
   const act = useAction();
-  const [v, setV] = useState<PageCopy>(() => start(row, page));
+  const DEFAULTS = DEFAULTS_BY_LANG[lang];
+  const [v, setV] = useState<PageCopy>(() => start(row, page, lang));
   const meta = PAGES.find((p) => p.id === page)!;
-  const saved = start(row, page);
+  const path = localHref(meta.path, lang);
+  const saved = start(row, page, lang);
   const unsaved = KEYS.some((k) => v[k] !== saved[k]);
-  const draft = data.dirty.includes(page);
+  const draft = !!data.dirty_langs?.[page]?.includes(lang);
   const changedFromBuiltIn = KEYS.some((k) => (row?.[k]?.published ?? "").trim() && row![k]!.published !== DEFAULTS[page][k]);
   const when = data.published_at[page];
 
@@ -69,15 +96,15 @@ function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record
   const body = () => ({ fields: Object.fromEntries(KEYS.map((k) => [k, v[k].trim() === DEFAULTS[page][k] ? "" : v[k].trim()])) });
 
   const save = async () => {
-    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/${LANG}`, { method: "PUT", body: body() }), "Draft saved");
+    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/${lang}`, { method: "PUT", body: body() }), "Draft saved");
     if (d) onData(d);
   };
   const publish = async () => {
     if (unsaved) {
-      const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/${LANG}`, { method: "PUT", body: body() }));
+      const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/${lang}`, { method: "PUT", body: body() }));
       if (!d) return;
     }
-    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/publish`, { method: "POST" }));
+    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/publish?lang=${lang}`, { method: "POST" }));
     if (d) {
       onData(d);
       act.flash(d.revalidated === false ? "Published. The live page updates within a few minutes." : "Published. The page is live.");
@@ -85,7 +112,7 @@ function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record
   };
   const discard = async () => {
     if (!window.confirm("Throw away the draft and go back to what is live?")) return;
-    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/discard`, { method: "POST" }), "Draft discarded");
+    const d = await act.run(() => adminApi<Data>(`/api/admin/content/${page}/discard?lang=${lang}`, { method: "POST" }), "Draft discarded");
     if (d) onData(d);
   };
 
@@ -99,8 +126,8 @@ function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record
           <div>
             <h2>{meta.name}</h2>
             <p>
-              <a href={meta.path} target="_blank" rel="noopener noreferrer">
-                krijo.studio{meta.path === "/" ? "" : meta.path}
+              <a href={path} target="_blank" rel="noopener noreferrer">
+                krijo.studio{path === "/" ? "" : path}
               </a>
               {" · "}
               {when ? `last published ${ago(when)}` : changedFromBuiltIn ? "published" : "showing the built-in text"}
@@ -142,12 +169,13 @@ function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record
                     Live now: {live || "(empty)"}
                   </small>
                 )}
+                {v[f].trim() === DEFAULTS[page][f] && v[f] === live && <small className="ad-muted">Built-in text for {LANG_NAMES.find(([l]) => l === lang)![1]}.</small>}
               </Field>
             );
           })}
 
           <div className="ct-serp" aria-label="How it can look on Google">
-            <small>krijo.studio{meta.path === "/" ? "" : ` › ${meta.path.slice(1).replace(/\//g, " › ")}`}</small>
+            <small>krijo.studio{path === "/" ? "" : ` › ${path.slice(1).replace(/\//g, " › ")}`}</small>
             <b>{title.length > 62 ? title.slice(0, 60) + "…" : title}</b>
             <span>{desc.length > 158 ? desc.slice(0, 155) + "…" : desc}</span>
           </div>
@@ -174,7 +202,7 @@ function Editor({ page, row, data, onData }: { page: PageId; row: Partial<Record
         </form>
       </section>
       <p className="ad-muted" style={{ margin: 0 }}>
-        The public site is in Albanian. English and Macedonian versions are not live yet, so they are not edited here.
+        Each language is saved and published on its own. An empty field shows the built-in text of that language.
       </p>
       {act.Toast}
     </div>

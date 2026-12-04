@@ -4,7 +4,7 @@ import logging
 from datetime import timedelta
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -48,17 +48,17 @@ def _revalidate() -> bool:
 
 @router.get("/content")
 def get_content(db: Session = Depends(get_db)):
-    """{page: {lang: {field: {draft, published}}}} plus which pages have unpublished changes."""
+    """{page: {lang: {field: {draft, published}}}} plus which pages (and languages) have unpublished changes."""
     pages: dict = {}
-    dirty: set[str] = set()
+    dirty: dict[str, set[str]] = {}
     last: dict[str, str | None] = {}
     for e in db.scalars(select(ContentEntry)):
         pages.setdefault(e.page, {}).setdefault(e.lang, {})[e.field] = {"draft": e.draft, "published": e.published}
         if e.draft != e.published:
-            dirty.add(e.page)
+            dirty.setdefault(e.page, set()).add(e.lang)
         if e.published_at and (last.get(e.page) is None or iso(e.published_at) > (last[e.page] or "")):
             last[e.page] = iso(e.published_at)
-    return {"pages": pages, "dirty": sorted(dirty), "published_at": last}
+    return {"pages": pages, "dirty": sorted(dirty), "dirty_langs": {p: sorted(l) for p, l in dirty.items()}, "published_at": last}
 
 
 class ContentIn(BaseModel):
@@ -84,9 +84,19 @@ def save_draft(page: str, lang: str, body: ContentIn, db: Session = Depends(get_
     return get_content(db)
 
 
+def _rows(db: Session, page: str, lang: str | None) -> list[ContentEntry]:
+    """DASH-026: one language of a page, or every language when none is given (the older admin screen)."""
+    if lang is not None and lang not in LANGS:
+        _404()
+    q = select(ContentEntry).where(ContentEntry.page == page)
+    if lang is not None:
+        q = q.where(ContentEntry.lang == lang)
+    return list(db.scalars(q))
+
+
 @router.post("/content/{page}/publish")
-def publish(page: str, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
-    rows = list(db.scalars(select(ContentEntry).where(ContentEntry.page == page)))
+def publish(page: str, request: Request, lang: str | None = Query(default=None), admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    rows = _rows(db, page, lang)
     now = utcnow()
     changed = 0
     for e in rows:
@@ -94,7 +104,7 @@ def publish(page: str, request: Request, admin: AdminUser = Depends(current_admi
             e.published = e.draft
             e.published_at = now
             changed += 1
-    audit(db, f"admin:{admin.id}", "content.publish", f"Published page “{page}” ({changed} fields)", ip=client_ip(request))
+    audit(db, f"admin:{admin.id}", "content.publish", f"Published page “{page}”{f' ({lang})' if lang else ''} ({changed} fields)", ip=client_ip(request))
     db.commit()
     live = _revalidate()
     data = get_content(db)
@@ -103,8 +113,8 @@ def publish(page: str, request: Request, admin: AdminUser = Depends(current_admi
 
 
 @router.post("/content/{page}/discard")
-def discard(page: str, db: Session = Depends(get_db)):
-    for e in db.scalars(select(ContentEntry).where(ContentEntry.page == page)):
+def discard(page: str, lang: str | None = Query(default=None), db: Session = Depends(get_db)):
+    for e in _rows(db, page, lang):
         e.draft = e.published
     db.commit()
     return get_content(db)
