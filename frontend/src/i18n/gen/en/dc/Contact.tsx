@@ -84,6 +84,10 @@ export class Logic extends DCLogic {
           q: "How do you use the details I send?",
           a: "Only to reply to you and for the quote. We share them only with the services that keep the site running, listed under Privacy, and delete them when you ask.",
         },
+        {
+          q: "Who owns the website?",
+          a: "The domain is registered in your name. After full payment, the final design, the code written for your website and the texts and graphics made for it are yours too. At handover we give you all the access.",
+        },
       ],
     };
   }

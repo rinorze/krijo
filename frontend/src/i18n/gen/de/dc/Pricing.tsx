@@ -341,6 +341,14 @@ export class Logic extends DCLogic {
           a: "Nein. Die Zahlung wird in zwei Teile aufgeteilt: 50 % zu Beginn und 50 % vor dem Launch, nachdem Sie die finale Version freigegeben haben.",
         },
         {
+          q: "Wem gehört die Website?",
+          a: "Die Domain wird auf Ihren Namen registriert. Nach vollständiger Zahlung gehören Ihnen auch das finale Design, der für Ihre Website geschriebene Code sowie die dafür erstellten Texte und Grafiken. Bei der Übergabe erhalten Sie alle Zugänge.",
+        },
+        {
+          q: "Was, wenn ich mittendrin aufhören möchte?",
+          a: "Teilen Sie es uns schriftlich mit. Sie zahlen nur die bis dahin geleistete Arbeit, nie mehr als den Angebotspreis, und die Anzahlung wird davon abgezogen. Danach übergeben wir Ihnen die geleistete Arbeit. Die vollständigen Bedingungen stehen in der Vereinbarung, die Sie vor der ersten Zahlung lesen.",
+        },
+        {
           q: "Was kosten Änderungen nach dem Launch?",
           a:
             "Kleine Änderungen im Supportzeitraum sind kostenlos. Danach kosten sie " +

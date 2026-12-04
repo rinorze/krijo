@@ -83,6 +83,10 @@ export class Logic extends DCLogic {
           q: "Si i përdorni të dhënat që ju dërgoj?",
           a: "Vetëm për t’ju kthyer përgjigje dhe për ofertën. I ndajmë vetëm me shërbimet që e mbajnë faqen në punë, të listuara te Privatësia, dhe i fshijmë kur ta kërkoni.",
         },
+        {
+          q: "E kujt është faqja?",
+          a: "Domeni regjistrohet në emrin tuaj. Pas pagesës së plotë, edhe dizajni final, kodi i shkruar për faqen tuaj dhe tekstet e grafikat e krijuara për të janë tuajat. Në dorëzim ju japim të gjitha qasjet.",
+        },
       ],
     };
   }

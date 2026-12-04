@@ -340,6 +340,14 @@ export class Logic extends DCLogic {
           a: "Jo. Pagesa ndahet në dy pjesë: 50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final.",
         },
         {
+          q: "E kujt është faqja?",
+          a: "Domeni regjistrohet në emrin tuaj. Pas pagesës së plotë, edhe dizajni final, kodi i shkruar për faqen tuaj dhe tekstet e grafikat e krijuara për të janë tuajat. Në dorëzim ju japim të gjitha qasjet.",
+        },
+        {
+          q: "Po nëse dua të ndalem në mes?",
+          a: "Na e thoni me shkrim. Paguani vetëm punën e bërë deri atëherë, jo më shumë se çmimi i ofertës, dhe paradhënia zbritet nga kjo shumë. Pastaj ua dorëzojmë punën e bërë. Kushtet e plota janë te marrëveshja, që e lexoni para pagesës së parë.",
+        },
+        {
           q: "Sa kushtojnë ndryshimet pas lansimit?",
           a:
             "Ndryshimet e vogla brenda periudhës së mbështetjes janë falas. Më pas kushtojnë " +

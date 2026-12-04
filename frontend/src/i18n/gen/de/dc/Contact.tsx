@@ -84,6 +84,10 @@ export class Logic extends DCLogic {
           q: "Wie verwenden Sie die Daten, die ich sende?",
           a: "Nur, um Ihnen zu antworten, und für das Angebot. Wir teilen sie nur mit den Diensten, die die Seite betreiben (aufgeführt unter Datenschutz), und löschen sie auf Ihren Wunsch.",
         },
+        {
+          q: "Wem gehört die Website?",
+          a: "Die Domain wird auf Ihren Namen registriert. Nach vollständiger Zahlung gehören Ihnen auch das finale Design, der für Ihre Website geschriebene Code sowie die dafür erstellten Texte und Grafiken. Bei der Übergabe erhalten Sie alle Zugänge.",
+        },
       ],
     };
   }

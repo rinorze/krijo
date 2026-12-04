@@ -341,6 +341,14 @@ export class Logic extends DCLogic {
           a: "No. Payment is split into two parts: 50% at the start and 50% before launch, once you have approved the final version.",
         },
         {
+          q: "Who owns the website?",
+          a: "The domain is registered in your name. After full payment, the final design, the code written for your website and the texts and graphics made for it are yours too. At handover we give you all the access.",
+        },
+        {
+          q: "What if I want to stop halfway?",
+          a: "Tell us in writing. You pay only for the work done until then, never more than the offer price, and the deposit is deducted from that amount. Then we hand over the work done. The full terms are in the agreement, which you read before the first payment.",
+        },
+        {
           q: "How much do changes cost after launch?",
           a:
             "Small changes during the support period are free. After that they cost " +
