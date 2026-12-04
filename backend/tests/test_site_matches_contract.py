@@ -38,3 +38,18 @@ def test_stopping_answer_follows_section_11():
     a = _answer(PRICING, "Po nëse dua të ndalem në mes?")
     for part in ("me shkrim", "punën e bërë", "jo më shumë se çmimi i ofertës", "paradhënia zbritet", "marrëveshja"):
         assert part in a, part
+
+
+AI = (ROOT / "frontend" / "src" / "dc" / "Ai.tsx").read_text("utf-8")
+SHEETS = (ROOT / "docs" / "business" / "papers" / "sherbimet.md").read_text("utf-8")
+
+
+def test_chatbot_hand_off_answers_follow_the_service_sheet():
+    # WEB-024: the chatbot sheet says it hands over to a person and leaves outside fees out of the offer
+    assert "ia kalon bisedën një personi kur duhet" in SHEETS
+    assert "tarifat e jashtme që nuk figurojnë në ofertë" in SHEETS
+    assert "Caktoni personin që merr bisedën" in SHEETS
+    hand_off = _answer(AI, "Kur ia kalon bisedën një njeriu?")
+    assert "personi që caktoni ju" in hand_off
+    fees = _answer(AI, "A përfshihen tarifat e WhatsApp-it?")
+    assert "nuk përfshihen, përveç nëse shkruhen në ofertë" in fees

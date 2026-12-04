@@ -344,6 +344,14 @@ export class Logic extends DCLogic {
           a: "Yes, and that's how it should be. The assistant introduces itself as a virtual assistant in the first message, and the customer can ask for a person whenever they want.",
         },
         {
+          q: "When does it hand the chat to a person?",
+          a: "When it can't find the answer in the information you approved, or when the customer asks for a person. The chat goes to the person you choose. Before launch we test this hand-over too.",
+        },
+        {
+          q: "Are WhatsApp fees included?",
+          a: "The monthly fee covers the AI model costs. Fees that Meta may charge for WhatsApp Business are not included unless they are written in the offer.",
+        },
+        {
           q: "What happens if it gives a wrong answer?",
           a: "During the 7 days of testing we check every answer together. After launch, we correct every answer you mark as wrong.",
         },

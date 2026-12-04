@@ -344,6 +344,14 @@ export class Logic extends DCLogic {
           a: "Ja, und so soll es sein. Der Assistent stellt sich schon in der ersten Nachricht als virtueller Assistent vor, und der Kunde kann jederzeit nach einem Menschen fragen.",
         },
         {
+          q: "Wann übergibt er den Chat an einen Menschen?",
+          a: "Wenn er die Antwort nicht in den Informationen findet, die Sie freigegeben haben, oder wenn der Kunde nach einer Person fragt. Den Chat übernimmt die Person, die Sie bestimmen. Vor dem Start testen wir auch diese Übergabe.",
+        },
+        {
+          q: "Sind die WhatsApp-Gebühren enthalten?",
+          a: "Die Monatsgebühr deckt die Kosten des KI-Modells. Gebühren, die Meta für WhatsApp Business berechnen kann, sind nicht enthalten, außer sie stehen im Angebot.",
+        },
+        {
           q: "Was passiert, wenn er falsch antwortet?",
           a: "In den 7 Testtagen prüfen wir jede Antwort gemeinsam. Nach dem Launch korrigieren wir jede Antwort, die Sie als falsch markieren.",
         },

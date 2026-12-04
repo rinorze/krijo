@@ -343,6 +343,14 @@ export class Logic extends DCLogic {
           a: "Po, dhe kështu duhet. Asistenti prezantohet si asistent virtual që në mesazhin e parë, dhe klienti mund të kërkojë njeri kur të dojë.",
         },
         {
+          q: "Kur ia kalon bisedën një njeriu?",
+          a: "Kur nuk e gjen përgjigjen te informacioni që keni miratuar ose kur klienti kërkon një person. Bisedën e merr personi që caktoni ju. Para lansimit e provojmë edhe këtë kalim.",
+        },
+        {
+          q: "A përfshihen tarifat e WhatsApp-it?",
+          a: "Pagesa mujore përfshin kostot e modelit AI. Tarifat që Meta mund të llogarisë për WhatsApp Business nuk përfshihen, përveç nëse shkruhen në ofertë.",
+        },
+        {
           q: "Çfarë ndodh nëse jep përgjigje të gabuar?",
           a: "Gjatë 7 ditëve të testimit kontrollojmë çdo përgjigje bashkë. Pas lansimit, çdo përgjigje që shënoni si të gabuar e korrigjojmë.",
         },
