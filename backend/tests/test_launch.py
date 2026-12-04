@@ -56,6 +56,12 @@ def test_cron_deletes_old_chats_and_stale_leads(client, db):
     db.expire_all()
     assert [c.token for c in db.query(ChatConversation).all()] == ["new"]
     assert [lead.contact_name for lead in db.query(Lead).all()] == ["Fresh"]
+    # DASH-012: the run leaves one line in the activity log, without names or addresses
+    from app.models import AuditLog
+
+    runs = db.query(AuditLog).filter(AuditLog.action == "cron.run").all()
+    assert len(runs) == 1 and runs[0].actor == "system"
+    assert runs[0].detail == "Daily job: 0 invoice reminders, 1 old chats and 1 old enquiries deleted"
 
 
 def test_cron_reminds_overdue_invoices_weekly_then_stops(client, db, monkeypatch):

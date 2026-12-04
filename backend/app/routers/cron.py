@@ -64,5 +64,7 @@ def reminders(request: Request, db: Session = Depends(get_db)):
     leads = db.execute(
         delete(Lead).where(Lead.client_id.is_(None), Lead.won_at.is_(None), Lead.updated_at < stale)
     ).rowcount
+    # one line per run in Admin → Security → Activity log, so a silent or missed run shows (DASH-012)
+    audit(db, "system", "cron.run", f"Daily job: {invoice_reminders} invoice reminders, {chats} old chats and {leads} old enquiries deleted")
     db.commit()
     return {"invoice_reminders": invoice_reminders, "chats_deleted": chats, "leads_deleted": leads}
