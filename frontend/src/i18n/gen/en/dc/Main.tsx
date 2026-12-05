@@ -169,7 +169,7 @@ export class Logic extends DCLogic {
         brand: "Studio Ela",
         hl: "Hair, nails and make-up, booked online",
         btn: "Choose a time",
-        t: "Clients book on Instagram at midnight. Let the site do the work, with reminders that cut no-shows.",
+        t: "Clients message you on Instagram to book even at midnight. They can book directly on your website, and reminders help reduce missed appointments.",
         f: ["Booking by stylist", "Email reminder 24 hours before", "Before-and-after gallery", "Linked to Instagram"],
         rows: [
           ["Services", "28 with prices"],
@@ -274,7 +274,7 @@ export class Logic extends DCLogic {
       services: [
         {
           t: "Website",
-          d: "A fast page that reads well on a phone, with copy that sells and Google connected from day one.",
+          d: "The site loads quickly and is easy to read on a phone. It includes sales copy and connects to Google from day one.",
           p: "from " + eur(PR.web.start.eur),
           w: "7–14 days",
           h: "/sherbimet",
@@ -366,7 +366,7 @@ export class Logic extends DCLogic {
           d: "For businesses that want enquiries and bookings every week.",
           p: eur(PR.web.biznes.eur),
           u: "one-off",
-          f: ["Up to 10 pages, 2 languages", "Ready in 14 days", "Online bookings or enquiries", "Copy that sells, written by us"],
+          f: ["Up to 10 pages, 2 languages", "Ready in 14 days", "Online bookings or enquiries", "Sales copy by us"],
           cta: "Choose Business",
           cls: "",
           bg: "#F5F8FF",
@@ -1042,8 +1042,8 @@ export default function Main(props: any) {
                   Services
 </span>
                 <h2 className="h2">
-                  {"Everything a business needs online. "}
-                  <span className="g">One studio, one agreement.</span>
+                  {"Six services from one studio, "}
+                  <span className="g">under one agreement.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
@@ -1101,8 +1101,8 @@ export default function Main(props: any) {
                   For your business
 </span>{" "}
                 <h2 className="h2" style={{ marginBottom: "24px" }}>
-                  {"Built for the way you work. "}
-                  <span className="g">Not a template.</span>
+                  {"We design your website "}
+                  <span className="g">around the way you work.</span>
                 </h2>{" "}
                 <div>
                   {($v.inds ?? []).map((i: any, i$i: number) => (
@@ -1318,8 +1318,8 @@ export default function Main(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Prices</span>
               <h2 className="h2">
-                {"Fixed prices. "}
-                <span className="g">Published, no surprises.</span>
+                {"Fixed prices "}
+                <span className="g">for each package.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

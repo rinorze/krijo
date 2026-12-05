@@ -170,7 +170,7 @@ export default function SiteFooter(props: any) {
                   <Wordmark height={20} />
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#5B6270", maxWidth: "300px" }}>
-                  Websites, Logos, Rebranding und KI für kleine Unternehmen. Aus Vushtrri.
+                  In Vushtrri entwickeln wir Websites, gestalten Logos und unterstützen kleine Unternehmen bei Rebranding und KI.
 </span>
                 {on($v.notJoined) && (
                   <>

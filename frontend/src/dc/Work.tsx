@@ -112,7 +112,7 @@ export class Logic extends DCLogic {
         c: "#15803D",
         c2: "#86D19E",
         tint: "#ECF7EF",
-        hl: "Stërvitu me plan, jo me fat.",
+        hl: "Stërvituni me plan.",
         sub: "Orari i klasave, anëtarësimi online dhe trajnerët tanë.",
         btn: "Provo falas",
         d: "Anëtarësime, orare dhe chatbot në WhatsApp",
@@ -174,9 +174,9 @@ export default function Work(props: any) {
               <span style={{ color: "#111318" }}>Punët</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "940px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Punë që mund ta shihni.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Koncepte uebsajtesh
               <br />
-              <span className="g">Dhe pse funksionon.</span></>)}
+              <span className="g">dhe si funksionojnë.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>{" "}
             <span

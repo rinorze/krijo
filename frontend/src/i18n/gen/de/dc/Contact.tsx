@@ -70,7 +70,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Warum keine Anrufe?",
-          a: "Weil schriftlich nichts verloren geht. Jede Anfrage, jeder Preis und jede Frist bleibt im Chat, und Sie antworten, wenn Sie Zeit haben, ohne Termin.",
+          a: "Jede Anfrage, jeder Preis und jede Frist bleiben im Chat nachlesbar. Sie antworten, wann Sie Zeit haben, ohne vorher einen Termin zu vereinbaren.",
         },
         {
           q: "Was sollte ich vorbereiten?",
@@ -193,8 +193,8 @@ export default function Contact(props: any) {
                 Was als Nächstes passiert
 </span>{" "}
               <h2 className="h2">
-                {"Drei Schritte. "}
-                <span className="g">Keine Überraschungen.</span>
+                {"Drei Schritte "}
+                <span className="g">bis zu Ihrem schriftlichen Angebot.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
