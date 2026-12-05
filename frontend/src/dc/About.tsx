@@ -29,7 +29,7 @@ export class Logic extends DCLogic {
         {
           n: "02",
           h: "Një person, nga fillimi në fund",
-          p: "I shkruani gjithmonë atij që e ndërton projektin tuaj. Pa ndërmjetës dhe pa kalim nga dora në dorë.",
+          p: "Nga fillimi deri në fund i shkruani personit që e ndërton projektin tuaj.",
         },
         { n: "03", h: "Ju jeni pronari", p: "Domain-i, kodi, përmbajtja dhe llogaritë janë në emrin tuaj. Mund të largoheni kur të doni." },
         { n: "04", h: "Nuk premtojmë pa matur", p: "Nuk themi “do t’i dyfishoni shitjet”. Vendosim synime bashkë dhe i matim pas 90 ditësh." },
@@ -76,9 +76,9 @@ export default function About(props: any) {
               <span style={{ color: "#111318" }}>Rreth nesh</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Studio e vogël.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Pse e mbajmë
               <br />
-              <span className="g">Me qëllim.</span></>)}
+              <span className="g">studion të vogël.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
@@ -101,15 +101,13 @@ export default function About(props: any) {
                   një faqe që dikush e bëri para pesë vjetësh dhe që askush nuk di si ta ndryshojë.
                 </p>{" "}
                 <p>
-                  Në të dy rastet, klientët i gjejnë në Instagram, i pyesin në WhatsApp dhe presin. Shpesh presin deri të nesërmen.
+                  Në të dyja rastet, klientët i gjejnë bizneset në Instagram dhe u shkruajnë në WhatsApp. Përgjigjja shpesh vjen të nesërmen.
                 </p>{" "}
                 <p>
-                  E nisëm Krijo Studio për ta zgjidhur këtë në mënyrë të thjeshtë: faqe të shpejta që gjenden në Google, rezervime që
-                  punojnë natën dhe një asistent që përgjigjet kur ju flini. Me çmim fiks, të shkruar që në ditën e parë.
+                  Për këto biznese e nisëm Krijo Studio. Ndërtojmë faqe të shpejta që gjenden në Google. Klientët mund të rezervojnë edhe natën, kur pyetjeve u përgjigjet asistenti. Çmimin fiks jua japim me shkrim që ditën e parë.
                 </p>{" "}
                 <p>
-                  Jemi të vegjël me qëllim. Kështu personi që ju shkruan në fillim është i njëjti që e ndërton projektin, dhe i njëjti që ju
-                  përgjigjet kur diçka nuk shkon.
+                  E mbajmë studion të vogël që nga mesazhi i parë të keni kontakt me personin që ndërton projektin tuaj. Po atij personi i shkruani edhe kur diçka nuk shkon.
                 </p>
               </div>{" "}
               <div
@@ -137,7 +135,7 @@ export default function About(props: any) {
               </span>{" "}
               <h2 className="h2">
                 {"Gjashtë rregulla "}
-                <span className="g">që nuk i thyejmë.</span>
+                <span className="g">për punën me klientët.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
@@ -164,7 +162,7 @@ export default function About(props: any) {
                 {"Ku qëndrojmë "}
                 <span className="g">ne, krahasuar me të tjerët.</span>
               </h2>{" "}
-              <p className="p">Agjencitë e mëdha dhe freelancer-ët kanë vendin e tyre. Ja si ndryshojmë, pa fjalë të mëdha.</p>
+              <p className="p">Krahasoni çmimet, afatet dhe me kë punoni kur zgjidhni studion tonë, një agjenci të madhe ose një freelancer.</p>
             </div>{" "}
             <div style={{ overflowX: "auto", border: "1px solid #E6E8EC", borderRadius: "14px" }}>
               <table className="tbl cmp" style={{ minWidth: "760px" }}>

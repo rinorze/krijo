@@ -188,7 +188,7 @@ export default function Case(props: any) {
             <h1 className="h1" style={{ maxWidth: "1000px" }}>
 {ed("h") ? (<HeroTitle text={t("h")} />) : (<>Vita Dental.
 <br />
-              <span className="g">Weniger Anrufe, mehr Patienten.</span></>)}
+              <span className="g">Unser Ziel sind weniger Anrufe und mehr Patienten.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "660px" }}>{t("sub")}</p>{" "}
             <div className="rule facts4" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginTop: "14px" }}>
@@ -358,7 +358,7 @@ export default function Case(props: any) {
                               Ein gesundes Lächeln, ohne Wartezeit.
 </span>{" "}
                             <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5B6B6A" }}>
-                              Online buchen in unter 30 Sekunden. Öffentliche Preise, ohne Überraschungen. Wir sprechen Albanisch, Englisch und Deutsch.
+                              Buchen Sie online in 30 Sekunden. Die Preise finden Sie auf unserer Website. Wir sprechen Albanisch, Englisch und Deutsch.
 </span>{" "}
                             <span style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
@@ -740,7 +740,7 @@ export default function Case(props: any) {
 </span>{" "}
               <h2 className="h2">
                 {"Drei Entscheidungen, "}
-                <span className="g">die den Unterschied machen.</span>
+                <span className="g">zur Gestaltung der Praxiswebsite.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

@@ -45,11 +45,11 @@ export class Logic extends DCLogic {
         quote: "Kërko ofertë për uebsajt",
         packsT: "Paketat për uebsajt",
         who: "Për çdo biznes lokal",
-        title: "Uebsajt që sjell kërkesa, jo vetëm vizita",
-        d: "Dizajn i personalizuar, tekst që shet dhe gjithçka e lidhur me Google, WhatsApp dhe rezervimet. I shpejtë në telefon, ku janë shumica e klientëve.",
+        title: "Uebsajt që ju sjell kërkesa nga klientët",
+        d: "E dizajnojmë uebsajtin sipas biznesit tuaj, shkruajmë tekstet e shitjes dhe e lidhim me Google, WhatsApp dhe rezervimet. Faqja hapet shpejt në telefon, ku ju kërkojnë shumica e klientëve.",
         inc: [
           "Dizajn i personalizuar, jo shabllon",
-          "Tekst që shet, i shkruar nga ne",
+          "Tekstet e shitjes i shkruajmë ne",
           "Google Maps dhe SEO bazë",
           "Formular, WhatsApp dhe Viber",
           "Ndërtuar për ngarkim të shpejtë në telefon",
@@ -332,7 +332,7 @@ export class Logic extends DCLogic {
           "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
         ],
         ["Statistika pa cookies", "Shihni vizitat pa banera të bezdisshëm për klientët.", "M4 20V10M10 20V4M16 20v-7M22 20H2"],
-        ["Domeni në emrin tuaj", "Ju jeni pronari. Gjithmonë, edhe nëse largoheni.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
+        ["Domeni në emrin tuaj", "Domeni mbetet i juaji edhe nëse largoheni.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
         ["Udhëzues me video", "Video të shkurtra që tregojnë si t’i ndryshoni tekstet dhe fotot vetë.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
       ].map(([n, d, i]) => ({ n, d, i })),
       care: C.map(([n, m, d, f, hot]) => ({
@@ -352,7 +352,7 @@ export class Logic extends DCLogic {
         ["Rezervime online", "Kalendar me orare të lira, konfirmim dhe kujtesë.", eur(PR.addons.booking)],
         ["Blog", "Struktura, kategoritë dhe 2 artikujt e parë.", eur(PR.addons.blog)],
         ["Fotografi profesionale", "Gjysmë dite fotografimi në Prishtinë, 30 foto të përpunuara.", eur(PR.addons.photo)],
-        ["Tekst profesional", "Tekst që shet, për faqet që nuk i keni gati.", eur(PR.addons.copyPerPage) + " / faqe"],
+        ["Tekst profesional", "I shkruajmë ne tekstet e shitjes për faqet ku ju mungojnë.", eur(PR.addons.copyPerPage) + " / faqe"],
         ["Migrim nga uebsajti i vjetër", "Kalojmë përmbajtjen dhe ridrejtojmë adresat e vjetra, që të humbni sa më pak nga Google.", eur(PR.addons.migration)],
         ["Email profesional", "Konfigurim i emri@biznesi.com për ekipin tuaj.", eur(PR.addons.email)],
       ].map(([n, d, p]) => ({ n, d, p })),
@@ -524,8 +524,8 @@ export default function Services(props: any) {
               <span style={{ color: "#111318" }}>Shërbimet</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Gjashtë shërbime. "}
-              <span className="g">Një studio që i lidh të gjitha.</span></>)}
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Gjashtë shërbime "}
+              <span className="g">nga një studio.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -546,8 +546,8 @@ export default function Services(props: any) {
                 Në çdo projekt
               </span>
               <h2 className="h2">
-                {"Bazat që nuk paguhen veç. "}
-                <span className="g">Pa yll të vogël.</span>
+                {"Çfarë përfshihet "}
+                <span className="g">në çdo projekt.</span>
               </h2>
             </div>{" "}
             <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
@@ -579,8 +579,8 @@ export default function Services(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Mirëmbajtja</span>{" "}
               <h2 className="h2" style={{ maxWidth: "760px" }}>
-                {"Pas lansimit nuk mbeteni vetëm. "}
-                <span className="g">Ne kujdesemi për gjithçka.</span>
+                {"Mirëmbajtja e uebfaqes "}
+                <span className="g">pas lansimit.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

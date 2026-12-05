@@ -44,7 +44,7 @@ export class Logic extends DCLogic {
       {
         k: "Start", // the plan as /kontakt reads it, the same in every language
         n: "Start",
-        d: "Prezencë e pastër online për bizneset e vogla, shpejt.",
+        d: "Për biznese të vogla që duan të dalin shpejt online.",
         p: PR.web.start.eur,
         note: "Pagesë një herë · gati për rreth 7 ditë",
         cta: "Zgjidh Start",
@@ -205,7 +205,7 @@ export class Logic extends DCLogic {
         },
         {
           h: "Marrëveshje me shkrim",
-          p: "Çmimi, afati dhe çfarë përfshihet shkruhen para se të fillojmë. Pa kosto të fshehura.",
+          p: "Para se të fillojmë, ju japim me shkrim çmimin e plotë, afatin dhe çfarë përfshihet.",
           i: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
         },
       ],
@@ -318,7 +318,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Pse nuk keni paketë " + fmt(99) + "?",
-          a: "Me atë buxhet merrni zakonisht një model të gatshëm pa strategji, tekst apo SEO. Paketa Start është më e vogla që e bëjmë si duhet: faqe e shpejtë, e gatshme për Google dhe me rrugë të qarta për t’ju kontaktuar.",
+          a: "Me atë buxhet zakonisht merrni një model të gatshëm pa strategji, tekst apo SEO. Start është paketa jonë më e vogël. Faqja hapet shpejt, është gati për Google dhe klientët e shohin lehtë si t’ju kontaktojnë.",
         },
         {
           q: "Çfarë kosto vjetore ka pas lansimit?",
@@ -392,9 +392,9 @@ export default function Pricing(props: any) {
                 <HeroTitle text={t("h")} />
               ) : (
                 <>
-                  Çmime të qarta.
+                  Çmimet e paketave
                   <br />
-                  <span className="g">Pa surpriza.</span>
+                  <span className="g">dhe të shtesave.</span>
                 </>
               )}
             </h1>{" "}
@@ -759,8 +759,8 @@ export default function Pricing(props: any) {
                 Krahasimi
               </span>{" "}
               <h2 className="h2">
-                {"Çfarë përfshin secila paketë. "}
-                <span className="g">Rresht për rresht.</span>
+                {"Krahasoni "}
+                <span className="g">çfarë përfshin secila paketë.</span>
               </h2>
             </div>{" "}
             <p className="xs swipe">Rrëshqitni tabelën anash për t’i parë të gjitha paketat.</p>

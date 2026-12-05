@@ -13,7 +13,7 @@ export function ToolGrid() {
           Die Tools, mit denen wir arbeiten
 </h2>
         <p className="tl-lead">
-          {TOOL_NAMES.length} Tools, passend zur Aufgabe ausgewählt. Sie müssen sie nicht kennen: Wir verbinden sie, bezahlen sie bei Bedarf und erklären sie in einfachen Worten.
+          {TOOL_NAMES.length} Tools, aus denen wir je nach Projekt auswählen. Wir verbinden sie, übernehmen anfallende Kosten und erklären Ihnen in einfachen Worten, wie sie funktionieren.
 </p>
       </div>
       <div className="tl-grid">

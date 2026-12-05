@@ -74,7 +74,7 @@ const CHOICES: Choice[] = [
     id: "budget",
     kicker: "Buxheti",
     q: "Sa planifikoni të investoni?",
-    sub: "Një shifër e përafërt për ndërtimin dhe nisjen. Na ndihmon t’ju propozojmë diçka që funksionon vërtet.",
+    sub: "Mjafton një shumë e përafërt për ndërtimin dhe lansimin e faqes. Kështu mund t’ju propozojmë diçka brenda buxhetit tuaj.",
     options: ["Nën €300", "€300–600", "€600–1.200", "Mbi €1.200", "Nuk e di ende"],
   },
   {

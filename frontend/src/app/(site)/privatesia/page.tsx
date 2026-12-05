@@ -17,7 +17,7 @@ export default async function Page() {
     <LegalPage
       crumb="Privatësia"
       title="Privatësia"
-      lead="Mbledhim vetëm atë që na duhet për t’ju përgjigjur dhe për të punuar bashkë. Këtu shkruhet çfarë, pse, sa kohë dhe si e kërkoni fshirjen."
+      lead="Mbledhim vetëm të dhënat që na duhen për t’ju përgjigjur dhe për të punuar bashkë. Mund të kërkoni fshirjen e tyre."
     >
       <section>
         <h2>Kush i përpunon të dhënat</h2>

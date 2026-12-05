@@ -113,7 +113,7 @@ export class Logic extends DCLogic {
         c: "#15803D",
         c2: "#86D19E",
         tint: "#ECF7EF",
-        hl: "Train with a plan, not with luck.",
+        hl: "Train with a plan.",
         sub: "Class timetable, online membership and our trainers.",
         btn: "Try for free",
         d: "Memberships, timetables and a WhatsApp chatbot",
@@ -175,9 +175,9 @@ export default function Work(props: any) {
               <span style={{ color: "#111318" }}>Work</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "940px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Work you can see.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Website concepts
 <br />
-              <span className="g">And why it works.</span></>)}
+              <span className="g">and why they work.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>{" "}
             <span

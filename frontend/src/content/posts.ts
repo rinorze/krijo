@@ -20,7 +20,7 @@ export const POSTS: PostData[] = [
     k: "seo",
     t: "Google Business Profile: si ta hapni dhe ta plotësoni siç duhet",
     seo: "Si ta hapni dhe plotësoni Google Business Profile",
-    x: "Profili falas që shfaqet në Google Maps. Hap pas hapi, me gjërat që zakonisht harrohen.",
+    x: "Si ta hapni profilin falas në Google Maps dhe ta plotësoni hap pas hapi, edhe me hollësitë që harrohen shpesh.",
     min: 6,
     date: "2026-11-24",
     g: "G",
@@ -28,7 +28,7 @@ export const POSTS: PostData[] = [
       {
         p: [
           "Kur dikush shkruan në Google “dentist Prishtinë” ose “restorant afër meje”, rezultatet e para janë zakonisht harta me tre biznese. Ato vijnë nga Google Business Profile, një profil falas që e menaxhoni vetë.",
-          "Shumë biznese në Kosovë e kanë profilin, por gjysmë të plotësuar: pa orar, pa foto, me numër të vjetër. Ja si ta plotësoni, hap pas hapi.",
+          "Shumë biznese në Kosovë e kanë profilin gjysmë të plotësuar. Mungojnë orari e fotot, ose numri i telefonit është i vjetër.",
         ],
       },
       {
@@ -81,7 +81,7 @@ export const POSTS: PostData[] = [
       {
         h: "Sa kohë duhet?",
         p: [
-          "Hapja dhe plotësimi marrin një deri në dy orë, plus verifikimin që mund të zgjasë disa ditë. Rezultati nuk vjen brenda natës, por profili i plotë është baza për çdo gjë tjetër që bëni në Google. Nëse nuk keni kohë, e rregullojmë ne si shërbim më vete.",
+          "Për ta hapur dhe plotësuar profilin ju duhen një deri në dy orë. Verifikimi mund të zgjasë edhe disa ditë. Rezultatet kërkojnë kohë. Plotësojeni profilin para se të merreni me pjesën tjetër të punës në Google. Nëse nuk keni kohë, e rregullojmë ne si shërbim më vete.",
         ],
       },
     ],
@@ -90,7 +90,7 @@ export const POSTS: PostData[] = [
     slug: "cfare-duhet-te-kete-faqja-e-restorantit",
     k: "web",
     t: "7 gjëra që duhet të ketë faqja e një restoranti",
-    x: "Menyja, orari, rruga dhe një mënyrë e shpejtë për të rezervuar. Çfarë kërkojnë mysafirët para se të vijnë.",
+    x: "Para se të vijnë, mysafirët duan të shohin menynë, të kontrollojnë orarin, të gjejnë rrugën dhe të rezervojnë shpejt.",
     min: 5,
     date: "2026-11-20",
     g: "7",
@@ -133,7 +133,7 @@ export const POSTS: PostData[] = [
       {
         h: "6. Shqip dhe anglisht",
         p: [
-          "Në verë dhe në festa, shumë mysafirë vijnë nga diaspora ose janë turistë. Një version në anglisht (dhe në gjermanisht, nëse keni shumë mysafirë nga Gjermania dhe Zvicra) është punë e vogël që sjell shumë.",
+          "Në verë dhe në festa, shumë mysafirë vijnë nga diaspora ose janë turistë. Duhet pak punë për ta përkthyer faqen në anglisht dhe kështu mund ta lexojnë edhe mysafirët që nuk dinë shqip. Nëse keni shumë mysafirë nga Gjermania dhe Zvicra, shtoni edhe gjermanishten.",
         ],
       },
       {
@@ -181,7 +181,7 @@ export const POSTS: PostData[] = [
       {
         h: "Vendimet",
         ul: [
-          "Kush e jep miratimin përfundimtar. Një person, jo një grup.",
+          "Caktoni një person për miratimin përfundimtar.",
           "Çfarë duhet të bëjë vizitori në faqe: të telefonojë, të shkruajë në WhatsApp, të rezervojë apo të blejë.",
           "Dy ose tre faqe që ju pëlqejnë, dhe pse.",
         ],
@@ -189,7 +189,7 @@ export const POSTS: PostData[] = [
       {
         h: "Nëse nuk i keni të gjitha",
         p: [
-          "S'ka problem. Na dërgoni çfarë keni dhe ne e plotësojmë pjesën tjetër: shkruajmë tekstet nga një bisedë e shkurtër me shkrim, rregullojmë fotot ose propozojmë foto të reja. Rëndësi ka që ta dimë që në fillim, jo në javën e fundit.",
+          "Na dërgoni që në fillim materialet që keni dhe na tregoni çfarë mungon. Pjesën tjetër e plotësojmë ne. Mund t’i shkruajmë tekstet pas një bisede të shkurtër me mesazhe, t’i rregullojmë fotot ose të propozojmë foto të reja.",
         ],
       },
     ],
@@ -198,7 +198,7 @@ export const POSTS: PostData[] = [
     slug: "chatbot-ai-kur-ia-vlen",
     k: "ai",
     t: "Chatbot AI për biznesin tuaj: kur ia vlen dhe kur jo",
-    x: "Një asistent që përgjigjet natën në WhatsApp është i dobishëm. Por jo për çdo biznes. Si ta vendosni.",
+    x: "A ia vlen për biznesin tuaj një asistent që u përgjigjet klientëve natën në WhatsApp?",
     min: 5,
     date: "2026-11-06",
     g: "AI",
@@ -228,7 +228,7 @@ export const POSTS: PostData[] = [
       {
         h: "Çfarë duhet të bëjë një chatbot i mirë",
         p: [
-          "Të përgjigjet vetëm nga informacioni juaj, jo të shpikë. Të thotë “nuk e di, po ju lidh me një person” kur nuk është i sigurt. Dhe t'jua kalojë bisedën juve me një klik, me gjithë historinë, që klienti të mos e përsërisë.",
+          "Chatbot-i duhet të përgjigjet vetëm me informacionin që i jepni. Kur nuk është i sigurt, duhet të thotë “nuk e di, po ju lidh me një person”. Duhet t’jua kalojë bisedën me një klik, bashkë me mesazhet e mëparshme, që klienti të mos ketë nevojë t’jua shpjegojë gjithçka përsëri.",
         ],
         tip: "Provojeni vetë: chatbot-i në këndin e kësaj faqeje funksionon pikërisht kështu.",
       },

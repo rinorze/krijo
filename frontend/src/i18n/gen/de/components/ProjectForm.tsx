@@ -75,7 +75,7 @@ const CHOICES: Choice[] = [
     id: "budget",
     kicker: "Budget",
     q: "Wie viel möchten Sie investieren?",
-    sub: "Ein ungefährer Betrag für Aufbau und Start. So können wir etwas vorschlagen, das wirklich funktioniert.",
+    sub: "Eine grobe Angabe für die Erstellung und den Start der Website reicht. So können wir Ihnen etwas vorschlagen, das zu Ihrem Budget passt.",
     options: ["Unter 300 €", "€300–600", "€600–1.200", "Über 1.200 €", "Weiß ich noch nicht"],
   },
   {

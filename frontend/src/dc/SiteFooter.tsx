@@ -169,7 +169,7 @@ export default function SiteFooter(props: any) {
                   <Wordmark height={20} />
                 </A>{" "}
                 <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#5B6270", maxWidth: "300px" }}>
-                  Uebsajte, logo, rebrandim dhe AI për bizneset e vogla. Nga Vushtrria.
+                  Nga Vushtrria ndërtojmë uebsajte, dizajnojmë logo dhe punojmë me rebrandim e AI për bizneset e vogla.
                 </span>
                 {on($v.notJoined) && (
                   <>

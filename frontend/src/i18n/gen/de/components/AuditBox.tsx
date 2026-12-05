@@ -250,7 +250,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google hat diesmal nicht geantwortet.</b>
                 <span>
-                  Das passiert, wenn die Seite Prüfungen blockiert oder Google ausgelastet ist. Kein Problem: Im vollständigen Audit messen wir selbst.
+                  Das kommt vor, wenn die Website die Prüfung blockiert oder zu viele Anfragen bei Google eingehen. Beim vollständigen Audit messen wir die Geschwindigkeit selbst.
 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Erneut versuchen
