@@ -301,6 +301,58 @@ def patch_lead(lead_id: int, body: LeadPatch, request: Request, admin: AdminUser
     return _detail(db, lead)
 
 
+class ImportRow(BaseModel):
+    business: str = Field(default="", max_length=160)
+    contact_name: str = Field(default="", max_length=120)
+    email: str = Field(default="", max_length=254)
+    phone: str = Field(default="", max_length=40)
+    city: str = Field(default="", max_length=80)
+    country: str = Field(default="", max_length=2)
+    service: str = Field(default="", max_length=120)
+    website: str = Field(default="", max_length=300)
+    value_eur: int = Field(default=0, ge=0, le=1_000_000)
+    notes: str = Field(default="", max_length=4000)
+
+
+class ImportIn(BaseModel):
+    rows: list[ImportRow] = Field(max_length=500)
+    source: str = Field(default="Research", max_length=40)
+    outreach: bool = True  # researched leads: we would be the ones writing first
+
+
+@router.post("/leads/import")
+def import_leads(body: ImportIn, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    """Add researched leads in bulk (a CSV read in the browser). Skips rows with no name, businesses on the
+    do-not-contact list, and anything that matches an existing lead by email or business name."""
+    listed = stoplist.keys(db)
+    emails = {e.casefold() for e in db.scalars(select(Lead.email).where(Lead.email != "")) if e}
+    names = {stoplist.key(b) for b in db.scalars(select(Lead.business).where(Lead.business != "")) if b}
+    added, skipped = 0, []
+    for row in body.rows:
+        label = row.business.strip() or row.contact_name.strip()
+        if not label:
+            skipped.append({"business": "", "reason": "No business or contact name"})
+            continue
+        k, mail = stoplist.key(row.business), row.email.strip().casefold()
+        if k and k in listed:
+            skipped.append({"business": label, "reason": "On the do-not-contact list"})
+            continue
+        if (mail and mail in emails) or (k and k in names):
+            skipped.append({"business": label, "reason": "Already a lead"})
+            continue
+        data = row.model_dump()
+        data["email"], data["country"] = row.email.strip(), row.country.upper()
+        lead = Lead(kind="manual", source=body.source, outreach=body.outreach, stage="new", **data)
+        lead.activity.append(LeadActivity(text=f"Imported from a list ({body.source})"))
+        db.add(lead)
+        emails.add(mail)
+        names.add(k)
+        added += 1
+    audit(db, _actor(admin), "lead.import", f"Imported {added} leads ({body.source}), skipped {len(skipped)}", ip=client_ip(request))
+    db.commit()
+    return {"added": added, "skipped": skipped}
+
+
 class MergeIn(BaseModel):
     from_id: int
 

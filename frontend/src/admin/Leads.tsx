@@ -70,7 +70,7 @@ const COUNTRY_NAME: Record<string, string> = Object.fromEntries(COUNTRIES);
 // Questions from the /kontakt step form are stored in Albanian; show them in English here.
 const ANSWER_LABEL: Record<string, string> = { "Lloji i biznesit": "Business type", "Klientët sot": "Customers come from", "Pengesa kryesore": "Main problem" };
 
-const SOURCES = ["Unknown", "Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Viber", "Google", "LinkedIn", "Referral", "Phone", "Other"];
+const SOURCES = ["Unknown", "Research", "Website form", "Audit form", "Price estimate", "Site chat", "Instagram", "Facebook", "TikTok", "WhatsApp", "Viber", "Google", "LinkedIn", "Referral", "Phone", "Other"];
 const EDITABLE = ["business", "contact_name", "email", "phone", "city", "country", "service", "value_eur", "source", "notes"] as const;
 type Form = Record<(typeof EDITABLE)[number], string> & { outreach: boolean };
 
@@ -92,6 +92,7 @@ export default function Leads() {
   const [openId, setOpenId] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
   const [blockedOpen, setBlockedOpen] = useState(false);
+  const [importing, setImporting] = useState(false);
   useQueryChange("id", (v) => setOpenId(Number(v)));
   useQueryChange("new", () => setAdding(true));
 
@@ -115,6 +116,9 @@ export default function Leads() {
       <Head title="Leads" sub="From the website forms, price estimates, audits and leads you add by hand. Click a card to open it.">
         <button type="button" className="ad-btn sec" aria-expanded={blockedOpen} onClick={() => setBlockedOpen((v) => !v)}>
           Do-not-contact list
+        </button>
+        <button type="button" className="ad-btn sec" onClick={() => setImporting(true)}>
+          Import list
         </button>
         <button type="button" className="ad-btn" onClick={() => setAdding(true)}>
           + Add lead
@@ -198,6 +202,8 @@ export default function Leads() {
           />
         )}
       </div>
+
+      {importing && <ImportLeads onClose={() => setImporting(false)} onDone={() => list.reload()} />}
 
       {adding && (
         <AddLead
@@ -697,6 +703,180 @@ function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Lead)
           </button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+const IMPORT_COLS = [
+  "business",
+  "contact_name",
+  "email",
+  "phone",
+  "city",
+  "country",
+  "service",
+  "website",
+  "value_eur",
+  "notes",
+] as const;
+type ImportRow = Partial<Record<(typeof IMPORT_COLS)[number], string | number>>;
+
+/** Reads a CSV with a header row (comma or semicolon, quoted fields allowed). */
+function parseCsv(text: string): string[][] {
+  const first = text.split(/\r?\n/)[0];
+  const sep =
+    (first.match(/;/g)?.length ?? 0) > (first.match(/,/g)?.length ?? 0)
+      ? ";"
+      : ",";
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let quoted = false;
+  const endRow = () => {
+    row.push(cell);
+    cell = "";
+    if (row.some((x) => x.trim())) rows.push(row);
+    row = [];
+  };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === sep) {
+      row.push(cell);
+      cell = "";
+    } else if (c === "\n") endRow();
+    else if (c !== "\r") cell += c;
+  }
+  endRow();
+  return rows;
+}
+
+function toRows(text: string): { rows: ImportRow[]; unknown: string[] } {
+  const [head = [], ...body] = parseCsv(text.replace(/^﻿/, ""));
+  const cols = head.map((h) => h.trim().toLowerCase().replace(/\s+/g, "_"));
+  const unknown = cols.filter(
+    (c) => c && !(IMPORT_COLS as readonly string[]).includes(c),
+  );
+  const rows = body.map((cells) => {
+    const r: ImportRow = {};
+    cols.forEach((c, i) => {
+      const v = (cells[i] ?? "").trim();
+      if (!v || !(IMPORT_COLS as readonly string[]).includes(c)) return;
+      r[c as keyof ImportRow] = c === "value_eur" ? Number(v) || 0 : v;
+    });
+    return r;
+  });
+  return { rows, unknown };
+}
+
+/** Bulk-add researched businesses. They are marked "we wrote first", so the stop list and 3-month clean-up apply. */
+function ImportLeads({
+  onClose,
+  onDone,
+}: {
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const [parsed, setParsed] = useState<{
+    rows: ImportRow[];
+    unknown: string[];
+    file: string;
+  } | null>(null);
+  const [result, setResult] = useState<{
+    added: number;
+    skipped: { business: string; reason: string }[];
+  } | null>(null);
+  const act = useAction();
+  return (
+    <Modal title="Import a list of leads" onClose={onClose}>
+      <div className="ad-form">
+        <p className="ad-small ad-muted" style={{ margin: 0 }}>
+          A CSV file with a header row. Columns it reads:{" "}
+          {IMPORT_COLS.join(", ")}. Up to 500 rows. Rows already in Leads (same
+          email or business) and businesses on the do-not-contact list are
+          skipped. Imported leads are marked &quot;we wrote first&quot;.
+        </p>
+        {!result && (
+          <label className="ad-field">
+            <span>CSV file</span>
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                setParsed({ ...toRows(await file.text()), file: file.name });
+              }}
+            />
+          </label>
+        )}
+        {parsed && !result && (
+          <p className="ad-small" style={{ margin: 0 }}>
+            {parsed.file}: {parsed.rows.length} rows
+            {parsed.rows.length > 500
+              ? " (too many: split the file, 500 at a time)"
+              : ""}
+            .
+            {parsed.unknown.length > 0 && (
+              <> Ignored columns: {parsed.unknown.join(", ")}.</>
+            )}
+          </p>
+        )}
+        {result && (
+          <div
+            className="ad-small"
+            style={{ display: "flex", flexDirection: "column", gap: 4 }}
+          >
+            <b>
+              Added {result.added} · skipped {result.skipped.length}
+            </b>
+            {result.skipped.slice(0, 50).map((s, i) => (
+              <span key={i} className="ad-muted">
+                {s.business || "(no name)"}: {s.reason}
+              </span>
+            ))}
+          </div>
+        )}
+        <Err>{act.err}</Err>
+        <div className="ad-actions">
+          {!result && (
+            <button
+              type="button"
+              className="ad-btn"
+              disabled={
+                act.busy || !parsed?.rows.length || parsed.rows.length > 500
+              }
+              onClick={async () => {
+                const r = await act.run(() =>
+                  adminApi<{
+                    added: number;
+                    skipped: { business: string; reason: string }[];
+                  }>("/api/admin/leads/import", {
+                    body: { rows: parsed!.rows, source: "Research" },
+                  }),
+                );
+                if (r) {
+                  setResult(r);
+                  onDone();
+                }
+              }}
+            >
+              {act.busy
+                ? "Importing…"
+                : `Import ${parsed?.rows.length ?? 0} leads`}
+            </button>
+          )}
+          <button type="button" className="ad-btn sec" onClick={onClose}>
+            {result ? "Close" : "Cancel"}
+          </button>
+        </div>
+      </div>
     </Modal>
   );
 }
