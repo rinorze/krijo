@@ -9,9 +9,9 @@ import { getContent } from "@/lib/site-data";
 export const DEFAULTS_BY_LANG: Record<Lang, Record<PageId, PageCopy>> = { sq: DEFAULTS, en: DEFAULTS_EN, de: DEFAULTS_DE };
 
 const SHARE_ALT: Record<Lang, string> = {
-  sq: "Krijo Studio: uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut",
-  en: "Krijo Studio: websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia",
-  de: "Krijo Studio: Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien",
+  sq: "Krijo Studio: uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë",
+  en: "Krijo Studio: websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo",
+  de: "Krijo Studio: Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo",
 };
 
 // A page's own openGraph/twitter replaces the root layout's whole object, including the image from

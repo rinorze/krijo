@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Kpi, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryChange } from "@/components/admin/ui";
 import { date, dayKey, eur, money, waHref } from "@/lib/fmt";
+import Jobs from "./Jobs";
 import { CLIENT_STATUS, COUNTRY_NAME, type Client, type ClientStatus } from "./types";
 
 type Form = {
@@ -237,6 +238,9 @@ function ClientPanel({ id, onClose, onChange }: { id: number; onClose: () => voi
           Client portal
         </a>
       </div>
+
+      {/* There's no Macedonian text, so those clients get English. */}
+      <Jobs owner={{ client_id: c.id }} language={c.language === "mk" ? "en" : c.language} />
 
       <div className="ad-sep">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

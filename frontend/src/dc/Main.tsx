@@ -100,7 +100,7 @@ export class Logic extends DCLogic {
         hl: "Buzëqeshje e shëndetshme, pa pritje",
         btn: "Rezervo termin",
         t: "Pacientët duan çmime të qarta dhe një mënyrë për të rezervuar pa telefonuar. AI u përgjigjet natën.",
-        f: ["Çmimorja e qartë", "Rezervime me kujtesë SMS", "AI për pyetjet e shpeshta", "Profili në Google Maps"],
+        f: ["Çmimorja e qartë", "Rezervime me kujtesë me email", "AI për pyetjet e shpeshta", "Profili në Google Maps"],
         rows: [
           ["Çmimorja", "Kontroll €15 · Pastrim €30"],
           ["Rezervo termin", "Nesër, 10:00"],
@@ -145,7 +145,7 @@ export class Logic extends DCLogic {
         brand: "Moda Store",
         hl: "Koleksioni i ri i vjeshtës",
         btn: "Bli tani",
-        t: "Shitje 24 orë, me pagesë në dorë ose me kartelë, dhe dërgesa në të tre vendet.",
+        t: "Shitje 24 orë, me pagesë në dorë ose me kartelë, dhe dërgesa me postë.",
         f: ["Katalog me filtra", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK", "Stoku i lidhur me arkën"],
         rows: [
           ["Produktet", "120 artikuj"],
@@ -168,12 +168,12 @@ export class Logic extends DCLogic {
         brand: "Studio Ela",
         hl: "Flokë, thonj dhe grim, me termin online",
         btn: "Zgjidh termin",
-        t: "Klientet rezervojnë në Instagram në mesnatë. Le ta bëjë faqja punën, me kujtesë që zvogëlon mosardhjet.",
-        f: ["Rezervim sipas stilistes", "Kujtesë SMS 24 orë para", "Galeria para dhe pas", "Lidhje me Instagram"],
+        t: "Klientet ju shkruajnë në Instagram për të rezervuar edhe në mesnatë. Në uebfaqe mund ta rezervojnë vetë terminin. Kujtesat ndihmojnë që më pak kliente të mungojnë.",
+        f: ["Rezervim sipas stilistes", "Kujtesë me email 24 orë para", "Galeria para dhe pas", "Lidhje me Instagram"],
         rows: [
           ["Shërbimet", "28 me çmim"],
           ["Stilistja", "Zgjidhni vetë"],
-          ["Kujtesë", "SMS 24 orë para"],
+          ["Kujtesë", "Me email 24 orë para"],
           ["Galeria", "Para dhe pas"],
         ],
         pk: "Biznes",
@@ -231,7 +231,7 @@ export class Logic extends DCLogic {
         ["11:00", "F. Gashi · Mbushje", "Tani", "#2458B3"],
         ["14:30", "E lirë", "Hapur", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
-      bookOpts: ["Kujtesë me SMS 24 orë para", "Konfirmim në WhatsApp"],
+      bookOpts: ["Kujtesë me email 24 orë para", "Konfirmim në WhatsApp"],
       convos: [
         ["B", "Besa M.", "22:47", "U rezervua nesër në 10:00 ✓", "#1F9D61", true],
         ["A", "Arben K.", "21:15", "A punoni të shtunën?", "#386BE5", false],
@@ -273,7 +273,7 @@ export class Logic extends DCLogic {
       services: [
         {
           t: "Uebsajt",
-          d: "Faqe e shpejtë që lexohet mirë në telefon, me tekst që shet dhe Google të lidhur që në ditën e parë.",
+          d: "Faqja hapet shpejt dhe lexohet lehtë në telefon. Përfshin tekste shitjeje dhe lidhet me Google që ditën e parë.",
           p: "nga " + eur(PR.web.start.eur),
           w: "7–14 ditë",
           h: "/sherbimet",
@@ -281,7 +281,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Dyqan online",
-          d: "Produkte, pagesë me kartelë ose në dorë, dërgesa në Kosovë, Shqipëri dhe Maqedoni.",
+          d: "Produkte, pagesë me kartelë ose në dorë, dërgesa me postë.",
           p: "nga " + eur(PR.web.dyqan.eur),
           w: "21 ditë",
           h: "/sherbimet",
@@ -365,7 +365,7 @@ export class Logic extends DCLogic {
           d: "Për bizneset që duan kërkesa dhe rezervime çdo javë.",
           p: eur(PR.web.biznes.eur),
           u: "njëherësh",
-          f: ["Deri në 10 faqe, 2 gjuhë", "Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekst që shet, nga ne"],
+          f: ["Deri në 10 faqe, 2 gjuhë", "Gati në 14 ditë", "Rezervime ose kërkesa online", "Tekste shitjeje nga ne"],
           cta: "Zgjidh Biznes",
           cls: "",
           bg: "#F5F8FF",
@@ -374,7 +374,7 @@ export class Logic extends DCLogic {
         },
         {
           n: "Dyqan",
-          d: "Për ata që shesin produkte në të tre vendet.",
+          d: "Për ata që shesin produkte online.",
           p: eur(PR.web.dyqan.eur),
           u: "njëherësh",
           f: ["50 produkte të ngarkuara nga ne", "Gati në 21 ditë", "Pagesë me kartelë ose në dorë", "Dërgesa KS · AL · MK"],
@@ -399,10 +399,6 @@ export class Logic extends DCLogic {
           "Ju. Domeni regjistrohet në emrin tuaj dhe ju japim qasje të plotë. Nëse largoheni, gjithçka mbetet e juaja.",
         ],
         ["Si paguhet?", "50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë."],
-        [
-          "A punoni me biznese në Shqipëri dhe Maqedoni?",
-          "Po. Punojmë online, me mesazhe, dhe çmimet mund t’i shihni në euro, lek ose denarë. Faqen e shkruajmë në shqip dhe anglisht; për maqedonisht na pyesni para ofertës.",
-        ],
         [
           "Çka ndodh pas lansimit?",
           "30 deri 90 ditë mbështetje falas, sipas paketës. Pastaj mund të zgjidhni një plan mirëmbajtjeje nga " + eur(PR.care.baza) + " në muaj, ose ta menaxhoni vetë.",
@@ -507,7 +503,7 @@ export default function Main(props: any) {
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />{" "}
-                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#6E7580" }}>
+                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#5B6270" }}>
                     <svg
                       width="11"
                       height="11"
@@ -580,7 +576,7 @@ export default function Main(props: any) {
                               Buzëqeshje e shëndetshme, pa pritje.
                             </b>{" "}
                             <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
-                              Rezervoni online në 30 sekonda. Konfirmim me SMS dhe WhatsApp, çmimet të shkruara para se të vini.
+                              Rezervoni online në 30 sekonda. Konfirmim me email dhe WhatsApp, çmimet të shkruara para se të vini.
                             </span>{" "}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
@@ -693,7 +689,7 @@ export default function Main(props: any) {
                                 background: "#F1F2F4",
                                 fontSize: "12px",
                                 fontWeight: "600",
-                                color: "#6E7580",
+                                color: "#5B6270",
                               }}
                             >
                               <span style={{ padding: "4px 10px" }}>Dita</span>
@@ -723,7 +719,7 @@ export default function Main(props: any) {
                             {($v.calRows ?? []).map((r: any, r$i: number) => (
                               <Fragment key={r$i}>
                                 <div className="demo-days demo-row" style={{ borderTop: "1px solid #EFF1F3" }}>
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9", paddingTop: "4px" }}>{r.t}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270", paddingTop: "4px" }}>{r.t}</span>
                                   {(r.c ?? []).map((c: any, c$i: number) => (
                                     <Fragment key={c$i}>
                                       <span style={{ padding: "3px", borderLeft: "1px solid #F4F5F7" }}>
@@ -767,7 +763,7 @@ export default function Main(props: any) {
                               Rezervim i ri · tani
                             </span>{" "}
                             <b style={{ fontSize: "14px" }}>Arta K. · Pastrim profesional</b>{" "}
-                            <span style={{ fontSize: "12px", color: "#6E7580" }}>E enjte 20 nëntor, 11:00 · nga uebsajti</span>
+                            <span style={{ fontSize: "12px", color: "#5B6270" }}>E enjte 20 nëntor, 11:00 · nga uebsajti</span>
                           </div>{" "}
                           <div className="demo-today">
                           <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D" }}>Sot</span>
@@ -862,12 +858,12 @@ export default function Main(props: any) {
                                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                                   <span style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
                                     <b style={{ fontWeight: "600" }}>{c.n}</b>
-                                    <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{c.t}</span>
+                                    <span style={{ fontSize: "11px", color: "#5B6270" }}>{c.t}</span>
                                   </span>
                                   <span
                                     style={{
                                       fontSize: "12px",
-                                      color: "#6E7580",
+                                      color: "#5B6270",
                                       whiteSpace: "nowrap",
                                       overflow: "hidden",
                                       textOverflow: "ellipsis",
@@ -919,7 +915,7 @@ export default function Main(props: any) {
                                   <span className="demo-msg" style={{ padding: "10px 13px", borderRadius: `${m.br}`, background: `${m.bg}`, color: `${m.fg}`, fontSize: "13px", lineHeight: "1.5", boxShadow: `${m.sh}` }}>
                                     {m.t}
                                   </span>{" "}
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{m.meta}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270" }}>{m.meta}</span>
                                 </div>
                               </Fragment>
                             ))}
@@ -1045,8 +1041,8 @@ export default function Main(props: any) {
                   Shërbimet
                 </span>
                 <h2 className="h2">
-                  {"Gjithçka që i duhet biznesit online. "}
-                  <span className="g">Një studio, një marrëveshje.</span>
+                  {"Gjashtë shërbime nga një studio, "}
+                  <span className="g">me një marrëveshje.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
@@ -1104,8 +1100,8 @@ export default function Main(props: any) {
                   Për biznesin tuaj
                 </span>{" "}
                 <h2 className="h2" style={{ marginBottom: "24px" }}>
-                  {"I ndërtuar për mënyrën si punoni. "}
-                  <span className="g">Jo një shabllon.</span>
+                  {"E dizajnojmë uebfaqen enkas "}
+                  <span className="g">për mënyrën si punoni.</span>
                 </h2>{" "}
                 <div>
                   {($v.inds ?? []).map((i: any, i$i: number) => (
@@ -1113,7 +1109,7 @@ export default function Main(props: any) {
                       <div>
                         <button className="acc" type="button" aria-expanded={i.exp} onClick={i.pick}>
                           {i.n}
-                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#9AA0A9" }}>{i.k}</span>
+                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#5B6270" }}>{i.k}</span>
                         </button>
                         {on(i.open) && (
                           <>
@@ -1247,7 +1243,7 @@ export default function Main(props: any) {
                             }}
                           >
                             <b style={{ fontWeight: "600" }}>{r.a}</b>
-                            <span style={{ color: "#6E7580", textAlign: "right" }}>{r.b}</span>
+                            <span style={{ color: "#5B6270", textAlign: "right" }}>{r.b}</span>
                           </div>
                         </Fragment>
                       ))}
@@ -1321,8 +1317,8 @@ export default function Main(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Çmimet</span>
               <h2 className="h2">
-                {"Çmime fikse. "}
-                <span className="g">Të publikuara, pa surpriza.</span>
+                {"Çmimet fikse "}
+                <span className="g">për secilën paketë.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

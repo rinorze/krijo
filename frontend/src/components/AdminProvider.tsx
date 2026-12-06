@@ -95,7 +95,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   if (!me) {
     return (
-      <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#FAFAFB", color: "#8A919C", fontSize: 14 }}>
+      <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#FAFAFB", color: "#5B6270", fontSize: 14 }}>
         Loading…
       </div>
     );

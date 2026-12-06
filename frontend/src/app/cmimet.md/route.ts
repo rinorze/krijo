@@ -9,8 +9,8 @@ export async function GET() {
   const n = (v: number) => v.toLocaleString("de-DE");
   const md = `# Krijo Studio: çmimet
 
-Studio e vogël në Vushtrri. Uebsajte, dyqane online, brend dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut.
-Çmimet janë fikse, në euro, pa TVSH. Punojmë vetëm me shkrim: WhatsApp, Viber, email ose formulari te ${SITE_URL}/kontakt. Pa thirrje.
+Studio e vogël në Vushtrri. Uebsajte, dyqane online, brend dhe asistentë AI për bizneset në Kosovë.
+Çmimet janë fikse, në euro. Punojmë vetëm me shkrim. Na shkruani në WhatsApp, Viber, me email ose përmes formularit te ${SITE_URL}/kontakt.
 
 ## Uebsajte (pagesë një herë)
 
@@ -58,10 +58,6 @@ Gati për rreth ${a.days} ditë, me 7 ditë testim nga ju. Bisedat mbi limitin: 
 - Rrjete sociale: ${eur(PR.social.monthly)} në muaj
 - Profili Google Business: ${eur(PR.google.start)}; SEO mujor: ${eur(PR.google.seoMonthly)} në muaj
 - Ndryshime jashtë mbështetjes: ${eur(PR.hourly)} në orë
-
-## TVSH
-
-Nëse aplikohet TVSH, shkruhet në ofertë para se ta pranoni.
 
 Më shumë: ${SITE_URL}/cmimet
 `;

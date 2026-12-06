@@ -101,7 +101,7 @@ export class Logic extends DCLogic {
         hl: "Ein gesundes Lächeln, ohne Wartezeit",
         btn: "Termin buchen",
         t: "Patienten wollen klare Preise und eine Möglichkeit, ohne Anruf zu buchen. Die KI antwortet nachts.",
-        f: ["Eine klare Preisliste", "Buchungen mit SMS-Erinnerung", "KI für häufige Fragen", "Google-Maps-Profil"],
+        f: ["Eine klare Preisliste", "Buchungen mit E-Mail-Erinnerung", "KI für häufige Fragen", "Google-Maps-Profil"],
         rows: [
           ["Preisliste", "Kontrolle 15 € · Reinigung 30 €"],
           ["Termin buchen", "Morgen, 10:00"],
@@ -146,7 +146,7 @@ export class Logic extends DCLogic {
         brand: "Moda Store",
         hl: "Die neue Herbstkollektion",
         btn: "Jetzt kaufen",
-        t: "Verkauf rund um die Uhr, mit Nachnahme oder Kartenzahlung und Lieferung in alle drei Länder.",
+        t: "Verkauf rund um die Uhr, Zahlung bar oder per Karte, Lieferung per Post.",
         f: ["Katalog mit Filtern", "Kartenzahlung oder Nachnahme", "Lieferung KS · AL · MK", "Lagerbestand mit der Kasse verbunden"],
         rows: [
           ["Produkte", "120 Artikel"],
@@ -169,12 +169,12 @@ export class Logic extends DCLogic {
         brand: "Studio Ela",
         hl: "Haare, Nägel und Make-up, online gebucht",
         btn: "Termin wählen",
-        t: "Kundinnen buchen um Mitternacht auf Instagram. Lassen Sie die Website die Arbeit machen, mit Erinnerungen, die Ausfälle reduzieren.",
-        f: ["Buchung nach Stylistin", "SMS-Erinnerung 24 Stunden vorher", "Vorher-nachher-Galerie", "Mit Instagram verbunden"],
+        t: "Kundinnen schreiben Ihnen selbst um Mitternacht auf Instagram, um einen Termin zu buchen. Auf Ihrer Website können sie selbst buchen. Erinnerungen helfen, Terminausfälle zu reduzieren.",
+        f: ["Buchung nach Stylistin", "E-Mail-Erinnerung 24 Stunden vorher", "Vorher-nachher-Galerie", "Mit Instagram verbunden"],
         rows: [
           ["Leistungen", "28 mit Preis"],
           ["Stylistin", "Selbst wählen"],
-          ["Erinnerung", "SMS 24 Stunden vorher"],
+          ["Erinnerung", "Per E-Mail, 24 Stunden vorher"],
           ["Galerie", "Vorher und nachher"],
         ],
         pk: "Business",
@@ -232,7 +232,7 @@ export class Logic extends DCLogic {
         ["11:00", "F. Gashi · Füllung", "Jetzt", "#2458B3"],
         ["14:30", "Frei", "Frei", "#69717D"],
       ].map(([t, n, s, c]) => ({ t, n, s, c })),
-      bookOpts: ["SMS-Erinnerung 24 Stunden vorher", "Bestätigung per WhatsApp"],
+      bookOpts: ["E-Mail-Erinnerung 24 Stunden vorher", "Bestätigung per WhatsApp"],
       convos: [
         ["B", "Besa M.", "22:47", "Für morgen um 10:00 gebucht ✓", "#1F9D61", true],
         ["A", "Arben K.", "21:15", "Haben Sie am Samstag geöffnet?", "#386BE5", false],
@@ -274,7 +274,7 @@ export class Logic extends DCLogic {
       services: [
         {
           t: "Website",
-          d: "Eine schnelle Seite, die sich auf dem Handy gut lesen lässt, mit verkaufsstarken Texten und Google ab dem ersten Tag verbunden.",
+          d: "Die Website lädt schnell und ist auf dem Handy gut lesbar. Verkaufstexte sind dabei und Google ist ab dem ersten Tag angebunden.",
           p: "ab " + eur(PR.web.start.eur),
           w: "7–14 Tage",
           h: "/sherbimet",
@@ -282,7 +282,7 @@ export class Logic extends DCLogic {
         },
         {
           t: "Onlineshop",
-          d: "Produkte, Zahlung per Karte oder bar, Lieferung in Kosovo, Albanien und Nordmazedonien.",
+          d: "Produkte, Zahlung per Karte oder bar, Lieferung per Post.",
           p: "ab " + eur(PR.web.dyqan.eur),
           w: "21 Tage",
           h: "/sherbimet",
@@ -366,7 +366,7 @@ export class Logic extends DCLogic {
           d: "Für Unternehmen, die jede Woche Anfragen und Buchungen wollen.",
           p: eur(PR.web.biznes.eur),
           u: "einmalig",
-          f: ["Bis zu 10 Seiten, 2 Sprachen", "Fertig in 14 Tagen", "Online-Buchungen oder Anfragen", "Verkaufsstarke Texte, von uns geschrieben"],
+          f: ["Bis zu 10 Seiten, 2 Sprachen", "Fertig in 14 Tagen", "Online-Buchungen oder Anfragen", "Verkaufstexte von uns"],
           cta: "Business wählen",
           cls: "",
           bg: "#F5F8FF",
@@ -375,7 +375,7 @@ export class Logic extends DCLogic {
         },
         {
           n: "Shop",
-          d: "Für alle, die Produkte in allen drei Ländern verkaufen.",
+          d: "Für alle, die Produkte online verkaufen.",
           p: eur(PR.web.dyqan.eur),
           u: "einmalig",
           f: ["50 Produkte, von uns eingepflegt", "Fertig in 21 Tagen", "Kartenzahlung oder Nachnahme", "Lieferung KS · AL · MK"],
@@ -400,10 +400,6 @@ export class Logic extends DCLogic {
           "Ihnen. Die Domain wird auf Ihren Namen registriert und Sie bekommen vollen Zugang. Wenn Sie gehen, bleibt alles Ihres.",
         ],
         ["Wie wird bezahlt?", "50 % zu Beginn und 50 % vor dem Launch, sobald Sie die finale Version freigegeben haben. Die Zahlungsart vereinbaren wir gemeinsam und schriftlich, bevor wir anfangen."],
-        [
-          "Arbeiten Sie mit Unternehmen in Albanien und Nordmazedonien?",
-          "Ja. Wir arbeiten online, per Nachricht, und Sie können die Preise in Euro, Lek oder Denar ansehen. Die Website schreiben wir auf Albanisch und Englisch; für Mazedonisch fragen Sie uns vor dem Angebot.",
-        ],
         [
           "Was passiert nach dem Launch?",
           "30 bis 90 Tage kostenloser Support, je nach Paket. Danach können Sie einen Wartungsplan ab " + eur(PR.care.baza) + " pro Monat wählen oder die Website selbst betreuen.",
@@ -508,7 +504,7 @@ export default function Main(props: any) {
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />
                   <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#E1E3E7" }} />{" "}
-                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#6E7580" }}>
+                  <span className="demo-url" style={{ margin: "0 auto", height: "24px", borderRadius: "6px", background: "#F1F2F4", fontSize: "12px", color: "#5B6270" }}>
                     <svg
                       width="11"
                       height="11"
@@ -581,7 +577,7 @@ export default function Main(props: any) {
                               Ein gesundes Lächeln, ohne Wartezeit.
 </b>{" "}
                             <span className="demo-site-p" style={{ lineHeight: "1.55", color: "#4A5666", maxWidth: "420px" }}>
-                              Online buchen in 30 Sekunden. Bestätigung per SMS und WhatsApp, die Preise stehen schon vor dem Besuch fest.
+                              Online buchen in 30 Sekunden. Bestätigung per E-Mail und WhatsApp, die Preise stehen schon vor dem Besuch fest.
 </span>{" "}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
@@ -694,7 +690,7 @@ export default function Main(props: any) {
                                 background: "#F1F2F4",
                                 fontSize: "12px",
                                 fontWeight: "600",
-                                color: "#6E7580",
+                                color: "#5B6270",
                               }}
                             >
                               <span style={{ padding: "4px 10px" }}>Tag</span>
@@ -724,7 +720,7 @@ export default function Main(props: any) {
                             {($v.calRows ?? []).map((r: any, r$i: number) => (
                               <Fragment key={r$i}>
                                 <div className="demo-days demo-row" style={{ borderTop: "1px solid #EFF1F3" }}>
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9", paddingTop: "4px" }}>{r.t}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270", paddingTop: "4px" }}>{r.t}</span>
                                   {(r.c ?? []).map((c: any, c$i: number) => (
                                     <Fragment key={c$i}>
                                       <span style={{ padding: "3px", borderLeft: "1px solid #F4F5F7" }}>
@@ -768,7 +764,7 @@ export default function Main(props: any) {
                               Neue Buchung · jetzt
 </span>{" "}
                             <b style={{ fontSize: "14px" }}>Arta K. · Professionelle Reinigung</b>{" "}
-                            <span style={{ fontSize: "12px", color: "#6E7580" }}>Donnerstag, 20. November, 11:00 · über die Website</span>
+                            <span style={{ fontSize: "12px", color: "#5B6270" }}>Donnerstag, 20. November, 11:00 · über die Website</span>
                           </div>{" "}
                           <div className="demo-today">
                           <span style={{ fontSize: "12px", fontWeight: "600", color: "#69717D" }}>Heute</span>
@@ -863,12 +859,12 @@ export default function Main(props: any) {
                                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                                   <span style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
                                     <b style={{ fontWeight: "600" }}>{c.n}</b>
-                                    <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{c.t}</span>
+                                    <span style={{ fontSize: "11px", color: "#5B6270" }}>{c.t}</span>
                                   </span>
                                   <span
                                     style={{
                                       fontSize: "12px",
-                                      color: "#6E7580",
+                                      color: "#5B6270",
                                       whiteSpace: "nowrap",
                                       overflow: "hidden",
                                       textOverflow: "ellipsis",
@@ -920,7 +916,7 @@ export default function Main(props: any) {
                                   <span className="demo-msg" style={{ padding: "10px 13px", borderRadius: `${m.br}`, background: `${m.bg}`, color: `${m.fg}`, fontSize: "13px", lineHeight: "1.5", boxShadow: `${m.sh}` }}>
                                     {m.t}
                                   </span>{" "}
-                                  <span style={{ fontSize: "11px", color: "#9AA0A9" }}>{m.meta}</span>
+                                  <span style={{ fontSize: "11px", color: "#5B6270" }}>{m.meta}</span>
                                 </div>
                               </Fragment>
                             ))}
@@ -1046,8 +1042,8 @@ export default function Main(props: any) {
                   Leistungen
 </span>
                 <h2 className="h2">
-                  {"Alles, was ein Unternehmen online braucht. "}
-                  <span className="g">Ein Studio, eine Vereinbarung.</span>
+                  {"Sechs Leistungen aus einem Studio, "}
+                  <span className="g">mit einem Vertrag.</span>
                 </h2>
               </div>{" "}
               <A className="lnk" href="/sherbimet">
@@ -1105,8 +1101,8 @@ export default function Main(props: any) {
                   Für Ihr Unternehmen
 </span>{" "}
                 <h2 className="h2" style={{ marginBottom: "24px" }}>
-                  {"Gebaut für Ihre Arbeitsweise. "}
-                  <span className="g">Keine Vorlage.</span>
+                  {"Wir gestalten Ihre Website "}
+                  <span className="g">passend zu Ihrer Arbeitsweise.</span>
                 </h2>{" "}
                 <div>
                   {($v.inds ?? []).map((i: any, i$i: number) => (
@@ -1114,7 +1110,7 @@ export default function Main(props: any) {
                       <div>
                         <button className="acc" type="button" aria-expanded={i.exp} onClick={i.pick}>
                           {i.n}
-                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#9AA0A9" }}>{i.k}</span>
+                          <span style={{ fontSize: "13px", fontWeight: "500", color: "#5B6270" }}>{i.k}</span>
                         </button>
                         {on(i.open) && (
                           <>
@@ -1248,7 +1244,7 @@ export default function Main(props: any) {
                             }}
                           >
                             <b style={{ fontWeight: "600" }}>{r.a}</b>
-                            <span style={{ color: "#6E7580", textAlign: "right" }}>{r.b}</span>
+                            <span style={{ color: "#5B6270", textAlign: "right" }}>{r.b}</span>
                           </div>
                         </Fragment>
                       ))}
@@ -1322,8 +1318,8 @@ export default function Main(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Preise</span>
               <h2 className="h2">
-                {"Festpreise. "}
-                <span className="g">Veröffentlicht, ohne Überraschungen.</span>
+                {"Festpreise "}
+                <span className="g">für jedes Paket.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

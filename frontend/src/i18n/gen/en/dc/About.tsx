@@ -30,7 +30,7 @@ export class Logic extends DCLogic {
         {
           n: "02",
           h: "One person, start to finish",
-          p: "You always write to the person building your project. No middlemen and no handing over from one person to the next.",
+          p: "From start to finish, you write directly to the person building your project.",
         },
         { n: "03", h: "You are the owner", p: "The domain, the code, the content and the accounts are in your name. You can leave whenever you want." },
         { n: "04", h: "We don't promise without measuring", p: "We don't say “you'll double your sales”. We set goals together and measure them after 90 days." },
@@ -48,26 +48,6 @@ export class Logic extends DCLogic {
         { l: "After launch", a: "30–90 days of free support", b: "With a maintenance contract", c: "Rarely" },
         { l: "Ownership", a: "Everything in your name", b: "Sometimes the agency's", c: "Depends on the agreement" },
         { l: "Contact", a: "In writing, on WhatsApp, Viber or email", b: "Meetings and calls", c: "Case by case" },
-      ],
-      places: [
-        {
-          n: "Kosovo",
-          c: "Prishtina, Prizren, Peja",
-          p: "Everything online, by message. Prices in euros.",
-          m: "Online · In writing",
-        },
-        {
-          n: "Albania",
-          c: "Tirana, Durrës, Saranda",
-          p: "Everything online, by message. Prices in lek too.",
-          m: "Online · In writing",
-        },
-        {
-          n: "North Macedonia",
-          c: "Skopje, Tetovo, Ohrid",
-          p: "Everything online, by message. Prices in denars too.",
-          m: "Online · In writing",
-        },
       ],
     };
   }
@@ -97,9 +77,9 @@ export default function About(props: any) {
               <span style={{ color: "#111318" }}>About us</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>A small studio.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Why we keep
 <br />
-              <span className="g">On purpose.</span></>)}
+              <span className="g">the studio small.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
@@ -121,13 +101,13 @@ export default function About(props: any) {
                   Many businesses in Prishtina, Tirana or Skopje have one of two problems. Either they have no website at all, or they have one that someone built five years ago and nobody knows how to change.
 </p>{" "}
                 <p>
-                  Either way, customers find them on Instagram, ask on WhatsApp and wait. Often until the next day.
+                  In both cases, customers find the businesses on Instagram and message them on WhatsApp. They often get a reply the next day.
 </p>{" "}
                 <p>
-                  We started Krijo Studio to solve this simply: fast pages that show up on Google, bookings that work at night and an assistant that answers while you sleep. With a fixed price, written down from day one.
+                  We started Krijo Studio for these businesses. We build fast websites people can find on Google. Customers can book at night, and the assistant answers their questions while you sleep. We give you a fixed price in writing on day one.
 </p>{" "}
                 <p>
-                  We're small on purpose. That way the person who writes to you first is the same one who builds the project, and the same one who answers when something goes wrong.
+                  We keep the studio small so you’re in touch with the person building your project from the first message. If something goes wrong, you write to the same person.
 </p>
               </div>{" "}
               <div
@@ -155,7 +135,7 @@ export default function About(props: any) {
 </span>{" "}
               <h2 className="h2">
                 {"Six rules "}
-                <span className="g">we don't break.</span>
+                <span className="g">we follow on client projects.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
@@ -182,7 +162,7 @@ export default function About(props: any) {
                 {"Where we stand "}
                 <span className="g">compared with the others.</span>
               </h2>{" "}
-              <p className="p">Big agencies and freelancers have their place. Here's how we differ, without big words.</p>
+              <p className="p">Compare prices, timelines and who you work with at our studio, at a large agency or with a freelancer.</p>
             </div>{" "}
             <div style={{ overflowX: "auto", border: "1px solid #E6E8EC", borderRadius: "14px" }}>
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
@@ -207,55 +187,6 @@ export default function About(props: any) {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </section>{" "}
-          <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "56px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  Where we work
-</span>{" "}
-                <h2 className="h2" style={{ fontSize: "40px" }}>
-                  {"Three countries. "}
-                  <span className="g">One shared language.</span>
-                </h2>{" "}
-                <p className="p">We take projects from all three countries and work online, through WhatsApp, Viber and email. The agreement is made in writing, according to your country.</p>
-              </div>{" "}
-              <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
-                {($v.places ?? []).map((p: any, p$i: number) => (
-                  <Fragment key={p$i}>
-                    <div
-                      className="cell"
-                      style={{
-                        padding: "24px 26px",
-                        display: "grid",
-                        gridTemplateColumns: "200px minmax(0, 1fr) auto",
-                        gap: "20px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "18px", fontWeight: "600", letterSpacing: "-0.015em" }}>{p.n}</span>
-                        <span className="xs">{p.c}</span>
-                      </span>
-                      <span className="sm">{p.p}</span>
-                      <span
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: "600",
-                          color: "#4A5059",
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "#EFF1F3",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {p.m}
-                      </span>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
             </div>
           </section>{" "}
           <ToolGrid />{" "}

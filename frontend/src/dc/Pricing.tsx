@@ -32,23 +32,11 @@ export class Logic extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const rate = { EUR: 1, ALL: 98, MKD: 61.5, ...(this.props.site?.fx || {}) };
     const so = this.props.site?.offer || { on: false, pct: 20, total: 10, left: 0 };
     const offerLive = !!so.on && so.left > 0;
     const pct = so.pct || 20;
     if (!offerLive && st.offer) st.offer = false;
-    const fmt = (eur) => {
-      let v = eur * rate[st.cur];
-      if (st.cur === "ALL") {
-        const s = eur >= 100 ? 500 : 100;
-        v = Math.round(v / s) * s;
-      } else if (st.cur === "MKD") {
-        const s = eur >= 100 ? 100 : 10;
-        v = Math.round(v / s) * s;
-      } else v = Math.round(v);
-      const n = v.toLocaleString("de-DE");
-      return st.cur === "EUR" ? "€" + n : st.cur === "ALL" ? n + " L" : n + " ден";
-    };
+    const fmt = (eur) => "€" + Math.round(eur).toLocaleString("de-DE");
     const disc = (p) => (st.offer ? Math.round((p * (100 - pct)) / 100) : p);
     const F = (arr) => arr.map((t) => ({ t }));
 
@@ -56,7 +44,7 @@ export class Logic extends DCLogic {
       {
         k: "Start", // the plan as /kontakt reads it, the same in every language
         n: "Start",
-        d: "Prezencë e pastër online për bizneset e vogla, shpejt.",
+        d: "Për biznese të vogla që duan të dalin shpejt online.",
         p: PR.web.start.eur,
         note: "Pagesë një herë · gati për rreth 7 ditë",
         cta: "Zgjidh Start",
@@ -199,8 +187,6 @@ export class Logic extends DCLogic {
     const R = (l, a, b, c, d) => ({ l, a: cell(a), b: cell(b), c: cell(c), d: cell(d) });
 
     return {
-      curs: ["EUR", "ALL", "MKD"].map((k) => ({ l: k, on: st.cur === k ? "true" : "false", pick: () => this.setState({ cur: k }) })),
-      cur: st.cur,
       offerOn: st.offer ? "true" : "false",
       offerLive,
       offerPct: `−${pct}%`,
@@ -219,7 +205,7 @@ export class Logic extends DCLogic {
         },
         {
           h: "Marrëveshje me shkrim",
-          p: "Çmimi, afati dhe çfarë përfshihet shkruhen para se të fillojmë. Pa kosto të fshehura.",
+          p: "Para se të fillojmë, ju japim me shkrim çmimin e plotë, afatin dhe çfarë përfshihet.",
           i: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
         },
       ],
@@ -288,7 +274,7 @@ export class Logic extends DCLogic {
                 total_eur: one,
                 monthly_eur: mo,
                 days,
-                currency: st.cur,
+                currency: "EUR",
                 shown_total: fmt(one),
               },
               hp: honeypot(e.currentTarget),
@@ -323,7 +309,6 @@ export class Logic extends DCLogic {
           h: "50% në fillim, 50% para lansimit",
           p: "Gjysmën e dytë e paguani pasi ta keni miratuar versionin final. Mënyrën e pagesës e caktojmë bashkë, me shkrim, para se të fillojmë.",
         },
-        { l: "TVSH", h: "Çmimet janë pa TVSH", p: "Nëse aplikohet TVSH, e shihni në ofertë para se ta pranoni." },
         {
           l: "Garancia",
           h: "Çmimi i pranuar është final",
@@ -333,7 +318,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Pse nuk keni paketë " + fmt(99) + "?",
-          a: "Me atë buxhet merrni zakonisht një model të gatshëm pa strategji, tekst apo SEO. Paketa Start është më e vogla që e bëjmë si duhet: faqe e shpejtë, e gatshme për Google dhe me rrugë të qarta për t’ju kontaktuar.",
+          a: "Me atë buxhet zakonisht merrni një model të gatshëm pa strategji, tekst apo SEO. Start është paketa jonë më e vogël. Faqja hapet shpejt, është gati për Google dhe klientët e shohin lehtë si t’ju kontaktojnë.",
         },
         {
           q: "Çfarë kosto vjetore ka pas lansimit?",
@@ -353,6 +338,14 @@ export class Logic extends DCLogic {
         {
           q: "A mund të paguaj me këste?",
           a: "Jo. Pagesa ndahet në dy pjesë: 50% në fillim dhe 50% para lansimit, pasi ta keni miratuar versionin final.",
+        },
+        {
+          q: "E kujt është faqja?",
+          a: "Domeni regjistrohet në emrin tuaj. Pas pagesës së plotë, edhe dizajni final, kodi i shkruar për faqen tuaj dhe tekstet e grafikat e krijuara për të janë tuajat. Në dorëzim ju japim të gjitha qasjet.",
+        },
+        {
+          q: "Po nëse dua të ndalem në mes?",
+          a: "Na e thoni me shkrim. Paguani vetëm punën e bërë deri atëherë, jo më shumë se çmimi i ofertës, dhe paradhënia zbritet nga kjo shumë. Pastaj ua dorëzojmë punën e bërë. Kushtet e plota janë te marrëveshja, që e lexoni para pagesës së parë.",
         },
         {
           q: "Sa kushtojnë ndryshimet pas lansimit?",
@@ -399,9 +392,9 @@ export default function Pricing(props: any) {
                 <HeroTitle text={t("h")} />
               ) : (
                 <>
-                  Çmime të qarta.
+                  Çmimet e paketave
                   <br />
-                  <span className="g">Pa surpriza.</span>
+                  <span className="g">dhe të shtesave.</span>
                 </>
               )}
             </h1>{" "}
@@ -418,15 +411,6 @@ export default function Pricing(props: any) {
                 marginTop: "4px",
               }}
             >
-              <div className="seg" role="group" aria-label="Monedha">
-                {($v.curs ?? []).map((c: any, c$i: number) => (
-                  <Fragment key={c$i}>
-                    <button type="button" aria-pressed={c.on} onClick={c.pick}>
-                      {c.l}
-                    </button>
-                  </Fragment>
-                ))}
-              </div>{" "}
               {on($v.offerLive) && (
                 <button type="button" className="offer" role="switch" aria-checked={$v.offerOn} onClick={$v.toggleOffer}>
                   <span className="sw" aria-hidden="true" />
@@ -437,7 +421,7 @@ export default function Pricing(props: any) {
                 </button>
               )}
             </div>{" "}
-            <span className="xs">Pa TVSH · Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
+            <span className="xs">Pagesë një herë, jo abonim · Oferta fikse jepet me shkrim</span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="plans">
@@ -475,7 +459,7 @@ export default function Pricing(props: any) {
                         <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.price}</span>
                         {on(p.showOld) && (
                           <>
-                            <span style={{ fontSize: "15px", color: "#9AA0A9", textDecoration: "line-through" }}>{p.old}</span>
+                            <span style={{ fontSize: "15px", color: "#5B6270", textDecoration: "line-through" }}>{p.old}</span>
                           </>
                         )}
                       </div>{" "}
@@ -639,13 +623,13 @@ export default function Pricing(props: any) {
                     style={{
                       fontSize: "12px",
                       fontWeight: "600",
-                      color: "#6E7580",
+                      color: "#5B6270",
                       padding: "3px 8px",
                       borderRadius: "6px",
                       background: "#EFF1F3",
                     }}
                   >
-                    {$v.cur}
+                    EUR
                   </span>
                 </div>{" "}
                 <div style={{ display: "flex", flexDirection: "column" }}>
@@ -765,7 +749,7 @@ export default function Pricing(props: any) {
                     </div>
                   </>
                 )}
-                <span className="xs">Çmim orientues, pa TVSH. Çmimin fiks jua dërgojmë me shkrim, pasi t’u përgjigjeni disa pyetjeve me mesazh.</span>
+                <span className="xs">Çmim orientues. Çmimin fiks jua dërgojmë me shkrim, pasi t’u përgjigjeni disa pyetjeve me mesazh.</span>
               </aside>
             </div>
           </section>{" "}
@@ -775,8 +759,8 @@ export default function Pricing(props: any) {
                 Krahasimi
               </span>{" "}
               <h2 className="h2">
-                {"Çfarë përfshin secila paketë. "}
-                <span className="g">Rresht për rresht.</span>
+                {"Krahasoni "}
+                <span className="g">çfarë përfshin secila paketë.</span>
               </h2>
             </div>{" "}
             <p className="xs swipe">Rrëshqitni tabelën anash për t’i parë të gjitha paketat.</p>
@@ -784,23 +768,25 @@ export default function Pricing(props: any) {
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
                 <thead>
                   <tr>
-                    <th style={{ width: "32%" }} />
-                    <th>
+                    <th scope="col" style={{ width: "32%" }}>
+                      <span className="sr-only">Çka përfshihet</span>
+                    </th>
+                    <th scope="col">
                       Start
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pStart}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Biznes
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pBiz}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Dyqan
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pShop}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Me porosi
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>

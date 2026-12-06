@@ -43,6 +43,8 @@ export type Project = {
   currency: string;
   description: string;
   progress: { total: number; done: number; pct: number; current_phase: number };
+  next_action: string; // internal, never shown in the client portal
+  next_action_on: string | null;
 };
 export type Approval = {
   id: number;
@@ -108,3 +110,23 @@ export const CLIENT_STATUS: Record<ClientStatus, [string, "green" | "blue" | "" 
   past: ["Past", ""],
 };
 export const COUNTRY_NAME: Record<string, string> = { KS: "Kosovo", AL: "Albania", MK: "N. Macedonia", OT: "Other" };
+
+export type PriceType = "fixed" | "from" | "brief";
+export const PRICE_TYPES: [PriceType, string][] = [
+  ["fixed", "Fixed"],
+  ["from", "From"],
+  ["brief", "After a brief"],
+];
+export type TextList = "questions" | "access" | "checks" | "included" | "not_included" | "client_tasks" | "steps" | "handover";
+export type StartingPointContent = { first: Record<"sq" | "en" | "de", string[]>; drafts: { title: string; text: string }[] } & Record<TextList, string[]>;
+export type StartingPoint = {
+  key: string;
+  name_en: string;
+  name_sq: string;
+  group: string;
+  status: "available" | "brief" | "ask" | "off";
+  price_type: PriceType;
+  content: StartingPointContent;
+  delivery: { checklist: string; sample_url: string; limits: string; confirmed: Record<"checklist" | "sample" | "limits" | "price", boolean> };
+  version: number;
+};

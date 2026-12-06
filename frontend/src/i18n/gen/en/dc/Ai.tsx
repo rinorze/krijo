@@ -228,7 +228,7 @@ export class Logic extends DCLogic {
         "Answers about prices, opening hours, address and services",
         "Books appointments and tables in your calendar",
         "Understands Albanian with typos, without ë and ç",
-        "Speaks English and Macedonian with tourists and customers",
+        "Speaks English and German with tourists and customers",
         "Takes the customer's name and number and sends them to you straight away",
         "Sends reminders before the appointment and cuts no-shows",
         "Hands you the chat when the customer asks for a person",
@@ -306,7 +306,7 @@ export class Logic extends DCLogic {
             "Bookings in your calendar",
             "2 channels and 3 languages",
             "Up to " + PR.ai.rezervime.chats.toLocaleString("en-GB") + " chats a month",
-            "Reminders by SMS or email",
+            "Reminders by email",
             "Weekly report",
           ]),
         },
@@ -341,7 +341,15 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Does the customer know they're talking to an assistant?",
-          a: "Yes, and that's how it should be. The assistant introduces itself as a virtual assistant in the first message, and the customer can ask for a person whenever they want.",
+          a: "Yes. The assistant introduces itself as a virtual assistant in its first message. Customers can ask for a person at any time.",
+        },
+        {
+          q: "When does it hand the chat to a person?",
+          a: "When it can't find the answer in the information you approved, or when the customer asks for a person. The chat goes to the person you choose. Before launch we test this hand-over too.",
+        },
+        {
+          q: "Are WhatsApp fees included?",
+          a: "The monthly fee covers the AI model costs. Fees that Meta may charge for WhatsApp Business are not included unless they are written in the offer.",
         },
         {
           q: "What happens if it gives a wrong answer?",
@@ -349,7 +357,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Does it work with spoken Albanian and typos?",
-          a: "Yes. We test it with real messages like “a keni termin nesr” or text without ë and ç. It also understands English and Macedonian.",
+          a: "Yes. We test it with real messages like “a keni termin nesr” or text without ë and ç. It also understands English and German.",
         },
         {
           q: "Do I need a website to use it?",
@@ -394,8 +402,8 @@ export default function Ai(props: any) {
               <span style={{ color: "#111318" }}>AI Chatbot</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"A receptionist who "}
-              <span className="mk">never sleeps</span>.<br />
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"The chatbot replies "}
+              <span className="mk">around the clock</span>.<br />
               <span className="g">On your website, WhatsApp and Instagram.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
@@ -470,7 +478,7 @@ export default function Ai(props: any) {
                     </span>{" "}
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                       <span style={{ fontSize: "14px", fontWeight: "600" }}>{$v.sc.brand}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#6E7580" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#5B6270" }}>
                         <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F9D61" }} />
                         Virtual assistant · replies instantly
 </span>
@@ -501,7 +509,7 @@ export default function Ai(props: any) {
                       background: "#F7F8FA",
                     }}
                   >
-                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#9AA0A9", padding: "2px 0 6px" }}>
+                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#5B6270", padding: "2px 0 6px" }}>
                       {"Today · "}
                       {$v.sc.time}
                     </span>
@@ -558,7 +566,7 @@ export default function Ai(props: any) {
                         padding: "0 6px 0 14px",
                         borderRadius: "999px",
                         background: "#F4F5F7",
-                        color: "#9AA0A9",
+                        color: "#5B6270",
                         fontSize: "13px",
                       }}
                     >
@@ -653,7 +661,7 @@ export default function Ai(props: any) {
                   </div>{" "}
                   <div className="sheet" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>New contact, notifies you straight away</span>
+                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#5B6270" }}>New contact, notifies you straight away</span>
                       <span
                         style={{
                           fontSize: "12px",
@@ -726,7 +734,7 @@ export default function Ai(props: any) {
                 {"What it does. "}
                 <span className="g">And what it never does.</span>
               </h2>{" "}
-              <p className="p">A good assistant knows its limits. We set them with you before launch.</p>
+              <p className="p">Before launch, we agree with you on what the assistant answers and when it hands the chat over to you.</p>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -917,7 +925,7 @@ export default function Ai(props: any) {
                     </p>{" "}
                     <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
                       <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.a}</span>
-                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#6E7580" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#5B6270" }}>
                         {"+ "}
                         {p.m}
                         {" / month"}
@@ -940,7 +948,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Prices exclude VAT. Chats over the limit: {eur(PR.ai.extraPer100)} per 100 extra chats. The founding offer of −20% applies to the setup cost, not the monthly fee.
+              Chats over the limit: {eur(PR.ai.extraPer100)} per 100 extra chats. The founding offer of −20% applies to the setup cost, not the monthly fee.
 </p>
           </section>{" "}
           <section className="sec">
@@ -949,8 +957,8 @@ export default function Ai(props: any) {
                 Safety
 </span>
               <h2 className="h2">
-                {"You're in control. "}
-                <span className="g">Always.</span>
+                {"How you oversee "}
+                <span className="g">your assistant.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>

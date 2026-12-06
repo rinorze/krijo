@@ -1,6 +1,6 @@
 # Ofertë: [EMRI I PROJEKTIT]
 
-> **Si ta përdorni:** kopjoni këtë dokument për çdo klient, plotësoni fushat në [KLLAPA] dhe fshini paketat e shtesat që nuk vlejnë. Përshkrimet e paketave janë në fund, te "Katalogu". Çmimet janë sipas listës së Kosovës (25.11.2026), pa TVSH. Oferta dërgohet me email ose në WhatsApp si PDF, pasi klienti ka plotësuar pyetësorin. Mos premtoni rezultate (shitje, renditje në Google) dhe mos shtoni referenca apo klientë që nuk i keni.
+> **Si ta përdorni:** kopjoni këtë dokument për çdo klient, plotësoni fushat në [KLLAPA] dhe fshini paketat e shtesat që nuk vlejnë. Përshkrimet e paketave janë në fund, te "Katalogu". Çmimet janë sipas listës së Kosovës (25.11.2026). Oferta dërgohet me email ose në WhatsApp si PDF, pasi klienti ka plotësuar pyetësorin. Mos premtoni rezultate (shitje, renditje në Google) dhe mos shtoni referenca apo klientë që nuk i keni.
 
 **Oferta nr.:** [KRIJO-OF-2026-001]
 **Data:** [DD.MM.VVVV]
@@ -86,7 +86,7 @@ Afati: **[7 / 10 / 14 / 21] ditë pune** nga dita kur arrijnë paradhënia dhe m
 | [Shtesa] | [ÇMIMI] € |
 | **Totali** | **[TOTALI] €** |
 
-Çmimet janë **pa TVSH**. [Nëse jemi të regjistruar për TVSH: "TVSH-ja 18% shtohet në faturë."]
+[Nëse regjistrohemi për TVSH: shënoni trajtimin e konfirmuar dhe shumën përkatëse.]
 Çmimi është fiks për përmbajtjen e kësaj oferte. Ndryshimet jashtë saj i ofertojmë me shkrim para se t'i fillojmë.
 
 ### Planet mujore (opsionale, pas lansimit)
@@ -94,7 +94,7 @@ Afati: **[7 / 10 / 14 / 21] ditë pune** nga dita kur arrijnë paradhënia dhe m
 | | Plani | Çmimi |
 |---|---|---|
 | [ ] | Plani i mirëmbajtjes [EMRI]: hostimi, përditësimet, kopjet rezervë, ndryshime të vogla | [ÇMIMI] € / muaj |
-| [ ] | Asistenti AI [Start / Rezervime / Pro] | [29 / 49 / 99] € / muaj |
+| [ ] | Asistenti AI [Start / Rezervime / Pro] | [100 / 150 / 250] € / muaj |
 | [ ] | Menaxhimi i rrjeteve sociale | 150 € / muaj |
 | [ ] | SEO | 120 € / muaj |
 
@@ -102,14 +102,9 @@ Afati: **[7 / 10 / 14 / 21] ditë pune** nga dita kur arrijnë paradhënia dhe m
 
 - **50% paradhënie**: [SHUMA] €, pas nënshkrimit të marrëveshjes, para se të fillojë puna.
 - **50% para lansimit**: [SHUMA] €, pasi të miratoni versionin final. Faqja lansohet në domenin tuaj pasi të arrijë kjo pagesë.
-- **Mënyra:** transfer bankar.
-  - Përfituesi: [EMRI LIGJOR]
-  - Banka: [BANKA]
-  - IBAN: [IBAN]
-  - BIC/SWIFT: [BIC]
-  - Referenca: numri i faturës
-- Planet mujore faturohen në fillim të muajit.
-- Transferet brenda Kosovës zakonisht nuk kanë tarifë hyrëse. Secila palë paguan tarifat e bankës së vet.
+- Para fillimit konfirmojmë me shkrim [mënyra e pagesës që caktojmë bashkë]. Nuk ofrojmë këste.
+- Për secilën pjesë ju dërgojmë kërkesë për pagesë me referencën e projektit dhe, pasi ta marrim shumën, konfirmim pagese.
+- Për planet mujore ju dërgojmë kërkesë për pagesë në fillim të muajit.
 
 ## 7. Çfarë na duhet nga ju
 
@@ -130,7 +125,7 @@ Afati: **[7 / 10 / 14 / 21] ditë pune** nga dita kur arrijnë paradhënia dhe m
 ## 9. Vlefshmëria dhe pranimi
 
 - Oferta vlen deri më **[DATA]**. Pas kësaj date, çmimi dhe afati mund të ndryshojnë.
-- Për ta pranuar, na shkruani: **"E pranoj ofertën nr. [NR.]"**. Ju dërgojmë marrëveshjen për nënshkrim dhe faturën për paradhënien.
+- Për ta pranuar, na shkruani: **"E pranoj ofertën nr. [NR.]"**. Ju dërgojmë marrëveshjen për nënshkrim dhe kërkesën për pagesë për 50% të parë.
 - Oferta bëhet e detyrueshme vetëm pasi të nënshkruajmë të dy marrëveshjen.
 
 Faleminderit që na e dhatë mundësinë. Për çdo pyetje, na shkruani.

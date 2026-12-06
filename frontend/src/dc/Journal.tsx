@@ -203,7 +203,7 @@ export default function Journal(props: any) {
                           height: "30px",
                           borderRadius: "50%",
                           background: "#E6E8EC",
-                          color: "#6E7580",
+                          color: "#5B6270",
                           fontSize: "11px",
                           fontWeight: "600",
                         }}

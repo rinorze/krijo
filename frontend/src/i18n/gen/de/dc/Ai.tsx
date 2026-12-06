@@ -228,7 +228,7 @@ export class Logic extends DCLogic {
         "Beantwortet Fragen zu Preisen, Öffnungszeiten, Adresse und Leistungen",
         "Bucht Termine und Tische in Ihrem Kalender",
         "Versteht Albanisch mit Tippfehlern, auch ohne ë und ç",
-        "Spricht Englisch und Mazedonisch mit Touristen und Kunden",
+        "Spricht Englisch und Deutsch mit Touristen und Kunden",
         "Nimmt Namen und Nummer des Kunden auf und schickt sie Ihnen sofort",
         "Schickt Erinnerungen vor dem Termin und reduziert Ausfälle",
         "Übergibt Ihnen den Chat, wenn der Kunde einen Menschen möchte",
@@ -306,7 +306,7 @@ export class Logic extends DCLogic {
             "Buchungen in Ihrem Kalender",
             "2 Kanäle und 3 Sprachen",
             "Bis zu " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " Chats pro Monat",
-            "Erinnerungen per SMS oder E-Mail",
+            "Erinnerungen per E-Mail",
             "Wöchentlicher Bericht",
           ]),
         },
@@ -341,7 +341,15 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Weiß der Kunde, dass er mit einem Assistenten spricht?",
-          a: "Ja, und so soll es sein. Der Assistent stellt sich schon in der ersten Nachricht als virtueller Assistent vor, und der Kunde kann jederzeit nach einem Menschen fragen.",
+          a: "Ja. Der Assistent stellt sich in der ersten Nachricht als virtueller Assistent vor. Kunden können jederzeit darum bitten, mit einem Menschen zu schreiben.",
+        },
+        {
+          q: "Wann übergibt er den Chat an einen Menschen?",
+          a: "Wenn er die Antwort nicht in den Informationen findet, die Sie freigegeben haben, oder wenn der Kunde nach einer Person fragt. Den Chat übernimmt die Person, die Sie bestimmen. Vor dem Start testen wir auch diese Übergabe.",
+        },
+        {
+          q: "Sind die WhatsApp-Gebühren enthalten?",
+          a: "Die Monatsgebühr deckt die Kosten des KI-Modells. Gebühren, die Meta für WhatsApp Business berechnen kann, sind nicht enthalten, außer sie stehen im Angebot.",
         },
         {
           q: "Was passiert, wenn er falsch antwortet?",
@@ -349,7 +357,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Funktioniert er mit gesprochenem Albanisch und Tippfehlern?",
-          a: "Ja. Wir testen ihn mit echten Nachrichten wie „a keni termin nesr“ oder Text ohne ë und ç. Er versteht auch Englisch und Mazedonisch.",
+          a: "Ja. Wir testen ihn mit echten Nachrichten wie „a keni termin nesr“ oder Text ohne ë und ç. Er versteht auch Englisch und Deutsch.",
         },
         {
           q: "Brauche ich eine Website, um ihn zu nutzen?",
@@ -394,8 +402,8 @@ export default function Ai(props: any) {
               <span style={{ color: "#111318" }}>KI-Chatbot</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Eine Rezeption, die "}
-              <span className="mk">nie schläft</span>.<br />
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Der Chatbot antwortet "}
+              <span className="mk">rund um die Uhr</span>.<br />
               <span className="g">Auf Ihrer Website, WhatsApp und Instagram.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
@@ -470,7 +478,7 @@ export default function Ai(props: any) {
                     </span>{" "}
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                       <span style={{ fontSize: "14px", fontWeight: "600" }}>{$v.sc.brand}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#6E7580" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#5B6270" }}>
                         <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F9D61" }} />
                         Virtueller Assistent · antwortet sofort
 </span>
@@ -501,7 +509,7 @@ export default function Ai(props: any) {
                       background: "#F7F8FA",
                     }}
                   >
-                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#9AA0A9", padding: "2px 0 6px" }}>
+                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#5B6270", padding: "2px 0 6px" }}>
                       {"Heute · "}
                       {$v.sc.time}
                     </span>
@@ -558,7 +566,7 @@ export default function Ai(props: any) {
                         padding: "0 6px 0 14px",
                         borderRadius: "999px",
                         background: "#F4F5F7",
-                        color: "#9AA0A9",
+                        color: "#5B6270",
                         fontSize: "13px",
                       }}
                     >
@@ -653,7 +661,7 @@ export default function Ai(props: any) {
                   </div>{" "}
                   <div className="sheet" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>Neuer Kontakt, Sie werden sofort benachrichtigt</span>
+                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#5B6270" }}>Neuer Kontakt, Sie werden sofort benachrichtigt</span>
                       <span
                         style={{
                           fontSize: "12px",
@@ -726,7 +734,7 @@ export default function Ai(props: any) {
                 {"Was er macht. "}
                 <span className="g">Und was er nie macht.</span>
               </h2>{" "}
-              <p className="p">Ein guter Assistent kennt seine Grenzen. Wir legen sie vor dem Launch gemeinsam mit Ihnen fest.</p>
+              <p className="p">Vor dem Start legen wir mit Ihnen fest, welche Fragen der Assistent beantwortet und wann er den Chat an Sie übergibt.</p>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -917,7 +925,7 @@ export default function Ai(props: any) {
                     </p>{" "}
                     <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
                       <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.a}</span>
-                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#6E7580" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#5B6270" }}>
                         {"+ "}
                         {p.m}
                         {" / Monat"}
@@ -940,7 +948,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Preise ohne MwSt. Chats über dem Limit: {eur(PR.ai.extraPer100)} je 100 zusätzliche Chats. Das Gründungsangebot von −20 % gilt für die Einrichtung, nicht für die Monatsgebühr.
+              Chats über dem Limit: {eur(PR.ai.extraPer100)} je 100 zusätzliche Chats. Das Gründungsangebot von −20 % gilt für die Einrichtung, nicht für die Monatsgebühr.
 </p>
           </section>{" "}
           <section className="sec">
@@ -949,8 +957,8 @@ export default function Ai(props: any) {
                 Sicherheit
 </span>
               <h2 className="h2">
-                {"Sie haben die Kontrolle. "}
-                <span className="g">Immer.</span>
+                {"So behalten Sie "}
+                <span className="g">Ihren Assistenten im Blick.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>

@@ -152,14 +152,14 @@ export class Logic extends DCLogic {
         ["Days 1–2", "Audit and questionnaire", "Patients' questions, prices, opening hours and the competition."],
         ["Days 3–5", "Structure and copy", "The pages, the booking path and the text in 3 languages."],
         ["Days 6–8", "Design", "The home page and booking, on desktop and mobile."],
-        ["Days 9–11", "Build", "The site, the calendar, SMS and the assistant."],
+        ["Days 9–11", "Build", "The site, the calendar, email reminders and the assistant."],
         ["Days 12–13", "Testing", "Speed, old phones and 50 questions for the assistant."],
         ["Day 14", "Launch", "Google Business, Analytics and a video guide for reception."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Phone calls for appointments", p: "The share of bookings that moves online or to the assistant." },
         { v: "+25%", h: "After-hours bookings", p: "Appointments lost today because nobody answers." },
-        { v: "−30%", h: "Missed appointments", p: "With an automatic SMS reminder 24 hours before." },
+        { v: "−30%", h: "Missed appointments", p: "With an automatic email reminder 24 hours before." },
         { v: "100%", h: "Google profile", p: "Complete and verified, with hours, photos and services." },
       ],
     };
@@ -188,7 +188,7 @@ export default function Case(props: any) {
             <h1 className="h1" style={{ maxWidth: "1000px" }}>
 {ed("h") ? (<HeroTitle text={t("h")} />) : (<>Vita Dental.
 <br />
-              <span className="g">Fewer calls, more patients.</span></>)}
+              <span className="g">The aim is fewer phone calls and more patients.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "660px" }}>{t("sub")}</p>{" "}
             <div className="rule facts4" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginTop: "14px" }}>
@@ -358,7 +358,7 @@ export default function Case(props: any) {
                               A healthy smile, no waiting.
 </span>{" "}
                             <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5B6B6A" }}>
-                              Book online in under 30 seconds. Public prices, no surprises. We speak Albanian, English and German.
+                              Book online in 30 seconds. You can see the prices on our website. We speak Albanian, English and German.
 </span>{" "}
                             <span style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
@@ -445,7 +445,7 @@ export default function Case(props: any) {
                           <span>✓ Free parking</span>
                           <span>✓ Card payment</span>
                           <span>✓ Step-free access</span>
-                          <span>✓ SMS reminders</span>
+                          <span>✓ Email reminders</span>
                         </div>
                       </>
                     )}
@@ -518,7 +518,7 @@ export default function Case(props: any) {
                                 <span style={{ fontSize: "18px", fontWeight: "700" }}>Booked ✓</span>
                                 <span style={{ fontSize: "14px", color: "#2F4443" }}>{$v.bSummary}</span>
                                 <span style={{ fontSize: "13px", color: "#5B6B6A" }}>
-                                  The confirmation and the reminder 24 hours before come by SMS. Demo: nothing was sent.
+                                  The confirmation and the reminder 24 hours before come by email. Demo: nothing was sent.
 </span>
                                 <button
                                   type="button"
@@ -539,7 +539,7 @@ export default function Case(props: any) {
                         <div style={{ padding: `${$v.v.pad}`, display: "flex", flexDirection: "column", gap: "16px" }}>
                           <span style={{ fontSize: "26px", fontWeight: "700", letterSpacing: "-0.03em" }}>Prices</span>{" "}
                           <span style={{ fontSize: "14px", color: "#5B6B6A" }}>
-                            Full prices, including VAT. The final price is confirmed after the check-up.
+                            The final price is confirmed after the check-up.
 </span>{" "}
                           <div style={{ display: "flex", flexDirection: "column" }}>
                             {($v.priceList ?? []).map((r: any, r$i: number) => (
@@ -683,7 +683,7 @@ export default function Case(props: any) {
                   <>
                     <div style={{ borderRadius: "14px", background: "#E6F2F0", padding: "24px 24px 0", display: "flex" }}>
                       <div
-                        className="sheet"
+                        className="sheet ba-after"
                         style={{
                           flex: "1",
                           borderRadius: "10px 10px 0 0",
@@ -740,7 +740,7 @@ export default function Case(props: any) {
 </span>{" "}
               <h2 className="h2">
                 {"Three decisions "}
-                <span className="g">that make the difference.</span>
+                <span className="g">about the clinic’s website design.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

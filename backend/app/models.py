@@ -11,6 +11,7 @@ from sqlalchemy import (
     JSON,
     BigInteger,
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
@@ -145,10 +146,28 @@ class Lead(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
     won_at: Mapped[datetime | None] = ts()
     client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"))
+    # DASH-022, the promises on /privatesia: we wrote first (outreach contacts are deleted 3 months after the last
+    # change if they never answer), and when they said "stop" (see stoplist.py for when each is deleted).
+    outreach: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    stopped_at: Mapped[datetime | None] = ts()
+    # DASH-024: what happens next and when; Overview lists the ones that are due or missing
+    next_action: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    next_action_on: Mapped[date | None] = mapped_column(Date)
 
     activity: Mapped[list["LeadActivity"]] = relationship(
         back_populates="lead", cascade="all, delete-orphan", order_by="LeadActivity.at"
     )
+
+
+class DoNotContact(Base):
+    """Businesses that said "stop". Only the business name is kept, as /privatesia promises (DASH-022)."""
+
+    __tablename__ = "do_not_contact"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    business: Mapped[str] = mapped_column(String(160))
+    key: Mapped[str] = mapped_column(String(160), unique=True)  # business name folded for matching, see stoplist.key
 
 
 class LeadActivity(Base):
@@ -354,6 +373,86 @@ class ProjectTemplate(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
+class StartingPoint(Base):
+    """What to ask, check and deliver for one service. Adding it to a job saves a full copy."""
+
+    __tablename__ = "starting_points"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(20), unique=True)
+    name_en: Mapped[str] = mapped_column(String(80))
+    name_sq: Mapped[str] = mapped_column(String(80))
+    grp: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(10), default="brief")  # available | brief | ask | off
+    price_type: Mapped[str] = mapped_column(String(10), default="brief")  # fixed | from | brief
+    content: Mapped[dict] = mapped_column(JSON)
+    delivery: Mapped[dict] = mapped_column(JSON)  # what must be ready and ticked before "available"
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class JobCounter(Base):
+    """The last job number used each year. It never goes down, so a number is never used twice."""
+
+    __tablename__ = "job_counters"
+
+    year: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    last: Mapped[int] = mapped_column(Integer)
+
+
+class Job(Base):
+    """One piece of work under one reference. It belongs to a lead or a client, never both."""
+
+    __tablename__ = "jobs"
+    __table_args__ = (CheckConstraint("(lead_id IS NULL) <> (client_id IS NULL)", name="jobs_one_owner"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ref: Mapped[str] = mapped_column(String(20), unique=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+
+    services: Mapped[list["JobService"]] = relationship(order_by="JobService.id", back_populates="job")
+    papers: Mapped[list["JobPaper"]] = relationship(order_by="JobPaper.id", back_populates="job")
+
+
+class JobService(Base):
+    """A service on a job, with its own copy of the starting point. Later edits there never change it."""
+
+    __tablename__ = "job_services"
+    __table_args__ = (CheckConstraint("price_eur > 0", name="job_services_price_above_zero"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    key: Mapped[str] = mapped_column(String(20))
+    name_en: Mapped[str] = mapped_column(String(80))
+    name_sq: Mapped[str] = mapped_column(String(80))
+    version: Mapped[int] = mapped_column(Integer)
+    content: Mapped[dict] = mapped_column(JSON)
+    answers: Mapped[dict] = mapped_column(JSON, default=dict)  # {"questions:0": "..."}
+    ticks: Mapped[list] = mapped_column(JSON, default=list)  # ["checks:0", ...]
+    price_type: Mapped[str] = mapped_column(String(10))  # fixed | from | brief
+    price_eur: Mapped[int | None] = mapped_column(Integer)  # empty until the owner sets it, never 0
+    status: Mapped[str] = mapped_column(String(10), default="gathering")  # gathering | checking | ready | stopped
+
+    job: Mapped[Job] = relationship(back_populates="services")
+
+
+class JobPaper(Base):
+    """Where one client paper is. Part 1 only tracks it; nothing is written or sent."""
+
+    __tablename__ = "job_papers"
+    __table_args__ = (UniqueConstraint("job_id", "kind"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(10), default="not_sent")  # not_sent | sent | waiting | done
+    dates: Mapped[dict] = mapped_column(JSON, default=dict)  # {"sent": "2026-12-01", ...}
+
+    job: Mapped[Job] = relationship(back_populates="papers")
+
+
 class Project(Base):
     __tablename__ = "projects"
 
@@ -371,6 +470,8 @@ class Project(Base):
     currency: Mapped[str] = mapped_column(String(3), default="EUR")
     description: Mapped[str] = mapped_column(Text, default="")
     done_at: Mapped[datetime | None] = ts()
+    next_action: Mapped[str] = mapped_column(String(200), default="", server_default="")  # DASH-024, internal only
+    next_action_on: Mapped[date | None] = mapped_column(Date)
 
     client: Mapped[Client] = relationship()
     phases: Mapped[list["ProjectPhase"]] = relationship(
@@ -498,3 +599,45 @@ class InvoiceItem(Base):
     description: Mapped[str] = mapped_column(String(300))
     qty: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("1"))
     unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=Decimal("0"))
+
+
+class Proposal(Base):
+    """DASH-020: a written offer built from the price list. Draft → sent → accepted or declined.
+    Accepting it creates the project and a first-payment task. It goes with its lead or client when those are deleted."""
+
+    __tablename__ = "proposals"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = ts(default=utcnow)
+    number: Mapped[str] = mapped_column(String(30), unique=True)  # KRIJO-OF-2026-001
+    lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    status: Mapped[str] = mapped_column(String(10), default="draft")  # draft | sent | accepted | declined
+    understood: Mapped[str] = mapped_column(Text, default="")  # "Çfarë kuptuam", from the questionnaire and messages
+    days: Mapped[int] = mapped_column(Integer, default=0)  # working days from the first payment and materials
+    rush: Mapped[bool] = mapped_column(Boolean, default=False)
+    discount_pct: Mapped[int] = mapped_column(Integer, default=0)
+    discount_label: Mapped[str] = mapped_column(String(80), default="")
+    valid_until: Mapped[date | None] = mapped_column(Date)
+    sent_at: Mapped[datetime | None] = ts()
+    accepted_at: Mapped[datetime | None] = ts()
+    declined_at: Mapped[datetime | None] = ts()
+    project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="SET NULL"))
+
+    items: Mapped[list["ProposalItem"]] = relationship(cascade="all, delete-orphan", order_by="ProposalItem.position")
+
+
+class ProposalItem(Base):
+    __tablename__ = "proposal_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    proposal_id: Mapped[int] = mapped_column(ForeignKey("proposals.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    key: Mapped[str] = mapped_column(String(40), default="custom")  # a price_list key, or "custom"
+    name: Mapped[str] = mapped_column(String(160))
+    qty: Mapped[int] = mapped_column(Integer, default=1)
+    unit_eur: Mapped[int] = mapped_column(Integer, default=0)
+    per: Mapped[str] = mapped_column(String(10), default="")  # "faqe", "orë", "muaj" or empty
+    package: Mapped[bool] = mapped_column(Boolean, default=False)
+    monthly: Mapped[bool] = mapped_column(Boolean, default=False)

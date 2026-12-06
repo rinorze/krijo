@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
-import { Err, Field, Head, Modal, Pill, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
+import { Err, Field, Head, Modal, Pill, Seg, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
 import { dayKey, eur } from "@/lib/fmt";
+import StartingPoints from "./StartingPoints";
 import type { Client, ProjectDetail, Template } from "./types";
 
 type Offer = { on: boolean; pct: number; total: number; left: number };
@@ -21,9 +22,30 @@ export default function Templates() {
   const [using, setUsing] = useState<Template | null>(null);
   const [editing, setEditing] = useState<Template | "new" | null>(null);
   const [cat, setCat] = useState("All");
+  const [view, setView] = useState<"projects" | "points">("projects");
   const tpls = list.data ?? [];
   const cats = ["All", ...new Set(tpls.map((t) => t.category))];
   const shown = tpls.filter((t) => cat === "All" || t.category === cat);
+
+  const views = (
+    <Seg
+      label="Kind of template"
+      value={view}
+      options={[
+        ["projects", "Project templates"],
+        ["points", "Starting points"],
+      ]}
+      onChange={setView}
+    />
+  );
+
+  if (view === "points")
+    return (
+      <Shell current="templates">
+        <Head title="Templates" sub="What to ask, check and deliver for each service." />
+        <StartingPoints>{views}</StartingPoints>
+      </Shell>
+    );
 
   return (
     <Shell current="templates">
@@ -35,6 +57,7 @@ export default function Templates() {
           + New template
         </button>
       </Head>
+      {views}
       <div className="ad-seg" role="group" aria-label="Category">
         {cats.map((c) => (
           <button key={c} type="button" aria-pressed={c === cat} onClick={() => setCat(c)}>
@@ -240,7 +263,7 @@ function EditTemplate({ t, onClose, onDone }: { t: Template | null; onClose: () 
               <button
                 type="button"
                 className="ad-btn sm ghost"
-                style={{ padding: 0, height: 40, color: "#8A919C" }}
+                style={{ padding: 0, height: 40, color: "#5B6270" }}
                 aria-label={`Remove phase ${i + 1}`}
                 onClick={() => setF({ ...f, phases: f.phases.filter((_, j) => j !== i) })}
               >

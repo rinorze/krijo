@@ -69,7 +69,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Pse nuk bëni thirrje?",
-          a: "Sepse me shkrim nuk humbet asgjë. Çdo kërkesë, çmim dhe afat mbetet në bisedë, dhe ju përgjigjeni kur keni kohë, pa caktuar orar.",
+          a: "Çdo kërkesë, çmim dhe afat mbetet i shkruar në bisedë. Ju përgjigjeni kur keni kohë, pa caktuar orar.",
         },
         {
           q: "Çfarë duhet të përgatis?",
@@ -77,11 +77,15 @@ export class Logic extends DCLogic {
         },
         {
           q: "A punoni me biznese jashtë Vushtrrisë?",
-          a: "Po. Punojmë online, kështu që pranojmë projekte nga e gjithë Kosova, Shqipëria dhe Maqedonia e Veriut.",
+          a: "Po. Punojmë online, kështu që pranojmë projekte nga kudo.",
         },
         {
           q: "Si i përdorni të dhënat që ju dërgoj?",
           a: "Vetëm për t’ju kthyer përgjigje dhe për ofertën. I ndajmë vetëm me shërbimet që e mbajnë faqen në punë, të listuara te Privatësia, dhe i fshijmë kur ta kërkoni.",
+        },
+        {
+          q: "E kujt është faqja?",
+          a: "Domeni regjistrohet në emrin tuaj. Pas pagesës së plotë, edhe dizajni final, kodi i shkruar për faqen tuaj dhe tekstet e grafikat e krijuara për të janë tuajat. Në dorëzim ju japim të gjitha qasjet.",
         },
       ],
     };
@@ -189,8 +193,8 @@ export default function Contact(props: any) {
                 Çfarë ndodh pastaj
               </span>{" "}
               <h2 className="h2">
-                {"Tre hapa. "}
-                <span className="g">Asnjë surprizë.</span>
+                {"Tre hapa "}
+                <span className="g">deri te oferta me shkrim.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

@@ -70,7 +70,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Why don't you do calls?",
-          a: "Because nothing gets lost in writing. Every request, price and deadline stays in the chat, and you answer when you have time, without booking a slot.",
+          a: "Each request, price and deadline stays in the chat. You can reply when you have time, without arranging a time in advance.",
         },
         {
           q: "What should I prepare?",
@@ -78,11 +78,15 @@ export class Logic extends DCLogic {
         },
         {
           q: "Do you work with businesses outside Vushtrri?",
-          a: "Yes. We work online, so we take projects from all of Kosovo, Albania and North Macedonia.",
+          a: "Yes. We work online, so we take projects from anywhere.",
         },
         {
           q: "How do you use the details I send?",
           a: "Only to reply to you and for the quote. We share them only with the services that keep the site running, listed under Privacy, and delete them when you ask.",
+        },
+        {
+          q: "Who owns the website?",
+          a: "The domain is registered in your name. After full payment, the final design, the code written for your website and the texts and graphics made for it are yours too. At handover we give you all the access.",
         },
       ],
     };
@@ -189,8 +193,8 @@ export default function Contact(props: any) {
                 What happens next
 </span>{" "}
               <h2 className="h2">
-                {"Three steps. "}
-                <span className="g">No surprises.</span>
+                {"Three steps "}
+                <span className="g">to your written quote.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

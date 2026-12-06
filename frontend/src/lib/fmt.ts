@@ -56,3 +56,9 @@ export function waHref(phone: string, text = ""): string {
   if (full.length < 10 || full.length > 15) return "";
   return `https://wa.me/${full}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
+
+/** Viber chat link for the same international numbers waHref accepts; "" when the number can't be used. */
+export function viberHref(phone: string): string {
+  const wa = waHref(phone);
+  return wa ? `viber://chat?number=%2B${wa.slice("https://wa.me/".length)}` : "";
+}

@@ -22,7 +22,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     id: "build",
     t: "Ndërtimi i faqeve",
-    d: "Zgjedhim platformën sipas asaj që ju duhet, jo sipas zakonit tonë.",
+    d: "Platformën e zgjedhim sipas asaj që ju duhet nga uebfaqja.",
     items: [
       { n: "Next.js", d: "Faqe të shpejta me kod të pastër" },
       { n: "React", d: "Pjesë interaktive dhe panele" },
@@ -75,7 +75,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     id: "ops",
     t: "Email, pagesa dhe komunikim",
-    d: "Gjërat që e mbajnë biznesin në lëvizje pas lansimit.",
+    d: "Pas lansimit, këto mjete ju duhen për email, pagesa dhe mesazhe me klientët.",
     items: [
       { n: "Brevo", d: "Dërgimi i email-eve nga domain-i juaj" },
       { n: "Resend", d: "Email-et automatike nga faqja" },

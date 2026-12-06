@@ -3,7 +3,7 @@
 // 1. The visitor types their address.
 // 2. Their browser asks Google PageSpeed Insights (Lighthouse, phone) for real scores and a phone screenshot, so they
 //    see something useful at once. Nothing is invented: if Google does not answer, we say so and do the check by hand.
-// 3. Meanwhile they say where to send the full audit, which a person writes within 24 hours.
+// 3. Meanwhile they say where to send the full audit, which a person writes on working days (no reply time is promised).
 import { useEffect, useRef, useState } from "react";
 import { api, honeypot } from "@/lib/api";
 import { firstName } from "@/lib/sq";
@@ -249,7 +249,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google nuk u përgjigj këtë herë.</b>
                 <span>
-                  Ndodh kur faqja bllokon kontrollet ose Google është i ngarkuar. Nuk ka problem: në auditimin e plotë e masim vetë.
+                  Kjo ndodh kur faqja bllokon kontrollin ose kur Google ka shumë kërkesa. Shpejtësinë e matim vetë gjatë auditimit të plotë.
                 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Provo përsëri

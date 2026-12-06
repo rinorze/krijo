@@ -70,7 +70,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "Warum keine Anrufe?",
-          a: "Weil schriftlich nichts verloren geht. Jede Anfrage, jeder Preis und jede Frist bleibt im Chat, und Sie antworten, wenn Sie Zeit haben, ohne Termin.",
+          a: "Jede Anfrage, jeder Preis und jede Frist bleiben im Chat nachlesbar. Sie antworten, wann Sie Zeit haben, ohne vorher einen Termin zu vereinbaren.",
         },
         {
           q: "Was sollte ich vorbereiten?",
@@ -78,11 +78,15 @@ export class Logic extends DCLogic {
         },
         {
           q: "Arbeiten Sie auch mit Unternehmen außerhalb von Vushtrri?",
-          a: "Ja. Wir arbeiten online, daher nehmen wir Projekte aus dem ganzen Kosovo, Albanien und Nordmazedonien an.",
+          a: "Ja. Wir arbeiten online, daher nehmen wir Projekte von überall an.",
         },
         {
           q: "Wie verwenden Sie die Daten, die ich sende?",
           a: "Nur, um Ihnen zu antworten, und für das Angebot. Wir teilen sie nur mit den Diensten, die die Seite betreiben (aufgeführt unter Datenschutz), und löschen sie auf Ihren Wunsch.",
+        },
+        {
+          q: "Wem gehört die Website?",
+          a: "Die Domain wird auf Ihren Namen registriert. Nach vollständiger Zahlung gehören Ihnen auch das finale Design, der für Ihre Website geschriebene Code sowie die dafür erstellten Texte und Grafiken. Bei der Übergabe erhalten Sie alle Zugänge.",
         },
       ],
     };
@@ -189,8 +193,8 @@ export default function Contact(props: any) {
                 Was als Nächstes passiert
 </span>{" "}
               <h2 className="h2">
-                {"Drei Schritte. "}
-                <span className="g">Keine Überraschungen.</span>
+                {"Drei Schritte "}
+                <span className="g">bis zu Ihrem schriftlichen Angebot.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

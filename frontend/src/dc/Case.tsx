@@ -151,14 +151,14 @@ export class Logic extends DCLogic {
         ["Ditët 1–2", "Auditim dhe pyetësor", "Pyetjet e pacientëve, çmimet, oraret dhe konkurrenca."],
         ["Ditët 3–5", "Struktura dhe tekstet", "Faqet, rruga e rezervimit dhe tekstet në 3 gjuhë."],
         ["Ditët 6–8", "Dizajni", "Ballina dhe rezervimi, në desktop dhe celular."],
-        ["Ditët 9–11", "Ndërtimi", "Faqja, kalendari, SMS dhe asistenti."],
+        ["Ditët 9–11", "Ndërtimi", "Faqja, kalendari, kujtuesit me email dhe asistenti."],
         ["Dita 12–13", "Testimi", "Shpejtësia, celularët e vjetër dhe 50 pyetje për asistentin."],
         ["Dita 14", "Lansimi", "Google Business, Analytics dhe udhëzues me video për recepsionin."],
       ].map(([d, h, p], i) => ({ d, h, p, dot: i === 5 ? "#0B2A5C" : "#FFFFFF", ring: i === 5 ? "#EDF2FF" : "#D9DCE1" })),
       goals: [
         { v: "−40%", h: "Telefonata për termine", p: "Pjesa e rezervimeve që kalon online ose te asistenti." },
         { v: "+25%", h: "Rezervime pas orarit", p: "Termine që sot humbasin sepse askush nuk përgjigjet." },
-        { v: "−30%", h: "Mungesa në termine", p: "Me kujtues automatik me SMS 24 orë para." },
+        { v: "−30%", h: "Mungesa në termine", p: "Me kujtues automatik me email 24 orë para." },
         { v: "100%", h: "Profili në Google", p: "I plotë dhe i verifikuar, me orare, foto dhe shërbime." },
       ],
     };
@@ -187,7 +187,7 @@ export default function Case(props: any) {
             <h1 className="h1" style={{ maxWidth: "1000px" }}>
 {ed("h") ? (<HeroTitle text={t("h")} />) : (<>Vita Dental.
               <br />
-              <span className="g">Më pak telefonata, më shumë pacientë.</span></>)}
+              <span className="g">Synojmë më pak telefonata dhe më shumë pacientë.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "660px" }}>{t("sub")}</p>{" "}
             <div className="rule facts4" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginTop: "14px" }}>
@@ -357,7 +357,7 @@ export default function Case(props: any) {
                               Buzëqeshje e shëndetshme, pa pritje.
                             </span>{" "}
                             <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5B6B6A" }}>
-                              Rezervoni online brenda 30 sekondash. Çmime publike, pa surpriza. Flasim shqip, English dhe Deutsch.
+                              Rezervoni online brenda 30 sekondash. Çmimet i gjeni në faqe. Flasim shqip, anglisht dhe gjermanisht.
                             </span>{" "}
                             <span style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                               <span
@@ -444,7 +444,7 @@ export default function Case(props: any) {
                           <span>✓ Parking falas</span>
                           <span>✓ Pagesë me kartë</span>
                           <span>✓ Hyrje pa shkallë</span>
-                          <span>✓ Kujtues me SMS</span>
+                          <span>✓ Kujtues me email</span>
                         </div>
                       </>
                     )}
@@ -517,7 +517,7 @@ export default function Case(props: any) {
                                 <span style={{ fontSize: "18px", fontWeight: "700" }}>U rezervua ✓</span>
                                 <span style={{ fontSize: "14px", color: "#2F4443" }}>{$v.bSummary}</span>
                                 <span style={{ fontSize: "13px", color: "#5B6B6A" }}>
-                                  Konfirmimi dhe kujtuesi 24 orë para vijnë me SMS. Demo: asgjë nuk u dërgua.
+                                  Konfirmimi dhe kujtuesi 24 orë para vijnë me email. Demo: asgjë nuk u dërgua.
                                 </span>
                                 <button
                                   type="button"
@@ -538,7 +538,7 @@ export default function Case(props: any) {
                         <div style={{ padding: `${$v.v.pad}`, display: "flex", flexDirection: "column", gap: "16px" }}>
                           <span style={{ fontSize: "26px", fontWeight: "700", letterSpacing: "-0.03em" }}>Çmimet</span>{" "}
                           <span style={{ fontSize: "14px", color: "#5B6B6A" }}>
-                            Çmime të plota, me TVSH. Çmimi final konfirmohet pas kontrollit.
+                            Çmimi final konfirmohet pas kontrollit.
                           </span>{" "}
                           <div style={{ display: "flex", flexDirection: "column" }}>
                             {($v.priceList ?? []).map((r: any, r$i: number) => (
@@ -683,7 +683,7 @@ export default function Case(props: any) {
                   <>
                     <div style={{ borderRadius: "14px", background: "#E6F2F0", padding: "24px 24px 0", display: "flex" }}>
                       <div
-                        className="sheet"
+                        className="sheet ba-after"
                         style={{
                           flex: "1",
                           borderRadius: "10px 10px 0 0",
@@ -740,7 +740,7 @@ export default function Case(props: any) {
               </span>{" "}
               <h2 className="h2">
                 {"Tre vendime "}
-                <span className="g">që bëjnë diferencën.</span>
+                <span className="g">për dizajnin e klinikës.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>

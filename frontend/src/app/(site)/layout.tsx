@@ -1,10 +1,15 @@
-import SiteChat from "@/components/SiteChat";
+import RootDocument, { rootMetadata, rootViewport } from "@/components/RootDocument";
 import SiteShell from "@/components/SiteShell";
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
+export const metadata = rootMetadata;
+export const viewport = rootViewport;
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SiteShell lang="sq" Chat={SiteChat}>
-      {children}
-    </SiteShell>
+    <RootDocument lang="sq">
+      <SiteShell lang="sq">
+        {children}
+      </SiteShell>
+    </RootDocument>
   );
 }

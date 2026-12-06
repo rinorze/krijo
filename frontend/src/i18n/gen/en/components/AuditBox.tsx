@@ -4,7 +4,7 @@
 // 1. The visitor types their address.
 // 2. Their browser asks Google PageSpeed Insights (Lighthouse, phone) for real scores and a phone screenshot, so they
 //    see something useful at once. Nothing is invented: if Google does not answer, we say so and do the check by hand.
-// 3. Meanwhile they say where to send the full audit, which a person writes within 24 hours.
+// 3. Meanwhile they say where to send the full audit, which a person writes on working days (no reply time is promised).
 import { useEffect, useRef, useState } from "react";
 import { api, honeypot } from "@/lib/api";
 import { firstName } from "@/lib/sq";
@@ -250,7 +250,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google didn't respond this time.</b>
                 <span>
-                  This happens when the page blocks checks or Google is busy. No problem: in the full audit we measure it ourselves.
+                  This happens when the site blocks the check or Google has too many requests. We measure the speed ourselves during the full audit.
 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Try again

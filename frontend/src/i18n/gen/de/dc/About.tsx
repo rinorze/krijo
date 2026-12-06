@@ -30,7 +30,7 @@ export class Logic extends DCLogic {
         {
           n: "02",
           h: "Eine Person, von Anfang bis Ende",
-          p: "Sie schreiben immer der Person, die Ihr Projekt baut. Keine Vermittler und keine Übergaben von Hand zu Hand.",
+          p: "Vom Anfang bis zum Schluss schreiben Sie direkt der Person, die Ihr Projekt umsetzt.",
         },
         { n: "03", h: "Sie sind der Eigentümer", p: "Domain, Code, Inhalte und Konten laufen auf Ihren Namen. Sie können jederzeit gehen." },
         { n: "04", h: "Keine Versprechen ohne Messung", p: "Wir sagen nicht „Sie verdoppeln Ihren Umsatz“. Wir setzen gemeinsam Ziele und messen sie nach 90 Tagen." },
@@ -48,26 +48,6 @@ export class Logic extends DCLogic {
         { l: "Nach dem Launch", a: "30–90 Tage kostenloser Support", b: "Mit Wartungsvertrag", c: "Selten" },
         { l: "Eigentum", a: "Alles auf Ihren Namen", b: "Manchmal auf die Agentur", c: "Je nach Vereinbarung" },
         { l: "Kontakt", a: "Schriftlich, per WhatsApp, Viber oder E-Mail", b: "Meetings und Telefonate", c: "Von Fall zu Fall" },
-      ],
-      places: [
-        {
-          n: "Kosovo",
-          c: "Prishtina, Prizren, Peja",
-          p: "Alles online, per Nachricht. Preise in Euro.",
-          m: "Online · Schriftlich",
-        },
-        {
-          n: "Albanien",
-          c: "Tirana, Durrës, Saranda",
-          p: "Alles online, per Nachricht. Preise auch in Lek.",
-          m: "Online · Schriftlich",
-        },
-        {
-          n: "Nordmazedonien",
-          c: "Skopje, Tetovo, Ohrid",
-          p: "Alles online, per Nachricht. Preise auch in Denar.",
-          m: "Online · Schriftlich",
-        },
       ],
     };
   }
@@ -97,9 +77,9 @@ export default function About(props: any) {
               <span style={{ color: "#111318" }}>Über uns</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Ein kleines Studio.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Warum wir
 <br />
-              <span className="g">Mit Absicht.</span></>)}
+              <span className="g">ein kleines Studio bleiben.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>
           </section>{" "}
@@ -121,13 +101,13 @@ export default function About(props: any) {
                   Viele Unternehmen in Prishtina, Tirana oder Skopje haben eines von zwei Problemen. Entweder haben sie gar keine Website, oder eine, die jemand vor fünf Jahren gebaut hat und die niemand mehr ändern kann.
 </p>{" "}
                 <p>
-                  In beiden Fällen finden Kunden sie auf Instagram, fragen auf WhatsApp und warten. Oft bis zum nächsten Tag.
+                  In beiden Fällen finden Kunden die Betriebe auf Instagram und schreiben ihnen auf WhatsApp. Die Antwort kommt oft erst am nächsten Tag.
 </p>{" "}
                 <p>
-                  Wir haben Krijo Studio gegründet, um das einfach zu lösen: schnelle Seiten, die bei Google gefunden werden, Buchungen, die nachts funktionieren, und ein Assistent, der antwortet, während Sie schlafen. Mit Festpreis, schriftlich ab dem ersten Tag.
+                  Für diese Betriebe haben wir Krijo Studio gegründet. Wir bauen schnelle Websites, die Kunden bei Google finden. Kunden können auch nachts buchen. Während Sie schlafen, beantwortet der Assistent ihre Fragen. Den Festpreis bekommen Sie am ersten Tag schriftlich.
 </p>{" "}
                 <p>
-                  Wir sind mit Absicht klein. So ist die Person, die Ihnen zuerst schreibt, dieselbe, die das Projekt baut, und dieselbe, die antwortet, wenn etwas nicht funktioniert.
+                  Wir halten das Studio bewusst klein. Schon ab der ersten Nachricht haben Sie Kontakt mit der Person, die Ihr Projekt umsetzt. Auch wenn etwas schiefläuft, schreiben Sie ihr direkt.
 </p>
               </div>{" "}
               <div
@@ -155,7 +135,7 @@ export default function About(props: any) {
 </span>{" "}
               <h2 className="h2">
                 {"Sechs Regeln, "}
-                <span className="g">die wir nicht brechen.</span>
+                <span className="g">für unsere Kundenprojekte.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
@@ -182,7 +162,7 @@ export default function About(props: any) {
                 {"Wo wir stehen, "}
                 <span className="g">im Vergleich zu anderen.</span>
               </h2>{" "}
-              <p className="p">Große Agenturen und Freelancer haben ihren Platz. So unterscheiden wir uns, ohne große Worte.</p>
+              <p className="p">Vergleichen Sie Preise, Fristen und Ansprechpartner bei uns, bei einer großen Agentur und bei einem Freelancer.</p>
             </div>{" "}
             <div style={{ overflowX: "auto", border: "1px solid #E6E8EC", borderRadius: "14px" }}>
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
@@ -207,55 +187,6 @@ export default function About(props: any) {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </section>{" "}
-          <section className="sec">
-            <div className="two" style={{ display: "grid", gridTemplateColumns: "360px minmax(0, 1fr)", gap: "56px", alignItems: "start" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <span className="tag" style={{ alignSelf: "flex-start" }}>
-                  Wo wir arbeiten
-</span>{" "}
-                <h2 className="h2" style={{ fontSize: "40px" }}>
-                  {"Drei Länder. "}
-                  <span className="g">Eine gemeinsame Sprache.</span>
-                </h2>{" "}
-                <p className="p">Wir nehmen Projekte aus allen drei Ländern an und arbeiten online, über WhatsApp, Viber und E-Mail. Die Vereinbarung erfolgt schriftlich, je nach Ihrem Land.</p>
-              </div>{" "}
-              <div className="rule" style={{ gridTemplateColumns: "1fr" }}>
-                {($v.places ?? []).map((p: any, p$i: number) => (
-                  <Fragment key={p$i}>
-                    <div
-                      className="cell"
-                      style={{
-                        padding: "24px 26px",
-                        display: "grid",
-                        gridTemplateColumns: "200px minmax(0, 1fr) auto",
-                        gap: "20px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "18px", fontWeight: "600", letterSpacing: "-0.015em" }}>{p.n}</span>
-                        <span className="xs">{p.c}</span>
-                      </span>
-                      <span className="sm">{p.p}</span>
-                      <span
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: "600",
-                          color: "#4A5059",
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "#EFF1F3",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {p.m}
-                      </span>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
             </div>
           </section>{" "}
           <ToolGrid />{" "}

@@ -168,6 +168,8 @@ class ProjectIn(BaseModel):
     value_eur: int = Field(default=0, ge=0, le=1_000_000)
     currency: str = Field(default="EUR", pattern="^(EUR|ALL|MKD)$")
     description: str = Field(default="", max_length=4000)
+    next_action: str = Field(default="", max_length=200)
+    next_action_on: date | None = None
 
 
 class ProjectPatch(BaseModel):
@@ -177,6 +179,8 @@ class ProjectPatch(BaseModel):
     due_date: date | None = None
     value_eur: int | None = Field(default=None, ge=0, le=1_000_000)
     description: str | None = Field(default=None, max_length=4000)
+    next_action: str | None = Field(default=None, max_length=200)
+    next_action_on: date | None = None
 
 
 @router.post("/projects")

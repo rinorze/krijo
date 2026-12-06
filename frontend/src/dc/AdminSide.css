@@ -5,7 +5,7 @@
 .pg-adminside .as-i:hover{background:#F4F5F7;color:#111318 !important}
 .pg-adminside .as-i[aria-current="page"]{background:#EFF1F3;color:#111318 !important;font-weight:600}
 .pg-adminside .as-i[aria-current="page"] svg{color:#0B2A5C}
-.pg-adminside .as-i svg{flex:none;color:#8A919C}
-.pg-adminside .as-s{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8EC;color:#8A919C}
+.pg-adminside .as-i svg{flex:none;color:#5B6270}
+.pg-adminside .as-s{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8EC;color:#5B6270}
 .pg-adminside .as-s:focus-within{box-shadow:inset 0 0 0 1px #2458B3,0 0 0 3px #EDF2FF}
 .pg-adminside .as-s input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:500 13px Inter,system-ui,sans-serif;color:#111318}

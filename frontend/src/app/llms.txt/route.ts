@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site-data";
 export async function GET() {
   const txt = `# Krijo Studio
 
-> Studio e vogël në Vushtrri, e themeluar në 2026. Ndërton uebsajte, dyqane online, brend dhe asistentë AI (chatbot) për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmime fikse të publikuara, nga ${eur(PR.web.start.eur)}. Punon vetëm me shkrim (WhatsApp, Viber, email), pa thirrje.
+> Studio e vogël në Vushtrri, e themeluar në 2026. Ndërton uebsajte, dyqane online, brend dhe asistentë AI (chatbot) për bizneset në Kosovë. Çmime fikse të publikuara, nga ${eur(PR.web.start.eur)}. Studioja komunikon vetëm me shkrim në WhatsApp, në Viber ose me email.
 
 Punët në faqe janë koncepte, të shënuara si të tilla, jo projekte klientësh. Kodi, domain-i dhe llogaritë mbeten në emrin e klientit.
 

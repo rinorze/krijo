@@ -4,6 +4,7 @@ import { useState } from "react";
 import { adminApi } from "@/components/AdminProvider";
 import { Err, Field, Head, Modal, Pill, Shell, useAction, useLoad, useQueryChange, type Tone } from "@/components/admin/ui";
 import { ago, date, dayKey, money } from "@/lib/fmt";
+import NextStep from "./NextStep";
 import type { Approval, Client, Project, ProjectDetail, ProjectStatus } from "./types";
 
 const STATUS: Record<ProjectStatus, [string, Tone]> = {
@@ -12,6 +13,11 @@ const STATUS: Record<ProjectStatus, [string, Tone]> = {
   paused: ["Paused", ""],
   done: ["Done", "green"],
 };
+// Capacity rule (docs/sdlc/11-operations-playbook.md, SOP-02, RISK-05): more than this many projects in progress at once
+// and new clients get a later start date instead of a squeezed one (DASH-031).
+const MAX_ACTIVE = 3;
+const IN_PROGRESS: ProjectStatus[] = ["active", "client_review"];
+
 const APPROVAL: Record<Approval["status"], [string, Tone]> = {
   pending: ["Waiting", "amber"],
   approved: ["Approved", "green"],
@@ -35,6 +41,7 @@ export default function Projects() {
   const list = useLoad<Project[]>("/api/admin/projects" + (showDone ? "?include_done=true" : ""));
   const rows = list.data ?? [];
   const today = dayKey(new Date());
+  const inProgress = rows.filter((p) => IN_PROGRESS.includes(p.status)).length;
   const upsert = (p: Project) => list.set((ls) => (ls ? (ls.some((x) => x.id === p.id) ? ls.map((x) => (x.id === p.id ? p : x)) : [p, ...ls]) : [p]));
 
   return (
@@ -51,6 +58,12 @@ export default function Projects() {
         <input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show finished projects
       </label>
       <Err>{list.err}</Err>
+      {inProgress > MAX_ACTIVE && (
+        <p role="status" className="ad-warn">
+          {inProgress} projects are in progress, more than the {MAX_ACTIVE} the studio takes on at once. Offer new clients a later start date
+          rather than squeezing them in.
+        </p>
+      )}
 
       <div className="ad-split">
         <div className="list ad-card ad-table-wrap">
@@ -244,6 +257,8 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
         </>
       )}
 
+      {p.status !== "done" && <NextStep value={p} save={(v) => call(`/api/admin/projects/${p.id}`, { method: "PATCH", body: v }, "Next step saved")} />}
+
       {p.phases.map((ph, i) => {
         const done = ph.tasks.filter((t) => t.done).length;
         return (
@@ -259,7 +274,7 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
             </div>
             {ph.tasks.map((t) => (
               <div key={t.id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <label className="ad-check" style={{ flex: 1, fontWeight: 400, textDecoration: t.done ? "line-through" : undefined, color: t.done ? "#8A919C" : undefined }}>
+                <label className="ad-check" style={{ flex: 1, fontWeight: 400, textDecoration: t.done ? "line-through" : undefined, color: t.done ? "#5B6270" : undefined }}>
                   <input type="checkbox" checked={t.done} disabled={act.busy} onChange={(e) => call(`/api/admin/project-tasks/${t.id}`, { method: "PATCH", body: { done: e.target.checked } })} />
                   {t.title}
                 </label>
@@ -268,7 +283,7 @@ function ProjectPanel({ id, onClose, onChange }: { id: number; onClose: () => vo
                   aria-label={`Remove task ${t.title}`}
                   title="Remove task"
                   className="ad-btn sm ghost"
-                  style={{ padding: "0 8px", color: "#8A919C" }}
+                  style={{ padding: "0 8px", color: "#5B6270" }}
                   onClick={() => call(`/api/admin/project-tasks/${t.id}`, { method: "DELETE" })}
                 >
                   ×

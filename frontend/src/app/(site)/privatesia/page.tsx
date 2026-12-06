@@ -17,7 +17,7 @@ export default async function Page() {
     <LegalPage
       crumb="Privatësia"
       title="Privatësia"
-      lead="Mbledhim vetëm atë që na duhet për t’ju përgjigjur dhe për të punuar bashkë. Këtu shkruhet çfarë, pse, sa kohë dhe si e kërkoni fshirjen."
+      lead="Mbledhim vetëm të dhënat që na duhen për t’ju përgjigjur dhe për të punuar bashkë. Mund të kërkoni fshirjen e tyre."
     >
       <section>
         <h2>Kush i përpunon të dhënat</h2>
@@ -163,8 +163,9 @@ export default async function Page() {
           shfaqim banner për cookies.
         </p>
         <p>
-          Përdorim vetëm cookies të domosdoshme për hyrjen: <b>krijo_portal</b> kur hyni në portalin e klientit dhe <b>krijo_admin</b> për
-          pronarin e studios. Ato fshihen kur dilni ose kur skadon seanca.
+          Përdorim vetëm cookies të domosdoshme: <b>krijo_chat</b> kur na shkruani në chat-in e faqes, që biseda të hapet vetëm në
+          shfletuesin tuaj (ruhet 30 ditë); <b>krijo_portal</b> kur hyni në portalin e klientit dhe <b>krijo_admin</b> për pronarin e studios.
+          Dy të fundit fshihen kur dilni ose kur skadon seanca.
         </p>
       </section>
 

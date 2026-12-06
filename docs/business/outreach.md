@@ -16,7 +16,7 @@ Të dyja rrugët punojnë vetëm me chat: WhatsApp, Viber, email, Instagram DM, 
 - **Një ofertë e qartë.** Auditim falas ose koncept falas. Jo të dyja në mesazhin e parë.
 - **Mënyrë e lehtë për "jo".** Çdo mesazh i parë e thotë qartë që një "jo" mjafton.
 - **Tri mesazhe, pastaj ndalemi.** Mesazhi i parë, follow-up në ditën 3, follow-up në ditën 8. Pastaj asgjë.
-- **Çmimet pa TVSH.** Oferta me shkrim është ajo që vlen. Kalkulatori jep vetëm vlerësim.
+- **Çmimet si te krijo.studio/cmimet.** Pa “TVSH” dhe pa “faturë” derisa studio të regjistrohet. Oferta me shkrim është ajo që vlen. Kalkulatori jep vetëm vlerësim.
 - **Plani i mirëmbajtjes pa çmim.** Shkruaj "plan mirëmbajtjeje" (anglisht: "care plan") dhe thuaj që çmimi vjen në ofertën me shkrim.
 
 ## Si e njeh që një biznes ka nevojë për faqe
@@ -76,10 +76,12 @@ Kurrë thirrje. Nëse dikush kërkon thirrje, shih "Përgjigjet e shpeshta" më 
 
 ### Mesazhet: WhatsApp / Viber (Rruga A)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 **Mesazhi i parë (dita 1)**
 
 ```
-Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio, studio e vogël nga Prishtina që bën uebsajte për biznese në Kosovë.
+Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio, studio e vogël nga Vushtrria që bën uebsajte për biznese në Kosovë.
 
 Pashë që [VËZHGIMI, p.sh. faqja juaj nuk hapet mirë në telefon / nuk keni faqe dhe klientët ju gjejnë vetëm në Instagram].
 
@@ -106,6 +108,8 @@ Suksese me [EMRI I BIZNESIT].
 
 ### Mesazhet: Email (Rruga A)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 **Mesazhi i parë (dita 1)**
 
 Subjekti: `Auditim falas për [EMRI I BIZNESIT]`
@@ -113,7 +117,7 @@ Subjekti: `Auditim falas për [EMRI I BIZNESIT]`
 ```
 Përshëndetje,
 
-Ju shkruan Krijo Studio nga Prishtina. Bëjmë uebsajte për biznese në Kosovë, me çmim fiks dhe afat të shkruar.
+Ju shkruan Krijo Studio nga Vushtrria. Bëjmë uebsajte për biznese në Kosovë, me çmim fiks dhe afat të shkruar.
 
 Pashë që [VËZHGIMI].
 
@@ -153,10 +157,12 @@ Krijo Studio
 
 ### Mesazhet: Instagram DM / Facebook Messenger (Rruga A)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 **Mesazhi i parë (dita 1)**
 
 ```
-Përshëndetje! Ju shkruan Krijo Studio nga Prishtina. Pashë [VËZHGIMI, p.sh. që shumë njerëz ju pyesin në komente për orarin, dhe lidhja në bio çon vetëm këtu].
+Përshëndetje! Ju shkruan Krijo Studio nga Vushtrria. Pashë [VËZHGIMI, p.sh. që shumë njerëz ju pyesin në komente për orarin, dhe lidhja në bio çon vetëm këtu].
 
 Mund t'ju dërgojmë falas një auditim të shkurtër, me shkrim. Pa obligim. Nëse jo, një "jo" mjafton.
 ```
@@ -179,7 +185,7 @@ Mesazhi ynë i fundit. Nëse ju duhet ndonjëherë faqe, na gjeni te krijo.studi
 
 ### Çmimet për BE dhe diasporë
 
-Për klientët jashtë Kosovës përdorim këto çmime. Të gjitha pa TVSH.
+Për klientët jashtë Kosovës përdorim këto çmime.
 
 | Shërbimi | Kosovë | BE / diasporë |
 |---|---|---|
@@ -200,12 +206,12 @@ Për klientët jashtë Kosovës përdorim këto çmime. Të gjitha pa TVSH.
 
 Plani i mirëmbajtjes nuk ka çmim në këtë tabelë. Çmimi vjen në ofertën me shkrim.
 
-**Pse çmimi për BE është më i lartë.** Çmimi ndjek tregun e klientit. Puna bëhet në gjermanisht ose anglisht. Faturimi dhe pagesat vijnë nga jashtë. Kosova ende nuk është në SEPA, prandaj transferet vijnë përmes SWIFT dhe për çdo pagesë që na vjen banka na merr rreth €8 deri €15 ose më shumë, sipas bankës. Klientët në BE paguajnë njësoj si të tjerët: 50% në fillim dhe 50% para lansimit, me transfer bankar.
+**Pse çmimi për BE është më i lartë.** Çmimi ndjek tregun e klientit. Puna bëhet në gjermanisht ose anglisht. Pagesat vijnë nga jashtë. Kosova ende nuk është në SEPA, prandaj transferet vijnë përmes SWIFT dhe për çdo pagesë që na vjen banka na merr rreth €8 deri €15 ose më shumë, sipas bankës. Klientët në BE paguajnë njësoj si të tjerët: 50% në fillim dhe 50% para lansimit. Mënyrën e pagesës e caktojmë me shkrim me secilin klient.
 
 Versioni në anglisht, për t'ia dërguar klientit kur pyet:
 
 ```
-Our EU prices reflect your market, work in German or English, and the cost of invoicing and receiving payments from abroad. Kosovo is not in SEPA yet, so transfers arrive by SWIFT, and each incoming payment costs us a bank fee of about €8 to €15 or more, depending on the bank. Payment works the same as for everyone: 50% upfront and 50% before launch, by bank transfer.
+Our EU prices reflect your market, work in German or English, and the cost of receiving payments from abroad. Kosovo is not in SEPA yet, so transfers arrive by SWIFT, and each incoming payment costs us a bank fee of about €8 to €15 or more, depending on the bank. Payment works the same as for everyone: 50% upfront and 50% before launch. We agree the payment method with you in writing.
 ```
 
 ### Kujt i shkruajmë
@@ -245,12 +251,14 @@ Gjuha: bizneseve shqiptare u shkruajmë në shqip. Mesazhi i parë ka edhe versi
 
 ### Mesazhet: Instagram DM / WhatsApp / Viber (Rruga B, në shqip)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 WhatsApp dhe Viber vetëm kur e lejon ligji i vendit dhe vetëm në numra biznesi të publikuar. Për DE dhe AT përdor Instagram DM, formën e kontaktit ose rekomandimin.
 
 **Mesazhi i parë (dita 1)**
 
 ```
-Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio, studio e vogël nga Prishtina. Bëjmë uebsajte për biznese shqiptare në [VENDI], në shqip, gjermanisht ose anglisht.
+Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio, studio e vogël nga Vushtrria. Bëjmë uebsajte për biznese shqiptare në [VENDI], në shqip, gjermanisht ose anglisht.
 
 Pashë që [VËZHGIMI, p.sh. kur ju kërkoj në Google në [QYTETI], nuk del asnjë faqe, vetëm profili në Instagram].
 
@@ -262,7 +270,7 @@ Nëse nuk ju intereson, një "jo" mjafton dhe nuk ju shkruajmë më.
 **Mesazhi i parë në gjermanisht** (DE, të kontrollohet nga një folës amtar)
 
 ```
-Hallo [NAME DES BETRIEBS], hier schreibt Krijo Studio, ein kleines Webstudio aus Prishtina. Wir bauen Websites für Betriebe in [LAND], auf Deutsch, Albanisch oder Englisch.
+Hallo [NAME DES BETRIEBS], hier schreibt Krijo Studio, ein kleines Webstudio aus Vushtrri im Kosovo. Wir bauen Websites für Betriebe in [LAND], auf Deutsch, Albanisch oder Englisch.
 
 Uns ist aufgefallen, dass [BEOBACHTUNG].
 
@@ -285,6 +293,8 @@ Mesazhi ynë i fundit. Nëse ndonjëherë ju duhet uebsajt, na gjeni te krijo.st
 
 ### Mesazhet: Email (Rruga B)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 Përdore vetëm kur ligji i vendit e lejon, ose kur ata na kanë shkruar më parë. Shih "Ligji dhe sjellja".
 
 **Mesazhi i parë në shqip (dita 1)**
@@ -294,7 +304,7 @@ Subjekti: `Auditim falas për faqen e [EMRI I BIZNESIT]`
 ```
 Përshëndetje,
 
-Ju shkruan Krijo Studio nga Prishtina. Bëjmë uebsajte për biznese shqiptare në diasporë, me çmim fiks dhe afat të shkruar.
+Ju shkruan Krijo Studio nga Vushtrria. Bëjmë uebsajte për biznese shqiptare në diasporë, me çmim fiks dhe afat të shkruar.
 
 Pashë që [VËZHGIMI].
 
@@ -313,7 +323,7 @@ Betreff: `Kostenloser Website-Check für [NAME DES BETRIEBS]`
 ```
 Guten Tag,
 
-hier schreibt Krijo Studio, ein kleines Webstudio aus Prishtina. Wir bauen Websites zum Festpreis mit schriftlich vereinbarter Frist.
+hier schreibt Krijo Studio, ein kleines Webstudio aus Vushtrri im Kosovo. Wir bauen Websites zum Festpreis mit schriftlich vereinbarter Frist.
 
 Uns ist aufgefallen, dass [BEOBACHTUNG].
 
@@ -332,7 +342,7 @@ Subject: `A free website check for [BUSINESS NAME]`
 ```
 Hello,
 
-This is Krijo Studio, a small web studio in Prishtina, Kosovo. We build websites at a fixed price, with the deadline in writing.
+This is Krijo Studio, a small web studio in Vushtrri, Kosovo. We build websites at a fixed price, with the deadline in writing.
 
 We noticed that [OBSERVATION].
 
@@ -378,12 +388,14 @@ Krijo Studio
 
 ### Mesazhet: LinkedIn (Rruga B, në anglisht)
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 Para mesazhit, ndiq faqen e tyre ose komento një postim me diçka të dobishme. Kërkesa për lidhje shkon pa shënim ose me shënim të shkurtër.
 
 **Shënimi te kërkesa për lidhje (opsional, maksimumi rreth 200 karaktere [e paverifikuar])**
 
 ```
-Hello [FIRST NAME], this is Krijo Studio, a small web studio in Prishtina. We liked your post about [TOPIC]. Happy to connect.
+Hello [FIRST NAME], this is Krijo Studio, a small web studio in Vushtrri, Kosovo. We liked your post about [TOPIC]. Happy to connect.
 ```
 
 Shënim: përdor emrin e personit vetëm nëse e ka publik në LinkedIn. Mos e ruaj në tabelë më shumë se ç'duhet.
@@ -416,6 +428,8 @@ Last message from us on this. If you ever need a website or a redesign, our pric
 
 ## Mesazhi me koncept
 
+> 🔒 **MOS I DËRGO ende.** Ky është mesazh i parë për një biznes që nuk na ka shkruar. Si grupi F te [emails-sq.md](emails-sq.md#f-biznese-të-gjetura-në-google-maps), përdoret vetëm pasi një jurist në Kosovë të konfirmojë kanalin dhe rastin. Deri atëherë përdorni vetëm mesazhet A deri E te emails-sq.md.
+
 Kur një biznes duket shumë i përshtatshëm, mund t'i bëjmë një koncept ridizajni pa ua kërkuar. Kjo kërkon kohë, prandaj bëji vetëm 1 deri 2 në javë, për bizneset më të mira në tabelë.
 
 Rregulla për konceptin:
@@ -428,15 +442,11 @@ Rregulla për konceptin:
 **Shqip**
 
 ```
-Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio nga Prishtina.
+Përshëndetje, [EMRI I BIZNESIT]. Ju shkruan Krijo Studio nga Vushtrria.
 
 Pashë faqen tuaj dhe bëmë një koncept të shkurtër se si mund të duket faqja kryesore e ridizajnuar: [LIDHJA ose 2 FOTO].
 
-Disa gjëra të qarta:
-• Këtë e bëmë vetë, pa na e kërkuar ju. Është falas.
-• Ka etiketën "Koncept" dhe nuk është publikuar askund.
-• Nuk do ta tregojmë publikisht pa lejen tuaj me shkrim.
-• Nuk keni asnjë obligim.
+E bëmë vetë, pa na e kërkuar ju, dhe është falas. Ka etiketën "Koncept", nuk është publikuar askund dhe nuk e tregojmë publikisht pa lejen tuaj me shkrim. Nuk keni asnjë obligim.
 
 Nëse ju pëlqen, ju tregojmë çka do të kushtonte si ofertë me shkrim. Nëse jo, një "jo" mjafton dhe e fshijmë konceptin.
 ```
@@ -444,17 +454,13 @@ Nëse ju pëlqen, ju tregojmë çka do të kushtonte si ofertë me shkrim. Nëse
 **English**
 
 ```
-Hello [BUSINESS NAME], this is Krijo Studio, a small web studio in Prishtina.
+Hello [BUSINESS NAME], this is Krijo Studio, a small web studio in Vushtrri, Kosovo.
 
 We looked at your website and made a short concept of how a redesigned home page could look: [LINK or 2 IMAGES].
 
-To be clear:
-• We made this on our own initiative. You didn't ask for it, and it's free.
-• It is labelled "Concept" and is not published anywhere.
-• We won't show it publicly without your written permission.
-• There is no obligation.
+We made it on our own initiative and it's free. It is labelled "Concept", isn't published anywhere, and we won't show it publicly without your written permission. There is no obligation.
 
-If you like it, we can send you a written offer with a fixed price. If not, just say "no" and we'll delete the concept.
+If you like it, we'll send a written offer with a fixed price. If not, just say "no" and we'll delete it.
 ```
 
 **Fjalia e parë në gjermanisht** (DE, të kontrollohet nga një folës amtar)
@@ -479,25 +485,25 @@ Punojmë vetëm me shkrim, që çdo gjë të mbetet e qartë dhe e shkruar. Mund
 
 Rruga A:
 ```
-Çmimet janë fikse, pa TVSH: Start €290 (deri 5 faqe, 7 ditë), Biznes €490 (deri 10 faqe, 14 ditë), Dyqan €790 (e-shop, 21 ditë), Ridizajn €290 (10 ditë). Të gjitha janë te krijo.studio/cmimet.
+Çmimet janë fikse: Start €290 (deri 5 faqe, 7 ditë), Biznes €490 (deri 10 faqe, 14 ditë), Dyqan €790 (e-shop, 21 ditë), Ridizajn €290 (10 ditë). Të gjitha janë te krijo.studio/cmimet.
 
 Për çmimin e saktë ju dërgojmë një pyetësor të shkurtër. Pastaj merrni ofertën me shkrim me çmim fiks dhe afat.
 ```
 
 Rruga B:
 ```
-Për bizneset jashtë Kosovës: Start €690, Biznes €1.290, Dyqan (e-shop) €1.990, Ridizajn €690. Pa TVSH. Për çmimin e saktë ju dërgojmë një pyetësor të shkurtër, pastaj ofertën me shkrim.
+Për bizneset jashtë Kosovës: Start €690, Biznes €1.290, Dyqan (e-shop) €1.990, Ridizajn €690. Për çmimin e saktë ju dërgojmë një pyetësor të shkurtër, pastaj ofertën me shkrim.
 ```
 
 English:
 ```
-Our prices for businesses outside Kosovo, excluding VAT: Start €690, Biznes €1.290, Dyqan (online shop) €1.990, Redesign €690. For an exact price we send a short questionnaire, then a written offer with a fixed price and deadline.
+Our prices for businesses outside Kosovo: Start €690, Biznes €1.290, Dyqan (online shop) €1.990, Redesign €690. For an exact price we send a short questionnaire, then a written offer with a fixed price and deadline.
 ```
 
 **2. "S'kemi buxhet"**
 
 ```
-Kuptohet. Nëse doni të filloni me diçka të vogël, profili në Google kushton €80 [Rruga B: €190], dhe faqja Start €290 [Rruga B: €690]. Pa TVSH.
+Kuptohet. Nëse doni të filloni me diçka të vogël, profili në Google kushton €80 [Rruga B: €190], dhe faqja Start €290 [Rruga B: €690].
 
 Nëse s'është momenti, s'ka problem. Nuk ju shkruajmë më, por na gjeni te krijo.studio kur të doni.
 ```
@@ -538,7 +544,7 @@ Hapat janë gjithmonë me shkrim:
 
 1. **Pyetësori.** Dërgo pyetësorin me shkrim. Pyet për biznesin, klientët, faqet, gjuhët, tekstet dhe fotot që kanë, dhe afatin.
 2. **Oferta me shkrim.** Përdor `proposal-sq.md` (shqip) ose `proposal-en.md` (anglisht), në këtë dosje. Oferta ka çmim fiks, afat në ditë dhe çka përfshihet. Për Rrugën B përdor çmimet për BE. Plani i mirëmbajtjes shënohet si opsion, me çmimin që vlen në atë kohë.
-3. **Kontrata.** Përdor `contract-sq.md` ose `contract-en.md`, në këtë dosje. 50% paguhet në fillim me transfer bankar. 50% paguhet para lansimit, pasi klienti ta ketë aprovuar faqen.
+3. **Kontrata.** Përdor `contract-sq.md` ose `contract-en.md`, në këtë dosje. 50% paguhet në fillim, me mënyrën që caktojmë me shkrim (shih `payments.md`). 50% paguhet para lansimit, pasi klienti ta ketë aprovuar faqen.
 4. **Puna fillon** kur arrin pagesa e parë. Afati numërohet nga ajo ditë, siç shkruhet në kontratë.
 5. **Dorëzimi.** Në vend të trajnimit, dërgo video udhëzime. Në vend të takimit mujor (për SEO ose rrjete sociale), dërgo raport me shkrim.
 
@@ -617,7 +623,7 @@ Kjo nuk është këshillë ligjore. Kontrollo rregullat e vendit para se të shk
 - WhatsApp dhe Viber vetëm në numra biznesi që janë publikuar nga vetë biznesi (në Google, në faqen e tyre ose në profilin e biznesit). Kurrë në numra personalë që i ke gjetur diku tjetër.
 - Mos shto njerëz në grupe ose lista pa pëlqim.
 - Mos dërgo të njëjtin mesazh te shumë biznese njëkohësisht. WhatsApp mund ta bllokojë numrin.
-- Email-et dërgoji një nga një nga hello@ në Gmail (dërgohen përmes Brevo-s). Plani falas i Brevo-s lejon rreth 300 email-e në ditë (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
+- Email-et dërgoji një nga një nga info@ në Gmail (dërgohen përmes Brevo-s). Plani falas i Brevo-s lejon rreth 300 email-e në ditë (shih `email-setup.md`). Me rutinën më lart jeni shumë larg këtij kufiri. Mos përdorni Resend-in e faqes për outreach.
 - Në grupe në Facebook ndiq rregullat e grupit. Pa reklama aty ku nuk lejohen.
 - Mos thuaj kurrë që i njeh, që të ka rekomanduar dikush, ose që ke punuar me dikë, nëse nuk është e vërtetë.
 - Kur dikush kërkon që t'i fshish të dhënat, fshiji dhe konfirmoje me shkrim.

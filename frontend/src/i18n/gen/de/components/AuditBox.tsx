@@ -4,7 +4,7 @@
 // 1. The visitor types their address.
 // 2. Their browser asks Google PageSpeed Insights (Lighthouse, phone) for real scores and a phone screenshot, so they
 //    see something useful at once. Nothing is invented: if Google does not answer, we say so and do the check by hand.
-// 3. Meanwhile they say where to send the full audit, which a person writes within 24 hours.
+// 3. Meanwhile they say where to send the full audit, which a person writes on working days (no reply time is promised).
 import { useEffect, useRef, useState } from "react";
 import { api, honeypot } from "@/lib/api";
 import { firstName } from "@/lib/sq";
@@ -250,7 +250,7 @@ export default function AuditBox() {
               <div className="ab-fail">
                 <b>Google hat diesmal nicht geantwortet.</b>
                 <span>
-                  Das passiert, wenn die Seite Prüfungen blockiert oder Google ausgelastet ist. Kein Problem: Im vollständigen Audit messen wir selbst.
+                  Das kommt vor, wenn die Website die Prüfung blockiert oder zu viele Anfragen bei Google eingehen. Beim vollständigen Audit messen wir die Geschwindigkeit selbst.
 </span>
                 <button type="button" className="ab-link" onClick={start}>
                   Erneut versuchen

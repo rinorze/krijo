@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { adminApi, useAdmin } from "@/components/AdminProvider";
 import { Err, Head, Pill, Seg, Shell, useAction, useLoad, useQueryParam } from "@/components/admin/ui";
 import { ago, waHref } from "@/lib/fmt";
+import type { ReplyLibrary } from "./replyTypes";
 import { SAVED_REPLIES } from "./savedReplies";
 import "./Chats.css";
 
@@ -92,6 +93,7 @@ export default function Chats() {
 
 function Thread({ id, onBack, onChanged }: { id: number; onBack: () => void; onChanged: () => void }) {
   const { data, err, reload, set } = useLoad<Detail>(`/api/admin/chats/${id}`);
+  const library = useLoad<ReplyLibrary>("/api/admin/replies");
   const act = useAction();
   const [text, setText] = useState("");
   const admin = useAdmin();
@@ -220,15 +222,27 @@ function Thread({ id, onBack, onChanged }: { id: number; onBack: () => void; onC
             aria-label="Saved replies"
             value=""
             onChange={(e) => {
-              const r = SAVED_REPLIES.find((x) => x.label === e.target.value);
-              if (r) setText((t) => (t.trim() ? t.trimEnd() + "\n\n" : "") + r.text);
+              const v = e.target.value;
+              const r = SAVED_REPLIES.find((x) => x.label === v)?.text ?? library.data?.groups.flatMap((g) => g.items).find((x) => x.id === v)?.text;
+              if (r) setText((t) => (t.trim() ? t.trimEnd() + "\n\n" : "") + r);
             }}
           >
             <option value="">Saved replies…</option>
-            {SAVED_REPLIES.map((r) => (
-              <option key={r.label} value={r.label}>
-                {r.label}
-              </option>
+            <optgroup label="Shortcuts">
+              {SAVED_REPLIES.map((r) => (
+                <option key={r.label} value={r.label}>
+                  {r.label}
+                </option>
+              ))}
+            </optgroup>
+            {library.data?.groups.map((g) => (
+              <optgroup key={g.key} label={`${g.key}. ${g.title}`}>
+                {g.items.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.id}. {r.title}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <span className="ch-hint">{data.ai_paused ? "The AI is off in this chat." : "Replying turns the AI off in this chat."}</span>

@@ -1,6 +1,7 @@
 // What every public page shares: published copy and site info, structured data, scroll reset and the chat bubble.
-// The Albanian site and the generated English and German copies use it with their own chat and copy.
-import type { ComponentType, ReactNode } from "react";
+// The Albanian site and the generated English and German copies use it with their own copy; DeferredChat picks the chat.
+import type { ReactNode } from "react";
+import DeferredChat from "@/components/DeferredChat";
 import ScrollTop from "@/components/ScrollTop";
 import { SiteProvider } from "@/components/SiteProvider";
 import { getContent, getSite, SITE_URL } from "@/lib/site-data";
@@ -13,23 +14,23 @@ import { jsonLd } from "@/lib/jsonld";
 
 const ABOUT: Record<Lang, { description: string; from: string; countries: string[] }> = {
   sq: {
-    description: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut, me çmim fiks me shkrim.",
+    description: "Uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, me çmim fiks me shkrim.",
     from: "nga ",
-    countries: ["Kosovë", "Shqipëri", "Maqedoni e Veriut"],
+    countries: ["Kosovë"],
   },
   en: {
-    description: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, Albania and North Macedonia, at a fixed price agreed in writing.",
+    description: "Websites, logos, rebranding, chatbots and AI agents for businesses in Kosovo, at a fixed price agreed in writing.",
     from: "from ",
-    countries: ["Kosovo", "Albania", "North Macedonia"],
+    countries: ["Kosovo"],
   },
   de: {
-    description: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, in Albanien und Nordmazedonien, zum schriftlich vereinbarten Festpreis.",
+    description: "Websites, Logos, Rebranding, Chatbots und KI-Agenten für Unternehmen im Kosovo, zum schriftlich vereinbarten Festpreis.",
     from: "ab ",
-    countries: ["Kosovo", "Albanien", "Nordmazedonien"],
+    countries: ["Kosovo"],
   },
 };
 
-export default async function SiteShell({ lang, Chat, children }: { lang: Lang; Chat: ComponentType; children: ReactNode }) {
+export default async function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
   const [content, site] = await Promise.all([getContent(lang), getSite()]);
   const b = site.business;
   const about = ABOUT[lang];
@@ -68,16 +69,9 @@ export default async function SiteShell({ lang, Chat, children }: { lang: Lang; 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <ScrollTop />
       {children}
-      <Chat />
+      <DeferredChat lang={lang} />
     </SiteProvider>
   );
-  // The root <html> says Albanian; the English and German pages say so on their own wrapper, and the
-  // inline script corrects <html lang> as soon as the page parses (Bing and some tools read only that).
-  if (lang === "sq") return body;
-  return (
-    <div lang={lang} style={{ display: "contents" }}>
-      <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(lang)}` }} />
-      {body}
-    </div>
-  );
+  // <html lang> comes from each language's own root layout (RootDocument), so no wrapper or script is needed.
+  return body;
 }

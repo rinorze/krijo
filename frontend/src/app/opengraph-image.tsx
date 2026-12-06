@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { WORDMARK_WHITE } from "@/components/logoPaths";
 
-export const alt = "Krijo Studio: uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut";
+export const alt = "Krijo Studio: uebsajte, logo, rebrandim, chatbotë dhe agjentë AI për bizneset në Kosovë";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default async function Image() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#9DB8EC" }}>
           <span>krijo.studio</span>
-          <span>Kosovë · Shqipëri · Maqedoni e Veriut</span>
+          <span>Nga Vushtrria, Kosovë</span>
         </div>
       </div>
     ),

@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import notify
+from ..config import get_settings
 from ..db import get_db, utcnow
 from ..deps import current_admin, require_csrf_header
 from ..models import AdminUser, Client, ClientActivity, Invoice, InvoiceItem
@@ -133,8 +134,14 @@ def update_invoice(invoice_id: int, body: InvoiceIn, request: Request, admin: Ad
     return invoice_view(db, inv)
 
 
+def _require_invoices() -> None:
+    if not get_settings().invoices_enabled:
+        raise HTTPException(409, "Invoices are switched off until the business is registered (INVOICES_ENABLED).")
+
+
 @router.post("/invoices/{invoice_id}/send")
 def send_invoice(invoice_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    _require_invoices()
     inv = db.get(Invoice, invoice_id) or _404()
     if inv.status not in ("draft", "sent"):
         raise HTTPException(409, "Only draft invoices can be sent.")
@@ -149,6 +156,7 @@ def send_invoice(invoice_id: int, request: Request, admin: AdminUser = Depends(c
 
 @router.post("/invoices/{invoice_id}/remind")
 def remind_invoice(invoice_id: int, request: Request, admin: AdminUser = Depends(current_admin), db: Session = Depends(get_db)):
+    _require_invoices()
     inv = db.get(Invoice, invoice_id) or _404()
     if inv.status != "sent":
         raise HTTPException(409, "Only unpaid invoices get reminders.")

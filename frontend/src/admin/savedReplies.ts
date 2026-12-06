@@ -7,7 +7,7 @@ export const SAVED_REPLIES: { label: string; text: string }[] = [
 • Biznes: €490, deri në 10 faqe dhe 2 gjuhë, rreth 14 ditë
 • Dyqan: €790, deri në 50 produkte, rreth 21 ditë
 
-Çmimet janë pa TVSH. Pagesa: 50% në fillim, 50% para lansimit.
+Pagesa: 50% në fillim, 50% para lansimit.
 Të gjitha detajet: krijo.studio/cmimet`,
   },
   {
@@ -27,7 +27,7 @@ Mund të përgjigjeni edhe me mesazh zanor.`,
   },
   {
     label: "/oferta",
-    text: "Faleminderit për përgjigjet! Brenda [DITA] do t'ju dërgojmë ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. Ju e pranoni vetëm nëse ju bind.",
+    text: "Faleminderit për përgjigjet! Pasi t'i lexojmë, ju dërgojmë një përmbledhje të shkurtër për ta konfirmuar, pastaj ofertën me shkrim, me çmimin fiks, afatin dhe çfarë përfshihet. E pranoni vetëm nëse ju bind.",
   },
   {
     label: "/pagesa",

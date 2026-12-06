@@ -38,9 +38,8 @@ def test_totp_code_cannot_be_replayed(client, owner):
     setup = sign_in(client)
     client.post("/api/auth/logout", headers=H)
     client.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H)
-    code = pyotp.TOTP(setup["secret"]).now()
-    # the code from setup was already used in this 30-second window
-    r = client.post("/api/auth/verify", json={"code": code}, headers=H)
+    # the exact code the setup used; taking .now() again failed whenever the run crossed a 30-second boundary
+    r = client.post("/api/auth/verify", json={"code": setup["code"]}, headers=H)
     assert r.status_code == 401
 
 
@@ -149,3 +148,59 @@ def test_only_the_trusted_proxys_header_is_believed(monkeypatch):
     monkeypatch.delenv("TRUST_PROXY_HEADERS")
     monkeypatch.setenv("VERCEL", "1")
     assert client_ip(req(forged)) == "1.1.1.1"
+
+
+# ---------------------------------------------------------------- SEC-004: one code, one use; limits behind the sign-in
+
+
+def _two_pending_sessions():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    out = []
+    for _ in range(2):
+        c = TestClient(app, base_url="http://localhost")
+        assert c.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H).status_code == 200
+        out.append(c)
+    return out
+
+
+def _parallel_verify(clients, code):
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(len(clients)) as pool:
+        return sorted(pool.map(lambda c: c.post("/api/auth/verify", json={"code": code}, headers=H).status_code, clients))
+
+
+def test_one_authenticator_code_opens_one_session_even_in_parallel(client, owner, db):
+    setup = sign_in(client)
+    db.expire_all()
+    owner = db.get(AdminUser, owner.id)
+    owner.totp_last_counter = None  # forget the setup code, so the current code is fresh again
+    db.commit()
+    a, b = _two_pending_sessions()
+    assert _parallel_verify([a, b], pyotp.TOTP(setup["secret"]).now()) == [200, 401]
+
+
+def test_one_recovery_code_opens_one_session_even_in_parallel(client, owner):
+    setup = sign_in(client)
+    a, b = _two_pending_sessions()
+    assert _parallel_verify([a, b], setup["recovery_codes"][0]) == [200, 401]
+
+
+def test_new_recovery_codes_share_the_wrong_code_limit(admin):
+    statuses = [admin.post("/api/admin/security/recovery-codes", json={"code": "000000"}, headers=H).status_code for _ in range(11)]
+    assert statuses[:10] == [401] * 10 and statuses[10] == 429
+    # and the sign-in itself is paused too, for every session of this owner
+    admin.post("/api/auth/logout", headers=H)
+    admin.post("/api/auth/login", json={"email": OWNER_EMAIL, "password": OWNER_PASSWORD}, headers=H)
+    assert admin.post("/api/auth/verify", json={"code": "000000"}, headers=H).status_code == 429
+
+
+def test_password_change_limits_wrong_current_passwords(admin):
+    wrong = {"current": "not-the-password", "new": "a-brand-new-password-123"}
+    statuses = [admin.post("/api/admin/security/password", json=wrong, headers=H).status_code for _ in range(6)]
+    assert statuses == [401] * 5 + [429]
+    right = {"current": OWNER_PASSWORD, "new": "a-brand-new-password-123"}
+    assert admin.post("/api/admin/security/password", json=right, headers=H).status_code == 429

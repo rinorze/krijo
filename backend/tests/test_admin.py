@@ -71,6 +71,16 @@ def test_content_draft_then_publish(admin, client):
     assert admin.get("/api/admin/content").json()["dirty"] == []
 
 
+def test_content_takes_the_three_site_languages_only(admin, client):
+    # the German site reads /api/public/content?lang=de, so German must be saveable; Macedonian is gone (DASH-005)
+    assert admin.put("/api/admin/content/home/de", json={"fields": {"h": "Websites, die Kunden bringen."}}, headers=H).status_code == 200
+    assert admin.put("/api/admin/content/home/en", json={"fields": {"h": "Websites that bring customers."}}, headers=H).status_code == 200
+    assert admin.put("/api/admin/content/home/mk", json={"fields": {"h": "x"}}, headers=H).status_code == 404
+    admin.post("/api/admin/content/home/publish", headers=H)
+    assert client.get("/api/public/content?lang=de").json() == {"home": {"h": "Websites, die Kunden bringen."}}
+    assert client.get("/api/public/content?lang=en").json() == {"home": {"h": "Websites that bring customers."}}
+
+
 def test_settings_validation(admin):
     ok = admin.put("/api/admin/settings/billing", json={"prefix": "KRJ-2027-", "next_number": 5, "terms_days": 10, "deposit_pct": 50}, headers=H)
     assert ok.status_code == 200 and ok.json()["next_number"] == 5

@@ -358,7 +358,7 @@ function InvoiceEditor({
                 <button
                   type="button"
                   className="ad-btn sm ghost"
-                  style={{ padding: 0, height: 40, color: "#8A919C" }}
+                  style={{ padding: 0, height: 40, color: "#5B6270" }}
                   aria-label={`Remove line ${i + 1}`}
                   disabled={f.items.length === 1}
                   onClick={() => set({ items: f.items.filter((_, j) => j !== i) })}

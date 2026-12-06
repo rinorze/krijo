@@ -73,8 +73,8 @@ export class Logic extends DCLogic {
         hl: "Termini juaj, me një prekje.",
         sub: "Zgjidhni shërbimin, stilisten dhe orën. Kujtuesi vjen vetë.",
         btn: "Rezervo",
-        d: "Sallon me rezervime dhe kujtues me SMS",
-        tags: ["Uebsajt", "Rezervime", "SMS"],
+        d: "Sallon me rezervime dhe kujtues me email",
+        tags: ["Uebsajt", "Rezervime", "Kujtues"],
       },
       {
         n: "Zyra Ligjore Lexa",
@@ -112,7 +112,7 @@ export class Logic extends DCLogic {
         c: "#15803D",
         c2: "#86D19E",
         tint: "#ECF7EF",
-        hl: "Stërvitu me plan, jo me fat.",
+        hl: "Stërvituni me plan.",
         sub: "Orari i klasave, anëtarësimi online dhe trajnerët tanë.",
         btn: "Provo falas",
         d: "Anëtarësime, orare dhe chatbot në WhatsApp",
@@ -174,9 +174,9 @@ export default function Work(props: any) {
               <span style={{ color: "#111318" }}>Punët</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "940px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Punë që mund ta shihni.
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>Koncepte uebsajtesh
               <br />
-              <span className="g">Dhe pse funksionon.</span></>)}
+              <span className="g">dhe si funksionojnë.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "640px" }}>{t("sub")}</p>{" "}
             <span
@@ -251,7 +251,7 @@ export default function Work(props: any) {
                       <span style={{ width: "18px", height: "18px", borderRadius: "5px", background: "#0F766E" }} />
                       Vita Dental
                     </span>
-                    <span style={{ display: "flex", gap: "16px", fontSize: "11px", color: "#6E7580" }}>
+                    <span style={{ display: "flex", gap: "16px", fontSize: "11px", color: "#5B6270" }}>
                       <span>Shërbimet</span>
                       <span>Ekipi</span>
                       <span>Çmimet</span>
@@ -267,7 +267,7 @@ export default function Work(props: any) {
                       <span style={{ fontSize: "34px", fontWeight: "700", lineHeight: "1.02", letterSpacing: "-0.035em" }}>
                         Buzëqeshje e shëndetshme, pa pritje.
                       </span>
-                      <span style={{ fontSize: "13px", color: "#6E7580", lineHeight: "1.5" }}>
+                      <span style={{ fontSize: "13px", color: "#5B6270", lineHeight: "1.5" }}>
                         Rezervoni online brenda 30 sekondash. Flasim shqip, English, Deutsch.
                       </span>
                       <span style={{ display: "flex", gap: "8px", marginTop: "4px" }}>
@@ -470,7 +470,7 @@ export default function Work(props: any) {
                                 >
                                   {w.hl}
                                 </span>
-                                <span style={{ fontSize: "10.5px", color: "#6E7580", lineHeight: "1.45" }}>{w.sub}</span>
+                                <span style={{ fontSize: "10.5px", color: "#5B6270", lineHeight: "1.45" }}>{w.sub}</span>
                                 <span
                                   style={{
                                     alignSelf: "flex-start",
@@ -588,7 +588,7 @@ export default function Work(props: any) {
                         <span className="hidem" style={{ color: "#4A5059" }}>
                           {w.city}
                         </span>
-                        <span className="hidem" style={{ color: "#6E7580" }}>
+                        <span className="hidem" style={{ color: "#5B6270" }}>
                           {w.tagline}
                         </span>
                         <span style={{ color: "#9AA0A9" }}><Arrow /></span>

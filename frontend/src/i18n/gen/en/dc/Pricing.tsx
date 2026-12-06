@@ -33,23 +33,11 @@ export class Logic extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const rate = { EUR: 1, ALL: 98, MKD: 61.5, ...(this.props.site?.fx || {}) };
     const so = this.props.site?.offer || { on: false, pct: 20, total: 10, left: 0 };
     const offerLive = !!so.on && so.left > 0;
     const pct = so.pct || 20;
     if (!offerLive && st.offer) st.offer = false;
-    const fmt = (eur) => {
-      let v = eur * rate[st.cur];
-      if (st.cur === "ALL") {
-        const s = eur >= 100 ? 500 : 100;
-        v = Math.round(v / s) * s;
-      } else if (st.cur === "MKD") {
-        const s = eur >= 100 ? 100 : 10;
-        v = Math.round(v / s) * s;
-      } else v = Math.round(v);
-      const n = v.toLocaleString("en-GB");
-      return st.cur === "EUR" ? "€" + n : st.cur === "ALL" ? n + " L" : n + " ден";
-    };
+    const fmt = (eur) => "€" + Math.round(eur).toLocaleString("en-GB");
     const disc = (p) => (st.offer ? Math.round((p * (100 - pct)) / 100) : p);
     const F = (arr) => arr.map((t) => ({ t }));
 
@@ -57,7 +45,7 @@ export class Logic extends DCLogic {
       {
         k: "Start", // the plan as /kontakt reads it, the same in every language
         n: "Start",
-        d: "A clean online presence for small businesses, fast.",
+        d: "For small businesses that want to get online quickly.",
         p: PR.web.start.eur,
         note: "One-off payment · ready in about 7 days",
         cta: "Choose Start",
@@ -200,8 +188,6 @@ export class Logic extends DCLogic {
     const R = (l, a, b, c, d) => ({ l, a: cell(a), b: cell(b), c: cell(c), d: cell(d) });
 
     return {
-      curs: ["EUR", "ALL", "MKD"].map((k) => ({ l: k, on: st.cur === k ? "true" : "false", pick: () => this.setState({ cur: k }) })),
-      cur: st.cur,
       offerOn: st.offer ? "true" : "false",
       offerLive,
       offerPct: `−${pct}%`,
@@ -220,7 +206,7 @@ export class Logic extends DCLogic {
         },
         {
           h: "A written agreement",
-          p: "The price, the deadline and what's included are written down before we start. No hidden costs.",
+          p: "Before we start, we put the full price, the deadline and what’s included in writing.",
           i: "M7 3h10v18l-5-3-5 3zM10 8h4M10 12h4",
         },
       ],
@@ -289,7 +275,7 @@ export class Logic extends DCLogic {
                 total_eur: one,
                 monthly_eur: mo,
                 days,
-                currency: st.cur,
+                currency: "EUR",
                 shown_total: fmt(one),
               },
               hp: honeypot(e.currentTarget),
@@ -324,7 +310,6 @@ export class Logic extends DCLogic {
           h: "50% at the start, 50% before launch",
           p: "You pay the second half once you have approved the final version. We agree how you pay together, in writing, before we start.",
         },
-        { l: "VAT", h: "Prices exclude VAT", p: "If VAT applies, you see it in the quote before you accept." },
         {
           l: "Guarantee",
           h: "The accepted price is final",
@@ -334,7 +319,7 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "Why don't you have a package for " + fmt(99) + "?",
-          a: "On that budget you usually get a ready-made template with no strategy, copy or SEO. Start is the smallest package we can do properly: a fast site, ready for Google, with clear ways to contact you.",
+          a: "That budget usually covers a template without strategy, copy or SEO. Start is our smallest package. The site loads quickly, is ready for Google and makes it easy for customers to contact you.",
         },
         {
           q: "What yearly costs are there after launch?",
@@ -354,6 +339,14 @@ export class Logic extends DCLogic {
         {
           q: "Can I pay in instalments?",
           a: "No. Payment is split into two parts: 50% at the start and 50% before launch, once you have approved the final version.",
+        },
+        {
+          q: "Who owns the website?",
+          a: "The domain is registered in your name. After full payment, the final design, the code written for your website and the texts and graphics made for it are yours too. At handover we give you all the access.",
+        },
+        {
+          q: "What if I want to stop halfway?",
+          a: "Tell us in writing. You pay only for the work done until then, never more than the offer price, and the deposit is deducted from that amount. Then we hand over the work done. The full terms are in the agreement, which you read before the first payment.",
         },
         {
           q: "How much do changes cost after launch?",
@@ -400,9 +393,9 @@ export default function Pricing(props: any) {
                 <HeroTitle text={t("h")} />
               ) : (
                 <>
-                  Clear prices.
+                  Package prices
 <br />
-                  <span className="g">No surprises.</span>
+                  <span className="g">and add-ons.</span>
                 </>
               )}
             </h1>{" "}
@@ -419,15 +412,6 @@ export default function Pricing(props: any) {
                 marginTop: "4px",
               }}
             >
-              <div className="seg" role="group" aria-label={"Currency"}>
-                {($v.curs ?? []).map((c: any, c$i: number) => (
-                  <Fragment key={c$i}>
-                    <button type="button" aria-pressed={c.on} onClick={c.pick}>
-                      {c.l}
-                    </button>
-                  </Fragment>
-                ))}
-              </div>{" "}
               {on($v.offerLive) && (
                 <button type="button" className="offer" role="switch" aria-checked={$v.offerOn} onClick={$v.toggleOffer}>
                   <span className="sw" aria-hidden="true" />
@@ -438,7 +422,7 @@ export default function Pricing(props: any) {
                 </button>
               )}
             </div>{" "}
-            <span className="xs">Excl. VAT · One-off payment, not a subscription · The fixed quote comes in writing</span>
+            <span className="xs">One-off payment, not a subscription · The fixed quote comes in writing</span>
           </section>{" "}
           <section style={{ padding: "0 var(--gutter) 96px" }}>
             <div className="plans">
@@ -476,7 +460,7 @@ export default function Pricing(props: any) {
                         <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.price}</span>
                         {on(p.showOld) && (
                           <>
-                            <span style={{ fontSize: "15px", color: "#9AA0A9", textDecoration: "line-through" }}>{p.old}</span>
+                            <span style={{ fontSize: "15px", color: "#5B6270", textDecoration: "line-through" }}>{p.old}</span>
                           </>
                         )}
                       </div>{" "}
@@ -640,14 +624,14 @@ export default function Pricing(props: any) {
                     style={{
                       fontSize: "12px",
                       fontWeight: "600",
-                      color: "#6E7580",
+                      color: "#5B6270",
                       padding: "3px 8px",
                       borderRadius: "6px",
                       background: "#EFF1F3",
                     }}
                   >
-                    {$v.cur}
-                  </span>
+                    EUR
+</span>
                 </div>{" "}
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   {($v.lines ?? []).map((l: any, l$i: number) => (
@@ -766,7 +750,7 @@ export default function Pricing(props: any) {
 </div>
                   </>
                 )}
-                <span className="xs">An indicative price, excl. VAT. We send you the fixed price in writing after you answer a few questions by message.</span>
+                <span className="xs">An indicative price. We send you the fixed price in writing, after you answer a few questions by message.</span>
               </aside>
             </div>
           </section>{" "}
@@ -776,8 +760,8 @@ export default function Pricing(props: any) {
                 Comparison
 </span>{" "}
               <h2 className="h2">
-                {"What each package includes. "}
-                <span className="g">Line by line.</span>
+                {"Compare "}
+                <span className="g">what each package includes.</span>
               </h2>
             </div>{" "}
             <p className="xs swipe">Swipe the table sideways to see every package.</p>
@@ -785,23 +769,25 @@ export default function Pricing(props: any) {
               <table className="tbl cmp" style={{ minWidth: "760px" }}>
                 <thead>
                   <tr>
-                    <th style={{ width: "32%" }} />
-                    <th>
+                    <th scope="col" style={{ width: "32%" }}>
+                      <span className="sr-only">What's included</span>
+                    </th>
+                    <th scope="col">
                       Start
                       <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pStart}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Business
 <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pBiz}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Shop
 <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>{$v.pShop}</span>
                     </th>
-                    <th>
+                    <th scope="col">
                       Custom
 <br />
                       <span style={{ fontWeight: "500", color: "#69717D" }}>

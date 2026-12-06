@@ -46,11 +46,11 @@ export class Logic extends DCLogic {
         quote: "Angebot für eine Website",
         packsT: "Website-Pakete",
         who: "Für jedes lokale Unternehmen",
-        title: "Eine Website, die Anfragen bringt, nicht nur Besuche",
-        d: "Individuelles Design, verkaufsstarke Texte und alles verbunden mit Google, WhatsApp und Buchungen. Schnell auf dem Handy, wo die meisten Ihrer Kunden sind.",
+        title: "Eine Website, über die Kunden bei Ihnen anfragen",
+        d: "Wir gestalten die Website für Ihren Betrieb, schreiben die Verkaufstexte und binden Google, WhatsApp und Ihr Buchungssystem an. Die Seite lädt schnell auf dem Handy, auf dem die meisten Kunden nach Ihnen suchen.",
         inc: [
           "Individuelles Design, keine Vorlage",
-          "Verkaufsstarke Texte, von uns geschrieben",
+          "Wir schreiben die Verkaufstexte",
           "Google Maps und Basis-SEO",
           "Formular, WhatsApp und Viber",
           "Gebaut für schnelles Laden auf dem Handy",
@@ -82,8 +82,8 @@ export class Logic extends DCLogic {
         quote: "Angebot für einen Shop",
         packsT: "Shop-Pakete",
         who: "Für alle, die Produkte verkaufen",
-        title: "Ein Onlineshop, der in drei Ländern verkauft",
-        d: "Ein klarer Katalog, Zahlung per Karte oder bar und Lieferung in Kosovo, Albanien und Nordmazedonien. Bestellungen und Lager in einem Panel.",
+        title: "Ein Onlineshop, der auch verkauft, wenn Sie beschäftigt sind",
+        d: "Ein klarer Katalog, Zahlung per Karte oder bar und Lieferung per Post. Bestellungen und Lager in einem Panel.",
         inc: [
           "Katalog mit Filtern und Suche",
           "Kartenzahlung oder Nachnahme",
@@ -333,7 +333,7 @@ export class Logic extends DCLogic {
           "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
         ],
         ["Statistiken ohne Cookies", "Sehen Sie Ihre Besuche, ohne lästige Banner für Ihre Kunden.", "M4 20V10M10 20V4M16 20v-7M22 20H2"],
-        ["Die Domain auf Ihren Namen", "Sie sind der Eigentümer. Immer, auch wenn Sie gehen.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
+        ["Die Domain auf Ihren Namen", "Die Domain gehört Ihnen auch dann, wenn Sie die Zusammenarbeit beenden.", "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"],
         ["Videoanleitung", "Kurze Videos, die zeigen, wie Sie Texte und Fotos selbst ändern.", "M12 14l9-5-9-5-9 5zM5 11v5c2 2 5 3 7 3s5-1 7-3v-5"],
       ].map(([n, d, i]) => ({ n, d, i })),
       care: C.map(([n, m, d, f, hot]) => ({
@@ -353,7 +353,7 @@ export class Logic extends DCLogic {
         ["Online-Buchungen", "Kalender mit freien Zeiten, Bestätigung und Erinnerung.", eur(PR.addons.booking)],
         ["Blog", "Struktur, Kategorien und die ersten 2 Artikel.", eur(PR.addons.blog)],
         ["Professionelle Fotos", "Ein halber Tag Fotoshooting in Prishtina, 30 bearbeitete Fotos.", eur(PR.addons.photo)],
-        ["Professionelle Texte", "Verkaufsstarke Texte für die Seiten, die Sie noch nicht haben.", eur(PR.addons.copyPerPage) + " / Seite"],
+        ["Professionelle Texte", "Wir schreiben Verkaufstexte für die Seiten, für die Ihnen noch Texte fehlen.", eur(PR.addons.copyPerPage) + " / Seite"],
         ["Umzug von der alten Website", "Wir übernehmen die Inhalte und leiten die alten Adressen um, damit Sie bei Google so wenig wie möglich verlieren.", eur(PR.addons.migration)],
         ["Professionelle E-Mail", "Einrichtung von name@firma.de für Ihr Team.", eur(PR.addons.email)],
       ].map(([n, d, p]) => ({ n, d, p })),
@@ -389,7 +389,6 @@ function ServicePacks({ s }: any) {
             </span>
           </label>
         ))}
-        <span className="xs">Preise ohne MwSt. Falls MwSt. anfällt, sehen Sie das im Angebot.</span>
       </div>
       <div className="sg-ep">
         <h4 aria-live="polite">{p.n}</h4>
@@ -526,8 +525,8 @@ export default function Services(props: any) {
               <span style={{ color: "#111318" }}>Leistungen</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "900px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Sechs Leistungen. "}
-              <span className="g">Ein Studio, das alles verbindet.</span></>)}
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Sechs Leistungen "}
+              <span className="g">aus einem Studio.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
@@ -548,8 +547,8 @@ export default function Services(props: any) {
                 In jedem Projekt
 </span>
               <h2 className="h2">
-                {"Grundlagen, die nichts extra kosten. "}
-                <span className="g">Ohne Kleingedrucktes.</span>
+                {"Was in jedem Projekt "}
+                <span className="g">enthalten ist.</span>
               </h2>
             </div>{" "}
             <div className="rule" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
@@ -581,8 +580,8 @@ export default function Services(props: any) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
               <span className="tag">Wartung</span>{" "}
               <h2 className="h2" style={{ maxWidth: "760px" }}>
-                {"Nach dem Launch sind Sie nicht allein. "}
-                <span className="g">Wir kümmern uns um alles.</span>
+                {"Wartung Ihrer Website "}
+                <span className="g">nach dem Launch.</span>
               </h2>
             </div>{" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px" }}>

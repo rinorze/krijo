@@ -114,7 +114,7 @@ html:has(.ad)::-webkit-scrollbar,
 .ad-head p {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-actions {
   display: flex;
@@ -204,7 +204,7 @@ html:has(.ad)::-webkit-scrollbar,
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #6e7580;
+  color: #5B6270;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -245,7 +245,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-kpi span {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kpi b {
   font-size: 24px;
@@ -254,7 +254,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-kpi small {
   font-size: 12px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kpi small.good {
   color: #1d7a46;
@@ -311,7 +311,7 @@ html:has(.ad)::-webkit-scrollbar,
   text-align: left;
   font-size: 12px;
   font-weight: 600;
-  color: #6e7580;
+  color: #5B6270;
   padding: 10px 16px;
   border-bottom: 1px solid #e6e8ec;
   white-space: nowrap;
@@ -334,7 +334,7 @@ html:has(.ad)::-webkit-scrollbar,
   background: #f4f7ff;
 }
 .ad-muted {
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-small {
   font-size: 13px;
@@ -370,7 +370,7 @@ html:has(.ad)::-webkit-scrollbar,
 }
 .ad-field small {
   font-weight: 400;
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-input {
   width: 100%;
@@ -422,7 +422,7 @@ textarea.ad-input {
   margin: 0;
 }
 .ad-kv dt {
-  color: #6e7580;
+  color: #5B6270;
 }
 .ad-kv dd {
   margin: 0;
@@ -519,6 +519,18 @@ textarea.ad-input {
   font-size: 14px;
   color: #b3261e;
 }
+.ad-warn {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff4e0;
+  color: #8a5300;
+}
+.ad-warn.stop {
+  background: #fdecea;
+  color: #b3261e;
+}
 .ad-ok {
   margin: 0;
   font-size: 14px;
@@ -528,7 +540,7 @@ textarea.ad-input {
   padding: 28px 20px;
   text-align: center;
   font-size: 14px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ad-toast {
   position: fixed;
@@ -586,7 +598,7 @@ textarea.ad-input {
   background: #fafafb;
   font-size: 14px;
   line-height: 1.5;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ov-list {
   margin: 0;
@@ -628,7 +640,7 @@ textarea.ad-input {
 }
 .ov-main small {
   font-size: 13px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ov-main:hover span {
   color: #2458b3;
@@ -667,7 +679,7 @@ textarea.ad-input {
   accent-color: #0b2a5c;
 }
 .ov-tasks li.done span {
-  color: #9aa0a9;
+  color: #5b6270;
   text-decoration: line-through;
 }
 .ov-tasks .ov-due {
@@ -730,12 +742,12 @@ textarea.ad-input {
 }
 .ov-barcol small {
   font-size: 11px;
-  color: #6e7580;
+  color: #5B6270;
   font-variant-numeric: tabular-nums;
 }
 .ov-barcol span {
   font-size: 12px;
-  color: #8a919c;
+  color: #5B6270;
 }
 @media (max-width: 1100px) {
   .ov-grid {
@@ -791,7 +803,7 @@ textarea.ad-input {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #6e7580;
+  color: #5B6270;
 }
 .st-days {
   display: flex;
@@ -807,7 +819,7 @@ textarea.ad-input {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
-  color: #6e7580;
+  color: #5B6270;
   cursor: pointer;
 }
 .st-day input {
@@ -861,7 +873,7 @@ textarea.ad-input {
 }
 .st-int span {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .st-int code {
   align-self: flex-start;
@@ -936,7 +948,7 @@ textarea.ad-input {
 .sc-row span {
   font-size: 13px;
   line-height: 1.5;
-  color: #6e7580;
+  color: #5B6270;
 }
 .sc-codes {
   margin: 0;
@@ -994,7 +1006,7 @@ textarea.ad-input {
   margin-top: 6px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #8a919c;
+  color: #5B6270;
 }
 .ct-serp {
   display: flex;
@@ -1088,7 +1100,7 @@ textarea.ad-input {
 }
 .cp-list small {
   font-size: 12.5px;
-  color: #8a919c;
+  color: #5B6270;
 }
 .cp-main {
   display: flex;
@@ -1131,7 +1143,7 @@ textarea.ad-input {
 }
 .cp-switch small {
   font-size: 13px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .cp-thread {
   display: flex;
@@ -1192,7 +1204,7 @@ textarea.ad-input {
 }
 .cp-proj small {
   font-size: 12.5px;
-  color: #6e7580;
+  color: #5B6270;
 }
 .cp-proj > b {
   font-size: 13px;
@@ -1231,7 +1243,7 @@ textarea.ad-input {
 .st-note {
   margin: 0;
   font-size: 12.5px;
-  color: #6e7580;
+  color: #5B6270;
 }
 
 /* Settings: phone notifications */
@@ -1254,4 +1266,215 @@ textarea.ad-input {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 12px;
+}
+
+/* Starting points and papers on a lead or client (admin/Jobs.tsx) */
+.jb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.jb-job,
+.jb-service,
+.jb-body,
+.jb-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.jb-job {
+  gap: 14px;
+}
+.jb-ref {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5B6270;
+}
+.jb-service {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eff1f3;
+}
+.jb-service > .ad-btn {
+  align-self: flex-start;
+}
+.jb summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-radius: 6px;
+  color: #0b2a5c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.jb summary::-webkit-details-marker {
+  display: none;
+}
+.jb summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 12px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.jb details[open] > summary::after {
+  margin: 4px 4px 0 12px;
+  transform: rotate(225deg);
+}
+.jb summary:focus-visible {
+  outline: 2px solid #2458b3;
+  outline-offset: 2px;
+}
+.jb-body {
+  padding: 4px 0 10px;
+  overflow-wrap: anywhere;
+}
+.jb h4,
+.jb legend {
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jb p {
+  margin: 0;
+  line-height: 1.5;
+}
+.jb ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.jb-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.jb-list .ad-check {
+  min-height: 44px;
+  padding: 6px 0;
+  line-height: 1.4;
+}
+.jb-list .ad-check input {
+  flex: none;
+}
+.jb .jb-answer {
+  min-height: 64px;
+}
+.jb-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 16px;
+}
+/* the status box moves under the name when there isn't room for both */
+.jb-paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.jb-paper > span {
+  flex: 1 1 130px;
+}
+.jb-paper .ad-input {
+  flex: 0 1 150px;
+}
+.jb-paper > .jb-copy {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+}
+.jb-paper small {
+  display: block;
+  color: #5B6270;
+  font-size: 12px;
+}
+
+/* Starting point list and editor (admin/StartingPoints.tsx) */
+.sp-group h2,
+.sp-edit h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.sp-edit h3 {
+  margin: 16px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sp-edit p {
+  margin: 0;
+  line-height: 1.5;
+}
+.sp-edit {
+  max-width: 860px;
+}
+.sp-group {
+  max-width: 860px;
+}
+.sp-group h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6e8ec;
+}
+.sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eff1f3;
+  font-size: 14px;
+}
+.sp-row > span:first-child {
+  flex: 1 1 200px;
+}
+.sp-row b {
+  font-weight: 600;
+}
+.sp-row small {
+  display: block;
+  color: #5B6270;
+  font-size: 13px;
+}
+.sp-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 6px 16px;
+}
+.sp-check .ad-check,
+.sp-check .ad-check input {
+  flex: none;
+}
+.sp-check .ad-check {
+  min-height: 44px;
+}
+.sp-edit .sp-lines {
+  min-height: 130px;
+  line-height: 1.5;
+}
+.sp-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eff1f3;
+}
+@media (max-width: 700px) {
+  .sp-check {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

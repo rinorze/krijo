@@ -227,7 +227,7 @@ export class Logic extends DCLogic {
         "Përgjigjet për çmime, orare, adresë dhe shërbime",
         "Rezervon termine dhe tavolina në kalendarin tuaj",
         "Kupton shqipen me gabime, pa ë dhe ç",
-        "Flet anglisht dhe maqedonisht me turistët dhe klientët",
+        "Flet anglisht dhe gjermanisht me turistët dhe klientët",
         "Merr emrin dhe numrin e klientit dhe jua dërgon menjëherë",
         "Dërgon kujtues para terminit dhe ul mungesat",
         "Ju kalon bisedën kur klienti kërkon njeri",
@@ -305,7 +305,7 @@ export class Logic extends DCLogic {
             "Rezervime në kalendarin tuaj",
             "2 kanale dhe 3 gjuhë",
             "Deri në " + PR.ai.rezervime.chats.toLocaleString("de-DE") + " biseda në muaj",
-            "Kujtues me SMS ose email",
+            "Kujtues me email",
             "Raport javor",
           ]),
         },
@@ -340,7 +340,15 @@ export class Logic extends DCLogic {
       faq: [
         {
           q: "A e kupton klienti që flet me asistent?",
-          a: "Po, dhe kështu duhet. Asistenti prezantohet si asistent virtual që në mesazhin e parë, dhe klienti mund të kërkojë njeri kur të dojë.",
+          a: "Po. Asistenti prezantohet si asistent virtual që në mesazhin e parë. Klienti mund të kërkojë të flasë me një person kur të dojë.",
+        },
+        {
+          q: "Kur ia kalon bisedën një njeriu?",
+          a: "Kur nuk e gjen përgjigjen te informacioni që keni miratuar ose kur klienti kërkon një person. Bisedën e merr personi që caktoni ju. Para lansimit e provojmë edhe këtë kalim.",
+        },
+        {
+          q: "A përfshihen tarifat e WhatsApp-it?",
+          a: "Pagesa mujore përfshin kostot e modelit AI. Tarifat që Meta mund të llogarisë për WhatsApp Business nuk përfshihen, përveç nëse shkruhen në ofertë.",
         },
         {
           q: "Çfarë ndodh nëse jep përgjigje të gabuar?",
@@ -348,7 +356,7 @@ export class Logic extends DCLogic {
         },
         {
           q: "A punon me shqipen e folur dhe me gabime?",
-          a: "Po. E testojmë me mesazhe të vërteta si “a keni termin nesr” ose me shkronja pa ë dhe ç. Kupton edhe anglishten dhe maqedonishten.",
+          a: "Po. E testojmë me mesazhe të vërteta si “a keni termin nesr” ose me shkronja pa ë dhe ç. Kupton edhe anglishten dhe gjermanishten.",
         },
         {
           q: "A më duhet uebfaqe për ta përdorur?",
@@ -393,8 +401,8 @@ export default function Ai(props: any) {
               <span style={{ color: "#111318" }}>AI Chatbot</span>
             </nav>{" "}
             <h1 className="h1" style={{ maxWidth: "1140px" }}>
-{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Një recepsionist që "}
-              <span className="mk">nuk fle</span>.<br />
+{ed("h") ? (<HeroTitle text={t("h")} />) : (<>{"Chatboti përgjigjet "}
+              <span className="mk">24 orë</span>.<br />
               <span className="g">Në faqe, WhatsApp dhe Instagram.</span></>)}
 </h1>{" "}
             <p className="lead" style={{ maxWidth: "620px" }}>{t("sub")}</p>{" "}
@@ -469,7 +477,7 @@ export default function Ai(props: any) {
                     </span>{" "}
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px", textAlign: "left" }}>
                       <span style={{ fontSize: "14px", fontWeight: "600" }}>{$v.sc.brand}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#6E7580" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "#5B6270" }}>
                         <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F9D61" }} />
                         Asistent virtual · përgjigjet menjëherë
                       </span>
@@ -500,7 +508,7 @@ export default function Ai(props: any) {
                       background: "#F7F8FA",
                     }}
                   >
-                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#9AA0A9", padding: "2px 0 6px" }}>
+                    <span style={{ alignSelf: "center", fontSize: "11px", color: "#5B6270", padding: "2px 0 6px" }}>
                       {"Sot · "}
                       {$v.sc.time}
                     </span>
@@ -557,7 +565,7 @@ export default function Ai(props: any) {
                         padding: "0 6px 0 14px",
                         borderRadius: "999px",
                         background: "#F4F5F7",
-                        color: "#9AA0A9",
+                        color: "#5B6270",
                         fontSize: "13px",
                       }}
                     >
@@ -652,7 +660,7 @@ export default function Ai(props: any) {
                   </div>{" "}
                   <div className="sheet" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#6E7580" }}>Kontakt i ri, ju njofton menjëherë</span>
+                      <span style={{ fontSize: "13px", fontWeight: "600", color: "#5B6270" }}>Kontakt i ri, ju njofton menjëherë</span>
                       <span
                         style={{
                           fontSize: "12px",
@@ -725,7 +733,7 @@ export default function Ai(props: any) {
                 {"Çfarë bën. "}
                 <span className="g">Dhe çfarë nuk bën kurrë.</span>
               </h2>{" "}
-              <p className="p">Një asistent i mirë njeh kufijtë e vet. I vendosim bashkë me ju para lansimit.</p>
+              <p className="p">Para lansimit vendosim bashkë për çfarë përgjigjet asistenti dhe kur jua kalon bisedën juve.</p>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -917,7 +925,7 @@ export default function Ai(props: any) {
                     </p>{" "}
                     <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
                       <span style={{ fontSize: "40px", lineHeight: "1", fontWeight: "600", letterSpacing: "-0.04em" }}>{p.a}</span>
-                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#6E7580" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "500", color: "#5B6270" }}>
                         {"+ "}
                         {p.m}
                         {" / muaj"}
@@ -940,7 +948,7 @@ export default function Ai(props: any) {
               ))}
             </div>{" "}
             <p className="xs" style={{ textAlign: "center", margin: "20px 0 0" }}>
-              Çmimet pa TVSH. Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Oferta e themelimit −20% vlen për koston e ngritjes, jo për pagesën mujore.
+              Bisedat mbi limitin: {eur(PR.ai.extraPer100)} për çdo 100 biseda shtesë. Oferta e themelimit −20% vlen për koston e ngritjes, jo për pagesën mujore.
             </p>
           </section>{" "}
           <section className="sec">
@@ -949,8 +957,8 @@ export default function Ai(props: any) {
                 Siguria
               </span>
               <h2 className="h2">
-                {"Ju keni kontrollin. "}
-                <span className="g">Gjithmonë.</span>
+                {"Si e kontrolloni "}
+                <span className="g">asistentin tuaj.</span>
               </h2>
             </div>{" "}
             <div className="rule two" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>

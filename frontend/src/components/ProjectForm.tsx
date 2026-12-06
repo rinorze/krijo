@@ -74,7 +74,7 @@ const CHOICES: Choice[] = [
     id: "budget",
     kicker: "Buxheti",
     q: "Sa planifikoni të investoni?",
-    sub: "Një shifër e përafërt për ndërtimin dhe nisjen. Na ndihmon t’ju propozojmë diçka që funksionon vërtet.",
+    sub: "Mjafton një shumë e përafërt për ndërtimin dhe lansimin e faqes. Kështu mund t’ju propozojmë diçka brenda buxhetit tuaj.",
     options: ["Nën €300", "€300–600", "€600–1.200", "Mbi €1.200", "Nuk e di ende"],
   },
   {
@@ -138,7 +138,7 @@ export default function ProjectForm() {
       moved.current = true;
       return;
     }
-    stage.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    stage.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
     const top = formRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 80) formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [step, sent]);
@@ -234,7 +234,7 @@ export default function ProjectForm() {
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 tabIndex={-1}>{first ? `Faleminderit, ${first}.` : "Faleminderit."}</h3>
+        <h2 tabIndex={-1}>{first ? `Faleminderit, ${first}.` : "Faleminderit."}</h2>
         <p>
           E morëm kërkesën. Ju shkruajmë në {pref}, me një ide të parë dhe një çmim të përafërt.
         </p>
@@ -308,7 +308,7 @@ export default function ProjectForm() {
         {c && (
           <>
             <span className="pf-kicker">{c.kicker}</span>
-            <h3 tabIndex={-1}>{c.q}</h3>
+            <h2 tabIndex={-1}>{c.q}</h2>
             {c.sub && <p className="pf-sub">{c.sub}</p>}
             <div className={"pf-opts" + (c.options.length > 5 ? " two" : "")} role="group" aria-label={c.q}>
               {c.options.map((o) => {
@@ -338,7 +338,7 @@ export default function ProjectForm() {
         {step === CHOICES.length && (
           <>
             <span className="pf-kicker">Pothuajse gati</span>
-            <h3 tabIndex={-1}>Si quheni?</h3>
+            <h2 tabIndex={-1}>Si quheni?</h2>
             <label className="pf-field">
               <span>Emri dhe mbiemri</span>
               <input value={name} onChange={(e) => (setName(e.target.value), setErr(""))} autoComplete="name" autoFocus />
@@ -355,7 +355,7 @@ export default function ProjectForm() {
         {step === CHOICES.length + 1 && (
           <>
             <span className="pf-kicker">Hapi i fundit</span>
-            <h3 tabIndex={-1}>{first ? `Ku t’ju shkruajmë, ${first}?` : "Ku t’ju shkruajmë?"}</h3>
+            <h2 tabIndex={-1}>{first ? `Ku t’ju shkruajmë, ${first}?` : "Ku t’ju shkruajmë?"}</h2>
             <div className="pf-seg" role="radiogroup" aria-label="Si preferoni t’ju kontaktojmë">
               {PREFS.map((p) => (
                 <button

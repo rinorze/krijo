@@ -72,13 +72,22 @@ def verify_code(body: VerifyIn, request: Request, response: Response, db: Sessio
     if row is None or _aware(row.expires_at) <= utcnow() or row.attempts >= MAX_CODE_ATTEMPTS:
         raise bad
     if row.code_hash != hash_code(email, body.code):
-        row.attempts += 1
+        # Count the miss in the database itself, so parallel guesses can't all read the same old count (SEC-002).
+        db.execute(update(PortalCode).where(PortalCode.id == row.id).values(attempts=PortalCode.attempts + 1))
         db.commit()
         raise bad
     user = db.scalar(select(ClientUser).where(ClientUser.email == email))
     if user is None or not user.client.portal_enabled:
         raise bad
-    row.used_at = utcnow()
+    # Claim the code: only one request can set used_at, so one code opens one session at most.
+    claimed = db.execute(
+        update(PortalCode)
+        .where(PortalCode.id == row.id, PortalCode.used_at.is_(None), PortalCode.attempts < MAX_CODE_ATTEMPTS)
+        .values(used_at=utcnow())
+    )
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise bad
     token = new_token()
     db.add(PortalSession(token_hash=hash_token(token), client_user_id=user.id, expires_at=utcnow() + PORTAL_MAX))
     user.last_login_at = user.last_seen_at = utcnow()

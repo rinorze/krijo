@@ -11,7 +11,7 @@ export const DOCS = [
   },
   {
     name: "Ofertë",
-    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a day of the call.",
+    note: "Proposal: the client's situation, package, timeline, price and next step. Send as PDF within a working day of the client confirming the summary (internal target, see docs/business/kerkesat-hyrese.md).",
     url: "https://claude.ai/artifact/HxNWXi4qZ45TQaip1zkfaN",
   },
   {
@@ -71,7 +71,7 @@ export function signatureHtml(whatsapp: string, logoUrl = "https://krijo.studio/
     `<td style="padding:0 14px 0 0;vertical-align:top;"><a href="https://krijo.studio" style="text-decoration:none;"><img src="${esc(logoUrl)}" width="48" height="48" alt="Krijo Studio" style="display:block;border:0;border-radius:12px;"></a></td>` +
     `<td style="vertical-align:top;padding:0;">` +
     `<div style="font-size:15px;line-height:20px;font-weight:600;color:#111318;">Krijo Studio</div>` +
-    `<div style="${line}color:#6E7580;">Uebsajte · Brende · Asistentë AI</div>` +
+    `<div style="${line}color:#5B6270;">Uebsajte · Brende · Asistentë AI</div>` +
     `<div style="${line}padding-top:6px;"><a href="mailto:info@krijo.studio" style="${link}">info@krijo.studio</a><span style="color:#B8BDC5;">&nbsp;·&nbsp;</span><a href="https://krijo.studio" style="${link}">krijo.studio</a></div>` +
     wa +
     `</td></tr></table>`
@@ -98,7 +98,7 @@ export const PLATFORMS: KitPlatform[] = [
       {
         label: "Bio",
         max: 150,
-        text: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri e Maqedoni.\nÇmim fiks, afat me shkrim.\nAuditim falas ↓",
+        text: "Uebsajte, brende dhe asistentë AI për bizneset e vogla.\nÇmim fiks, afat me shkrim.\nAuditim falas ↓",
       },
       { label: "Link", text: "https://krijo.studio/#auditimi" },
     ],
@@ -109,7 +109,7 @@ export const PLATFORMS: KitPlatform[] = [
     note: "Categories: Web Designer, Graphic Designer, Marketing Agency. No address: choose a service area. Button: WhatsApp once you have the number, until then “Learn more”.",
     fields: [
       { label: "Name", text: "Krijo Studio" },
-      { label: "Intro", max: 101, text: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni. Çmim fiks." },
+      { label: "Intro", max: 101, text: "Uebsajte, brende dhe asistentë AI për bizneset e vogla. Çmim fiks." },
     ],
   },
   {
@@ -120,17 +120,17 @@ export const PLATFORMS: KitPlatform[] = [
       {
         label: "Tagline",
         max: 120,
-        text: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks, afat me shkrim.",
+        text: "Uebsajte, brende dhe asistentë AI për bizneset e vogla. Çmim fiks, afat me shkrim.",
       },
       {
         label: "About",
         max: 2000,
-        text: `Krijo Studio ndërton uebsajte, brende dhe asistentë AI për bizneset e vogla në Kosovë, Shqipëri dhe Maqedoni të Veriut.
+        text: `Krijo Studio ndërton uebsajte, brende dhe asistentë AI për bizneset e vogla.
 
 Çfarë bëjmë:
 • Uebsajte që gjenden në Google dhe sjellin rezervime e mesazhe, nga €290.
 • Logo €120, identitet vizual €290. Edhe rebrandim.
-• Asistentë AI për WhatsApp, Instagram dhe uebsajt, që përgjigjen shqip, anglisht dhe maqedonisht.
+• Asistentë AI për WhatsApp, Instagram dhe uebsajt, që përgjigjen shqip, anglisht dhe gjermanisht.
 • Google Business dhe SEO lokale.
 
 Si punojmë:
@@ -160,7 +160,7 @@ Kërkoni auditimin falas në krijo.studio ose shkruani te info@krijo.studio.`,
       {
         label: "Bio",
         max: 160,
-        text: "Uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks dhe afat me shkrim. Auditim falas në krijo.studio",
+        text: "Uebsajte, brende dhe asistentë AI për bizneset e vogla. Çmim fiks dhe afat me shkrim. Auditim falas në krijo.studio",
       },
     ],
   },
@@ -172,9 +172,9 @@ Kërkoni auditimin falas në krijo.studio ose shkruani te info@krijo.studio.`,
       {
         label: "Description",
         max: 750,
-        text: `Krijo Studio është studio dizajni dhe zhvillimi nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla në Kosovë, Shqipëri dhe Maqedoni të Veriut.
+        text: `Krijo Studio është studio dizajni dhe zhvillimi nga Vushtrria. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla.
 
-Bëjmë uebsajte që gjenden në Google dhe sjellin rezervime e mesazhe, dyqane online, logo dhe identitet vizual, si dhe asistentë AI për WhatsApp, Instagram dhe uebsajt që përgjigjen shqip, anglisht dhe maqedonisht.
+Bëjmë uebsajte që gjenden në Google dhe sjellin rezervime e mesazhe, dyqane online, logo dhe identitet vizual, si dhe asistentë AI për WhatsApp, Instagram dhe uebsajt që përgjigjen shqip, anglisht dhe gjermanisht.
 
 Çdo projekt fillon me një auditim falas me shkrim. Çmimi, afati dhe çfarë përfshihet shkruhen para se të fillojmë. Domain-i, kodi dhe llogaritë regjistrohen në emrin e klientit.
 
@@ -197,7 +197,7 @@ Mirëmbajtje e uebsajtit: nga €100/muaj`,
       },
       {
         label: "First update post",
-        text: "Krijo Studio është hapur. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni. Kërkoni një auditim falas me shkrim të faqes suaj.",
+        text: "Krijo Studio është hapur. Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla. Kërkoni një auditim falas me shkrim të faqes suaj.",
       },
       { label: "Contact link", text: "https://krijo.studio/kontakt" },
     ],
@@ -211,7 +211,7 @@ Mirëmbajtje e uebsajtit: nga €100/muaj`,
       {
         label: "Business description",
         max: 512,
-        text: "Krijo Studio ndërton uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni të Veriut. Çmim fiks, afat me shkrim dhe gjithçka në emrin tuaj. Kërkoni një auditim falas të faqes suaj.",
+        text: "Krijo Studio ndërton uebsajte, brende dhe asistentë AI për bizneset e vogla. Çmim fiks, afat me shkrim dhe gjithçka në emrin tuaj. Kërkoni një auditim falas të faqes suaj.",
       },
       {
         label: "Greeting message",
@@ -249,7 +249,7 @@ Ndërkohë mund të:
         label: "1. Opening",
         text: `Krijo Studio është hapur.
 
-Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset në Kosovë, Shqipëri dhe Maqedoni. Çmimi dhe afati shkruhen para se të fillojmë, dhe gjithçka regjistrohet në emrin tuaj.
+Ndërtojmë uebsajte, brende dhe asistentë AI për bizneset e vogla. Çmimi dhe afati shkruhen para se të fillojmë, dhe gjithçka regjistrohet në emrin tuaj.
 
 Shihni si punojmë: krijo.studio
 

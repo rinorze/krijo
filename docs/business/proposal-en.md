@@ -1,6 +1,6 @@
 # Proposal: [PROJECT NAME]
 
-> **How to use:** copy this file for each client, fill in the [BRACKETS] and delete the packages and add-ons that don't apply. Package details are in the "Catalogue" at the end. Prices follow the **EU / diaspora price list** (25.11.2026), excluding VAT. For clients in Kosovo, use `proposal-sq.md` with the Kosovo prices. Send it as a PDF by email or WhatsApp after the client has filled in the questionnaire. Don't promise results (sales, Google rankings) and don't add references or clients you don't have.
+> **How to use:** copy this file for each client, fill in the [BRACKETS] and delete the packages and add-ons that don't apply. Package details are in the "Catalogue" at the end. Prices follow the **EU / diaspora price list** (25.11.2026). For clients in Kosovo, use `proposal-sq.md` with the Kosovo prices. Send it as a PDF by email or WhatsApp after the client has filled in the questionnaire. Don't promise results (sales, Google rankings) and don't add references or clients you don't have.
 
 **Proposal no.:** [KRIJO-OF-2026-001]
 **Date:** [DD.MM.YYYY]
@@ -84,7 +84,7 @@ Any delay in materials or approvals moves the deadline by the same number of day
 | [Add-on] | [PRICE] EUR |
 | **Total** | **[TOTAL] EUR** |
 
-Prices **exclude VAT**. [For business clients in the EU: "VAT is usually accounted for by you under the reverse-charge rule." Confirm with an accountant before using this line.]
+[If we register for VAT: enter the confirmed VAT treatment and amount.]
 The price is fixed for the scope in this proposal. Anything outside it is quoted in writing before we start.
 
 ### Monthly plans (optional, after launch)
@@ -100,14 +100,9 @@ The price is fixed for the scope in this proposal. Anything outside it is quoted
 
 - **50% deposit**: [AMOUNT] EUR, after signing, before work starts.
 - **50% before launch**: [AMOUNT] EUR, once you approve the final version. The site goes live on your domain when this payment arrives.
-- **Method:** bank transfer in EUR.
-  - Beneficiary: [LEGAL NAME]
-  - Bank: [BANK], Kosovo
-  - IBAN: [IBAN] (starts with XK)
-  - BIC/SWIFT: [BIC]
-  - Reference: invoice number
-- **Good to know:** Kosovo uses the euro but is not yet part of SEPA (it applied in November 2026). Your bank sends the payment as an international (SWIFT) transfer, which usually arrives in 1 to 5 working days. Choose "shared charges" (SHA): each side pays its own bank. A money-transfer service may cost you less than your bank. Please send us the payment confirmation as a PDF.
-- Monthly plans are invoiced at the start of each month.
+- Before work starts, we confirm [payment method we agree on together] in writing. No instalment plan is available.
+- For each part, we send a payment request with the project reference and a payment confirmation once we receive the amount.
+- For monthly plans, we send a payment request at the start of the month.
 
 ## 7. What we need from you
 
@@ -128,7 +123,7 @@ The price is fixed for the scope in this proposal. Anything outside it is quoted
 ## 9. Validity and acceptance
 
 - This proposal is valid until **[DATE]**. After that, the price and timeline may change.
-- To accept, reply: **"I accept proposal no. [NO.]"**. We'll send the agreement to sign and the deposit invoice.
+- To accept, reply: **"I accept proposal no. [NO.]"**. We'll send the agreement to sign and the payment request for the first 50%.
 - The proposal becomes binding only once we both sign the agreement.
 
 Thank you for the opportunity. If anything is unclear, just write to us.
