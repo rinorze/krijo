@@ -2,7 +2,7 @@
 # papers (30 Nov), the do-not-contact list, next steps and written offers (4 Dec). Every step only adds tables or
 # columns, except the monthly prices, which change the 10 project templates. Run it BEFORE the release goes live.
 # Run it yourself, from the release folder:
-#   powershell -ExecutionPolicy Bypass -File C:\Users\rinor\Desktop\krijo-r0\scripts\update-live-database.ps1
+#   powershell -ExecutionPolicy Bypass -File C:\Users\rinor\Desktop\krijo-copy\scripts\update-live-database.ps1
 # Back up the database first. You paste the database address into a hidden box; it's never shown or saved.
 # It applies every step or none of them, and it's safe to run again.
 
@@ -10,7 +10,7 @@ $before = @("efa82480eea0", "c4d9a1e7b520", "d41f7a90c6e5", "e5b2c8d14f37", "f3a
 $after = "a8d4e2f6c193"
 $backend = Join-Path (Split-Path $PSScriptRoot) "backend"
 $python = Join-Path $backend ".venv\Scripts\python.exe"
-# The krijo-r0 release folder has no Python setup of its own: use the one in the main krijo folder.
+# The release folder (krijo-copy) has no Python setup of its own: use the one in the main krijo folder.
 if (-not (Test-Path $python)) {
   $python = Join-Path (Split-Path (Split-Path $PSScriptRoot)) "krijo\backend\.venv\Scripts\python.exe"
 }
